@@ -1,0 +1,15 @@
+# metal origin of each stitch (box corner + check50 median offset), as used for trace86d
+strip22e 21508 7202
+romsram86c 16307 3024
+west22 19416 13002
+eastA 19404 9503
+eastB 19403 16004
+westW 15402 13002
+south22 19416 18503
+northW 15550 8675   (anchor failed; FIXSCALE=1.0139, check50 offset +150,+75)
+w1n 11310 2800
+w1s 11275 12404     (anchor partly failed; FIXSCALE=1.0139 NCCMIN=0.2, offset -25,+4)
+w2n 7100 2800
+w2s 7100 12400      (offset +2,+8)
+w3n 3700 2800
+w3s 3700 12400

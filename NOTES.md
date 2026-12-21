@@ -1,0 +1,602 @@
+# GIME die notes
+
+## Layout
+- `README.TXT` — Dropbox top-level readme (credits: Sean Riddle, Erik Gavriluk, Roger Taylor)
+- `torrents/` — `1986 GIME`, `1987 GIME`, and `Tandy GIME Chip` (both together, 196 GB, 774 files). Trackerless (DHT only).
+- `rom/` — `gimeraw.bin` (640 bytes, raw bits read off the 1987 die's ROM), `gimecharset.cs` (Sean Riddle's 2021-12-12 converter), `gimecharset.bin` (its output: 128 chars x 8 rows, 5 bits/row, bit 4 = leftmost), `87acid2rombits.jpg`
+- `photos/1986`, `photos/1987` — 6240x4160 close-ups of die markings; `photos/misc` — whole-die shots next to a ruler, the MMU/palette RAM block, the designers' names
+- `tools/` — `torrent_list.py <file.torrent>`, `fontcmp.py <vcc cc3font.h> <gimecharset.bin>`
+
+## Die markings
+- 1986: "2645 R", "TEQUILA", "TANDY", "1986", VTI logo, mask-work (M) mark
+- 1987: "TORTILLA", "TANDY", "1987", VTI logo, (M) mark, "2030" + revision table (10, 20/21, 24/25, 40, 50, 60 A, 51 A, 61 A)
+- Designer names on the die: J L BRUISTER, J M PRICKETT
+- The dropbox `GIME86_4.JPG` was byte-identical to `GIME87_3.JPG` and shows the 1987 marking; it was dropped as a misfiled duplicate.
+- Both dies are about 6 mm square. One has regular vertical stripes (looks like gate-array or standard-cell rows); the other looks less regular. Both have the same two-block structure top right: presumably the MMU and palette RAMs (`gime_mmu_pal.png`). Which die is which in `dies2.jpg`/`dies4.jpg` isn't confirmed yet.
+
+## Font ROM (1987) vs VCC cc3font.h
+123 of 128 glyphs match. VCC's table has 256 entries (12 bytes each); hi-res text looks glyphs up with the full byte (`GetFontRowCC3`), so bit 7 picks the second copy.
+- 0x0D (sharp s): the ROM matches VCC's copy at 0x8D, not 0x0D
+- 0x0E (A with dots): the ROM matches VCC's copy at 0x8E, not 0x0E
+- 0x15 (o-slash): row 4 is `#.###` in the ROM, `#.#.#` in VCC
+- 0x1C (pound): rows 5-6 are `..#.#`/`####.` in the ROM, `#.#..`/`.####` in VCC
+- 0x1F (f-hook): rows 6-7 are `#.#..`/`.#...` in the ROM, `.#...`/`#....` in VCC
+- VCC chars 0x00 (C-cedilla) and 0x12 draw a 9th row or a 7th column; the ROM has only 8 rows x 5 columns
+Checked 2026-12-20:
+- `87acid2rombits.jpg` is Sean's overlay of the bits he marked, not a die photo. It agrees with gimeraw.bin on all 64 x 80 cells (1587 ones), so it is no independent check. Layout: raw columns 0-47 on the left, 48-79 on the right, in groups of 8 columns about 33 px apart (`tools/dotmatch.py`).
+- 0x0D/0x0E are settled: VCC commit 3712022 (Ed Jaquay, 2024-08-22, "to match real coco") changed only VCC's 0x8D/0x8E copies, and the ROM matches those exactly. That is independent agreement between a real machine and the transcription. VCC's 0x0D/0x0E are stale.
+- 0x15, 0x1C, 0x1F: still open. VCC's 0-31 came from #147 (2023, source unknown). `tools/romcells.py` gives each pixel's raw ROM cell and its position on the overlay. Needed: `1987 GIME/ROM/87acid2romwithbits.jpg` (8 MB) or `87acid2.tif`.
+Not settled for the rest: whether differences are transcription errors in gimeraw.bin or VCC errors. Check against the rombits photos, or a real 1987 CoCo 3 screen. All of this is the 1987 chip; the 1986 ROM hasn't been read yet.
+
+## Side finding in VCC
+`tcc1014graphics.cpp:604, 3697, 6876` (hi-res text, MasterMode cases 3-63) index `cc3Fontdata8x12[(ch&127)*8 + row]`, a stride of 8 into a table with 12 bytes per glyph, so they would draw the wrong glyphs. Not yet checked whether the GIME can reach those modes.
+
+## 1986 font ROM, read from gime86acid1.tif (2026-12-20)
+- Where it is: in the bottom-left memory block of the acid image (rotated 90 degrees from the metal image), the left of the two blocks; the block to its right is the SRAM (presumably the MMU and palette). The ROM spans about x 3950-8800, y 17160-19540 in acid1.
+- Cell structure: 33 contact rows, 32 bright bands. Each contact has one cell above it and one below (except the top and bottom rows), giving 64 bit rows. There's a ground contact every 9th column. Left half has 57 contacts: columns 2-55 minus grounds 6, 15, 24, 33, 42, 51 = 48 bits. Right half: columns 1-36 minus 5, 14, 23, 32 = 32 bits. So 64 x 80, the same as Sean's 1987 layout.
+- Bit = whether an implant box surrounds the cell. Classified by clustering each half's upper and lower cell patches separately (`tools/rom86_extract.py`); polarity and orientation were picked by best agreement with 1987 (natural orientation; the right half's upper cells have inverted polarity).
+- Result: `rom/gime86raw.bin` / `rom/gime86charset.bin` (`tools/rom86_decode.py`). It agrees with 1987 `gimeraw.bin` in 5062 of 5120 bits. All 58 differences are 1986 = 1 where 1987 = 0; 28 are under a large piece of debris over the top rows (left half, columns about 38-48) and in another corner, and the rest are scattered (a cluster at rows 33-45, columns 0-6). They look like reading errors, not a font change. To confirm, re-read those cells from gime86acid2/acid3.
+- So the 1986 and 1987 fonts look identical. That means 0x15, 0x1C and 0x1F now have two independent readings (Sean by hand on 1987, this machine reading of 1986) that agree with each other and not with VCC.
+
+### Check against acid2 and acid3 (2026-12-20)
+- `tools/rom86_register.py` aligns another 1986 image to acid1's ROM (rotation, flip and scale searched by FFT correlation): acid2 = 180 degrees, acid3 = 90 degrees, scale about 1.004. `tools/rom86_vote.py` trains a template on the cells where acid1 and 1987 agree and scores every cell.
+- In acid2 and acid3 the debris over acid1's top rows is gone, and the cell feature is easy to see: a 1 is a dark implant edge just above (upper cell) or below (lower cell) the contact.
+- Of the 58 disputed cells (acid1 = 1, 1987 = 0), acid3 sides with 1987 on all 58, every one by a clear margin; acid2 sides with 1987 on 50, and the other 8 score near zero.
+- On the 4943 cells where all three 1986 readings agree, 0 differ from 1987. Every remaining cell has at least one 1986 reading that agrees with 1987. A repeated pattern (right-half column 8, lower cells) comes from the right half's grid sitting about 10 px off in acid2/acid3, on top of a divider line. It is not a real difference.
+- Conclusion: no evidence of any difference between the 1986 and 1987 font ROMs. `rom/gime86raw_vote.bin` is the majority vote; given the above, gimeraw.bin (1987) is the best copy of both.
+
+## 1986 die map (2026-12-20) — `maps/die86_map.png`, `maps/pads86.txt`
+- Part number: VLSI VC2645QC ("2645 R TEQUILA" on the die), Tandy TCC1014.
+- Orientations: gime86metal and gime86acid2 have the ROM and SRAM at the top right; gime86acid1 is turned 180 degrees from them; gime86acid3 is 90 degrees.
+- Pinout source: Ty Sopko's revised CoCo 3 schematic (colorcomputerarchive.com, "Color Computer 3 Revised Schematic (Ty Sopko).pdf"), U6 TCC1014.
+- Pads: there are 69 sites (`tools/pads86_scaled6.json`, numbered clockwise from the top-left corner of the metal image, coordinates at 1/6 scale). There are 68 pins because VDD (pin 35) is bonded to two adjacent pads (59 and 60); both are plain power cells and both carry a bond ball. VSS (pin 1) is a single pad (25).
+- Pin order runs counterclockwise in the metal image: pad = 26 - pin for pins 1-26 (mod 69), 95 - pin for pins 27-35, 94 - pin for pins 36-68.
+- Checks: the four video DAC cells (pads 26-29 = R, G, B, CVIDEO, pins 68-65) are unique in their layout. VSS has no I/O cell next to it. Grouping the cells by appearance (`tools/padcells86.py`) puts A4, TEST, A3 and A2 (inputs) together and apart from the Z/S outputs around them on the left side. The inputs A1/A0/IL on top look unlike IRQ/FIRQ. HSYNC/VSYNC look unlike the address inputs.
+- Sides: top = A1, A0, IL2-0, IRQ, FIRQ, CPUD7-0, WE1, WE0. Right = RESET, R/W, Q, E, CAS, RAS, XTAL, EXTAL, VSS, R, G, B, CVIDEO, RAMD0-3. Bottom = RAMD4-7, HSYNC, VSYNC, A15-A5. Left = A4, Z8-6, TEST, Z5-3, VDD x2, Z2-0, S0-2, A3, A2.
+- Blocks: the font ROM (64x80 = 128 x 5x8, see above) and the SRAM, two arrays each 16 words x 6 bits (8 row-decoder groups x 2 word lines; 6 columns at a 140 px pitch) = 16 MMU registers + 16 palette registers. Which array is the MMU and which the palette isn't settled yet. They sit at the top right, between the CPU data pads (top) and the video DACs (right).
+- Logic: 20 vertical columns of standard cells (11 full height on the left, 9 under the ROM/SRAM on the right), with routing channels between them. This is standard cells, not a gate array: the column widths and spacing differ.
+- MMU vs palette (2026-12-20): not settled. Both arrays send their read outputs down into a shared horizontal bus (metal y about 8300-8450), and from there they cross each other. Following them by eye at full resolution of gime86metal.tif isn't reliable. Wires come in three brightness levels: bright horizontals about 180, gray horizontals about 100, verticals about 145, against a background of about 133. So separating the layers by a brightness threshold alone doesn't work (`tools/nets86.py` is a first attempt). Tracing the nets needs edge-based wire segmentation, preferably on the 50x tiles.
+
+## 1986 50x metal frames (gime86metal50x1..15.7z)
+- These are not stitched images. Each archive holds 285 raw Canon CR3 frames (6240x4160); macOS `sips` decodes them.
+- The scan is a raster of 57 columns by 5 rows per archive. All 15 archives together make 75 rows, covering the whole die.
+- Every row runs right to left in image coordinates, and the rows run bottom to top, so archive 1 is the bottom edge. The image orientation is the same as gime86metal.tif. Archive 1's pads match the bottom-edge pad row (A5 ... RAMD4).
+- The grid is regular: at thumbnail scale (1/8 = 780x520) the column step is 604 px and the row step 408 px, so frames overlap by about 22% each way. Without fine registration, the seams in archive 1 are already clean.
+- Scale: 1 metal-image px = 10.1 full-res 50x px. `tools/tiles86.py` maps (archive, frame) to metal coordinates and back.
+- Thumbnails: `tiles86/thumbs/aN/`. Registration helpers: `tools/t50reg.py`. A median-image subtraction is needed before correlating frames, or the fixed pattern of the optics wins.
+- The SRAM and its output routing (metal x 16300-19700, y 3000-9800) is in archives 9-14, columns 15-24 (about 200 frames).
+
+## Open question for the die (from the ~/vcc session, 2026-12-20)
+- VCC's stride-8 font lookups (tcc1014graphics.cpp:604, 3697, 6876) are dead code: they come after a return/break in the CoCo 3 text-mode cases 3-63. VCC draws nothing in those modes.
+- What the die could answer: what a real GIME displays in the text-mode settings VCC doesn't cover. This means tracing the font-ROM row/column addressing and the video mode decode. The font-ROM address inputs come from the row counter and the character code. Look at the logic below the ROM in archives 9-13.
+
+## "1987 GIME/ROM/gimeraw.bin" vs rom/gimeraw.bin (2026-12-20)
+- They are not the same file. The ROM-folder copy is the top-level copy turned 180 degrees (the whole 5120-bit stream reversed), and after undoing that, 8 bits still differ. Those bits fall in chars 0x02, 0x17, 0x33, 0x34, 0x50, 0x59, 0x68 and 0x7E.
+- On all 8, the top-level rom/gimeraw.bin agrees with Sean's `font.txt` and with the 1986 die (acid1 and the voted reading). The ROM-folder copy looks like an earlier, uncorrected reading.
+- So the VCC font fix (vcc 0365277) is based on the right copy. `font.txt` decodes to the same 128 glyphs as rom/gimecharset.bin.
+
+## First look at the 1987 die (gime87metalsmall.jpg, 2026-12-20)
+- The 1987 die is a complete re-layout, not a revision of the 1986 masks. It is nearly square (24171x24122 in gime87metal.jpg), while the 1986 die is 28708x24298.
+- The ROM is at the top left, with the SRAM below it. The two 16x6 arrays now lie horizontally, one above the other, with decoders at both ends.
+- The logic is in two fields. There are about 14 standard-cell columns at the top right and about 26 across the bottom, with a horizontal routing channel between them. The 1986 die has 20 columns that run the full height.
+- Most pads are bonded. The pads don't line up with the 1986 pad positions, so the 1987 pinout has to be mapped separately.
+- Comparing the logic between the two will have to be done at the netlist level. The layouts can't be overlaid.
+- 50x sharpness (2026-12-20): at full resolution the frames are soft. An edge spreads over 40-60 px, so the useful resolution is about 1/4 of the pixel count. At 1/4 scale (2.5 px per metal px) they are clean and show the vias clearly, better than an upscaled gime86metal.tif, which has sharpening ringing. So work at 1/4 scale. The grid mapping from archive 1 drifts by about 100-200 metal px by archive 11, so each archive needs its own registration before stitching.
+- Per-archive registration (`tools/reg50.py`, saved to `tiles86/reg50.json`): consecutive archives sit about 1600-1690 metal px apart, but archive 4 is only 958 px above archive 3. That points to extra overlap at that boundary (perhaps a re-shoot) or a bad fit for archive 3; check before stitching the lower half. The x offset creeps from 524 to 771 between archives 1 and 11, so the stage was slightly rotated or skewed.
+
+## SRAM outputs from the 50x stitch (2026-12-20) — `tiles86/sram_bottom.png`, `maps/sram86_outputs_bus.png`
+- `tools/stitch50.py x0 y0 x1 y1 out.png` stitches quarter-scale 50x frames over any metal-coordinate box (2.52 px per metal px). It flat-fields each archive and aligns each frame to gime86metal.tif within +-40 px. The seams are clean, and the vias and wire edges are sharp.
+- Each of the 12 SRAM columns (6 per array) sends 2 vertical wires down. About five horizontal lines just under the arrays connect columns of the left array to the matching columns of the right array, which looks like a shared write-data bus (CPU data into both arrays).
+- The remaining lines split by direction. From the left array they turn left, toward the 11-column logic block and the Z (DRAM address) pads. From the right array they turn down and right, toward the video side.
+- Working guess: left array = MMU, right array = palette. Not proven. The video DACs (right edge, metal y 12900-17400) are fed by short wires from the rightmost logic column, not directly from the SRAM, so the palette path goes through latches. Confirming it means tracing through that logic.
+- Full stitch `tiles86/romsram86.png` (22932x17640, 2.52 px per metal px) covers metal x 16300-25400, y 3000-10000, built from 420 frames: the SRAM, the ROM with its decoders and sense logic, and the top of the logic columns. A preview at 1/4 scale is in `maps/romsram86_50x_quarter.png`. The band above y of about 3100 is empty because only 20 frames of archive 14 were kept.
+- Cell identification: the metal images can't show it, because routing runs over the cells. acid1 at its native resolution shows diffusion, poly gates and contacts clearly. So identify cell types in acid1 (and acid2/acid3) and take the wiring from the 50x metal stitch.
+
+## Cell-catalog go/no-go test (2026-12-20) — `tools/cells86.py`, `tools/cellrepeat.py`
+- Test column: acid1 x 10560-11100, y 2400-15500. It is the full-height logic column above the SRAM in metal orientation; acid1 is turned 180 degrees from metal. The diffusion mask (bright and unsaturated: max >140, saturation <0.2) picks out active areas cleanly. Each cell has a left and a right diffusion half, at local x 95-235 and 285-420.
+- Splitting the column at diffusion-free gaps failed. Gaps also occur inside cells, and abutting cells share diffusion. That gave 117 pieces of 21-490 px and no clean grouping.
+- The repetition test works. Of 85 arbitrary 120-px windows (not aligned to cells), 44% have a match elsewhere in the same column with NCC >0.9, and 72% one with NCC >0.8; vertical flips are used. Two of three matches checked by eye are identical cells. The third, a vertical flip with NCC 0.95, is a near variant whose gate lines differ. So NCC alone over-merges; cell identity needs a stricter test (the contact pattern and the gate count).
+- Verdict: GO. The cells clearly repeat, and acid1 shows each one's transistors and contacts. Next: find the cell boundaries by finding motifs (repeated units that tile the column), run that over several columns, then classify each unique cell from its transistors.
+
+## VLSI Technology (VTI) cell library documents (2026-12-20) — `docs/vti/`
+- Tip from Discord (Exile In Paradise, quoting Mark Siegel, the Tandy CoCo 3 executive): the GIME was built from VLSI library pieces.
+- Downloaded from bitsavers (components/vti):
+  - 1986_VTI_Gate_Array_Design_Manual.pdf: the VGC series, 2 µm double-metal CMOS, dated 15 Nov 1985. Table 4-1 is the macro library (NA02-NA06, NOR02-04, INV11/12/03, BUF02, INV0xT, XOR02, AOI/OAI21, AOI222, AOI33, LA01/LAE01/LAE02/MEM01/02 latches, DFP01-05/DFP74 flip-flops, JKN02/76, TF02, MX02/MX04/MXE04, DC24/DC139, ADD01, plus the I/O buffers). Data sheets for each macro start around page 127. The text is in `ga86.txt`.
+  - 1988_VTI_Cell-Based_Design_Users_Guide.pdf: the portable library names are shared between standard cells and gate arrays. The 2 µm standard-cell series is **VSC10** (library pvsc010d); the 1.5 µm one is VSC100. Also VCC10 compiler cells, VMC10 megacells and VDP10 datapath. Text in `cbd88.txt`.
+  - 1986_VTI_ASIC_Data_Book.pdf: megacells (VL65C02, VL68C45 CRTC, etc.), not basic cells. Text in `asic86.txt`.
+- Implication: the GIME's standard cells are almost certainly VSC10 cells with these portable names and functions. Once the acid1 cell clusters exist, each type can be matched to a VSC10 function (by transistor count, inputs and structure) instead of being derived from scratch.
+
+## Cell library build, first pass (2026-12-20) — `cells86/`, tools cellpieces86/cellcluster86b,c/cellmerge86/cellngram86/cellsim
+- Columns: 20 found in acid1 (`tools/cols86_acid1.json`: centre x, plus rough y ranges, which aren't reliable). 9 short columns run y 2300-15500 and 11 full-height ones y 2300-21400. Strips are saved as `cells86/colNN.npy` (540 px wide) with diffusion masks `maskNN.npy`.
+- Pieces: 2985 diffusion pieces separated by gaps. Even after 2D-shift NCC clustering they leave 800+ types, because a piece is often a partial cell or a cell plus a neighbour.
+- Key finding: the gaps between consecutive pieces peak sharply at 21-25 px (the spacing between cells). Gaps inside cells are spread over 4-19 px. Merging pieces across gaps <20 px gives 1736 cells (`cells86/cells.json`).
+- Cell clustering at NCC >0.7 with flips: 575 types. 195 recur, covering 78% of cells and 55% of the area; 39 types have 10 or more instances. The groups look clean by eye (`maps/cell_types_top16_86.png`). They range from single-gate inverters up through 2-3 gate NAND/NOR shapes, 5-6 gate complex gates and a large latch/flop-like cell.
+- Remaining problems:
+  1. Some duplicate types still need merging.
+  2. The big unmatched "cells" (the 95th percentile is 561 px) are several cells fused where the spacing is under 20 px. Split them by template-matching the known types inside them.
+  3. Then count gates and transistors per type and assign VSC10 names from the 1985 VGC macro table.
+
+## Cell library, pass 2 (2026-12-20) — `maps/cells86_catalog.html`, `cells86/templates/`
+- Fused chunks were split by template matching (`tools/cellsplit86.py`), giving 2423 cells (`cells86/cells2.json`).
+- Re-clustering and merging at 0.62 (`types_cells2.json`) gives 483 types; 242 recur, covering 90% of cells. The top 100 types cover 71% of the area. The big merged types look pure; members differ only by flip.
+- The top 100 types are averaged into clean templates (`tools/celltemplates86.py`). 32 are composites (tiled by smaller templates, `tools/cellcomposite86.py`) and 8 duplicate another type under a flip. That leaves **60 primitive library cells**. They range from a thin 1-gate strip (tie/tap?), inverters, NAND2/NOR2 and 3-input gates, up to 5-6-gate complex gates, latch-sized cells (~395 px) and flip-flop-sized cells (560-650 px).
+- Not yet done: VSC10 names for each primitive (transistor topology by hand, then the VGC macro table), and coverage of the remaining types beyond the top 100.
+
+## Cell naming, pass 1 (2026-12-20) — `cells86/library.json`
+- Convention: the wider (left) diffusion half is taken to be P; contacts between gates mean parallel, none mean series. This is the assumption behind every name below; if it is backwards, swap NAND↔NOR and AOI↔OAI.
+- Confident from structure:
+  - TAP/FILL strip (T3, 543 instances);
+  - INV (T7);
+  - NA02 (T10, T11, T93; 105 instances in all);
+  - NA03 (T24, T31, T58);
+  - NA04 (T5, T44).
+- Probable: folded/high-drive INV/BUF (T4, T43), AOI21 (T20, T56).
+- Low confidence: NOR02 (T27, T36), NOR03/OAI21 candidates.
+- Sorted by size only, not read yet:
+  - complex gates, 150–250 px (14 types);
+  - latch-sized, 275–430 px (10 types);
+  - flip-flop-sized, 520 px and up (11 types).
+- The six single-instance cells over 700 px are probably merges or unique blocks, not library cells.
+- Reading the sequential cells properly needs the metal layer (50x stitch), since their function depends on how the transmission gates are wired.
+
+## Wire-tracing go/no-go (2026-12-20) — `tools/trace86b.py`, `maps/trace86_test_{src,nets}.png`
+- Test region: below the ROM output block, stitch px 10800–16800 × 13300–17640 in tiles86/romsram86.png (about metal 20590–22970 × 8280–10000).
+- In the 50x stitch the two metal layers are clean and Manhattan:
+  - one layer runs horizontally and looks grainy; the other runs vertically and looks smooth;
+  - vias are square pads with a ring, about 20 metal px;
+  - some corners have no via (one layer bending).
+- v1 (L/T junction = connection) over-merges, because the lower layer is broken at every crossing.
+- v2 bridges crossing gaps and joins layers only at template-matched vias. Routing-channel nets now come out right by eye. Problems:
+  - the via detector over-fires (2088 hits, only 22 land on an H/V pair);
+  - via-less bends are missed;
+  - over the cell columns, wires fragment against the transistor structure.
+- **Verdict:** channel wiring can be automated with more tuning. What is not shown yet is attaching wires to cell pins (metal down to poly/diffusion through contacts), and a netlist needs exactly that. Hand-assisted tracing of specific paths looks feasible.
+- Coverage: full-res 50x frames exist only for archives 9–14 (about 71 GB). Other areas need their archives unpacked again.
+
+## Wire-to-pin test (2026-12-20) — `tools/overlay86.py`, `maps/pin86_test_overlay.png`
+- Test patch: stitch px 13840–15240 × 14460–15500 (metal about 21790–22350 × 8740–9150), over acid1 column 3 (centre x 6636), y about 15150–15560.
+- In the 50x frames the cells are out of focus (the focus is on the top metal), but the horizontal metal tracks and their contact dots are readable.
+- acid1, turned 180° at scale 1.00, registers to the stitch by gradient NCC. The match peak is low (0.20), but in the overlay the cell outlines and channel wires line up within a few metal px.
+- The cell under the patch is an NA04-type cell (4 series gates on one half, 4 parallel on the other, plus a tap); its gate-poly "ears" sit at the left edge. The four poly ears (stitch-local y about 480/570/650/730) line up with four horizontal metal tracks (y about 490/575/665/745) that end in contacts there.
+- So inputs can be read geometrically: register acid1 to the stitch, take the cell type from the catalog with its gate-ear offsets, and the H track at each ear's y is that input's net.
+- Outputs (diffusion-contact metal) were not checked; they should follow the same way.
+- **Verdict:** GO for semi-automated pin attachment. Combined with the channel tracer, a netlist of any stitched region looks feasible but laborious: the via detector needs tuning and per-type pin offsets need recording. Coverage is limited by which 50x archives are unpacked.
+
+## ROM interface and address split (2026-12-20)
+- Organisation (from rom86_decode's mapping): 128 chars × 8 rows × 5 bits. Word line = ch>>1 (64 lines, 6 address bits); a 16-way column select = (glyph row r0–r2, ch bit 0) picks 5 of the 80 bits.
+- The interface block below the ROM (metal about x 20540–23630, y 7290–8760; acid1 x 5075–8170, y 15540–17010) is not standard cells. It is custom ROM periphery:
+  - 6 large multi-finger drivers, 3 on each side: word-line predecode for ch1–ch6;
+  - 4 identical centre slices fed by the 8-line fan from the ROM centre: the 4 column-select bits.
+- The centre slices' input wires leave the block at the bottom (stitch x about 13830, 14180, 14955, 15305) and turn, running down between the logic columns at metal x about 22500–22600, past the bottom of romsram86 at metal y 10000.
+- Consequence: the ROM stores only rows 0–7 of each glyph. Behaviour for lines-per-row above 8 (rows 8–11 blank, underline, wrap?) is decided by logic outside the ROM, and those 4 wires lead to it.
+- Quarter frames for the strip under the ROM (metal x 19400–25400, y 9500–22500; archives 2–10) are being extracted by `tools/procq50.sh` into tiles86/q.
+
+## Tracing the ROM column-select wires (2026-12-20) — stopped
+- Quarter frames for metal x 19400–25400, y 9500–22500 were extracted (archives 2–9, 534 frames, tiles86/q). `tiles86/strip22.png` stitches metal x 21500–23400 × 7200–22000.
+- The 4 column-select wires are found and followed out of the ROM block:
+  1. V 21788 → H y 8669 → V x 22328 (verified by eye);
+  2. three others drop and turn to V x about 22563, 22595, 22627.
+  All then run down the channel between the logic columns at metal x about 22000 and 23000.
+- Below y about 8900, the channel holds 10–20 parallel vertical wires, and the stitch has ghosted or blurred seams (frame registration, worst near y 11000, 14500 and 19000). See `maps/channel22_band.png`.
+- `tools/trace86c.py` (pre-closing, bridging, L/T junction rule) either breaks these wires at stacked crossings or over-merges them, depending on the settings. Following the 4 wires by eye over about 13,000 metal px through seams isn't reliable.
+- Needed to continue:
+  1. better 50x registration (per-frame against neighbours, not just against the metal image), to remove the seams;
+  2. a tracer that uses real via detection and per-layer texture.
+  Each is a substantial job.
+
+## Wrap-up (2026-12-20)
+- Package write-up: `FINDINGS.md`. Hardware test for text rows 8–11 / underline vs lines-per-row: `hwtest/LPRTEST.BAS` and `hwtest/README.md`.
+- VCC's "text modes 3–63" are unreachable: for text, Bpp = 0 and only Stretch 0/1 occur. The real hardware question is lines-per-row behaviour.
+- To resume: the two jobs in FINDINGS.md, "Remaining jobs" (50x frame-to-frame registration; robust via/texture tracer).
+
+## Job 1 done for the ROM strip: frame-to-frame registration (2026-12-21) — `tools/realign50.sh`
+- Pipeline: `tools/realign50.sh x0 y0 x1 y1 name` runs four steps:
+  1. `mosaic50.py`: pairwise matches, then a per-row stage-model solve;
+  2. `anchor50.py`: ties the mosaic to metal coordinates (similarity: scale, rotation, shift);
+  3. `sharp50.py`: per-frame sharpness, so blurred frames give way when blending;
+  4. `stitch50.py` with `POS=`/`FSCALE=`/`FROT=`/`SHARP=`.
+- The metal reference `g2.npy` now lives in tiles86/ (it used to be in the scratchpad).
+- Result: `tiles86/strip22d.png` (metal x 21500–23400, y 7200–22000). Every seam is clean, and the cell columns run straight through the whole strip.
+- What was wrong before:
+  1. The old stitch fitted each frame separately to the low-resolution metal image (±40 px). In periodic routing that put frames 10–35 px off, which caused the ghosting.
+  2. The stage is rotated about 0.23° relative to the camera: each column step also moves about +1.9 px in y. The actual column step is 476 metal px, not 479.4.
+  3. The archive offsets in reg50.json were off by up to 36 px.
+  4. The 50x pixel scale differs from 2.52 qpx per metal px by a fraction of a percent (anchor fit 1.004–1.010; not well constrained by one narrow strip). The mosaic sits about 0.28° rotated relative to gime86metal.tif.
+- Stage behaviour the solver now models:
+  - Each stage row is its own sweep with its own offset, and the columns share one step per archive.
+  - Inside archive 7, the stage jumped +67 px in x (and +77 px in y) between rows 1 and 2, then +19 px more before row 4. This, not the archive boundaries, caused the 14500 smear.
+  - Archive 7's bottom row sits directly above archive 6's top row (no x jump at 6/7, unlike reg50's +136).
+  - Archives 3/4 overlap by about 990 px, a re-shoot. Archive 4's bottom-row frames 9–13 are blurred (sharpness 0.3×), and archive 3 covers that area sharply.
+- Matching:
+  - Horizontal neighbours use an overlap template (±40 qpx search).
+  - All vertical neighbours, within or across archives, use a thin edge strip with a wide search (±520 qpx in x, 760 qpx deep), because the stage can jump between rows.
+  - Archive boundaries need at least 3 agreeing links.
+- Fit: about 485 pairs, residual median 0.19 metal px, none rejected.
+- Absolute placement against gime86metal.tif is good to about ±20 metal px. Per-archive metal correlations are weak (ncc about 0.15) and some are wrong, so the fit drops outliers. For cell overlays, use local registration (`overlay86.py`) as before.
+- Coordinates changed: strip22d.png is not pixel-aligned with the old strip22.png (positions moved by up to about 200 px). Earlier coordinates in "Tracing the ROM column-select wires" refer to the old stitch.
+- Still to do for job 1: run `realign50.sh` on the ROM/SRAM region (archives 9–14) and anywhere else needed. Larger boxes should work the same way.
+
+## Registration fixes and tracer v4: the four ROM column-select wires traced (2026-12-21)
+- **Two bugs found in job 1** (strip22d.png was wrong despite its clean-looking seams):
+  1. Strip-matcher template was nearly frame-wide, so it could slide only about ±80 qpx (±32 metal) in x, whatever XS said. Archive 7's rows 3→4 really jump +71 metal px in x. Those pairs therefore failed, the upper block floated on the priors, and a false "+19" was solved. Fixed in mosaic50.py with a template kept XT = 320 qpx clear of the frame sides; all six pairs now match at (+69, −320) with NCC about 0.9.
+  2. The anchor fit forced a similarity (one rotation). Archive-level correlations can't pin rotation, and the fit added 0.29° of tilt in the wrong direction. Now `NOROT=1` (translation and scale only); realign50.sh uses it and applies no FROT.
+- New checks, run by realign50.sh at the end:
+  - `angle50.py`: wire tilt of the stitch against the metal image, on both axes, using the column- and row-stacking angle.
+  - `check50.py`: local patch offsets against the metal image down the box.
+  - If tilt remains, `deskew50.py` removes it.
+- **Result: `tiles86/strip22e.png`** (metal x 21500–23400, y 7200–22000).
+  - Tilt error −0.02° (vertical wires) and +0.03° (horizontal wires).
+  - Local offset against metal is a constant (+4..+12, 0..+6) along the whole 14,800 px, so the origin is taken as (21508, 7202).
+  - strip22d.png is superseded.
+- **Tracer v4: `tools/trace86d.py stitch.png ox oy out`** (half resolution). Output: `tiles86/strip22e_nets.npz` / `_nets.png`.
+  1. Matched cross-profile filters per direction, smoothed along the wire, give wire evidence that survives crossings.
+  2. Ridges become centreline segments; horizontal = upper layer, vertical = lower layer.
+  3. Collinear pieces are joined by their end positions, including stubs overlapping a longer piece on the same track.
+  4. Vias: a ring-template NCC, then a radial check (dark centre, bright ring, fall-off).
+  5. A via links wires inside a cross-shaped window (±5 px across, ±14 along) only if at least one wire ends at it. When both pass straight through, it is a crossing that looked like a via; that rule removed the last false merge.
+  6. L-bends with no via are joined and flagged.
+  - Pitfall: a square 12-px via window merges half the strip.
+- `tools/follow86d.py nets.npz out.png x,y ...` lists and renders the net at each seed (half-stitch px).
+- **The four column-select wires** (left to right where they leave the ROM interface, at metal x 21787 / 21925 / 22237 / 22375, y about 8225) are each a clean three-leg route: H to the right, a long V down, then H to the left. All end at the right edge of cell column 3 (metal x about 22213):
+
+  | leaves ROM at x | first H y | long V x, y range | ends at (x, y) | cell there (acid1 rot180, provisional) |
+  |---|---|---|---|---|
+  | 21787 | 8671 | 22560, 8682–15454 | (22213, 15464) | type 152 (unnamed) |
+  | 21925 | 8619 | 22318, 8610–18035 | (22211, 18044) | near "INV/BUF high drive" (17964–18037) |
+  | 22237 | 8562 | 22621, 8555–15849 | (22219, 15846) | type 22 (580-px tall chunk) |
+  | 22375 | 8508 | 22591, 8504–14592 | (22219, 14591) | AOI21 (14571–14688) |
+
+  The ends sit on the narrow contact strip at the cells' right edge, which is probably the output.
+- **Cell attribution is not confirmed.**
+  - Local acid1↔stitch registration fails over this column: the routing hides the cells, and NCC is about 0.1.
+  - acid1↔metal registration fails too.
+  - The plain rot180 mapping matched within a few px in the earlier wire-to-pin test, but that was 6000 px away.
+  - Next: register on a feature both images show (the column's edge rails, or a nearby open cell area), then read the driving cells and their inputs.
+- Which net carries which select bit (r0–r2, ch0) is still open. It needs the ROM-side order from the interface slices ("ROM interface and address split").
+- ROM/SRAM region: `romsram86b.png` came from the buggy matcher and rotation; `romsram86c` is being redone with the fixed pipeline.
+- **ROM/SRAM redone: `tiles86/romsram86c.png`** (metal x 16300–25400, y 3000–10000, archives 9–14). All archive boundaries are linked, with pair residual median 0.27. Wire tilt error is 0.00° on both axes. Local offset against metal is a constant of about (+7, +24) everywhere, so use origin (16307, 3024) for tracing. `romsram86b.png` is superseded.
+
+## acid1 ↔ metal registration and the column-select drivers (2026-12-21)
+- **acid1 → metal, die-wide fit: `tools/acid86_to_metal.json`.** metal = rot180(acid1) + (dx, dy), with dx and dy affine in metal x and y.
+  - The fit is the edge NCC of 1/4-scale tiles: 320 of 331 tiles agree, median residual 1.8 px.
+  - The correction is about (+18, −11) near cell column 3. There is a tiny rotation (about 0.03°).
+  - Local registration fails over routed columns (NCC ≤ 0.1; the routing hides the cells), so always use this fit.
+- **West stitch: `tiles86/west22.png`** (x 19400–22600, y 13000–19000). Origin (19416, 13002) after the check50 offset; tilt error ≤ 0.02°.
+- **Ends of the four column-select wires, with the corrected mapping:**
+  - **Net 3** (ROM x 22375) ends exactly on the right-hand contact column (four contacts) of the AOI21 at metal y 14560–14677 (`maps/colsel_net3_aoi21.png`). That is the AOI21's shared output node, so this AOI21 is the likely driver.
+  - **Net 0** ends on the right-edge diffusion bar of type 152 (y 15327–15517).
+  - **Net 2** ends near a contact on the right side of type 22 (y 15701–16280).
+  - **Net 1** ends 19 px below the high-drive INV/BUF (17952–18025), just above a tap cell. Not resolved.
+- **The same tracks continue west of the column**, after a 48-px break at x 22171–22219 (the column-edge strip, which is dim in the 50x images):
+  - net 3 to x 21376, then a rounded same-layer bend downward (the tracer misses rounded no-via bends);
+  - net 0 to x 21341, then a via, a V down to 15746, and a via into the next cell column west, ending near x 21244 (`maps/colsel_net0_west.png`);
+  - nets 1 and 2 stop inside column 3 at x 22019 and 22075.
+- Reading: the wires from both sides land on the cell's output contact column, so each net is likely one cell output fanned out east (to the ROM) and west. This is not yet proven. The two sides could be different nets reusing a track that a cell boundary splits.
+- Tracer limits found:
+  - no rounded same-layer bends;
+  - wires fade over the column-edge strip (the "rail bridge" test looked for a bright rail and found none: the strip is dim);
+  - the area over cells is fragmented.
+- **AOI21 close-up** (`maps/colsel_net3_aoi21_zoom.png`: acid1 on top, west22 stitch below, metal coordinates marked). The cell spans x about 21930–22240.
+  - In the stitch, four horizontal metal rows cross the whole cell: y ≈ 14557, 14592, 14627, 14660, on a pitch of about 34 px. Net 3 is the 14592 row.
+  - The right contact bar (x ≈ 22225) has contacts at y ≈ 14567, 14637 and 14672, none on 14592 itself.
+  - So these rows may be the cell's own metal straps, not channel tracks passing over. If so, a wire "ending" over a cell means it joins a strap, and pins must be read from strap-to-contact geometry, not from where the tracer stops.
+  - The gate-poly lines are faint at this zoom. Next: per-type pin maps (where each strap touches a contact or gate) from the cleanest instances of each type, then apply them by position.
+
+## Pin maps and the real ends of the select wires (2026-12-21)
+- **New stitches:** `tiles86/eastA.png` (x 19400–25400, y 9500–16000; origin about 19404, 9503) and `tiles86/eastB.png` (y 16000–22500; origin about 19403, 16004). These cover cell columns 2–5.
+  - Tilt error ≤ 0.03°; offsets within ±10 px with a slight x-scale gradient.
+- **`tools/pinmap86.py type out.png`** averages a type's acid1 instances and their 50x metal crops, using the same flip and shift. A second pass re-aligns each metal crop ±12 px to the average.
+  - `tools/pinview86.py` outlines the averaged metal on the averaged acid.
+  - Maps are in `cells86/pinmaps/`: t205 NA04, t328 INV/BUF high drive, t266 AOI21, t361 INV.
+  - The limit is acid alignment (about 40% of instances pass NCC 0.55), not stitch coverage.
+- **What the maps show:**
+  - Routing tracks run over the cells on a fixed grid locked to the cells: pitch about 34 px, at cell y ≈ 28, 62, 97, 135, 165 for NA04.
+  - There are two vertical metal straps per cell, on the two contact columns. The left strap is continuous (likely a power rail); the right one is broken into pieces.
+  - So a wire over a cell is normally a passing track. A wire connects to a cell only where it ends in a pad.
+- **Correction to the previous section:** wires 0, 2 and 3 have no pad where they reach column 3 (the nearest pad is 19–50 px away). They cross the column and continue west, so their column-3 "driver" attributions (AOI21, type 152, type 22) are withdrawn.
+- **Real terminal pads (no routing wire beneath, so they drop into a cell):**
+  - **Net 1** (ROM x 21925): pad at (22217, 18043), column 3 centre +126. It sits at the right end of a 2-contact horizontal diffusion strip catalogued as TAP/FILL (18050–18062), between a high-drive INV/BUF above and the next cell (`maps/colsel_net1_pad.png`).
+  - **Net 0** (ROM x 21787): via net 0's west route, pad at (21251, 15739), column 4 centre +143. It sits at the right end of the same kind of 2-contact strip, between an NA02 (15640–15719) and type 310 (`maps/colsel_net0_pad.png`).
+  - Both signal nets land on the "TAP/FILL" kind of strip. Either these strips are not all taps (543 were catalogued that way), or the pad reaches cell metal that runs to a neighbouring cell's contact. In-cell metal is invisible in both images (acid1 has it stripped; the 50x focuses on top metal), so this is unresolved.
+  - Nets 2 and 3 still need their west continuations traced (the tracer lost net 2 inside column 3, and net 3 at a rounded bend at x 21379).
+
+## Select wires converge on column 4 (2026-12-21)
+- **Tracer:** corners may now join an H end and a V end up to 16 half-px apart, if the L path between them stays on bright metal (`gsm` ≥ 0.6 × wire level). This catches rounded same-layer corners without the false merges a plain radius caused.
+- **Other photo sets:** acid2 (same orientation as metal, about (+47, −10) from the rot180 of acid1 locally) is a cleaner etch at the same depth as acid1. It shows no cell metal either.
+- **Layer reading (likely):** vertical = metal 1 (power rails, cell straps, vertical routing); horizontal = metal 2 (tracks over the cells). So the cells' own metal is metal 1, which shows in the 50x photos only where no track covers it.
+  - The moderately bright band at column centre +80..+140 (x 22170–22220 for column 3) averages about 95, against about 145 for a solid wire. It is broken strap pieces, not a continuous rail.
+- **Where the four select wires really land** (ROM-side x in brackets):
+
+  | Net | Path | Ends |
+  |---|---|---|
+  | 0 [21787] | crosses column 3; V at x 21349 | pad at (21251, 15739), column 4 |
+  | 1 [21925] | | pad at (22217, 18043), column 3 (centre +126) |
+  | 2 [22237] | crosses column 3; passes a pad at (21249, 15843) in column 4 | continues west to x 20310, then V down to 17585, H west to 20176 |
+  | 3 [22375] | crosses column 3; rounded bend at x 21379 | pad at (21251, 14657), column 4 |
+
+- Three of the four have pads on one pad column in column 4: x ≈ 21250, centre +143. So the column-select source is very likely the column-4 cell group at y 14450–16100. Bottom to top in metal y:
+  - type 171 (14452–14638)
+  - pad, net 3 (14657)
+  - type 63 (14696–15090)
+  - type 319 (15138–15219)
+  - type 431
+  - NA02 (15288–15371)
+  - type 152 (15430–15616)
+  - NA02 (15640–15719)
+  - pad, net 0 (15739)
+  - type 310 (15745–15826)
+  - pad, net 2 (15843)
+  - type 191 (15849–16023)
+  - INV (16046–16093)
+- **Pattern:** every pad (net 1's included) lands in a gap between cells, within 5–20 px of a cell's end, often on a 2-contact "TAP/FILL" strip. Two readings:
+  1. outputs are brought out on metal-1 strap ends between cells;
+  2. the acid1 → metal y mapping is off by about 15–20 px locally.
+  
+  Registering cell outlines directly against the 50x image (where a cell gap shows) should decide it.
+
+## Correction: the column "pads" were supply rails, and the select wires keep going (2026-12-21)
+- After local registration (acid1 vs 50x on vertical edges only, which avoids the periodic tracks), the correction at column 4 is (−22, −13) on top of the die-wide fit; x agrees in 8 of 11 windows and y in 5. The cell outlines then line up with the 50x photo along the whole column (`maps/col4_select_group.png`).
+- **Every column has two continuous metal-1 supply rails**, about 35 px wide: centre −85 and centre +115. For column 4 that is x 21010–21045 and 21210–21240, at dark fraction ≤ 0.12 over 5,600 px of height. For column 3 it is x ≈ 22170–22220 (the "dim strip").
+- The H wires all broke at rail edges: the ridge filter has no dark flank there. The "terminal pads" at rail edges (column 4 x ≈ 21250; column 3 x 22217) were rail corners, not vias.
+  - The "convergence on column 4" in the previous section is withdrawn; so are the pad attributions.
+  - The tap strips under them are just where substrate ties meet the rail.
+- **Tracer fix:** rails are detected per 600-px window (x runs ≥ 20 px wide that are dark in ≤ 15% of rows). An H gap is bridged if ≥ 60% of it is rail, up to 90 half-px. Wires are never joined to the rail. On west22: 147 rail bridges.
+- **The select wires now** (west22):
+  - **Net 0** (ROM x 21787): crosses columns 3 and 4; V at 21349 → H y 15737 west to 20418 → V down to 17028 → H west to x 19422, the stitch edge.
+  - **Net 3** (22375): crosses column 4; V at 20748 down to 14737 → H y 14726 west to 20182. It also picked up some rail-texture fragments near x 21000–21050 (over-merge; to be cleaned up).
+  - **Net 1** (21925): crosses column 3's left rail → H y 18041 west to 21456 → V at 21460 from 18030 down to 18996 (stitch edge), with branches H y 18148 west to 21111 and H y 18180.
+  - **Net 2** (22237): still stuck inside column 3 at x 22075; 21950–22027 should be the left-rail bridge, and that window's rail mask misses it.
+- So the column selects come from further away: west of x 19400 and south of y 19000. Following them needs stitches beyond the quarter frames extracted so far.
+- **Rail detection tuned:** a rail is a run ≥ 34 half-px wide (≈ 27 metal px); ordinary 18-px wires used to pass as rails. Segments more than half on a rail are dropped as texture (west22: 205 H and 353 V dropped; 123 rail bridges). The routes above came out clean with this setting.
+- **Local acid1 corrections** (vertical-edge registration on top of the die-wide fit): column 4 is (−22, −13) and column 3 is (+16, −13), consistent over 7 windows. The x difference between neighbouring columns means local x-scale error in one of the big images, so always use per-column corrections.
+- **Net 2 (ROM x 22237) really ends inside column 3** (`maps/colsel_net2_end.png`, 50x above, corrected acid1 below):
+  - Its track crosses the right rail and runs west to x 22075, then stops. West of that the track is empty (dark) until the left rail.
+  - At the end, the 50x photo shows a narrow vertical metal-1 strap at x ≈ 22060 crossing the track. It sits over a contact column at x ≈ 22050 in acid1 (contacts at about y 15790 / 15845 / 15895).
+  - So the most likely reading is a hidden via onto the strap, and the strap is the drain node of the cell there. The type-22 chunk at about 15688–16267 (corrected) is a merged multi-cell piece; it needs splitting to name the driver.
+- **The cell at net 2's end looks like a flip-flop** (`maps/colsel_net2_driver_t22.png`, column 3, y about 15780–16180, corrected):
+  - It is dense, with two similar halves (15780–15960 and 15990–16180), the usual master/slave pair.
+  - The wire ends on the metal-1 strap over the upper half's left contact column (x ≈ 22044–22070), the likely Q output.
+  - Catalogue type 22 is 7 identical 579-px chunks, probably the flip-flop plus a neighbour merged the same way each time.
+  - Other large repeating types (26 ×17 at ~560 px; 53/54/56 at ~396 px; 10/12 at 647 px; 75 at 326 px) are probably the sequential cells. They are missing from the 60-cell primitive library and should be split and named next.
+- All 4275 quarter frames are now extracted (`tiles86/q`, 962 MB), so any region can be stitched with realign50.sh.
+
+## Cross-stitch following and the four routes (2026-12-21)
+- New stitches:
+  - `tiles86/westW.png`: x 15400–19700, y 13000–22000, origin about (15402, 13002);
+  - `tiles86/south22.png`: x 19400–22600, y 18500–22000, origin about (19416, 18503).
+  - All of them are traced (`*_nets.npz`).
+- **Bridging rules learned the hard way:**
+  - Bridging any gap that doesn't go dark merges everything, because tracks over cells rarely go dark.
+  - A ±20-row local brightness test also over-merges (metal 1 between tracks is bright).
+  - What works: detect rails in tall windows (RW = 2000, runs ≥ 34 half-px, ≤ 15% dark) and bridge only across them.
+- **`tools/followx86.py mx,my`** follows a net across all traced stitches in metal coordinates. It lists merged segments and every open end with the nearest pad.
+  - Bug found: a sample on a crossing picked up the crossing wire from the other stitch, so all four nets merged (≈ 450 segments each). Lookups are now same-layer only.
+- **Routes** (`maps/colsel4_routes.png`, on the metal image):
+  - **x 21787 (red):** V down to 8675 → H right → long V at 22553 down to 15476 → H west across column 3 → V 21343 → H 15737 across column 4 → V 20422 down to 17037 → H 17027 west → V 19230 (16215–17207). Two stubs at y 16223 and 17200 end at x ≈ 19154–19163, at column 6's right rail. Probably rail crossings not bridged there; unresolved.
+  - **x 21925 (green):** 73 segments over y 16000–21445, a tree of paired horizontal tracks hanging off two long verticals in the channel between columns 3 and 4 (x 21785, 21843). **Suspect an over-merge** through a false via or bend; it needs checking before use.
+  - **x 22237 (blue):** ends at the column-3 flip-flop (x 22073, y 15845), as found before.
+  - **x 22375 (yellow):** H 14591 west across columns 3, 4 and 5 → ends at x 19785 in the channel between columns 5 and 6, nearest pad 35 px. The end is unresolved (perhaps a vertical in the channel that the tracer missed).
+- All 4275 quarter frames are now in `tiles86/q`.
+
+## Pin rule fixes the green over-merge (2026-12-21)
+- **Cause:** the x 21925 tree came from two false short verticals at (22001, 20900–20954) and (22029, 20912–21016) in a blurred part of south22. One is on column 3's left rail and one is inside column 3's cell area. Ridge strength did not separate them from real jogs, even when scored only in the gaps between tracks.
+- **Rule** (trace86d): a vertical shorter than 250 metal px whose centre lies within a cell column (centre −105..+135, fit-corrected) is a *pin*, the cell's own metal 1. It is excluded from via and bend links and from collinear joins (stored as `pin` in the npz). Bends dropped by about half.
+- **Result:** green collapses from 73 segments to 15. Red, blue and yellow are unchanged. `maps/colsel4_routes.png` is redrawn.
+- **Green net (ROM wire x 21925)** fans out:
+  - V 22314 down to 18035 → H 18043 west across column 3 → V ≈ 21456 down to 20913, with branches:
+    - H 18148 ends at x 21111, in column 4's cell area: instance 419, type 68 (2 instances in the die);
+    - H 18180 ends at the column-4 right rail (21221), same instance;
+    - H 19577 ends at x 20954, west of column 4, beside instance 413, type 86 (6 instances);
+    - H 20905 ends at x 22179, inside column 3: instance 297, type 85 (33 instances), at the boundary with type 110.
+  - One of these cells drives the net; the rest are other loads.
+- New `tools/whichcell86.py x,y`: metal point → column, side (rail, cell, channel) and the cell instance. It confirms the blue end is instance 332, type 22.
+- Pin maps t85, t86 and t68 are built (pinmap86 now also uses westW and south22); `maps/colsel_net1_endcells_t85_t86_t68.png`. They are not read yet.
+
+## Reading type 85 (2026-12-21)
+- **Library:** type 85 (33 instances, about 290 acid px tall) is listed as a dup of type 53, latch class. It has the same height as type 86 (6 instances), the green net's other latch-height end.
+- **Acid average** (`cells86/pinmaps/t85_acid_top_x4.png`, `t85_acid_bottom_x4.png`):
+  - **Top (y 0–210):** 5 horizontal poly strips (y about 36, 50, 85, 100, 134), each crossing both diffusion columns. That is 5 shared gates, so 10 transistors. On the right column the contacts sit at y 15, 120 and 150, with none between gates 2 and 3, so gates 1–4 form a series stack. Poly contacts sit in the middle at (237, 57), (182, 75), (228, 108), (180, 160) and (232, 158).
+  - **Bottom (y 220–300):** a folded 2-finger output inverter, identical to library type 340, INV (2x, folded). Its gates are at y 245 and 277, the source and drain contacts at y 230, 260 and 290, and its output is the middle contacts (y 260). Its two gates are joined by a long hatched poly strip across the cell.
+  - **Reading:** 10 transistors plus a buffered output fits a latch (clock inverter, input TG, feedback TG, storage inverter) with a 2x output buffer. A 2:1 mux with a buffered output (select inverter, 2 TGs, inverter) is not ruled out; it would need about 3 strips, and the 4-series stack argues against it.
+- **The green wire's landing on instance 297 is not confirmed.**
+  - The 50x is blurred there (`maps/colsel_net1_end_col3_metal_acid.png`), and no via was found within 22 px of the end.
+  - Mapped into the average (flip 1), the end falls near image (113, 28): the top-left contact pair (97/113, 15), ±15 px.
+  - None of the green net's four ends has a confirmed via (nearest pads 12–46 px).
+- **Next:** find the sharpest raw 50x quarter frame covering each end and look for the via directly. Then map the via onto the cell pin.
+
+## Raw-frame look at the net ends (2026-12-21)
+- New **`tools/rawview50.py stitch mx,my out.png [R]`**: crops the point from every raw quarter frame that covers it (placement from `<stitch>_posa.json`) and sorts them by local sharpness.
+- **Green, end at (22179, 20905), column 3 / type 85:** all 4 covering frames are equally out of focus (`maps/colsel_net1_end20905_raw.png`). The blur is in the original photos, so this end can't be confirmed from the 50x set.
+- **Green, end at (20954, 19577):** frame 4,71 is sharp (`maps/colsel_net1_end19577_raw.png`). The H wire ends in a rounded cap with a dark ring, a **via**, at about (20947, 19575), with metal 1 going down from it. The tracer missed this via (nearest detected pad 28 px). The stitch blends this frame with a blurred one (3,242), and that blend washes out via rings.
+- **Blue end at (22073, 15845)** and the green ends at y 18148 / 18180: there is only one frame each in the stitch's position set, and they are moderately blurred. No via is visible with confidence (`maps/colsel_ends_raw.png`).
+- **Lesson:** via evidence is lost twice, first by focus in the photos and then by blending. Better stitch: per area, take the sharpest frame, not a weighted blend.
+
+## Tracer fixes from the raw-frame look; green via at y 19577 (2026-12-21)
+- **Local-focus frame selection** in stitch50 (`LOCSH=8`, focus = fine/mid band energy with a median floor) made little difference here. The stitch was already using the sharp frame, so the real problem was the via detector.
+- **Via detector** (trace86d): the pad-edge test now uses the darkest quarter of the outer ring instead of its mean. At a wire end, the wire fills one side of the ring, so the mean never falls. The missed via at (20947, 19575) is now found 0.9 px from the wire end. Raw via counts roughly double, but linking vias rise only about 5%.
+- **Bends:**
+  - Only vias that join both layers now block a bend.
+  - A corner is a bend only if neither wire carries on past it (a collinear piece within CONT = 28 px on the far side means a T or a crossing).
+  - Without the second rule, the blue V at x 22610, broken where horizontals end against it, merged three nets.
+- **Cell span corrected:** cells span about ±190 around the column centre, and the rails (−85, +115) lie *inside* the cells.
+  - The pin rule and `whichcell86`'s labels now use ±190.
+  - The (20954, 19577) end is inside column 4, not in the channel.
+- **Routes after all of this:**
+  - Red, blue and yellow are unchanged (red lost the y 17200 stub and yellow the V 22231 stub, both false bends).
+  - Green: 15 segments, including the column-3 branch.
+- **Green via (20947, 19575)** (`maps/colsel_net1_via19577_metal_acid.png`): in the sharp frame, metal 1 runs down from it over a diffusion strip at x 20935–20960 with a column of contacts (y about 19580, 19610, 19640).
+  - In the type 86 average (`cells86/pinmaps/t86_via_mark.png`), it falls at about (341, 78): the lower end of the right-edge contact strip beside the folded output inverter.
+  - That strip has no gates crossing it, so it looks like a well/substrate tap, which cannot be a signal pin. Either the x registration is about one contact pitch off, or the metal 1 under the via goes elsewhere. **Unresolved.**
+- **Type 86 is type 85 mirrored:** output inverter at the top instead of the bottom, same logic block. Both latch-height ends of the green net are the same cell family.
+
+## Is the y 19577 via on a type-86 pin? (2026-12-21)
+- **Column 4's continuous rails** (south22, measured over 1400-px windows): x 20999–21035 and 21192–21221, so about −93 and +96 from the centre at 21110. There is also a continuous narrow vertical at 20920–20937 at the cell edge. The strip at 20947 does not touch a rail.
+- **Mapping into the type-86 average was off by (−25, −14)**: the column-4 local correction was not applied. Corrected, the via falls further out than the right-edge strip, next to the edge vertical.
+- **Same spot in 4 copies** (`maps/colsel_t86_pin_4copies.png`, sharpest raw frames):
+  - Copy 413 (ours): the H wire ends there with a via cap.
+  - Copies 308 and 415: H tracks pass straight over; no end, no via.
+  - Copy 723: frame registration is off (empty field).
+  - So no wire lands at this spot in the other copies. Either the pin is a vertical metal-1 strip reachable from several tracks, or this via isn't a cell pin at all.
+- In the sharp frame of 413 there is no obvious metal-1 strap running down from the via over the contact column, so acid↔metal is still off by a contact pitch or so here.
+- **Conclusion:** naming a pin needs acid↔metal registration well under 10 px. Local registration is about ±20 px and features are about 20 px. This is the limiting factor, not tracing.
+
+## Net↔cell graph around the select wires (2026-12-21)
+- `followx86.py` is now importable (`follow(mx, my)` returns merged segments, open ends and pieces).
+- New `tools/netgraph86.py out.json name=x,y ...`:
+  - takes the seed nets and the cell instances where they end (|dx| ≤ 190 from a column centre);
+  - then takes every other net with an end in those cells, followed across the stitches;
+  - drops the gap ends at unbridged rails.
+  - Output: `maps/colsel_netgraph.json`.
+- **Where the select wires end:**
+  - **Red:** t85 latch 638 (column 6) and t5 (the unique 746-tall flip-flop-class cell 640, column 6).
+  - **Green:** t85 latch 297 (column 3), t86 latch 413 (column 4), t68 419 (column 4).
+  - **Blue:** t22 flip-flop 332 (column 3).
+  - **Yellow:** no cell end found (its ends are in channels; unresolved).
+- **Latch banks:** several nets each end in many type-85/86 latches. That is shared control (enable/clock), so these latches form register banks.
+  - **Bank A** (columns 2–4, y 17,500–21,100): latches 199, 201, 208, 210, 297, 300, 305, 308 (t86), 319, 413 (t86). That is 10 latches.
+    - n9 reaches 8 of them; n5, n7, n131 and n133 reach subsets.
+    - Every one of these control nets also ends at a t149 (56 instances, 191 tall, unnamed), probably the enable buffer/inverter.
+  - **Bank B** (columns 6–7, y ≈ 17,000–17,600): latches 636, 638, 723 (t86).
+    - Two nets, n217 and n218, each reach all three. That fits a true/complement enable pair (G, GN) for transmission-gate latches.
+- **Reading:** green's and red's ROM select lines come from latch banks with a common enable, i.e. from a register. Blue's comes from a flip-flop.
+  - A row counter would be flip-flops (toggling).
+  - Latch banks with a shared enable look like CPU-written registers.
+  - **Not yet established which.**
+- **Next test:** a CPU data-bus bit is a high-fanout net that ends at the D input of one latch in each register bank across the die. Seed netgraph at bank A's latches and look for nets that leave the bank and reach latches in other banks (bus) versus nets that go to local logic (counter or adder).
+
+## Bank A wiring: register or counter? (2026-12-21)
+- `netgraph86.py out.json cells=i,j,...` now seeds the graph from cell instances. Output: `maps/bankA_netgraph.json`.
+- **n4 is a control spine:** V x ≈ 22460 from y 9765 to 21024, with horizontal taps every 300–500 px. It reaches 8 bank-A latches (199, 201, 210, 297, 300, 305, 308, 319) and 3 t149s.
+  - Its north end (23016, 9776) is in column 2, at the edge of a folded 2x inverter (instance 278, type 340, metal y 9808–9874) and type 203 (instance 279).
+  - A 2x buffer driving the clock or enable of a latch bank fits.
+- **Two groups of five latches, each wired 2-of-3:**
+  - Group 1 {199, 201, 297, 300, 319} with nets n0, n3, n98: 199 and 201 are on n0+n3, 297 and 319 on n3+n98, 300 on n0+n98.
+  - Group 2 {208, 210, 305, 308, 413} with nets n55, n56, n165: 208 and 210 are on n55+n56, 305 and 413 on n55+n165, 308 on n56+n165.
+  - Each of these six nets is one vertical spine with taps. Each also ends at t149, t179 or t214 cells (the likely drivers).
+  - Every latch is on 2–3 multi-latch nets (the n4 spine plus two of its group's three). A latch with a shared D bus, G and GN would show exactly this count.
+  - The 2-of-3 pairing is unexplained, and over-merging of parallel tracks is not ruled out.
+- **Data-bus test:** apart from n4 and the select lines, none of the latches' multi-latch nets leaves the bank (spans ≤ 2.2k × 3.6k px).
+  - A CPU data-bus bit should run far, to other registers and toward the pads.
+  - So these inputs look **local** (generated nearby, by the t149/t179/t214 cells), not bus-fed.
+  - Caveat: the traced area is only x 15.4k–23.4k, y 7.2k–22k.
+- **Green (n96) joins latches 297 (group 1) and 413 (group 2) plus t68 419, and the ROM.** It is a single latch signal shared between the two groups.
+- **Red (n317)** goes from the ROM to t85 latch 638 (bank B) and t5 640.
+
+## Verifying the bank-A nets (2026-12-21): routes yes, cell attachments mostly no
+- **Tap-to-spine junctions:** in n4, n0, n3, n98, n55, n56 and n165, about 75 junctions.
+  - Almost all are a tap *ending* at its spine with a two-layer via within about 4 px.
+  - The one pass-through (n56, H y 17174 across V x 22824) shows a via ring at the crossing in raw frame 5,181 (`maps/bankA_n56_crossing_raw.png`). It is genuine.
+  - **The routing of these nets is real.**
+- **Net ends inside cells:** only 10 of 53 have a via within 8 px.
+  - Many ends cluster at the same x relative to their column (about +155..+170, +100, −150), near cell edges and bright vertical bands.
+  - These are mostly places where the tracer lost an H track, not pins.
+  - In one raw check (x 23107, the column-2 east edge), tracks end in plain rounded caps and only some have via rings.
+- **With via-confirmed ends only, the bank structure disappears:**
+  - n4 keeps 2 latches (210, 319);
+  - n3, n55, n165, n26 and others keep 0 or 1;
+  - the 2-of-3 pattern has no confirmed support.
+- **Withdrawn as unverified:** "bank A of 10 latches with shared enable", the 2-of-3 pairing, and "inputs are local, not bus-fed". Each rested on unconfirmed ends.
+- **Still standing:** the four select routes; the green via at (20947, 19575) on instance 413 (t86); n4 as a long spine fed from near a 2x inverter in column 2, with confirmed vias into latches 210 and 319.
+- **The real bottleneck is terminal confirmation.** An end only counts if a via is seen, and a via can only be seen where the photos are sharp. Needed:
+  - (a) report and use only via-confirmed terminals;
+  - (b) for unconfirmed ends, try to continue the track across the band that stopped it (generalise the rail bridge to any narrow bright vertical band, with an image check that the H track is present on the far side).
+
+## Band bridging and via-confirmed graph (2026-12-21)
+- **trace86d:** H gaps up to BANDGAP = 60 half-px are also bridged across a narrow bright vertical band. The band must be bright (≥ thr) in ≥ 90% of rows over ±BANDH = 80 rows, for ≥ 60% of the gap's columns.
+  - It adds about 40–60 bridges per stitch.
+  - The four select routes are unchanged (14 / 15 / 7 / 15 segments), so there is no over-merge.
+- **netgraph86:** a net end counts as a cell connection only with a via within VIACONF = 8 px. Other ends go to `unconfirmed`. Cell-seeded graphs take only via-backed pieces. Output: `maps/colsel_netgraph2.json`.
+- **Confirmed-only result:**
+  - red → t85 638 and t5 640;
+  - green → t86 413 (blue's t22 332 and green's t85 297 / t68 419 are unconfirmed);
+  - yellow → none.
+  - The graph shrinks to 31 nets.
+- **Eyeball check of red's two "confirmed" ends** (19154, 16223) and (19163, 17200) (`maps/colsel_red_ends_raw.png`, frames 6,75 and 5,189): both are blurred. No via ring is visible. The track seems to continue across a narrow dark gap.
+  - So the loosened via detector (darkest-quarter edge test, counts doubled) is **too permissive to serve as confirmation**.
+  - The strict one misses vias at wire ends.
+- **The only visually verified select-wire terminal so far:** green's via at (20947, 19575) on t86 413.
+- **Needed:** a via classifier good enough for confirmation. Train or calibrate it on hand-checked examples: true vias (green 19575, the n56 crossing and the spine junctions) and false ones (red's two ends, crossings). Use NCC score plus ring and sector tests, and record a confidence per via.
+
+## Via classifier (2026-12-21)
+- **Labelled sets** (by eye on stitch crops):
+  - `tiles86/via_cands.json` + `via_labels.json`: 102 detector hits and crossings; 36 vias, 57 not, 9 ambiguous. Sheet: `maps/via_label_sheet_junctions.png`.
+  - `tiles86/via_cands_end.json` + `via_labels_end.json`: 96 random H-wire ends; 23 with a via pad, 62 not, 11 ambiguous. Sheet: `maps/via_label_sheet_ends.png`.
+- **Model** (`tools/viaclf86.py`, weights in `tools/via86_clf.json`):
+  - Features: template NCC at the best position within ±12 half-px (about ±10 metal px), plus ring/sector features. Fitted by logistic regression.
+  - Leave-one-out at p ≥ 0.7: precision 1.00 on both sets; recall 0.94 (junctions) and 0.91 (ends).
+  - NCC dominates: vias 0.84, others 0.50.
+  - `viaclf86.py stitch x,y` prints p and the pad position.
+- **Wire ends come in three kinds:**
+  - (a) a round via pad 5–15 px in from the traced end;
+  - (b) a **plain rounded cap with no ring**, about wire-width;
+  - (c) a track lost in texture.
+  - (b) is common (e.g. 0, 10, 16, 33, 48, 63, 84, 88 on the end sheet).
+- **Green's "via" at (20954, 19577) is a plain cap** (`maps/via_green_end_vs_pads.png`: left is green's end, the others are labelled end-vias). p = 0.01. My earlier reading of a "dark ring" in raw frame 4,71 was the cap's dark outline. **Withdrawn.**
+- Red's two ends p ≈ 0; blue's and green's other ends p = 0; junction vias p = 0.99; the n56 crossing p = 0.51 (borderline).
+- **Result:** none of the four select wires has a terminal with a visible via. Their cell connections are all unconfirmed.
+- **Open question: what is a plain cap?** A metal-2 wire cannot end without a via. So either caps are metal-1 wire ends that go down through a contact (invisible from the top; a real pin), or the via is there but not resolved. Telling these apart decides whether caps count as terminals.
+
+## What plain rounded ends are (2026-12-21)
+- **Sheet:** 96 H ends that the classifier scored below 0.2 (`tiles86/cap_cands.json`, `maps/via_label_sheet_noviaends.png`).
+  - 20 are clean plain caps: 4, 6, 21, 22, 26, 33, 39, 42, 43, 48, 53, 54, 62, 65, 67, 72, 74, 78, 82, 85.
+  - 3 were vias the classifier missed: 1, 20, 70.
+  - The rest are texture or lost tracks.
+- **Position:** all 20 caps are at a column's outer edge, |dx| = 141–184 from the centre (cells span ±190). The lost-track ends are spread over all dx.
+- **Edge band:** 18 of 20 caps stop 13–21 metal px short of a narrow continuous bright vertical band (14–18 px wide) just outside them. That band runs along the column edge (for column 4: x 20920–20937).
+- **Continuation:** for 14 of 20 caps, no piece of the same track resumes within 90 px past the band, so they are real terminations. 6 might resume (gaps of 27–75 px).
+- **Texture:**
+  - cap wire body: grain 1.37, brightness 155;
+  - wires ending in confirmed vias: 1.29, 144;
+  - edge bands: 0.78, 189.
+  - So the cap wires look like ordinary H tracks, and the band looks different.
+- **Reading:** a cap is an ordinary H track that ends at the side edge of a cell, just inside the band, with no visible via. That is consistent with a cell's edge pin/port. It is not established which layer joins it, or how.
+- **The select-wire ends:**
+  - green (20954, 19577) is a cell-edge cap (column 4, about −134 after the local correction);
+  - the ends at (21221, 18180), (19154, 16223) and (19163, 17200) sit on the right rail (+95..+112): tracks lost at a rail, not terminals;
+  - (21111, 18148), (22073, 15845) and (22179, 20905) are mid-cell in blurred areas;
+  - (19785, 14724) is in a channel.
+- **Next test (registration-light):** for a type with many copies (t85, 33), collect cap positions in cell coordinates (side plus y offset within the cell, flip-corrected). If caps recur at the same few offsets across copies, they are the cell's pins, and their offsets give a pin map from metal alone.
+
+## Edge pins from metal alone (2026-12-21)
+- New `tools/edgepins86.py TYPE [null]`:
+  - For every copy of TYPE in the stitched area, it takes the H-track ends that run *inward* from the cell's side edge (|dx| 140–186 from the column centre, the cap band).
+  - Positions are converted to cell coordinates (flip-corrected; side swapped for horizontal flips) and counted once per copy in 17-px bins.
+  - `null` repeats this with 300 random sets of same-height windows in the same columns.
+- **Type 85 (15 copies in the stitched area, height about 290):**
+  - **left side:** y 34–51 in **10** of 15 copies; y 85–102 in 7; y 17–34 in 6 (probably the same pin as 34–51, smeared);
+  - **right side:** y 221–238 in **8**; y 187–204, 255–272 and 85–102 in 7 each; y 153–170 in 6.
+- **Null:** the maximum copies in any bin was ≤ 8 in all 300 random sets (mostly 4–6). P(≥ 10) = 0, P(≥ 8) = 0.003.
+  - So the type-85 positions are real recurring terminals, i.e. **edge pins**.
+  - Candidates: L ≈ 40, L ≈ 93, R ≈ 93, R ≈ 160, R ≈ 195, R ≈ 230, R ≈ 263. That is about 7, plausible for a latch (D, G, GN/enable, Q, QN, maybe reset).
+- Type 86 has only 4 copies in the area, too few to test.
+- This gives pin positions without acid↔metal registration (it needs only the cell's y span, ±15 px), sidestepping the blocker.
+- **Next:** build edge-pin maps for the common types. Then make a pin-level net graph: a net end in the cap band of a cell is assigned to the nearest pin of that type's map. Within a net, the driver is the one output pin, which should be the same pin of a type every time it is used.
+
+## Edge-pin maps for all common types (2026-12-21)
+- New `tools/pinmapsall86.py` → `cells86/edgepins.json`. It covers every type with ≥ 6 copies in the stitched area. Pins are bins above the 99th percentile of a per-type null.
+- **The null had to be fixed.** Random-y windows ignore the routing grid that real cells are aligned to, so chance looked too low. It showed up as a fake "L y 60" pin in four unrelated types.
+  - The null now starts windows at real cell edges in the same columns.
+  - The type-85 statistic from the previous section used the flawed null and is superseded.
+- **What survives the fair null:**
+  - **t328** (INV/BUF high drive, 33 copies): pins L 26 (13) and L 60 (14). Two pins, as an inverter should have: a good sanity check.
+  - **t85** (15 copies): only L 42 (10). The right-side 7–8 counts are now within chance.
+  - All other types: nothing significant (6–23 copies each).
+- **Limiting factor: copies.** Only x 15.4k–23.4k, y 7.2k–22k is stitched and traced, roughly columns 2–8. Columns 0–1 and 9–19 are not stitched; that is over half the cell area.
+  - t85 has 33 copies die-wide but 15 here; t149 has 56 but 23 here.
+  - Stitching the rest would roughly double the counts and make most types testable.
+- Select-wire ends vs pins: none of the four wires ends in a cap band at a mapped pin (green's 297 end is mid-cell, red's 638 end is on the rail). No pin-level attribution yet.
+
+## Whole cell area stitched and traced; edge-pin maps don't generalise (2026-12-21)
+- **`tools/stitchall86.sh`:**
+  - traced eastA and eastB;
+  - stitched and traced northW (x 15.4–19.7k, y 8.6–13.1k), w1n/w1s (x 11.3–15.5k), w2n/w2s (x 7.1–11.4k) and w3n/w3s (x 3.7–7.2k), with n = y 2.8–12.5k and s = y 12.4–22.1k.
+  - It took about 11 minutes in total.
+  - Origins: `tiles86/stitch_origins.txt`. `followx86.ST` includes them all.
+- **Anchor failures fixed:**
+  - northW (scale fitted as 1.144) and w1s (archives 4–8 anchored on noise, NCC ≈ 0.15) were re-anchored with the new `anchor50 FIXSCALE=1.0139` (the median of the good regions), with NCCMIN 0.2 for w1s.
+  - check50 then gives consistent offsets: w1s (−25, +4), northW (+150, +75). Both were re-traced with corrected origins; w1n also (+10 x).
+  - The other regions are within ±10 px.
+- **Pin maps over the whole area** (`pinmapsall86.py`, now any cell inside any traced stitch; 62 types with ≥ 6 copies):
+  - **All inward ends:** copies roughly tripled (t328 97, t149 55, t85 29), but each type still has at most one "pin", right at the chance limit, and the same offsets (L 60, R 26) recur across unrelated types. That is grid occupancy, not pins.
+  - **Clean plain caps only** (`CAPONLY=1`: dark field 6–16 px past the end): only **t85 L ≈ 35–42** is robust (16 of 29 copies vs chance 11). t328 R 60 (22 vs 21) and t307 L 26 (13 vs 12) are marginal. Nothing else.
+- **Conclusion:** statistical edge-pin mapping gives one solid pin (t85 left, y ≈ 40) and otherwise does not work. Edge track ends are dominated by grid occupancy and lost tracks; most real pin contacts are not plain caps at the cell edge. Terminal identification is still the bottleneck.

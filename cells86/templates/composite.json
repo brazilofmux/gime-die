@@ -1,0 +1,1392 @@
+[
+ {
+  "rank": 0,
+  "type": 149,
+  "instances": 56,
+  "averaged": 26,
+  "height": 191,
+  "composite": true,
+  "covered": 0.95,
+  "parts": [
+   [
+    53,
+    0.97,
+    10
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 1,
+  "type": 85,
+  "instances": 33,
+  "averaged": 14,
+  "height": 289,
+  "composite": true,
+  "covered": 0.91,
+  "parts": [
+   [
+    0,
+    0.98,
+    -1
+   ],
+   [
+    4,
+    0.83,
+    215
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 2,
+  "type": 26,
+  "instances": 17,
+  "averaged": 6,
+  "height": 560,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 3,
+  "type": 434,
+  "instances": 543,
+  "averaged": 13,
+  "height": 12,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 4,
+  "type": 328,
+  "instances": 99,
+  "averaged": 25,
+  "height": 73,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 5,
+  "type": 205,
+  "instances": 39,
+  "averaged": 36,
+  "height": 152,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 6,
+  "type": 151,
+  "instances": 31,
+  "averaged": 22,
+  "height": 187,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 7,
+  "type": 361,
+  "instances": 97,
+  "averaged": 26,
+  "height": 47,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 8,
+  "type": 12,
+  "instances": 7,
+  "averaged": 4,
+  "height": 647,
+  "composite": false,
+  "covered": 0.09,
+  "parts": [
+   [
+    75,
+    0.92,
+    -10
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 9,
+  "type": 22,
+  "instances": 7,
+  "averaged": 4,
+  "height": 579,
+  "composite": true,
+  "covered": 0.96,
+  "parts": [
+   [
+    59,
+    0.9,
+    87
+   ],
+   [
+    43,
+    0.95,
+    -1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 10,
+  "type": 307,
+  "instances": 49,
+  "averaged": 38,
+  "height": 80,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 11,
+  "type": 309,
+  "instances": 47,
+  "averaged": 11,
+  "height": 81,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 12,
+  "type": 168,
+  "instances": 20,
+  "averaged": 20,
+  "height": 187,
+  "composite": true,
+  "covered": 0.94,
+  "parts": [
+   [
+    97,
+    0.96,
+    1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 13,
+  "type": 204,
+  "instances": 24,
+  "averaged": 18,
+  "height": 152,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": 5
+ },
+ {
+  "rank": 14,
+  "type": 53,
+  "instances": 9,
+  "averaged": 8,
+  "height": 397,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 15,
+  "type": 54,
+  "instances": 9,
+  "averaged": 8,
+  "height": 395,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 16,
+  "type": 150,
+  "instances": 19,
+  "averaged": 15,
+  "height": 187,
+  "composite": true,
+  "covered": 0.94,
+  "parts": [
+   [
+    73,
+    0.96,
+    11
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 17,
+  "type": 84,
+  "instances": 12,
+  "averaged": 10,
+  "height": 292,
+  "composite": true,
+  "covered": 0.92,
+  "parts": [
+   [
+    81,
+    0.93,
+    -9
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 18,
+  "type": 10,
+  "instances": 5,
+  "averaged": 3,
+  "height": 647,
+  "composite": true,
+  "covered": 0.85,
+  "parts": [
+   [
+    2,
+    0.91,
+    -10
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 19,
+  "type": 90,
+  "instances": 11,
+  "averaged": 8,
+  "height": 290,
+  "composite": true,
+  "covered": 0.92,
+  "parts": [
+   [
+    82,
+    0.92,
+    -9
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 20,
+  "type": 266,
+  "instances": 22,
+  "averaged": 14,
+  "height": 116,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 21,
+  "type": 217,
+  "instances": 16,
+  "averaged": 10,
+  "height": 150,
+  "composite": false,
+  "covered": 0.7,
+  "parts": [
+   [
+    31,
+    0.89,
+    -10
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 22,
+  "type": 20,
+  "instances": 4,
+  "averaged": 4,
+  "height": 584,
+  "composite": true,
+  "covered": 0.68,
+  "parts": [
+   [
+    14,
+    0.94,
+    0
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 23,
+  "type": 75,
+  "instances": 7,
+  "averaged": 6,
+  "height": 326,
+  "composite": true,
+  "covered": 0.86,
+  "parts": [
+   [
+    81,
+    0.94,
+    0
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 24,
+  "type": 251,
+  "instances": 18,
+  "averaged": 17,
+  "height": 114,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 25,
+  "type": 252,
+  "instances": 17,
+  "averaged": 10,
+  "height": 117,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 26,
+  "type": 56,
+  "instances": 5,
+  "averaged": 4,
+  "height": 397,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 27,
+  "type": 306,
+  "instances": 24,
+  "averaged": 21,
+  "height": 82,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 28,
+  "type": 41,
+  "instances": 4,
+  "averaged": 4,
+  "height": 484,
+  "composite": true,
+  "covered": 0.94,
+  "parts": [
+   [
+    14,
+    0.91,
+    -10
+   ],
+   [
+    43,
+    0.94,
+    407
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 29,
+  "type": 40,
+  "instances": 4,
+  "averaged": 4,
+  "height": 483,
+  "composite": true,
+  "covered": 0.82,
+  "parts": [
+   [
+    15,
+    0.81,
+    1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 30,
+  "type": 162,
+  "instances": 10,
+  "averaged": 9,
+  "height": 187,
+  "composite": true,
+  "covered": 0.94,
+  "parts": [
+   [
+    73,
+    0.92,
+    1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 31,
+  "type": 253,
+  "instances": 16,
+  "averaged": 14,
+  "height": 114,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 32,
+  "type": 126,
+  "instances": 8,
+  "averaged": 5,
+  "height": 221,
+  "composite": true,
+  "covered": 0.84,
+  "parts": [
+   [
+    16,
+    0.96,
+    35
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 33,
+  "type": 105,
+  "instances": 7,
+  "averaged": 6,
+  "height": 252,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 34,
+  "type": 267,
+  "instances": 15,
+  "averaged": 7,
+  "height": 116,
+  "composite": true,
+  "covered": 0.7,
+  "parts": [
+   [
+    41,
+    0.95,
+    34
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 35,
+  "type": 86,
+  "instances": 6,
+  "averaged": 5,
+  "height": 287,
+  "composite": true,
+  "covered": 0.91,
+  "parts": [
+   [
+    0,
+    0.97,
+    97
+   ],
+   [
+    4,
+    0.91,
+    -1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 36,
+  "type": 311,
+  "instances": 21,
+  "averaged": 19,
+  "height": 81,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 37,
+  "type": 98,
+  "instances": 6,
+  "averaged": 3,
+  "height": 276,
+  "composite": false,
+  "covered": 0.65,
+  "parts": [
+   [
+    54,
+    0.85,
+    87
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 38,
+  "type": 59,
+  "instances": 4,
+  "averaged": 4,
+  "height": 396,
+  "composite": true,
+  "covered": 0.97,
+  "parts": [
+   [
+    52,
+    0.88,
+    11
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 39,
+  "type": 61,
+  "instances": 4,
+  "averaged": 4,
+  "height": 395,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": 15
+ },
+ {
+  "rank": 40,
+  "type": 259,
+  "instances": 14,
+  "averaged": 13,
+  "height": 111,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 41,
+  "type": 317,
+  "instances": 18,
+  "averaged": 18,
+  "height": 81,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": 10
+ },
+ {
+  "rank": 42,
+  "type": 91,
+  "instances": 5,
+  "averaged": 5,
+  "height": 291,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 43,
+  "type": 340,
+  "instances": 21,
+  "averaged": 11,
+  "height": 67,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 44,
+  "type": 207,
+  "instances": 9,
+  "averaged": 9,
+  "height": 152,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 45,
+  "type": 128,
+  "instances": 6,
+  "averaged": 3,
+  "height": 221,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 46,
+  "type": 157,
+  "instances": 7,
+  "averaged": 6,
+  "height": 187,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 47,
+  "type": 11,
+  "instances": 2,
+  "averaged": 2,
+  "height": 646,
+  "composite": true,
+  "covered": 0.86,
+  "parts": [
+   [
+    2,
+    0.86,
+    -2
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 48,
+  "type": 365,
+  "instances": 27,
+  "averaged": 24,
+  "height": 47,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": 7
+ },
+ {
+  "rank": 49,
+  "type": 19,
+  "instances": 2,
+  "averaged": 2,
+  "height": 584,
+  "composite": false,
+  "covered": 0.67,
+  "parts": [
+   [
+    39,
+    0.88,
+    -1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 50,
+  "type": 265,
+  "instances": 10,
+  "averaged": 9,
+  "height": 117,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 51,
+  "type": 21,
+  "instances": 2,
+  "averaged": 2,
+  "height": 583,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 52,
+  "type": 64,
+  "instances": 3,
+  "averaged": 2,
+  "height": 384,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 53,
+  "type": 179,
+  "instances": 6,
+  "averaged": 6,
+  "height": 180,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 54,
+  "type": 180,
+  "instances": 6,
+  "averaged": 6,
+  "height": 179,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 55,
+  "type": 0,
+  "instances": 1,
+  "averaged": 1,
+  "height": 1058,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 56,
+  "type": 260,
+  "instances": 9,
+  "averaged": 8,
+  "height": 117,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 57,
+  "type": 35,
+  "instances": 2,
+  "averaged": 2,
+  "height": 524,
+  "composite": false,
+  "covered": 0.53,
+  "parts": [
+   [
+    82,
+    0.88,
+    247
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 58,
+  "type": 272,
+  "instances": 9,
+  "averaged": 7,
+  "height": 114,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 59,
+  "type": 39,
+  "instances": 2,
+  "averaged": 2,
+  "height": 491,
+  "composite": true,
+  "covered": 0.96,
+  "parts": [
+   [
+    14,
+    0.89,
+    95
+   ],
+   [
+    4,
+    0.86,
+    0
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 60,
+  "type": 249,
+  "instances": 8,
+  "averaged": 6,
+  "height": 116,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 61,
+  "type": 154,
+  "instances": 5,
+  "averaged": 4,
+  "height": 188,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 62,
+  "type": 255,
+  "instances": 8,
+  "averaged": 8,
+  "height": 117,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 63,
+  "type": 153,
+  "instances": 5,
+  "averaged": 4,
+  "height": 187,
+  "composite": true,
+  "covered": 0.81,
+  "parts": [
+   [
+    5,
+    0.95,
+    0
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 64,
+  "type": 161,
+  "instances": 5,
+  "averaged": 3,
+  "height": 187,
+  "composite": true,
+  "covered": 0.81,
+  "parts": [
+   [
+    5,
+    0.95,
+    1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 65,
+  "type": 44,
+  "instances": 2,
+  "averaged": 2,
+  "height": 464,
+  "composite": true,
+  "covered": 0.95,
+  "parts": [
+   [
+    19,
+    0.89,
+    165
+   ],
+   [
+    44,
+    0.92,
+    1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 66,
+  "type": 268,
+  "instances": 8,
+  "averaged": 7,
+  "height": 116,
+  "composite": true,
+  "covered": 0.71,
+  "parts": [
+   [
+    27,
+    0.97,
+    1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 67,
+  "type": 206,
+  "instances": 6,
+  "averaged": 6,
+  "height": 153,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 68,
+  "type": 209,
+  "instances": 6,
+  "averaged": 5,
+  "height": 152,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 69,
+  "type": 80,
+  "instances": 3,
+  "averaged": 3,
+  "height": 304,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 70,
+  "type": 117,
+  "instances": 4,
+  "averaged": 2,
+  "height": 224,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 71,
+  "type": 319,
+  "instances": 11,
+  "averaged": 6,
+  "height": 81,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": 36
+ },
+ {
+  "rank": 72,
+  "type": 124,
+  "instances": 4,
+  "averaged": 3,
+  "height": 222,
+  "composite": true,
+  "covered": 0.91,
+  "parts": [
+   [
+    80,
+    0.8,
+    -10
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 73,
+  "type": 186,
+  "instances": 5,
+  "averaged": 4,
+  "height": 175,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 74,
+  "type": 88,
+  "instances": 3,
+  "averaged": 3,
+  "height": 292,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 75,
+  "type": 337,
+  "instances": 13,
+  "averaged": 13,
+  "height": 67,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": 43
+ },
+ {
+  "rank": 76,
+  "type": 48,
+  "instances": 2,
+  "averaged": 2,
+  "height": 431,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 77,
+  "type": 50,
+  "instances": 2,
+  "averaged": 2,
+  "height": 428,
+  "composite": true,
+  "covered": 0.92,
+  "parts": [
+   [
+    37,
+    0.82,
+    12
+   ],
+   [
+    56,
+    0.82,
+    312
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 78,
+  "type": 1,
+  "instances": 1,
+  "averaged": 1,
+  "height": 853,
+  "composite": true,
+  "covered": 0.93,
+  "parts": [
+   [
+    15,
+    0.82,
+    457
+   ],
+   [
+    15,
+    0.86,
+    4
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 79,
+  "type": 2,
+  "instances": 1,
+  "averaged": 1,
+  "height": 848,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 80,
+  "type": 140,
+  "instances": 4,
+  "averaged": 3,
+  "height": 210,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 81,
+  "type": 95,
+  "instances": 3,
+  "averaged": 3,
+  "height": 279,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 82,
+  "type": 97,
+  "instances": 3,
+  "averaged": 3,
+  "height": 277,
+  "composite": true,
+  "covered": 0.64,
+  "parts": [
+   [
+    53,
+    0.92,
+    -3
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 83,
+  "type": 314,
+  "instances": 10,
+  "averaged": 6,
+  "height": 81,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 84,
+  "type": 57,
+  "instances": 2,
+  "averaged": 2,
+  "height": 396,
+  "composite": true,
+  "covered": 0.94,
+  "parts": [
+   [
+    12,
+    0.95,
+    210
+   ],
+   [
+    12,
+    0.94,
+    1
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 85,
+  "type": 60,
+  "instances": 2,
+  "averaged": 2,
+  "height": 396,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": 14
+ },
+ {
+  "rank": 86,
+  "type": 3,
+  "instances": 1,
+  "averaged": 1,
+  "height": 779,
+  "composite": false,
+  "covered": 0.55,
+  "parts": [
+   [
+    76,
+    0.85,
+    174
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 87,
+  "type": 213,
+  "instances": 5,
+  "averaged": 5,
+  "height": 152,
+  "composite": true,
+  "covered": 0.76,
+  "parts": [
+   [
+    60,
+    0.96,
+    0
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 88,
+  "type": 220,
+  "instances": 5,
+  "averaged": 4,
+  "height": 152,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 89,
+  "type": 4,
+  "instances": 1,
+  "averaged": 1,
+  "height": 758,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 90,
+  "type": 156,
+  "instances": 4,
+  "averaged": 4,
+  "height": 188,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 91,
+  "type": 5,
+  "instances": 1,
+  "averaged": 1,
+  "height": 746,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 92,
+  "type": 313,
+  "instances": 9,
+  "averaged": 8,
+  "height": 83,
+  "composite": false,
+  "covered": 0.46,
+  "parts": [
+   [
+    48,
+    0.91,
+    -9
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 93,
+  "type": 318,
+  "instances": 9,
+  "averaged": 8,
+  "height": 81,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 94,
+  "type": 6,
+  "instances": 1,
+  "averaged": 1,
+  "height": 724,
+  "composite": false,
+  "covered": 0.11,
+  "parts": [
+   [
+    11,
+    0.83,
+    12
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 95,
+  "type": 68,
+  "instances": 2,
+  "averaged": 2,
+  "height": 361,
+  "composite": true,
+  "covered": 1.0,
+  "parts": [
+   [
+    32,
+    0.88,
+    140
+   ],
+   [
+    64,
+    0.85,
+    0
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 96,
+  "type": 258,
+  "instances": 6,
+  "averaged": 6,
+  "height": 118,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": 40
+ },
+ {
+  "rank": 97,
+  "type": 189,
+  "instances": 4,
+  "averaged": 4,
+  "height": 175,
+  "composite": false,
+  "covered": 0.0,
+  "parts": [],
+  "duplicate_of": null
+ },
+ {
+  "rank": 98,
+  "type": 256,
+  "instances": 6,
+  "averaged": 5,
+  "height": 115,
+  "composite": true,
+  "covered": 0.69,
+  "parts": [
+   [
+    10,
+    0.97,
+    35
+   ]
+  ],
+  "duplicate_of": null
+ },
+ {
+  "rank": 99,
+  "type": 110,
+  "instances": 3,
+  "averaged": 3,
+  "height": 231,
+  "composite": true,
+  "covered": 0.96,
+  "parts": [
+   [
+    72,
+    0.84,
+    -1
+   ]
+  ],
+  "duplicate_of": null
+ }
+]

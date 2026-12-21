@@ -1,0 +1,17 @@
+# Tandy GIME (TCC1014) die analysis
+
+Reverse-engineering the CoCo 3 GIME chip, 1986 (VLSI VC2645QC) and 1987, from die photos.
+
+- **Results:** `FINDINGS.md`
+- **Working notes** (every method, number and dead end): `NOTES.md`
+- **Write-up page:** https://claude.ai/artifact/FWXp99JqrxmxNtzGMLoWLP (`share/` is a snapshot of the first-pass version)
+- **Hardware test for text rows 8–11:** `hwtest/`
+
+**Credits.** The die scans are the work of **Sean Riddle, Erik Gavriluk and Roger Taylor**, and any distribution must credit them. The 1987 ROM transcription (`rom/gimeraw.bin`, `rom/gimecharset.*`) is Sean Riddle's. The pinout comes from Ty Sopko's revised CoCo 3 schematic.
+
+This repository holds only code, notes and small derived data. The die images, 50x raw frames and stitches (about 250 GB) are not included; get the images from their source. The tools expect them under `1986 GIME/` and `tiles86/`.
+
+Tools need Python 3 with numpy, scipy and Pillow, plus macOS `sips` and `7zz` for the raw frames.
+
+## License
+The code and notes are MIT-licensed (`LICENSE`). The license covers neither the die photos nor anything that reproduces them: the ROM contents, and the stitch and map images. Those remain the work of the photographers credited above.

@@ -1,0 +1,702 @@
+[
+ {
+  "rank": 0,
+  "type": 149,
+  "instances": 56,
+  "averaged": 26,
+  "height": 191
+ },
+ {
+  "rank": 1,
+  "type": 85,
+  "instances": 33,
+  "averaged": 14,
+  "height": 289
+ },
+ {
+  "rank": 2,
+  "type": 26,
+  "instances": 17,
+  "averaged": 6,
+  "height": 560
+ },
+ {
+  "rank": 3,
+  "type": 434,
+  "instances": 543,
+  "averaged": 13,
+  "height": 12
+ },
+ {
+  "rank": 4,
+  "type": 328,
+  "instances": 99,
+  "averaged": 25,
+  "height": 73
+ },
+ {
+  "rank": 5,
+  "type": 205,
+  "instances": 39,
+  "averaged": 36,
+  "height": 152
+ },
+ {
+  "rank": 6,
+  "type": 151,
+  "instances": 31,
+  "averaged": 22,
+  "height": 187
+ },
+ {
+  "rank": 7,
+  "type": 361,
+  "instances": 97,
+  "averaged": 26,
+  "height": 47
+ },
+ {
+  "rank": 8,
+  "type": 12,
+  "instances": 7,
+  "averaged": 4,
+  "height": 647
+ },
+ {
+  "rank": 9,
+  "type": 22,
+  "instances": 7,
+  "averaged": 4,
+  "height": 579
+ },
+ {
+  "rank": 10,
+  "type": 307,
+  "instances": 49,
+  "averaged": 38,
+  "height": 80
+ },
+ {
+  "rank": 11,
+  "type": 309,
+  "instances": 47,
+  "averaged": 11,
+  "height": 81
+ },
+ {
+  "rank": 12,
+  "type": 168,
+  "instances": 20,
+  "averaged": 20,
+  "height": 187
+ },
+ {
+  "rank": 13,
+  "type": 204,
+  "instances": 24,
+  "averaged": 18,
+  "height": 152
+ },
+ {
+  "rank": 14,
+  "type": 53,
+  "instances": 9,
+  "averaged": 8,
+  "height": 397
+ },
+ {
+  "rank": 15,
+  "type": 54,
+  "instances": 9,
+  "averaged": 8,
+  "height": 395
+ },
+ {
+  "rank": 16,
+  "type": 150,
+  "instances": 19,
+  "averaged": 15,
+  "height": 187
+ },
+ {
+  "rank": 17,
+  "type": 84,
+  "instances": 12,
+  "averaged": 10,
+  "height": 292
+ },
+ {
+  "rank": 18,
+  "type": 10,
+  "instances": 5,
+  "averaged": 3,
+  "height": 647
+ },
+ {
+  "rank": 19,
+  "type": 90,
+  "instances": 11,
+  "averaged": 8,
+  "height": 290
+ },
+ {
+  "rank": 20,
+  "type": 266,
+  "instances": 22,
+  "averaged": 14,
+  "height": 116
+ },
+ {
+  "rank": 21,
+  "type": 217,
+  "instances": 16,
+  "averaged": 10,
+  "height": 150
+ },
+ {
+  "rank": 22,
+  "type": 20,
+  "instances": 4,
+  "averaged": 4,
+  "height": 584
+ },
+ {
+  "rank": 23,
+  "type": 75,
+  "instances": 7,
+  "averaged": 6,
+  "height": 326
+ },
+ {
+  "rank": 24,
+  "type": 251,
+  "instances": 18,
+  "averaged": 17,
+  "height": 114
+ },
+ {
+  "rank": 25,
+  "type": 252,
+  "instances": 17,
+  "averaged": 10,
+  "height": 117
+ },
+ {
+  "rank": 26,
+  "type": 56,
+  "instances": 5,
+  "averaged": 4,
+  "height": 397
+ },
+ {
+  "rank": 27,
+  "type": 306,
+  "instances": 24,
+  "averaged": 21,
+  "height": 82
+ },
+ {
+  "rank": 28,
+  "type": 41,
+  "instances": 4,
+  "averaged": 4,
+  "height": 484
+ },
+ {
+  "rank": 29,
+  "type": 40,
+  "instances": 4,
+  "averaged": 4,
+  "height": 483
+ },
+ {
+  "rank": 30,
+  "type": 162,
+  "instances": 10,
+  "averaged": 9,
+  "height": 187
+ },
+ {
+  "rank": 31,
+  "type": 253,
+  "instances": 16,
+  "averaged": 14,
+  "height": 114
+ },
+ {
+  "rank": 32,
+  "type": 126,
+  "instances": 8,
+  "averaged": 5,
+  "height": 221
+ },
+ {
+  "rank": 33,
+  "type": 105,
+  "instances": 7,
+  "averaged": 6,
+  "height": 252
+ },
+ {
+  "rank": 34,
+  "type": 267,
+  "instances": 15,
+  "averaged": 7,
+  "height": 116
+ },
+ {
+  "rank": 35,
+  "type": 86,
+  "instances": 6,
+  "averaged": 5,
+  "height": 287
+ },
+ {
+  "rank": 36,
+  "type": 311,
+  "instances": 21,
+  "averaged": 19,
+  "height": 81
+ },
+ {
+  "rank": 37,
+  "type": 98,
+  "instances": 6,
+  "averaged": 3,
+  "height": 276
+ },
+ {
+  "rank": 38,
+  "type": 59,
+  "instances": 4,
+  "averaged": 4,
+  "height": 396
+ },
+ {
+  "rank": 39,
+  "type": 61,
+  "instances": 4,
+  "averaged": 4,
+  "height": 395
+ },
+ {
+  "rank": 40,
+  "type": 259,
+  "instances": 14,
+  "averaged": 13,
+  "height": 111
+ },
+ {
+  "rank": 41,
+  "type": 317,
+  "instances": 18,
+  "averaged": 18,
+  "height": 81
+ },
+ {
+  "rank": 42,
+  "type": 91,
+  "instances": 5,
+  "averaged": 5,
+  "height": 291
+ },
+ {
+  "rank": 43,
+  "type": 340,
+  "instances": 21,
+  "averaged": 11,
+  "height": 67
+ },
+ {
+  "rank": 44,
+  "type": 207,
+  "instances": 9,
+  "averaged": 9,
+  "height": 152
+ },
+ {
+  "rank": 45,
+  "type": 128,
+  "instances": 6,
+  "averaged": 3,
+  "height": 221
+ },
+ {
+  "rank": 46,
+  "type": 157,
+  "instances": 7,
+  "averaged": 6,
+  "height": 187
+ },
+ {
+  "rank": 47,
+  "type": 11,
+  "instances": 2,
+  "averaged": 2,
+  "height": 646
+ },
+ {
+  "rank": 48,
+  "type": 365,
+  "instances": 27,
+  "averaged": 24,
+  "height": 47
+ },
+ {
+  "rank": 49,
+  "type": 19,
+  "instances": 2,
+  "averaged": 2,
+  "height": 584
+ },
+ {
+  "rank": 50,
+  "type": 265,
+  "instances": 10,
+  "averaged": 9,
+  "height": 117
+ },
+ {
+  "rank": 51,
+  "type": 21,
+  "instances": 2,
+  "averaged": 2,
+  "height": 583
+ },
+ {
+  "rank": 52,
+  "type": 64,
+  "instances": 3,
+  "averaged": 2,
+  "height": 384
+ },
+ {
+  "rank": 53,
+  "type": 179,
+  "instances": 6,
+  "averaged": 6,
+  "height": 180
+ },
+ {
+  "rank": 54,
+  "type": 180,
+  "instances": 6,
+  "averaged": 6,
+  "height": 179
+ },
+ {
+  "rank": 55,
+  "type": 0,
+  "instances": 1,
+  "averaged": 1,
+  "height": 1058
+ },
+ {
+  "rank": 56,
+  "type": 260,
+  "instances": 9,
+  "averaged": 8,
+  "height": 117
+ },
+ {
+  "rank": 57,
+  "type": 35,
+  "instances": 2,
+  "averaged": 2,
+  "height": 524
+ },
+ {
+  "rank": 58,
+  "type": 272,
+  "instances": 9,
+  "averaged": 7,
+  "height": 114
+ },
+ {
+  "rank": 59,
+  "type": 39,
+  "instances": 2,
+  "averaged": 2,
+  "height": 491
+ },
+ {
+  "rank": 60,
+  "type": 249,
+  "instances": 8,
+  "averaged": 6,
+  "height": 116
+ },
+ {
+  "rank": 61,
+  "type": 154,
+  "instances": 5,
+  "averaged": 4,
+  "height": 188
+ },
+ {
+  "rank": 62,
+  "type": 255,
+  "instances": 8,
+  "averaged": 8,
+  "height": 117
+ },
+ {
+  "rank": 63,
+  "type": 153,
+  "instances": 5,
+  "averaged": 4,
+  "height": 187
+ },
+ {
+  "rank": 64,
+  "type": 161,
+  "instances": 5,
+  "averaged": 3,
+  "height": 187
+ },
+ {
+  "rank": 65,
+  "type": 44,
+  "instances": 2,
+  "averaged": 2,
+  "height": 464
+ },
+ {
+  "rank": 66,
+  "type": 268,
+  "instances": 8,
+  "averaged": 7,
+  "height": 116
+ },
+ {
+  "rank": 67,
+  "type": 206,
+  "instances": 6,
+  "averaged": 6,
+  "height": 153
+ },
+ {
+  "rank": 68,
+  "type": 209,
+  "instances": 6,
+  "averaged": 5,
+  "height": 152
+ },
+ {
+  "rank": 69,
+  "type": 80,
+  "instances": 3,
+  "averaged": 3,
+  "height": 304
+ },
+ {
+  "rank": 70,
+  "type": 117,
+  "instances": 4,
+  "averaged": 2,
+  "height": 224
+ },
+ {
+  "rank": 71,
+  "type": 319,
+  "instances": 11,
+  "averaged": 6,
+  "height": 81
+ },
+ {
+  "rank": 72,
+  "type": 124,
+  "instances": 4,
+  "averaged": 3,
+  "height": 222
+ },
+ {
+  "rank": 73,
+  "type": 186,
+  "instances": 5,
+  "averaged": 4,
+  "height": 175
+ },
+ {
+  "rank": 74,
+  "type": 88,
+  "instances": 3,
+  "averaged": 3,
+  "height": 292
+ },
+ {
+  "rank": 75,
+  "type": 337,
+  "instances": 13,
+  "averaged": 13,
+  "height": 67
+ },
+ {
+  "rank": 76,
+  "type": 48,
+  "instances": 2,
+  "averaged": 2,
+  "height": 431
+ },
+ {
+  "rank": 77,
+  "type": 50,
+  "instances": 2,
+  "averaged": 2,
+  "height": 428
+ },
+ {
+  "rank": 78,
+  "type": 1,
+  "instances": 1,
+  "averaged": 1,
+  "height": 853
+ },
+ {
+  "rank": 79,
+  "type": 2,
+  "instances": 1,
+  "averaged": 1,
+  "height": 848
+ },
+ {
+  "rank": 80,
+  "type": 140,
+  "instances": 4,
+  "averaged": 3,
+  "height": 210
+ },
+ {
+  "rank": 81,
+  "type": 95,
+  "instances": 3,
+  "averaged": 3,
+  "height": 279
+ },
+ {
+  "rank": 82,
+  "type": 97,
+  "instances": 3,
+  "averaged": 3,
+  "height": 277
+ },
+ {
+  "rank": 83,
+  "type": 314,
+  "instances": 10,
+  "averaged": 6,
+  "height": 81
+ },
+ {
+  "rank": 84,
+  "type": 57,
+  "instances": 2,
+  "averaged": 2,
+  "height": 396
+ },
+ {
+  "rank": 85,
+  "type": 60,
+  "instances": 2,
+  "averaged": 2,
+  "height": 396
+ },
+ {
+  "rank": 86,
+  "type": 3,
+  "instances": 1,
+  "averaged": 1,
+  "height": 779
+ },
+ {
+  "rank": 87,
+  "type": 213,
+  "instances": 5,
+  "averaged": 5,
+  "height": 152
+ },
+ {
+  "rank": 88,
+  "type": 220,
+  "instances": 5,
+  "averaged": 4,
+  "height": 152
+ },
+ {
+  "rank": 89,
+  "type": 4,
+  "instances": 1,
+  "averaged": 1,
+  "height": 758
+ },
+ {
+  "rank": 90,
+  "type": 156,
+  "instances": 4,
+  "averaged": 4,
+  "height": 188
+ },
+ {
+  "rank": 91,
+  "type": 5,
+  "instances": 1,
+  "averaged": 1,
+  "height": 746
+ },
+ {
+  "rank": 92,
+  "type": 313,
+  "instances": 9,
+  "averaged": 8,
+  "height": 83
+ },
+ {
+  "rank": 93,
+  "type": 318,
+  "instances": 9,
+  "averaged": 8,
+  "height": 81
+ },
+ {
+  "rank": 94,
+  "type": 6,
+  "instances": 1,
+  "averaged": 1,
+  "height": 724
+ },
+ {
+  "rank": 95,
+  "type": 68,
+  "instances": 2,
+  "averaged": 2,
+  "height": 361
+ },
+ {
+  "rank": 96,
+  "type": 258,
+  "instances": 6,
+  "averaged": 6,
+  "height": 118
+ },
+ {
+  "rank": 97,
+  "type": 189,
+  "instances": 4,
+  "averaged": 4,
+  "height": 175
+ },
+ {
+  "rank": 98,
+  "type": 256,
+  "instances": 6,
+  "averaged": 5,
+  "height": 115
+ },
+ {
+  "rank": 99,
+  "type": 110,
+  "instances": 3,
+  "averaged": 3,
+  "height": 231
+ }
+]

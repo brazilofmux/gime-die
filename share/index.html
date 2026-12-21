@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1986 GIME die notes</title>
+<meta name="claude:search" content="A write-up of a first-pass analysis of the 1986 Tandy GIME (TCC1014) chip die from published die photos. It covers the font ROM readout, the die map and pinout, a catalog of standard cells and tests of wire tracing on 50x metal photos, with images. It ends with a CoCo 3 BASIC test program and the open jobs, like a lab notebook summary or reverse-engineering report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#ececec);--mute:light-dark(#5b5b5b,#a3a3a3);--red:#e4002b;--rule:light-dark(#111111,#ececec);--soft:light-dark(#f2f2f2,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,34px);border-top:6px solid var(--rule);padding-top:14px}
+p,li{max-width:70ch}
+img{max-width:100%;height:auto;display:block;border-radius:2px}
+figure{margin:18px 0}figcaption{color:var(--mute);font-size:14px;margin-top:6px;max-width:80ch}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.credit{border-inline-start:4px solid var(--red);padding:6px 0 6px 14px;margin:18px 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--rule);margin-top:24px}
+.figs div{padding:14px 14px 14px 0}
+.figs b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1}
+.figs span{color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;padding-block:10px;border-bottom:1px solid var(--soft);white-space:nowrap}
+nav a{color:var(--ink);font-weight:600;text-decoration:none}nav a:hover{color:var(--red)}
+a{color:var(--red)}
+.red{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:6px 10px 6px 0;border-bottom:1px solid var(--soft);vertical-align:top}
+pre{background:var(--soft);padding:14px;border-radius:2px;font-size:14px;line-height:1.45;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:12px 0 12px 56px;position:relative;border-top:1px solid var(--soft)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;font:800 32px Archivo,sans-serif;font-stretch:112%;color:var(--red)}
+code{overflow-wrap:anywhere;font-size:.92em}
+html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hero">
+<div>
+<h1>The 1986 GIME die: ROM read, die mapped, cells catalogued</h1>
+<p>A first pass at reverse-engineering the Tandy TCC1014 GIME (VLSI VC2645QC, “TEQUILA”, 1986) from the published die photos. The font ROM is fully read and matches 1987. The die is mapped down to its standard cells. Wire tracing works in the open channels, but stalls in the dense routing under the ROM.</p>
+<p class="credit">The die photos are the work of <b>Sean Riddle, Erik Gavriluk and Roger Taylor</b>; please keep their credit with anything shared from here. The 1987 ROM transcription is Sean Riddle’s, and the pinout comes from Ty Sopko’s revised CoCo 3 schematic.</p>
+<div class="figs">
+<div><b>5120</b><span>ROM bits, identical to 1987</span></div>
+<div><b>68</b><span>pins on 69 pads</span></div>
+<div><b>2,423</b><span>standard cells found</span></div>
+<div><b>60</b><span>distinct library cells</span></div>
+</div>
+</div>
+<figure><img src="die86_map.jpg" alt="Labelled map of the 1986 GIME die: pads around the edge, font ROM and SRAM at top right, 20 standard-cell columns">
+<figcaption>Labelled 1986 die (metal layer). Font ROM and the MMU/palette SRAM are at top right; 20 standard-cell columns fill the rest.</figcaption></figure>
+</div></header>
+
+<div class="band" style="padding-block:0"><div class="wrap"><nav class="scroll"><a href="#rom">Font ROM</a><a href="#map">Die map</a><a href="#cells">Cells</a><a href="#tracing">Tracing</a><a href="#test">CoCo 3 test</a><a href="#next">Remaining jobs</a></nav></div></div>
+
+<section class="band" id="rom"><div class="wrap">
+<h2>The font didn’t change, and the ROM only knows rows 0–7</h2>
+<div class="two">
+<div>
+<p>I read the 1986 ROM by machine from three separate photos (acid1, acid2 and acid3) and took a majority vote. Every one of its 5,120 bits agrees with Sean’s 1987 <code>gimeraw.bin</code>. It holds 128 characters × 8 rows × 5 pixels.</p>
+<p>For VCC, two independent readings now disagree with its glyphs <code>0x15</code>, <code>0x1C</code> and <code>0x1F</code>, and its <code>0x0D/0x0E</code> copies are stale. The <code>gimeraw.bin</code> inside the Dropbox <code>ROM/</code> folder is an older copy, rotated 180° and with 8 bits uncorrected. The top-level file is the right one.</p>
+</div>
+<div>
+<p><b>How it’s addressed:</b> character bits 1–6 select one of 64 word lines. The 3-bit glyph row plus character bit 0 pick one of 16 columns, which gives the 5 output bits. The block under the ROM is custom periphery: 6 large word-line drivers and 4 identical column-select slices.</p>
+<p class="red"><b>So with 9–12 lines per text row, scan lines 8+ come from logic outside the ROM:</b> blank, a repeat of rows 0–3, or something else. The test below answers that on real hardware.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+<h2>Die map and pinout</h2>
+<div class="two">
+<div>
+<ul>
+<li>There are 69 pad sites for 68 pins, because VDD (pin 35) is bonded to two pads. Pin order runs counterclockwise in the metal image.</li>
+<li>The four video DAC cells (R, G, B, CVIDEO) are unique in their layout, which anchors the pinout.</li>
+<li>Top edge: A1, A0, IL2–0, IRQ, FIRQ, CPUD7–0, WE1, WE0. Right: RESET … VSS, R, G, B, CVIDEO, RAMD0–3. Bottom: RAMD4–7, HSYNC, VSYNC, A15–A5. Left: A4, Z8–0, TEST, VDD×2, S0–2, A3, A2.</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>The SRAM is two arrays of 16 words × 6 bits each: the 16 MMU registers and the 16 palette registers.</li>
+<li><b>Working guess: left array = MMU, right = palette.</b> Their outputs head toward the Z (DRAM address) pads and the video side respectively. This isn’t proven yet.</li>
+<li>The 1987 die (“TORTILLA”) is a complete re-layout: square, ROM at top left, 14 + 26 columns. Any comparison with 1986 has to happen at netlist level.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="cells"><div class="wrap">
+<h2>The logic is VTI standard cells, and 60 types cover most of it</h2>
+<figure><img src="cells.jpg" alt="Averaged templates of six cell types from the acid-etched die photo: INV, NA02, NA03, NA04, AOI21 and a flip-flop-sized cell">
+<figcaption>Averaged templates from acid1, each the mean of every aligned copy. The labels are names read from transistor structure; the counts are instances in the 20 columns.</figcaption></figure>
+<div class="two">
+<div>
+<p>I cut every column out of acid1 and clustered the pieces. That gives 2,423 cells in 483 types; 242 recurring types cover 90% of the cells. The top 100 types reduce to <b>60 primitive cells</b> once fused pairs and flipped duplicates are removed.</p>
+<p>The library is almost certainly VLSI Technology’s 2 µm <b>VSC10</b>, which shares names with VTI’s gate arrays (NA02, NOR02, AOI21, DFP…), so the names follow that table.</p>
+</div>
+<div>
+<table class="stack"><thead><tr><th>Confidence</th><th>Cells</th></tr></thead><tbody>
+<tr><td>High</td><td>TAP/FILL (543), INV, NA02 (105), NA03, NA04</td></tr>
+<tr><td>Probable</td><td>high-drive INV/BUF, AOI21</td></tr>
+<tr><td>Low</td><td>NOR02, NOR03 / OAI21 candidates</td></tr>
+<tr><td>Size only</td><td>14 complex gates, 10 latch-sized, 11 flip-flop-sized</td></tr>
+</tbody></table>
+<p style="font-size:14px;color:var(--mute)">The names assume the wider diffusion half is P-channel. If that’s backwards, NAND↔NOR and AOI↔OAI swap.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tracing"><div class="wrap">
+<h2>Wire tracing works in open channels, then stalls in dense ones</h2>
+<p>The 50x metal frames (15 archives × 285 raw frames) form a 75 × 57 raster over the die. Stitched at a quarter of their resolution, they show two Manhattan metal layers, one grainy and one smooth, with clear vias.</p>
+<div class="two">
+<figure><img src="trace_nets.jpg" alt="Automatically extracted nets below the ROM, each net in its own colour">
+<figcaption>Channel tracing (vias found by template match). Nets in open channels come out right; over the cell columns they fragment.</figcaption></figure>
+<figure><img src="pin_overlay.jpg" alt="Side by side: 50x metal, acid-etched cell, and the two overlaid">
+<figcaption>Wire to pin: acid1, turned 180°, registers onto the 50x metal. An NA04’s four gate-poly ears line up with four metal tracks, so a known cell’s inputs can be read by position.</figcaption></figure>
+</div>
+<figure><img src="channel.jpg" alt="Eight panels down the routing channel below the ROM, dense with parallel vertical wires and some blurred seams">
+<figcaption>Where it stalls: the channel below the ROM, which carries the four column-select wires. It holds 10–20 parallel wires, and the stitch has ghosted seams at several frame boundaries.</figcaption></figure>
+</div></section>
+
+<section class="band" id="test"><div class="wrap">
+<h2>CoCo 3 test: what do text rows 8–11 show?</h2>
+<div class="two">
+<div>
+<p>Run this on a real CoCo 3, on both a 1986 and a 1987 GIME if you have them. It steps <code>$FF98</code> lines-per-row through 0–7; press a key to advance. For each value, note (a photo is best):</p>
+<ul>
+<li>whether the <b>T</b>’s top bar reappears below the glyph, which would mean rows 8+ repeat rows 0–3, or whether the space is blank;</li>
+<li>which scan line the underline lands on;</li>
+<li>anything odd at LPR 7.</li>
+</ul>
+<p>LPR 3 should look the same as the start screen, since BASIC’s WIDTH 40 should leave <code>$FF98 = $03</code>.</p>
+<p style="font-size:14px;color:var(--mute)">VCC today, for comparison: lines per row 1, 1, 2, 8, 9, 10, 11, 16 for LPR 0–7; underline on row 7, 8, 8, 9 for LPR 3–6; rows above 7 drawn from its own 12-row font. (Its “text modes 3–63” can’t occur: text only ever reaches modes 0/1.)</p>
+</div>
+<div>
+<div class="codehead"><b>LPRTEST.BAS</b><button id="copy" type="button">Copy</button></div>
+<pre id="prog">10 REM GIME LINES-PER-ROW TEST
+20 REM WHAT DO TEXT ROWS 8-11 SHOW?
+30 REM THE FONT ROM HOLDS ONLY ROWS 0-7
+40 WIDTH 40:CLS
+50 FOR I=1 TO 4
+60 ATTR 0,0:PRINT "TTTT HHHH ____ ";
+70 ATTR 0,0,U:PRINT "TTTT HHHH";
+80 ATTR 0,0:PRINT
+90 NEXT
+100 FOR L=0 TO 7
+110 LOCATE 0,9:PRINT "LPR";L;" - ANY KEY  ";
+120 POKE &amp;HFF98,L
+130 IF INKEY$="" THEN 130
+140 NEXT
+150 WIDTH 40:PRINT "DONE"</pre>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+<h2>Remaining jobs, if anyone wants to pick them up</h2>
+<ol class="steps">
+<li><b>Re-register the 50x frames against each other.</b> Right now each frame is aligned only to the low-resolution metal image, which leaves ghosted seams in dense, periodic areas. Pairwise alignment of overlapping frames, then a global solve, should fix that. The spacing between archives 3 and 4 also looks wrong (958 px against about 1,640 elsewhere) and needs checking.</li>
+<li><b>Build a robust net tracer.</b> It needs real via detection, layers told apart by texture, crossings bridged without merging neighbours, and per-cell pin offsets so wires attach to cells automatically.</li>
+<li><b>Then:</b> follow the ROM column-select wires back to the row counter (the rows 8–11 question, answered on the die), name the latches and flip-flops from their wiring, settle MMU vs palette, and work toward a 1986 netlist and Verilog. Smaller jobs: the 1987 pinout, catalog types beyond the top 100, and confirming which diffusion half is P.</li>
+</ol>
+<p>The tools (Python plus numpy, scipy and Pillow; macOS <code>sips</code> and <code>7zz</code> for the raw frames), the full working notes, the ROM readouts, the cell catalog and the stitches all exist. The stitched images and frames come to about 68 GB, so ask if you want them.</p>
+</div></section>
+
+<script>
+{
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('prog').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',2000)});
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>

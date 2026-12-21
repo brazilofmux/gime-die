@@ -1,0 +1,618 @@
+[
+ {
+  "T": 3,
+  "type": 434,
+  "height": 12,
+  "instances": 543,
+  "dups": [],
+  "name": "TAP/FILL",
+  "confidence": "high",
+  "note": "no gates; contacts on both halves; rail tie/spacer between cells"
+ },
+ {
+  "T": 7,
+  "type": 361,
+  "height": 47,
+  "instances": 97,
+  "dups": [
+   48
+  ],
+  "name": "INV (1x)",
+  "confidence": "high",
+  "note": "1 gate in each half"
+ },
+ {
+  "T": 43,
+  "type": 340,
+  "height": 67,
+  "instances": 21,
+  "dups": [
+   75
+  ],
+  "name": "INV (2x, folded)",
+  "confidence": "medium",
+  "note": "2 gate fingers per half, output in middle"
+ },
+ {
+  "T": 4,
+  "type": 328,
+  "height": 73,
+  "instances": 99,
+  "dups": [],
+  "name": "INV/BUF high drive (INV03?)",
+  "confidence": "medium",
+  "note": "2 fat folded fingers per half + tap"
+ },
+ {
+  "T": 10,
+  "type": 307,
+  "height": 80,
+  "instances": 49,
+  "dups": [
+   41
+  ],
+  "name": "NA02",
+  "confidence": "high",
+  "note": "P: 2 parallel; N: 2 series"
+ },
+ {
+  "T": 11,
+  "type": 309,
+  "height": 81,
+  "instances": 47,
+  "dups": [],
+  "name": "NA02 (mirror variant)",
+  "confidence": "high",
+  "note": "same topology as T10"
+ },
+ {
+  "T": 36,
+  "type": 311,
+  "height": 81,
+  "instances": 21,
+  "dups": [
+   71
+  ],
+  "name": "NOR02?",
+  "confidence": "low",
+  "note": "2 gates; N side ring gate around shared contact"
+ },
+ {
+  "T": 83,
+  "type": 314,
+  "height": 81,
+  "instances": 10,
+  "dups": [],
+  "name": "2-input complex (AOI/OAI?)",
+  "confidence": "low",
+  "note": "split diffusion, 3 gates"
+ },
+ {
+  "T": 93,
+  "type": 318,
+  "height": 81,
+  "instances": 9,
+  "dups": [],
+  "name": "NA02 (variant)",
+  "confidence": "high",
+  "note": "same topology as T10"
+ },
+ {
+  "T": 27,
+  "type": 306,
+  "height": 82,
+  "instances": 24,
+  "dups": [],
+  "name": "NOR02?",
+  "confidence": "low",
+  "note": "same layout as T36"
+ },
+ {
+  "T": 92,
+  "type": 313,
+  "height": 83,
+  "instances": 9,
+  "dups": [],
+  "name": "INV + tap strip",
+  "confidence": "medium",
+  "note": "T7-like inverter fused with a T3 strip"
+ },
+ {
+  "T": 40,
+  "type": 259,
+  "height": 111,
+  "instances": 14,
+  "dups": [
+   96
+  ],
+  "name": "NOR03?",
+  "confidence": "low",
+  "note": "4 gate lines series in wide half, parallel in narrow"
+ },
+ {
+  "T": 24,
+  "type": 251,
+  "height": 114,
+  "instances": 18,
+  "dups": [],
+  "name": "NA03",
+  "confidence": "high",
+  "note": "P: 3 parallel; N: 3 series"
+ },
+ {
+  "T": 31,
+  "type": 253,
+  "height": 114,
+  "instances": 16,
+  "dups": [],
+  "name": "NA03",
+  "confidence": "high",
+  "note": "same as T24"
+ },
+ {
+  "T": 58,
+  "type": 272,
+  "height": 114,
+  "instances": 9,
+  "dups": [],
+  "name": "NA03 (variant)",
+  "confidence": "medium",
+  "note": "P: 3 parallel; N: 3 series"
+ },
+ {
+  "T": 20,
+  "type": 266,
+  "height": 116,
+  "instances": 22,
+  "dups": [],
+  "name": "AOI21",
+  "confidence": "medium",
+  "note": "P: 3 gates; N: series pair + single"
+ },
+ {
+  "T": 60,
+  "type": 249,
+  "height": 116,
+  "instances": 8,
+  "dups": [],
+  "name": "OAI21?",
+  "confidence": "low",
+  "note": "N: split stack, 2+1"
+ },
+ {
+  "T": 25,
+  "type": 252,
+  "height": 117,
+  "instances": 17,
+  "dups": [],
+  "name": "AOI21/OAI21",
+  "confidence": "low",
+  "note": "3 gates, N split block 2 series + 1"
+ },
+ {
+  "T": 50,
+  "type": 265,
+  "height": 117,
+  "instances": 10,
+  "dups": [],
+  "name": "NOR03?",
+  "confidence": "low",
+  "note": "3 gates, contacts every segment on narrow half"
+ },
+ {
+  "T": 56,
+  "type": 260,
+  "height": 117,
+  "instances": 9,
+  "dups": [],
+  "name": "AOI21 (mirror)",
+  "confidence": "medium",
+  "note": "same topology as T20, mirrored"
+ },
+ {
+  "T": 62,
+  "type": 255,
+  "height": 117,
+  "instances": 8,
+  "dups": [],
+  "name": "OAI21?",
+  "confidence": "low",
+  "note": "3 gates"
+ },
+ {
+  "T": 21,
+  "type": 217,
+  "height": 150,
+  "instances": 16,
+  "dups": [],
+  "name": "NA03 + tap strip",
+  "confidence": "medium",
+  "note": "T58-like with a T3 strip"
+ },
+ {
+  "T": 5,
+  "type": 205,
+  "height": 152,
+  "instances": 39,
+  "dups": [
+   13
+  ],
+  "name": "NA04",
+  "confidence": "medium",
+  "note": "P: 4 parallel; N: 4 series; plus wide tap"
+ },
+ {
+  "T": 44,
+  "type": 207,
+  "height": 152,
+  "instances": 9,
+  "dups": [],
+  "name": "NA04 (mirror)",
+  "confidence": "medium",
+  "note": "same as T5"
+ },
+ {
+  "T": 68,
+  "type": 209,
+  "height": 152,
+  "instances": 6,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 88,
+  "type": 220,
+  "height": 152,
+  "instances": 5,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 67,
+  "type": 206,
+  "height": 153,
+  "instances": 6,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 73,
+  "type": 186,
+  "height": 175,
+  "instances": 5,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 97,
+  "type": 189,
+  "height": 175,
+  "instances": 4,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 54,
+  "type": 180,
+  "height": 179,
+  "instances": 6,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 53,
+  "type": 179,
+  "height": 180,
+  "instances": 6,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 6,
+  "type": 151,
+  "height": 187,
+  "instances": 31,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 46,
+  "type": 157,
+  "height": 187,
+  "instances": 7,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 61,
+  "type": 154,
+  "height": 188,
+  "instances": 5,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 90,
+  "type": 156,
+  "height": 188,
+  "instances": 4,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 80,
+  "type": 140,
+  "height": 210,
+  "instances": 4,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 45,
+  "type": 128,
+  "height": 221,
+  "instances": 6,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 70,
+  "type": 117,
+  "height": 224,
+  "instances": 4,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 33,
+  "type": 105,
+  "height": 252,
+  "instances": 7,
+  "dups": [],
+  "name": "complex gate (AOI22/MX02/XOR class?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 37,
+  "type": 98,
+  "height": 276,
+  "instances": 6,
+  "dups": [],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 81,
+  "type": 95,
+  "height": 279,
+  "instances": 3,
+  "dups": [],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 42,
+  "type": 91,
+  "height": 291,
+  "instances": 5,
+  "dups": [],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 74,
+  "type": 88,
+  "height": 292,
+  "instances": 3,
+  "dups": [],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 69,
+  "type": 80,
+  "height": 304,
+  "instances": 3,
+  "dups": [],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 52,
+  "type": 64,
+  "height": 384,
+  "instances": 3,
+  "dups": [],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 15,
+  "type": 54,
+  "height": 395,
+  "instances": 9,
+  "dups": [
+   39
+  ],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 14,
+  "type": 53,
+  "height": 397,
+  "instances": 9,
+  "dups": [
+   85
+  ],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 26,
+  "type": 56,
+  "height": 397,
+  "instances": 5,
+  "dups": [],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 76,
+  "type": 48,
+  "height": 431,
+  "instances": 2,
+  "dups": [],
+  "name": "latch class (LA01/LAE01?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 57,
+  "type": 35,
+  "height": 524,
+  "instances": 2,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 2,
+  "type": 26,
+  "height": 560,
+  "instances": 17,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 51,
+  "type": 21,
+  "height": 583,
+  "instances": 2,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 49,
+  "type": 19,
+  "height": 584,
+  "instances": 2,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 8,
+  "type": 12,
+  "height": 647,
+  "instances": 7,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 94,
+  "type": 6,
+  "height": 724,
+  "instances": 1,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 91,
+  "type": 5,
+  "height": 746,
+  "instances": 1,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 89,
+  "type": 4,
+  "height": 758,
+  "instances": 1,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 86,
+  "type": 3,
+  "height": 779,
+  "instances": 1,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 79,
+  "type": 2,
+  "height": 848,
+  "instances": 1,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ },
+ {
+  "T": 55,
+  "type": 0,
+  "height": 1058,
+  "instances": 1,
+  "dups": [],
+  "name": "flip-flop class (DFP/JK/TF?)",
+  "confidence": "size only",
+  "note": "not yet read"
+ }
+]

@@ -1,0 +1,136 @@
+# Tandy GIME (TCC1014) die analysis: 1986 die, first pass
+
+**Credits.** These die scans are the work of **Sean Riddle, Erik Gavriluk and Roger Taylor**, and any distribution must credit them. The 1987 ROM transcription (`gimeraw.bin`, `gimecharset.cs`) is Sean Riddle's. The pinout comes from Ty Sopko's revised CoCo 3 schematic.
+
+The images come from the "Tandy GIME Chip" collection (1986 and 1987 die photos, plus 50x metal frames of the 1986 die). This package holds only what was derived from them: maps, a ROM readout, a cell catalog and tools. Get the images from their source.
+
+Detailed working notes (every method, number and dead end) are in `NOTES.md`.
+
+---
+
+## Results
+
+### 1. Font ROM: read from the 1986 die, identical to 1987
+- 64 × 80 bit ROM = 128 characters × 8 rows × 5 pixels.
+- It was read by machine from three 1986 photos (acid1/2/3) and majority-voted. It agrees with Sean's 1987 `gimeraw.bin` on every bit: **the font didn't change between 1986 and 1987.**
+- VCC's font now has two independent readings against it for chars 0x15, 0x1C and 0x1F. Its 0x0D/0x0E copies are stale (the 0x8D/0x8E copies are right). These fixes went to VCC.
+- `Dropbox: 1987 GIME/ROM/gimeraw.bin` is an older, uncorrected copy: the top-level copy rotated 180° with 8 bits different. Use the top-level `gimeraw.bin`.
+- Files: `rom/gime86raw.bin`, `rom/gime86raw_vote.bin`, `rom/gime86charset.bin`.
+
+### 2. ROM addressing: the font only knows rows 0–7
+- 6 bits (character bits 1–6) select one of 64 word lines.
+- A 16-way column select (glyph row bits 0–2 plus character bit 0) picks 5 of the 80 bits.
+- The interface block under the ROM is custom periphery, not standard cells:
+  - 6 large drivers, which predecode the word lines;
+  - 4 identical slices, one per column-select bit.
+- **Consequence:** with 9–12 lines per text row, scan lines 8+ are produced by logic outside the ROM: blank, a wrap of rows 0–3, or something else. `hwtest/` holds a CoCo 3 BASIC program that answers this on real hardware.
+
+### 3. Die map and pinout (1986, VLSI VC2645QC, "TEQUILA")
+- 69 pad sites for 68 pins (VDD is double-bonded).
+- The pin order and each pad's function are in `maps/pads86.txt`, and the labelled map is `maps/die86_map.png`.
+- Blocks:
+  - the font ROM;
+  - a 2 × (16 words × 6 bits) SRAM, i.e. the 16 MMU and 16 palette registers;
+  - 20 standard-cell columns with routing channels between them;
+  - the I/O ring.
+- MMU vs palette: the left array's outputs head toward the Z (DRAM address) pads and the right array's toward the video side. So the **working guess is left = MMU, right = palette**, but this is not proven.
+- The 1987 die ("TORTILLA") is a complete re-layout (square, ROM at the top left, 14 + 26 columns). Comparing it to 1986 has to be done at netlist level.
+
+### 4. Standard-cell catalog (1986)
+- The logic is built from a VLSI Technology (VTI) 2 µm standard-cell library, almost certainly **VSC10**, whose cells share names with VTI's gate arrays (NA02, NOR02, AOI21, DFP…).
+- The cells in all 20 columns were cut out of acid1 and clustered: 2,423 cell instances in 483 types, where 242 recurring types cover 90% of cells.
+- The top 100 types reduce to **60 primitive cells**, each averaged into a clean template.
+- Named from transistor structure:
+  - TAP/FILL (543 instances);
+  - INV;
+  - NA02 (105);
+  - NA03;
+  - NA04;
+  - probable high-drive INV/BUF and AOI21;
+  - low-confidence NOR02/NOR03/OAI21.
+- Latch- and flip-flop-sized cells are grouped by size only. Naming them needs their wiring.
+- Assumption: the wider diffusion half is P-channel. If that's backwards, NAND↔NOR and AOI↔OAI swap.
+- Browse `maps/cells86_catalog.html`. The data is in `cells86/library.json` and `cells86/templates/`.
+
+### 5. 50x metal frames: stitching and tracing (second pass, 2026-12-21)
+- The 15 archives × 285 raw frames form a 75 × 57 raster over the die (scan right to left, bottom to top).
+- **The whole standard-cell area is now stitched and traced:** 13 regions, about 15k × 19k metal px. `tools/realign50.sh` registers frame to frame, ties to the metal image, then stitches; `tools/stitchall86.sh` ran the batch.
+  - Every region was checked against `gime86metal.tif`: wire tilt within 0.03°, local offset within ±10 px after correction.
+  - Origins are in `tiles86/stitch_origins.txt`.
+  - Two regions needed a fixed scale (`anchor50 FIXSCALE=1.0139`) because their tie to the metal image anchored on noise.
+- **Tracer** (`tools/trace86d.py`), two layers:
+  - Vertical metal 1 is supply rails and vertical routing; horizontal metal 2 is tracks on a fixed grid over the cells.
+  - Tracks are bridged across supply rails and narrow bright vertical bands.
+  - Short verticals inside a cell column are the cells' own metal ("pins") and never join nets.
+  - Vias join layers only where a wire ends.
+  - A corner counts only if neither wire continues past it.
+  - Cells span about ±190 px around the column centre; the rails (−93, +96) lie inside the cells.
+- **Cross-stitch follower** (`tools/followx86.py x,y`) and a **net↔cell graph** (`tools/netgraph86.py`).
+- **Via classifier** (`tools/viaclf86.py`): template match plus ring features. It was trained on about 180 crops labelled by eye; leave-one-out at p ≥ 0.7 gives precision 1.00 and recall about 0.92.
+- **The four ROM column-select wires are traced to their far ends** (`maps/colsel4_routes.png`).
+  - They run down the channels beside column 3 and west across columns 3–6.
+  - The ends land in latch-sized cells (types 85/86), a flip-flop-sized cell (type 22), a large one-of-a-kind cell (type 5) and a channel.
+  - **No end is confirmed as a pin.** None shows a via, and the photos are blurred at several of them.
+- **Withdrawn after checking** (details in NOTES.md):
+  - a "10-latch register bank with a shared enable": it rested on unconfirmed wire ends;
+  - a via on the green wire that turned out to be a plain wire end;
+  - several earlier driver attributions.
+- **What ends look like:** a via pad; a plain rounded cap with no via; or a track lost in texture. Plain caps cluster at cell side edges (|dx| 141–184), just short of a narrow continuous band.
+- **Statistical edge-pin maps from metal alone** (`tools/pinmapsall86.py`, null aligned to the routing grid) found one robust pin: type 85, left edge, y ≈ 40 (16 of 29 copies vs 11 by chance). Nothing else was significant. **The method does not generalise.**
+
+---
+
+## Remaining jobs (to resume)
+**The bottleneck is terminals, not routing:** knowing which pin of which cell a wire lands on. Routing traces well. Pin identification needs acid↔metal registration well under 10 px, and over routed areas we have about ±20 px (features are about 20 px).
+
+1. **Contact-level registration.** In sharp frames, metal over contacts shows small rings at contact positions. Match those to the acid contact pattern cell by cell for sub-5-px alignment. Then wire ends can be mapped to cell pins directly.
+2. **Better focus where it matters.** Some areas are blurred in every covering frame (e.g. column 3 around y 20,900). Only a re-shoot or another image set can fix those.
+3. **With terminals:**
+   - name the select wires' drivers;
+   - answer the rows 8–11 question on the die (`hwtest/` answers it on hardware);
+   - name latches and flip-flops from their wiring;
+   - settle MMU vs palette;
+   - build a netlist, then Verilog.
+4. **Possible now without terminals:**
+   - die-wide routing statistics;
+   - long global nets (clock spines, buses);
+   - a pass over the 1987 die at the same level.
+5. **Smaller items:**
+   - map the 1987 pinout;
+   - extend the cell catalog past the top 100 types;
+   - confirm the P/N assumption from one power-rail connection.
+
+---
+
+## Contents
+| Path | What |
+|---|---|
+| `NOTES.md` | full working notes |
+| `rom/` | ROM readouts (1986 machine-read, 1987 Sean Riddle) |
+| `maps/` | die map, pad list, cell catalog, tracing-test images |
+| `cells86/` | per-column cell strips, clusters, templates, `library.json` |
+| `tiles86/` | 50x thumbnails, quarter-scale frames, stitches, `reg50.json` (large: ~68 GB) |
+| `tools/` | all scripts (Python 3 + numpy/scipy/Pillow; macOS `sips` and `7zz` for the raw frames) |
+| `docs/vti/` | VTI gate-array, cell-based design and ASIC manuals (from bitsavers) |
+| `hwtest/` | CoCo 3 test for lines-per-row / rows 8–11 |
+
+Main tools:
+- **Font ROM:** `rom86_extract.py`, `rom86_vote.py`, `rom86_decode.py`.
+- **Die map and pads:** `diemap86.py`, `pads86.py`.
+- **50x frames:**
+  - `procq50.sh N x0 y0 x1 y1` extracts quarter-scale frames for a box;
+  - `reg50.py` registers each archive;
+  - `stitch50.py x0 y0 x1 y1 out.png` stitches a box.
+- **Cells:** `cellpieces86.py` cuts out cell pieces, then `cellsplit86.py`, `cellcluster86c.py` and `cellmerge86b.py` (in that order) split, cluster and merge them. `celltemplates86.py` makes the averaged templates, `cellcomposite86.py` flags composites, and `tview86.py` renders templates for viewing.
+- **Tracing:**
+  - `realign50.sh` and `stitchall86.sh` stitch regions;
+  - `trace86d.py` traces nets;
+  - `followx86.py` follows a net across stitches;
+  - `netgraph86.py` builds the net↔cell graph;
+  - `whichcell86.py` names the cell at a metal point;
+  - `viaclf86.py` scores vias;
+  - `rawview50.py` shows a point in every raw frame;
+  - `pinmapsall86.py` and `edgepins86.py` build statistical edge pins.
+  - Older: `trace86b/c.py`, `follow86.py`, `overlay86.py`.
+
+Coordinates: unless stated otherwise they're gime86metal.tif pixels (28708 × 24298). acid1 is the same image turned 180°.
