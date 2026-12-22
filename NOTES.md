@@ -1126,6 +1126,29 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## The fetch slots are read: which screen-memory register is filled when (2026-12-22)
+The column 0 bank (16580-18225) picks the 16-clock slots in which screen memory is taken. `verilog/gime_fetch.v`, `check_fetch.py`. **Partly read, see the end.**
+- **Strobe:** column 1 NAND5 15578 = N1 and four taps of the start-up ring: once per 16 crystal clocks. V 24438 -> column 0 inverters 15684 and 16126.
+- **Two AND-OR-INVERT cells**, column 0: NOT(a AND b OR strobe AND sum).
+  - 15755-15895: output 15860 -> buffer -> 16091 -> V 24547 -> 18046 -> V 23293 -> 18500 over latch 4 -> V 22310 -> 18635 -> V 21755 -> column 4 buffer 19928 -> V 20597 / V 20661 = **clock of the third RAM-data register, the screen byte** (30 33 29 26 28 34 21 25). Sum = 15895 = 17453.
+  - 16231-16372: output 16335 -> column 1 buffer 16719 -> 16856 -> V 23321 -> column 2 buffer 18220 -> V 22370 / V 22824 (and V 21482 / V 21515) = **clock of the first register** (3 20 19 2 4 12 11 10). Sum = 16372 = 16405.
+- **Terms of the strobe:**
+  | Gate | Term | One slot per |
+  |---|---|---|
+  | column 0 NAND6 16580 | gfx, NOT HRES2, NOT HRES1, NOT CK/32, CK/64, CK/128 | 128 clocks |
+  | column 0 NAND5 16824 | gfx, NOT HRES2, HRES1, NOT CK/32, CK/64 | 64 |
+  | column 0 NAND4 17069 | gfx, HRES2, NOT HRES1, NOT CK/32 | 32 |
+  | column 0 NAND3 18117 | gfx, HRES2, HRES1 | 16 |
+  | column 1 NAND5 18469 | text, NOT HRES2, no attributes, NOT CK/32, CK/64 | 64 |
+  | column 0 NAND4 17664 | text, NOT HRES2, attributes, NOT CK/32 | 32 |
+  | column 0 NAND4 17388 | text, HRES2, no attributes, NOT CK/32 | 32 |
+  | column 3 NAND3 17032 | text, HRES2, attributes | 16 |
+  The first three go to the first register's clock, the other five to the third's.
+- **Every rate is half the byte rate the display needs,** so each slot supplies two bytes (inferred from the rates, matching the CoCo 3's 16-bit video fetch). `check_fetch.py` proves slots x 2 = bytes needed for every setting except HRES2 on in CoCo 1/2 mode. Three broken copies fail.
+- **A seventh divider stage, CK/128:** column 2, outputs 15499 (V 23204) and 15568 (V 23233, buffered to V 23228), clock 15045 = column 3 NAND3 15531 (CK, CK/64's output 16191, the NOR5 14867).
+- **Gault's PMODE 4 case:** with HRES2 on the fetch slots also come 4 times as often (16 instead of 64 clocks). So the earlier idea that the same byte is simply loaded again is not supported. What the screen shows also depends on the address counter, not read.
+- **Not read:** the a/b halves. b of the third = column 1 NAND2 16230 (text only: 16335 with CK/32 and the other CK/64 sense, 16090 for 80 columns). b of the first = column 1 NAND6 17137, which has the graphics terms again at the opposite phase (17240 for 16/20 bytes) plus others. a = NOT V 24281 (via 15161 and 15475), a ring tap. They look like the second half of a two-step hand-off. Also not read: the second register's clock (V 19806 / V 19832, V 20451 / V 20901), the second-stage clocks, and the address counter.
+
 ## The load timing is read: when the graphics register takes a new byte (2026-12-22)
 **LOAD = ring pulse AND enable.** The pulse is column 2 NAND2 14904 (V 22583), the one that clocks Z: once per 8 crystal clocks. The enable picks which pulses load. `verilog/gime_load.v`, proved by `verilog/check_load.py`.
 - **Route back from the register:** 8988 <- 8987 over column 9 <- jog x 16015 <- column 8 inverter 9100 -> 9062 <- V 17231 <- 12242 <- V 18364 <- 14025 over column 6 <- V 19491 <- **column 5 buffer 20240 -> 20378** (also clocks the flip-flop at column 4 21107-21612) <- V 20892 <- 19682 over latch 20 (pass-over row, photo) <- V 21576 <- **column 3 NOR2, output 18147**, inputs 18113 = the pulse, 18077 = V 22312 <- 18183 over the column 2 cell <- V 23223 <- **column 1 NOR2, output 18744**.
@@ -1142,8 +1165,8 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 - **A sixth divider stage, CK/64:** toggle flip-flop, column 3 15700-16280 (type 22; no D row), clock 15742 = column 4 NAND2 15669 (start line, NOR5 14867). NOR5 inputs: 14691 = NOT CK/32, 14727, 14763, 14798, 14833 = the CK/32 stage's four. This corrects the older "two NOR4s". Clear 15988 (V 22344), source not read.
 - **Proof:** one load per byte in all 32 FF99 settings in CoCo 3 graphics, in both text widths and in all CoCo 1/2 modes; and the pixels of one byte exactly fill the time to the next load in every mode tested. Three broken copies fail.
   - The pixel test leaves out CRES = 3, more than 640 pixels, and 16 colours in 16 or 20 bytes (32 or 40 pixels): no dot rate is slow enough for that last one, so it would shift 4 times for 2 pixels.
-- **Gault's PMODE 4 result:** with HRES2 on the register loads every 8 clocks and the dots come every 16, so only bit 7 is ever shown. With V0 set it is one load per 16 clocks at 14.3 MHz: all 8 bits. His result is explained at both ends. Not read: whether memory also delivers bytes faster, or the same byte is loaded again.
-- **Not read:** the absolute position of the pulse within the 8 clocks against the dot clock, the CK/64 sense, and what fetches the bytes. The column 0 bank 16475-17804 also mixes mode bits with NOT CK/32 and is not this signal; it may be the fetch or address timing. Next.
+- **Gault's PMODE 4 result:** with HRES2 on the register loads every 8 clocks and the dots come every 16, so only bit 7 is ever shown. With V0 set it is one load per 16 clocks at 14.3 MHz: all 8 bits. His result is explained at both ends. (Memory slots also speed up, see the fetch section above.)
+- **Not read:** the absolute position of the pulse within the 8 clocks against the dot clock, the CK/64 sense. The column 0 bank turned out to be the fetch timing, next section up.
 
 ## Nick Marentes' 256-colour page: a hardware match for FF99 D4, and nothing on a palette bypass (2026-12-22)
 Source: https://nickmarentes.com/ProjectArchive/256mode.html (from the Discord group, via the user).
