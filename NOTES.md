@@ -1143,13 +1143,27 @@ Nothing here is proved or in the Verilog yet.
 | 20683 | column 7 NAND8, out 21625 (V 17622) | 21346 = NOT G, 21380 = P, 21415 = d, 21450, 21485, 21520 = R7 (latch 43), 21555, 21590 |
 | 20718 | column 8 NAND8, out 20437 (V 17092) | 20158, 20192 = P, 20228, 20264, 20299, 20334, 20370, 20403 |
 
-  - P, Q, T, U are only labels for unnamed wires: P = V 17057, Q = V 18379, T = V 18610, U = V 18258/17604/16339 (goes up to H 12622). NOT P = V 18408, from a column 7 inverter (19987 -> 19950).
+  - **Q = CSS** (FF22 D3) and **T = J** (text mode); routes below. P = V 17057 and U = V 18258/17604/16339 (goes up to H 12622) are not settled. NOT P = V 18408, from a column 7 inverter (19987 -> 19950).
   - **d is the c/d latch beside the row counter.** Here it meets R7 (the semigraphics bit of a screen byte) and NOT G in one gate. That supports the older guess that d means "lower half of a semigraphics cell". Not proved.
 - **old[3]** = column 9 NAND5: output 18761 -> V 15469 -> column 8 row 17752. Inputs 18798 (V 14533, V 13419), 18830 (V 15466, column 8 row 20820), 18869 (V 15389, column 8 row 17123), 18902 (V 14856, column 9 row 20055), 18937 (V 16145, column 8 row 18101).
 - **old[0], old[2]:** column 6 rows 16295 and 18839, not read past the leads. 16186-16364 looks like a selector.
 - **Column 9, 19000-20580, is a bank of NAND8s and one NAND3**, probably more product terms. Their inputs come from the left, columns 10 and up. Not traced.
-- **Screen byte latches at the gates:** 38 true (R0) -> V 18824; 37 inverse (R3) -> V 18791; 45 inverse (R6) -> V 17033 and V 18754; 43 true (R7) -> V 18139. Latches 39, 41, 44, 46 have their outputs traced too, but not their bits. 39 and 41 appear to share one D wire, which could be a tracer merge.
-- **Next:** name P, Q, T, U and the vertical wires V 17493, 15996, 15649, 16111, 16327, 15904, 17500, 17029 by following them to CSS (latch 98), the GM bits, the graphics register and latches 39/41/44/46. Then the eight terms can be written out and tested against the old palettes.
+- **Screen byte latches at the gates:** 38 true (R0) -> V 18824; 37 true (R3) -> V 18791; 45 true (R6) -> V 17033 and V 18754; 43 true (R7) -> V 18139. Latches 39, 41 and 44 have their outputs traced too, but not their bits. 39 and 41 appear to share one D wire, which could be a tracer merge.
+  - **CORRECTION:** an earlier version of this line called 37 and 45 inverse. They are flip 1 latches, where `latches.json` has Q and Q2 the other way round (see "CORRECTION, latch outputs"). The rows used, 16918 and 19147, are the true outputs.
+- **CSS route:** latch 98 inverse output (column 14 row 7331) -> V 9589 -> H 7302 -> column 13 inverter (in 7302, out 7336) -> V 10882 -> H 7513 -> row 7520 across column 10 (taken as a crossing; a pad sits near that row) -> V 14520 / 14505 -> H 18519 -> V 16262 -> H 19496 (column 8 NAND4 input, and D of latch 46) -> V 17741 -> column 7 row 19882 -> V 18379.
+  - Latch 46 therefore holds CSS in step with the screen byte. It is not a screen bit.
+  - Latch 97 (FF22 D2) has no wire on either output: unused.
+- **T route:** J -> column 5 row 17131 -> V 19651 -> H 16046 -> V 18610 -> V 15965.
+- **P route, traced to latch 99, but it contradicts the gates (OPEN):** column 8 row 20506 leaves left through a jog at x 16520 that the tracer drops -> H 20543 -> V 14754 / 14762 / 14771 (one unbroken wire on the photo) -> H 11987 over a column 10 cell -> V 13365 -> H 11846 over column 11 -> V 12070 -> H 11772 over a column 12 tap strip -> V 11026 -> H 11740 over a column 13 flip-flop -> V 9765 -> row 8243 = inverse output of latch 99. That would make P = NOT A/G, "old text mode".
+  - **The contradiction:** in CoCo 1/2 mode text mode J is also NOT A/G, so P = J there. Then the gate with NOT P, CSS, J and NOT G can never switch on. Column 8's NAND3 out 16218 (NOT P, J, 16254) couldn't in that mode either. Nobody builds dead gates on purpose, so one link is probably wrong.
+  - **Checked and found good:** V 9765 and every contact on it; V 14754-14771; the row 20506 pin; NOT P (inverter 19987 -> 19950, V 18408); T's track V 18610 and its split from C at x 19655 (vias at 16010 and 16045); J over the column 5 latch (that latch row: 64 copies with a wire on both sides, 55 with neither, 15 one-sided).
+  - **Checked and not settled:** the four crossings of P. Column 13's three wires fit the pass-over rows proved on the main flip-flop (79/79/2), and column 12 is a tap strip. Column 10 is the weakest: only five or six copies of that cell, and in all five looked at the row is wired on both sides, so none shows it bare.
+  - **What P should be, from its use (a guess):** "inside the picture". Text mode with NOT P would then give palette 8, or 10 with CSS on, i.e. the text border.
+- **U** goes H 12622 / 12617 over columns 9 and 10 -> V 13360 -> column 11 rows 12196 and 12229, the end rows of two NAND gates. Driver not named.
+- **What the named terms say.** With M = graphics mode:
+  - 20404: (NOT P) AND CSS AND J AND (NOT G). 20160: U AND CSS AND J AND (NOT G). So bit 1 is set in text mode with CSS on.
+  - 20685: CSS AND V 19366 AND M AND (NOT G). Column 8 NAND3 out 20820, which sets bit 3, takes V 19366 and M too, with a third input that is probably NOT G. So V 19366 looks like "two-colour graphics": palettes 8-9, or 10-11 with CSS on. VCC's source has the same numbers (`CC2PaletteSet` = 8, 0, 10, 4 in `tcc1014graphics.cpp`; text uses 12-15). V 19366's driver is not found.
+- **Next:** settle P (find a bare copy of the column 10 row, or another driver), then name U, V 19366, V 18568 and the vertical wires V 17493, 15996, 15649, 16111, 16327, 15904, 17500, 17029 by following them to the GM bits, the graphics register and latches 39/41/44. Then the eight terms can be written out and tested against the old palettes.
 - **Tools:** `farnet86.py` follows one wire across the tile cuts; `pinnets86.py` lists every wire that meets two or more pins in given stretches of columns.
 
 ## Question from Discord: FF99 bits 6-5 = 10
