@@ -123,7 +123,8 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - Correction: an earlier version said wire 2 came from a 3-input gate, and that two NANDs pick out rows 7 and 15. Both were wrong. They rested on a smudge mistaken for a via.
   - One NAND goes low when all four bits are 1. Nearby gates form a set/reset latch that is cleared by that count. What the latch does isn't known yet.
   - **The bit order is known.** Each flip-flop's second output feeds the same input on the next one, so this is a ripple counter: wire 1 is bit 0, wire 2 is bit 1, wire 3 is bit 2 and the column 19 wire is bit 3.
-  - **The counter can be preloaded.** Each bit has its own pair of load gates, fed by one of four latches in column 19 (y ≈ 4,300–5,900). That is probably the vertical-scroll register (FF9C); its data wires aren't traced to the CPU pins yet.
+  - **The counter can be preloaded.** Each bit has its own pair of load gates, fed by one of four latches in column 19 (y ≈ 4,300–5,900). They take CPU data bits D0, D1, D4 and D3 for counter bits 0–3. The vertical-scroll register (FF9C) should use D0–D3, so that identification isn't confirmed.
+- **The CPU data bus is found, all eight bits.** It runs from the pads through an interface block; bits 0–5 then pass through the palette memory to the registers. This lets us name the data bit of any register latch.
 - **Rows 8–11 are still open.** The vertical-scroll register is 4 bits, and the counter's fourth bit doesn't go to the ROM. By itself the ROM would repeat rows 0–3. Whether other logic blanks them is the open question.
 
 ## Remaining jobs (to resume)

@@ -739,3 +739,17 @@ The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two 
 - **Reading the gates with this order:** b goes low at count 15. a needs bits 0 and 2 both 1 and count not 15, so rows 5, 7 or 13, further limited by V 6266 = 1 and R = 0.
 - **Rows 8-11:** the ROM sees bits 0-2 only, so by itself it would repeat rows 0-3. What is open is whether logic using bit 3 blanks them.
 - New tools: `cellnets86.py` (nets on the rows of a cell), `viatile86.py` (claimed vias side by side).
+
+## CPU data bus found, D0-D7; the scroll-register test fails on one bit (2026-12-22)
+- **Path:** each CPUD pad sends three wires into the 8-slice block at (16400-19500, 3090-3650). Traced by eye, 24 wires with none left over, slices left to right are D7..D0.
+- D7 and D6 leave the block to the left. D5-D0 enter the palette memory (columns fed from the top: 17105 = D5, 17240 = D4, 17375 = D3, 18425 = D2, 18290 = D1, 18145 = D0), run through it, and leave at the bottom as the register bus. Five rungs at y 8290-8400 plus one jog join each left column to its mirror on the right.
+- **Bus wires, for naming any latch's data bit** (x on metal 1, y about 8700): D0 18631, D1 18256, D2 18311, D3 18561, D4 18528, D5 18717. D6 is V 15607 (via at 15622, 3858); D7 is V about 15717 (via at 15717, 3895).
+- **The test.** Prediction written down first: latches 130, 132, 129, 131 (counter bits 0-3) take D0, D1, D2, D3. Result: **D0, D1, D4, D3.** Three match, bit 2 does not.
+  - Bit 0: V 5556, H 14515, V 6086, H 6912, V 7831, H 5901, V 11616, H 10691, V 12649, V 13726, V 14633, V 16278, H 9866, V 18631.
+  - Bit 1: V 4700, V 6283, H 7855, V 7701, V 9738, V 11357, V 12332, H 15791, V 13822, H 13069, V 14258, H 16459, V 16460, H 10774, V 18256.
+  - Bit 2: V 4191, H 4813, V 5290, H 14165, V 6132, H 13888, V 7230, H 13638, V 8906, H 12909, V 10095, H 10867, V 10710, H 14177, V 12735, H 17642, staircase to H 17539, V 13851, H 14046, V 14385, H 15446, V 16606, H 15314, V 17727, H 9658, V 18528.
+  - Bit 3: H 5619, V 6436, H 12912, V 7586, V 8387, V 9582, V 10820, V 12705, V 13590, H 17713, jog to H 17749, V 14377, H 17577, V 15528, H 17231, V 17701, H 9030, V 18561.
+  - Bit 2 rechecked: all its joints on the full photo, every straight run for breaks, and both doubtful column crossings against other copies (type 186: both sides or neither in every copy; type 21: 4 copies, all both). V 4729 is unbroken from latch 129 down to 9456.
+- **Reading:** four latches loading a counter from D0, D1, D3 and D4 is not a plain D0-D3 register. So "FF9C" is not supported as stated. Either the register is something else, or bit 2's source is still misread somewhere. Swapping the slice order does not rescue it: the D2 slice is not used by any of the four. The counter's bit order rests on the ripple links, not on this test.
+- **Traps met:** at column 10 rows 18727 and 18762 are different wires (I joined them, which gave a false D6 for bit 3). The west stitches are shifted sideways up to 50 px near y 13700-14010; use g2 there. go/cellnets can merge two wires on one track.
+- Next: name the data bit of all 134 latches from this bus. The pattern of bits in each register should identify the registers, including this one.
