@@ -991,8 +991,26 @@ Tools: `tools/longstrip86.py` (one vertical track over a long run, from the phot
 - **What G does:** enables colour gates; drives the clear pins of latches 50, 51, 55, 56, 57, 64, 65, 66; drives the select row of four 2-to-1 muxes (column 11 rows 5878, 16978, 18410; column 10 row 15864); inputs of about ten NANDs (column 11 rows 12546 and 13871, column 9 rows 16564 and 18728, column 8 rows 15906, 16743 and 18556, column 7 row 15385, columns 2 to 4).
   - The tracer missed two vias on V 13156: row 12546 and row 4414 (latch 65 clear).
   - This is the use of a steady mode signal, not of a clock.
-- **G's driver: NOT FOUND.** Every pin seen is an input or a crossing.
+- **G's driver: NOT FOUND.** Every pin seen is an input or a crossing. (Found since, see the next section.)
 - **Hypothesis, not a finding: G = "CoCo 3 mode" (COCO = 0).** NOT G AND screen bit 7 is the semigraphics condition of the old video chip. COCO's inverse drives the same select pin of the same mux type (column 14 row 13574). Against: no wire from latch 112's outputs (rows 11242, 11314; inverter 5582) reaches G. All their traced pins were listed.
 - **Latch 66** (stores NC on CK): its inverse output, row 5983, goes to column 10 row 6402, a mux input. The other output is not wired.
 - **C:** nothing here explains C. J and G both look like modes; C alone comes from a fast flip-flop.
 - Next: G's driver. Candidates to test: a crossing that is really an output, or a missed via on V 16414 or V 16203.
+
+## G = CoCo 3 mode (COCO = 0): driver found. C's whole path rechecked and it holds (2026-12-22)
+**The missing link was a branch the tracer never tied to G:** H 3922 (latch 64's clear, column 11) does not end at the cell; it goes on west to a via at (12759, 3922). Found with `tools/hstrips86.py` (horizontal wires as strips).
+- **Route, back to the driver:** H 3922 -> V 12760 (3922-4479) -> H 4479 -> column 12 row 4479, the select row of a 2-to-1 mux, wired on both sides -> H 4478 -> V 11507 (4478-18616, one wire over the tile cut at 12450: x 11507 and 11506 in the two strips) -> H 18606 over the select row of a column 13 mux -> V 9683 -> H 13573 over the select row of the column 14 mux -> V 9197 -> **H 11314 = inverse output of latch 112 = "COCO is 0".**
+- So **G = 1 in CoCo 3 mode, NOT G = 1 in CoCo 1/2 mode.** The hypothesis in the previous section is confirmed. Its "against" is explained: latch 112's pins had been listed (column 14 row 13574 among them), but not followed through that select row.
+- More select rows on the same wire: column 12 rows 3116, 4478, 4863, 13624, 13868, 17813.
+- Latches 50, 51, 55-57 and 64-66 are held clear unless the chip is in CoCo 3 mode (clear is taken as active low, as in the T cell; not separately checked for these).
+- The column 7 NAND5 (screen bit 7, C, two unnamed, NOT G) is a CoCo 1/2 mode term. Semigraphics fits; still not proven.
+
+**What G says about C.** Column 4 NAND4 -> 17657 = S, G, J, NOT C: foreground pixel, CoCo 3, text, C = 0 -> colour bit 0 only. That is exactly the documented colour of hi-res text WITHOUT attributes (foreground palette 1, background palette 0). With C = 1 the attribute byte gives the colour. So by use C is still "attributes on" (FF99 D0).
+- **By source it is still the CK/4 flip-flop, and no false join was found.** Rechecked:
+  - every vertical and horizontal of NC and C as a strip from the photo: no break, no missed corner;
+  - crossings where look-alike copies either have a wire on both sides or none at all, never on one side only: column 9 row 6263 (4 both, 2 none), column 12 row 10481 (4 and 1), column 10 row 9545 (11 and 1), column 5 row 16016 (15 and 1). All pass-throughs;
+  - column 9 row 9756 has no bare copy (4 of 4 wired), so it was viewed in the 50x frames (archive 10, frames 26 and 27): the metal-2 band runs on across the whole cell, no contact on it;
+  - column 1 row 12150 is an input of a separate 2-input gate (12079-12150), not an output of F1.
+- **So "a wrong join between T and C" is now unlikely.** Left: the colour gates really are time-shared, i.e. in each 7.16 MHz period the chip works out the plain colour in one half and the attribute colour in the other, and a later stage picks one; or a gate was misread.
+- **Test, next:** the latch after colour bit 0 (column 4 cell with inputs 17729, 17762, 17797). If time-shared, its clock or a mux after it must depend on both C's phase and an attribute-enable bit. Also: no latch for FF99 D0 is matched yet.
+- `tools/crop50.py` now falls back to the quarter-size frames in tiles86/q (all 4275 are there), so nothing needs unpacking to follow a wire.
