@@ -23,12 +23,32 @@ module gime_vcount(input [8:0] line, input h50, input [1:0] lpf,   // lpf = FF99
   wire a16 = ~&{a[4],~a[3:0]}, a17 = ~&{a[4],~a[3:1],a[0]};
   // end of frame: line 261 or 312
   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-  // first line of the picture (column 4, 10857-11147); also fires at the end of the frame
-  assign first = ~&{ last_n,
+  // first line of the picture (column 4 NAND6, 10857-11147, output row 10885)
+  assign first = ~&{
      ~(~(a2|b9) & ~sel_n[0]), ~(~(a2|b7) & ~sel_n[1]), ~(~(a1|b8) & ~sel_n[3]),
      ~(~(a4|b4) & ~sel_n[4]), ~(~(a4|b0) & ~sel_n[5]), ~(~(a3|b3) & ~sel_n[7]) };
   // line after the picture (column 3, 11614-11836)
   assign final_ = ~&{
      ~(~(a14|b9) & ~sel_n[0]), ~(~(a14|b14) & ~sel_n[1]), ~(~(a15|b9) & ~sel_n[3]),
      ~(~(a16|b4) & ~sel_n[4]), ~(~(a16|b9)  & ~sel_n[5]), ~(~(a17|b4) & ~sel_n[7]) };
+endmodule
+
+// The three latches those decodes drive. Each is a cross-coupled pair of AND-OR-INVERT gates opened by one shared strobe g (V 17501):
+//   q = NOT(rst | out | g & start)    out = NOT(q | g & stop)
+// Written here as one step: prev = the latch before this line, out = after it. Reset leaves all three high.
+module gime_vlatch(input prev, rst, g, start, stop, output out);
+  assign out = rst | (g & start) | (prev & ~(g & stop));
+endmodule
+
+module gime_vlatches(input [8:0] line, input h50, input [1:0] lpf, input rst, g,
+                     input border_prev, vsync_prev, wide_prev, output border, vsync, wide);
+  wire last_n, first, final_; wire [7:0] sel_n;
+  gime_vcount u(line, h50, lpf, last_n, first, final_, sel_n);
+  // column 6 9328-9654, output V 18177 -> V 13674: high outside the picture. Nothing else moves it, so lpf = 10 leaves it as it was.
+  gime_vlatch b(border_prev, rst, g, final_, first, border);
+  // column 7 10302-10591, output V 17633: high for the last line and lines 0 and 1. Vertical sync by its shape; not followed to the pin.
+  gime_vlatch v(vsync_prev, rst, g, ~last_n, ~line[8] & line[1], vsync);
+  // column 6 8945-9270, output V 16316: also high the line before and until line 5. Use not known. Its start decode (V 19451) is
+  // written here by the lines it covers, not gate by gate.
+  gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
 endmodule

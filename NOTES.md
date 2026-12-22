@@ -1126,6 +1126,25 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## The three frame latches: FF99 lines-per-field = 10 FREEZES the picture/border switch (2026-12-22)
+`gime_vlatches` in `verilog/gime_vcount.v`, proved line by line in `check_vcount.py` (three broken copies fail).
+- **The track at x 19395 holds three wires end to end, with a fourth beside it at 19430 (photo).** The tracer had merged all four into "V 19395":
+  - V 19398, 9243-9591: column 5 NOR3 output 9589 -> column 6 row 9243.
+  - V 19395, 9627-10567: **first-line pulse**, column 4 row 10885 -> V 20496 -> row 10567 over column 5 -> column 6 row 9627.
+  - V 19395, 10603-10741: column 5 NOR2 output 10741 -> row 10603 over column 6 -> V 18812 -> column 7 row 10497.
+  - V 19430, from 9243 (going right) down to 12001: **the counter clear.** Rows 11580 (b0) and 12001 (b1); its driver looks like the gate column 6 11980-12095, output 11965, inputs 12002 = V 19269 (the end-of-frame flip-flop's output, 10463), 12037, 12070 = reset. So the flip-flop does not drive the clear directly, as the section below says.
+- **One circuit, three copies:** two cross-coupled AND-OR-INVERT gates. q = NOT(reset V 17550 | out | strobe V 17501 & start), out = NOT(q | strobe & stop). Reset leaves out high.
+
+| Latch | out | goes high at | goes low at | so high for |
+|---|---|---|---|---|
+| column 6 9328-9654 | V 18177 -> V 13674 | end line | first line | everything outside the picture |
+| column 7 10302-10591 | V 17633 | end of frame (V 18277) | line 2 (NOR of a4, NOT b1) | 3 lines: last, 0, 1 |
+| column 6 8945-9270 | V 16316 | V 19451, lines 260-261 or from 311 | line 5 (NOR of a4, NOT b0, NOT b2) | 7 lines around it |
+
+- **With 10** neither pulse comes, so the first latch keeps the state it had: change FF99 to 10 inside the picture and the picture never ends; change it in the border and the border never ends. A reset gives border. That fits the "zero/infinite lines" usually documented for this setting, and Marentes' report. **Prediction, not tested:** which of the two you get depends on the line where FF99 is written.
+- **Not proved:** what V 18177 switches further on (12 gates in columns 9-11: 14673, 15271, 15303, 16415, 17644, 19530, 19600, 20331, 21203, 21239, 21379) and column 8 20785. V 17633 looks like vertical sync (3 lines) but goes to column 8 15071 and a NOR in column 5 (16431 -> V 19743 -> column 6 19989); not followed to the VSYNC pin. V 16316 goes up from (16310, 9028). When in the line the strobe V 17501 comes is not read.
+- V 18838 has nothing to do with the vertical counter. It reaches column 0 buffers whose outputs head for the CAS/RAS/E/Q side of the pads.
+
 ## THE VERTICAL COUNTER IS READ; FF99 lines-per-field = 10 is decoded but NOT CONNECTED (2026-12-22)
 `verilog/gime_vcount.v`, `check_vcount.py` (proved for every line and setting; three broken copies fail). Line number = 16 x A + B.
 - **Toggle flip-flop signature** (scratch search over columns 0-9): row at +489 is on the net of row 0 (D = own inverse); Q +71, clear +281, own clock +524. Rows that the tracer splits at a cell centre are one wire.
@@ -1144,11 +1163,11 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 | V 20879 | 01 | 50 Hz | 64 | 265 | 201 |
 | V 21823 | 11 | 50 Hz | 51 | 276 | 225 |
 
-- **First-line gate:** column 4 NAND7 10857-11147 -> V 18838 -> column 7 11860, column 0 10403 and 11138. Its seventh input is the end-of-frame wire, so it also fires there in every setting. **End-line gate:** column 3 NAND6 11614-11836 -> V 20560 -> V 19274 -> column 6 9416, a latch set (9328-9479, 9537-9654) that the end of frame clears, both gated by V 17501.
-- **So with 10** the picture gets no first line of its own and no end line: the only first-line pulse is the one at the end of the frame, and the end latch is never set. That fits Marentes' report of lines repeating endlessly. What the latch and V 18838 do further on is not read, so the exact picture on screen is not derived.
+- **First-line gate:** column 4 NAND6 10857-11147, output row 10885 (mirror copy of the end-line NAND6 in column 3 11614-11836, output 11832 -> V 20560 -> V 19274). **CORRECTED, see "The three frame latches":** the first version took row 10849 (V 18838, only passing over the tap strip) for the output and row 10885 for a seventh, end-of-frame input. The first-line pulse does NOT fire at the end of the frame.
+- **What 10 does:** see "The three frame latches".
 - 201 at 50 Hz (not 199) was rechecked on the photo: row 10360 is the B = 9 decode. Hardware could confirm it.
 - **Traps:** two wires in one track end to end (V 22347 at 11376 / 11411, V 22289 at 11516 / 11551 and 11658 / 11691, V 20879, V 20496): a NAND2 whose input and output seem to share a wire is this.
-- Not read: V 19451 (lines 260-261 or from 311, another latch at column 6 8945-9270), V 21914 (line 39) which goes to many places in columns 1-3.
+- Not read: V 21914 (line 39), which goes to many places in columns 1-3.
 
 ## FF99 bits 5 and 6 found: latches 23 and 22; bit 7 is stored and unused (2026-12-22)
 - **Register, all eight bits:** 67, 58, 52, 68, 49 = D0-D4, **23 = D5, 22 = D6, 36 = D7**. D5 and D6 are the lines-per-field bits (LPF).
@@ -1315,5 +1334,5 @@ Letters, semigraphics and graphics are read and proved.
 - **Tools:** `farnet86.py` follows one wire across the tile cuts; `pinnets86.py` lists every wire that meets two or more pins in given stretches of columns.
 
 ## Question from Discord: FF99 bits 6-5 = 10
-brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. **ANSWERED: latches 23 (D5) and 22 (D6) feed a 3-to-8 decoder whose two "10" outputs are not connected, so that setting has no first or end line (see "THE VERTICAL COUNTER IS READ")**; not a priority by itself.
+brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. **ANSWERED: latches 23 (D5) and 22 (D6) feed a 3-to-8 decoder whose two "10" outputs are not connected, so (see also "The three frame latches": the picture/border switch freezes) that setting has no first or end line (see "THE VERTICAL COUNTER IS READ")**; not a priority by itself.
 
