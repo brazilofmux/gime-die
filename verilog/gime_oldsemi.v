@@ -8,13 +8,13 @@ module gime_oldsemi (
     input  wire ag,          // latch 99, FF22 bit 7
     input  wire [7:0] r,     // screen byte: latches 43, 45, 41, 44, 37, 39, 46, 38 = bits 7-0
     input  wire lower,       // V 17343, the c/d latch beside the row counter: 1 = lower half. Taken as an input
-    input  wire right,       // V 17706 / V 15649: 1 = right half. Its source is not traced
+    input  wire right,       // V 17706 / V 15649: 1 = right half. = text AND CK/32 AND one unnamed signal
+                             // (column 3 NAND3, output 19927, gives the inverse, `left`)
     output wire [3:0] block  // 1 = this term turns the colour bit on
 );
     wire semi  = ~coco3 & ~ag & r[7];   // on the chip these are three separate inputs of every gate below
     wire upper = ~lower;                // column 8 inverter 20997 -> 20962; V 16327, V 16111
-    wire left  = ~right;                // V 18352 (column 7 inverter 19117 -> 19079 makes `right` from it); V 15912 is taken
-                                        // to be the same signal from its place in the gates, its driver is not traced
+    wire left  = ~right;                // V 18352 (column 7 inverter 19117 -> 19079 makes `right` from it)). V 15912 is the same wire
     // bit 0 (r4). Upper left, upper right, lower left, lower right
     wire a_ul = ~(semi & upper & left  & r[3] & r[4]);   // column 8 NAND8, output 16394
     wire a_ur = ~(semi & upper & right & r[2] & r[4]);   // column 9 NAND8, output 18170
