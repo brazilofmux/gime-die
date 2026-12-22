@@ -1,18 +1,19 @@
 // Which register a processor write reaches (1986 GIME, columns 12-17). Read from the die.
 //
 // Each register has its own 4-input NAND on A0-A3 (true or inverted). A NOR3 lets its low output through
-// only while the page strobe is low and `rst` is low. The NOR3 outputs go to the clock buffers of the latches.
+// only while the page strobe is low and `wr_n` is low. The NOR3 outputs go to the clock buffers of the latches.
+// The same NANDs also serve the SAM bits at FFC0-FFDF (gime_sam below).
 //
-// Read, decoder to latch clock: FF90, FF91, FF94, FF95 (its low four bits), FF98, FF9A, FF9E, FF9F, FF22, FF23.
-// Read, decoder only: numbers 9, B and C. FF99's clock has not been followed back to number 9.
-// Not found: the decoder for number D (FF9D), and FF92 / FF93.
+// Read, decoder to latch clock: FF90-FF92, FF94, FF95 (its low four bits), FF98-FF9A, FF9C-FF9F, FF22, FF23.
+// Not found: the write gate of FF93, and FF95 bits 4-7. FF9B has no register: number B only serves the SAM.
 //
 // Inferred names: `ph` (V 6523) and `q` (V 5220) are timing or read/write signals of unknown source.
-// `rst` is the wire that also reaches the latches' clear pins. Some inverted address wires are named by use.
+// `wr_n` is the NOR3s' third input. Its source is not traced; the gates need it low, so probably R/W.
+// Some inverted address wires are named by use.
 
 module gime_regsel (
     input  [15:0] a,
-    input  ph, q, rst,
+    input  ph, q, wr_n,
     output [15:0] wr9x,     // write clock for FF90 + n; bits not read are 0
     output wr22, wr23,      // write clocks for FF22 / FF23 (A4 is not looked at)
     output mmu_sel          // V 10729: the mapper takes its register number from A0-A3
@@ -24,21 +25,26 @@ module gime_regsel (
 
     wire n0 = ~(~a[3] & ~a[2] & ~a[1] & ~a[0]);   // column 16 11528
     wire n1 = ~(~a[3] & ~a[2] & ~a[1] &  a[0]);   // column 16 11311
+    wire n2 = ~(~a[3] & ~a[2] &  a[1] & ~a[0]);   // column 14 14432
     wire n4 = ~(~a[3] &  a[2] & ~a[1] & ~a[0]);   // column 16 11876
     wire n5 = ~(~a[3] &  a[2] & ~a[1] &  a[0]);   // column 16 10936
     wire n8 = ~( a[3] & ~a[2] & ~a[1] & ~a[0]);   // column 13 14993
+    wire n9 = ~( a[3] & ~a[2] & ~a[1] &  a[0]);   // column 13 14819
     wire nA = ~( a[3] & ~a[2] &  a[1] & ~a[0]);   // column 13 15762
+    wire nC = ~( a[3] &  a[2] & ~a[1] & ~a[0]);   // column 16 11702
+    wire nD = ~( a[3] &  a[2] & ~a[1] &  a[0]);   // column 12 14892
     wire nE = ~( a[3] &  a[2] &  a[1] & ~a[0]);   // column 15 12963
     wire nF = ~( a[3] &  a[2] &  a[1] &  a[0]);   // column 15 13171
 
-    assign wr9x = { ~(nF | page9x_n | rst), ~(nE | page9x_n | rst), 3'b000, ~(nA | page9x_n | rst), 1'b0,
-                    ~(n8 | page9x_n | rst), 2'b00, ~(n5 | page9x_n | rst), ~(n4 | page9x_n | rst), 2'b00,
-                    ~(n1 | page9x_n | rst), ~(n0 | page9x_n | rst) };
+    assign wr9x = { ~(nF | page9x_n | wr_n), ~(nE | page9x_n | wr_n), ~(nD | page9x_n | wr_n), ~(nC | page9x_n | wr_n),
+                    1'b0, ~(nA | page9x_n | wr_n), ~(n9 | page9x_n | wr_n), ~(n8 | page9x_n | wr_n),
+                    2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
+                    1'b0, ~(n2 | page9x_n | wr_n), ~(n1 | page9x_n | wr_n), ~(n0 | page9x_n | wr_n) };
 
     wire n22 = ~(~a[3] & ~a[2] & a[1] & ~a[0] & ph);   // column 15 12370
     wire n23 = ~(~a[3] & ~a[2] & a[1] &  a[0] & ph);   // column 15 11985
-    assign wr22 = ~(n22 | page2x_n | rst);             // column 15 12810
-    assign wr23 = ~(n23 | page2x_n | rst);             // column 15 12196
+    assign wr22 = ~(n22 | page2x_n | wr_n);             // column 15 12810
+    assign wr23 = ~(n23 | page2x_n | wr_n);             // column 15 12196
 
     assign mmu_sel = ~pageax_n;                        // column 13 13285, FFA0-FFBF
 endmodule
@@ -49,4 +55,32 @@ module gime_ff22 (input wr22, wr23, input [7:0] d, output reg [7:2] vdg);
     always @* if (wr23) ddr = d[2];
     wire clk = wr22 & ddr;                             // column 14 12502 -> V 9998
     always @* if (clk) vdg = d[7:2];                   // latches 99 111 100 103 98 97 = D7..D2
+endmodule
+
+// One SAM bit: a write to the even address clears it, a write to the odd one sets it. The data does not matter.
+// Cross-coupled OAI21 (set) and OAI211 (clear), as in column 14 11733-12035. Written as one settled step.
+module gime_sambit (input n_even, n_odd, page_n, reset_n, input was, output bit_o, output bit_n);
+    wire s0 = ~((n_odd | page_n) & ~was);
+    wire c0 = ~((n_even | page_n) & s0 & reset_n);
+    assign bit_o = ~((n_odd | page_n) & c0);
+    assign bit_n = ~((n_even | page_n) & bit_o & reset_n);
+endmodule
+
+// The SAM bits found so far. c_n / d_n: page strobes, low for FFC0-FFCF / FFD0-FFDF.
+module gime_sam (input [15:0] a, input ph, reset_n, input [10:0] was, output [10:0] now, output [10:0] now_n);
+    wire pg = &a[15:8] & a[7] & a[6] & ~a[5] & ph;
+    wire c_n = ~(pg & ~a[4]);                       // by use; column 15 13823 is probably its gate
+    wire d_n = ~(pg &  a[4]);                       // V 8204, column 15 14987, NAND8
+    wire [15:0] n = ~(16'd1 << a[3:0]);             // the decoders of gime_regsel (6 and 7 not found)
+    gime_sambit v0 (n[0],  n[1],  c_n, reset_n, was[0],  now[0],  now_n[0]);    // column 15 10228, 10484
+    gime_sambit v1 (n[2],  n[3],  c_n, reset_n, was[1],  now[1],  now_n[1]);    // column 13 13493, column 14 13057
+    gime_sambit v2 (n[4],  n[5],  c_n, reset_n, was[2],  now[2],  now_n[2]);    // column 15 9681, 9844
+    gime_sambit f0 (n[6],  n[7],  c_n, reset_n, was[3],  now[3],  now_n[3]);    // column 7 18295 (numbers not traced)
+    gime_sambit f1 (n[8],  n[9],  c_n, reset_n, was[4],  now[4],  now_n[4]);    // column 13 14597 (set side by pattern)
+    gime_sambit f2 (n[10], n[11], c_n, reset_n, was[5],  now[5],  now_n[5]);    // column 10 15095, column 11 15336
+    gime_sambit f3 (n[12], n[13], c_n, reset_n, was[6],  now[6],  now_n[6]);    // column 11 14511, 14779
+    gime_sambit f4 (n[14], n[15], c_n, reset_n, was[7],  now[7],  now_n[7]);    // column 15 17466, 18478
+    gime_sambit f5 (n[0],  n[1],  d_n, reset_n, was[8],  now[8],  now_n[8]);    // column 14 11733, 11883
+    gime_sambit f6 (n[2],  n[3],  d_n, reset_n, was[9],  now[9],  now_n[9]);    // column 14 12188, 12325
+    gime_sambit r1 (n[8],  n[9],  d_n, reset_n, was[10], now[10], now_n[10]);   // column 11 14163, 14324: speed, by elimination
 endmodule

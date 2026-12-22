@@ -1126,7 +1126,51 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## REGISTER DECODERS FINISHED EXCEPT FF93; THE SAM BITS ARE CONFIRMED BY ADDRESS; "FF9B" WAS WRONG (2026-12-22)
+`verilog/gime_regsel.v` (`gime_regsel`, new `gime_sam`), `check_regsel.py` (proved; six new broken copies fail).
+
+**CORRECTIONS to the section below:**
+- **There is no FF9B register.** The decoder for 1011 feeds only the set gate of a SAM bit at FFCB. The same A0-A3 decoders serve FF90-FF9F and FFC0-FFDF.
+- **The NOR3s' third input is NOT reset.** Reset is a different wire (low when active): it enters the latches and SAM bits of column 14 from V x 9030. The NOR3 wire comes from V x 8500 there, and is V 13344 in column 10. The tracer had joined the two. The gates need it low, so it is probably R/W (low = write). Its source is not traced.
+
+**The rest of the registers:**
+
+| Register | Decoder | Route |
+|---|---|---|
+| **FF92** | column 14 14432 (0010), V 9300 | NOR3 column 13 13772 -> V 9811 -> column 14 15077 -> V 8398 / V 8847 = latches 84, 93, 83 (D3, D4, D5). D0-D2 not found. |
+| **FF99** | column 13 14819 (1001), V 11441 | row 14392 over columns 12 and 11 -> V 13683 -> NOR3 column 10 13642 (in 13734, strobe 13663, out 13629) -> V 13693 = the clock V 13692 |
+| **FF9C** | column 16 11702 (1100), V 7493 | NOR3 column 15 11555 -> V x 7280 -> 7046 over column 16 -> 6975 over column 17 -> 6930 over column 18 -> V x 4210 -> 6313, buffer column 19 6249 -> V 3781 -> 4773, clock buffer in column 19 type 35 (start + 442, as on FF91: column 14 8921 + 440) |
+| **FF9D** | column 12 14892 (1101), V 12350 | over column 11 14815 -> V 13453 / V 13442 -> NOR3 column 10 13783 -> V 14352 -> inverter 13957 -> V 14351 -> clock buffer column 10 15422 |
+
+- Strobe in columns 10-13: V 10054 -> 13275 over column 11 -> V 13221.
+- **FF93:** decoder 0011 with reset at column 14 14641 -> 14796 -> V 10268. Its two loads are both SAM bits. No write gate for FF93 found.
+
+**The SAM bits.** Each is an OAI21 (set, odd address) cross-coupled with an OAI211 (clear, even address, reset). The earlier names came from use; the addresses agree wherever both inputs are read:
+
+| Bit | Documented | Clear / set number | Strobe | Cells |
+|---|---|---|---|---|
+| V0 | FFC0/1 | 0 / 1 | right-hand strobe | column 15 10484 / 10228 |
+| V1 | FFC2/3 | 2 / 3 | V 10083 | column 14 13057 / column 13 13493 (NEW) |
+| V2 | FFC4/5 | 4 / 5 | right-hand strobe | column 15 9844 / 9681 (NEW) |
+| F0 | FFC6/7 | not traced | V 17037 = V 13387 | column 7 18295 / 18471 |
+| F1 | FFC8/9 | 8 / not traced | V 10083 | column 13 14597 / column 12 14635 |
+| F2 | FFCA/B | A / B | V 13387 | column 10 15095 / column 11 15336 |
+| F3 | FFCC/D | C / D | V 13387 | column 11 14511 / 14779 |
+| F4 | FFCE/F | E / F | right-hand strobe | column 15 17466 / 18478 |
+| F5 | FFD0/1 | 0 / 1 | V 8204 | column 14 11883 / 11733 |
+| F6 | FFD2/3 | 2 / 3 | V 8204 | column 14 12325 / 12188 |
+| R1 | FFD8/9 | 8 / 9 | V 12265 | column 11 14163 / 14324. By elimination: F1 already has 8 / 9 in FFCx. Goes to a flip-flop, column 10 14255. |
+| TY | FFDE/F | ? / F | V 8204 | column 15 19383 / 19688. Set side read only. |
+
+- **V 8204 = low for FFD0-FFDF:** column 15 14987, NAND8 with A4. That F5 and F6 hang on it while F0-F4 and V0-V2 do not is the documented split.
+- **The FFC0-FFCF strobe** is on three wires: "right-hand", V 10083 and V 13387. By use. Column 15 13823 (NAND8, NOT A5, A6, V 6523) is probably its gate. Not followed to all three.
+- **Trap:** the right-hand strobe is called V 5667 by the tracer (rows 9778, 9988, 10617, 13849, 17448, 18568 of column 15). That is a false join with FF9E's clock.
+- V 10329 / V 9151, V 13649 and the wire at x 9030 all sit on the reset input of these cells: all reset, low when active.
+
+**Next:** FF93 and the interrupt logic from IL2 (V 4221); the source of the write wire (V x 8500), V 6523 and V 5220; R1's flip-flop in column 10 (processor speed); TY's use (ROM / RAM map).
+
 ## THE REGISTER ADDRESS DECODERS ARE READ, MOST OF THEM (2026-12-22)
+**Partly corrected by the section above: FF9B, the "reset" input, and the open list.**
 `verilog/gime_regsel.v`, `check_regsel.py` (proved; six broken copies fail).
 
 **How it works.** Each register has a 4-input NAND on A0-A3 (types 204, 205, 68). Its low output goes to a NOR3 (types 257, 258, 259) with a page strobe and one common wire. The NOR3 output goes to a clock buffer (types 105, 85, 99, 35, 89, 112, 138), and that gives the latch clocks C and CB.
