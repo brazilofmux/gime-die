@@ -1,18 +1,16 @@
 // The nine RAM address selectors, one per pin Z0-Z8 (columns 12, 14-17). 1986 GIME.
-// READ:     which selector drives which pin; that all nine share s1 and s2; the order of the four data inputs in the cell;
-//           processor address A5 on Z4 and A9 on Z8, pad to selector.
-// PARTLY:   A4 -> Z3, A6 -> Z5, A7 -> Z6, A8 -> Z7 (at least one link of each path not seen).
-// INFERRED: A1-A3 on Z0-Z2 and the whole high half (A10-A18), from the pattern: pin k takes A(k+1) and A(k+10).
-//           s2 = 1 for the processor: the sense is NOT read, only that the inputs pair up this way.
-//           The video half is given as two buses because its high bits pass through gates that are not read yet.
+// Z0-Z7 carry A1-A8, then A9-A16; Z8 carries A17, then A18. So a machine with 8 address pins loses only the two top bits.
+// READ:     which selector drives which pin; the shared s1 and s2; the order of the data inputs in the cell;
+//           processor A5 -> Z4 (low), A11 -> Z2 (high), pad to selector; A8 -> Z7 (low), A12 -> Z3 (high) but for the pad end;
+//           video A3 -> Z2, A4 -> Z3 (low); A9, A10, A11, A13, A14 -> Z0, Z1, Z2, Z4, Z5 (high); A17 on Z8.
+// INFERRED: the other bits, from the pattern. s2 = 1 for the processor: the sense is NOT read.
 module gime_zmux(
     input  wire        s1,       // column 2 14660: picks the half of the address, tapped from the start-up ring
     input  wire        s2,       // column 3 15355: NOT CK/16
-    input  wire [18:1] cpu,      // A1-A12 from the pins, A13-A18 from the memory mapper; A0 picks the byte, not an address pin
-    input  wire [8:0]  vid_a,    // the input at +140
-    input  wire [8:0]  vid_b,    // the input at +175
+    input  wire [18:1] cpu,      // A1-A12 from the pins, A13-A18 from the memory mapper; A0 picks the byte
+    input  wire [18:1] vid,      // gime_vsum.v
     output wire [8:0]  z);
-    wire [8:0] c = s1 ? cpu[18:10] : cpu[9:1];   // inputs at +35 and +105
-    wire [8:0] v = s1 ? vid_a : vid_b;
+    wire [8:0] c = s1 ? {cpu[18], cpu[16:9]} : {cpu[17], cpu[8:1]};   // inputs at +35 and +105
+    wire [8:0] v = s1 ? {vid[18], vid[16:9]} : {vid[17], vid[8:1]};   // inputs at +140 and +175
     assign z = s2 ? c : v;
 endmodule

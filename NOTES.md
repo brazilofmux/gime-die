@@ -1126,8 +1126,34 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
-## The RAM address pins Z0-Z8 are matched to their selectors; the processor's half is named (2026-12-22)
-`verilog/gime_zmux.v` (a model; no proof, because half its names are inferred and marked so).
+## The video address is a sum: row start + FF9F counter; Z0-Z7 = A1-A8 / A9-A16, Z8 = A17 / A18 (2026-12-22)
+`verilog/gime_vsum.v`, `check_vsum.py` (proved with `gime_zmux.v`; four broken copies fail). The proof fills A5-A8, A12, A15-A18 and a zero carry into A3 with the same cells; those are not read.
+
+**Order of the data inputs in every selector:** S1 = 1: +35 (processor), +140 (video) = the high half. S1 = 0: +105 (processor), +175 (video) = the low half. Which half goes out first in time is not read.
+
+| Pin | Low (video) | High (video) | Low (processor) | High (processor) |
+|---|---|---|---|---|
+| Z0 | A1 = Q of column 18 17358 (V 5268) | A9: NOR column 12 18127 = V 7840 | - | A9 expected (local 15460) |
+| Z1 | A2 = Q of column 17 17312 (V 6123) | A10: NOR column 13 18574 = V 9592, V 7608 | - | A10 expected |
+| Z2 | A3: NAND4 column 18 16818 = V 5240 | A11: NOR column 14 18673 = V 7543 | V 6858 | **A11: pad to selector**, V 8867 -> 16369 -> V 7318 -> 15768 |
+| Z3 | A4: NAND4 column 14 18779 = V 8421, V 7669 | V 7803 (A12) | V 5183 (A4) | V 8548 -> column 15 16507 -> V 7740 (A12) |
+| Z4 | V 6677 | A13: V 7314 -> column 16 16468 | **A5: pad to selector**, V 4157 | V 6096 (mapper, likely) |
+| Z5 | V 9144 | A14: NOR column 15 20594 = V 7891 | - | V 9920 / V 6088 (mapper, likely) |
+| Z6 | 18910 | V 6819 (A15) | V 5148 | V 6203 (mapper, likely) |
+| Z7 | V 10257 | V 9646 (A16) | A8, V 9182 | V 8416 (mapper, likely) |
+| Z8 | A17: V 13813 -> column 11 NOR 21623 | V 12753 / 13157 -> column 10 21589 | V 8927 (mapper, likely) | V 12018 (mapper, likely) |
+
+- **Counter outputs, from the flip-flop pins** (638-tall form: inverse +0, Q +72, clock +596): A9 Q = V 12023, A10 V 10717, A11 V 12495, A12 V 11587 / 9590, A13 V 9050, A14 V 9556, A15 V 10285, A17 V 13813. The table further down lists the clear and set gates' outputs, which are NOT Q.
+- **Half adders, A9 up:** sum = NOR(NOR(a, c), AND(a, c)), carry = the AND. Carries: into A10 V 11042, A11 V 9802, A12 V 9643, A13 V 8353, A14 V 7892, A15 V 6327.
+- **Full adder, A3 (column 18):** x V 5297, y V 4400, z V 4780. NANDs xy 16155, xz 16050, yz column 19 16258. NAND4 + inverter 16304-16492 gives NOT carry = V 5155 (16290 and 16364 are the same wire, two tied inputs). NAND3 xyz 16747 -> 16854. NANDs of x, y, z with NOT carry: 16573, 17203, 17098. Sum = NAND4 16818. Which of x, y, z is the counter, the offset and the carry is not followed.
+- **Full adder, A4 (columns 13, 14):** x V 10748, y V 11190, z V 10023, NOT carry V 11365; sum column 14 18779.
+- **Input receivers of the address pads:** a small inverter (types 359, 378, 422) and a strong buffer in the NEXT cell (types 215, 139, 160), output about 22 px from the buffer's far end. A4 21248, A6 21004 (V 4213), A8 21499 (V 9182), A9 column 15 21085 (V 8811), A10 column 14 19862 (V 8840), A11 column 14 20106 (V 8867; the pad comes by 20498 -> 20390 -> V 9588). A5 and A14: type 117, both in one cell. The decoder at column 14 15934-16260 takes A8 16228, A9 16192, A10 16158, A11 16125, A12 16052 in order, which confirms the names.
+- **How the wrong reading happened:** row 21223 (column 15) is the bottom row of the neighbouring cell, 10 px from the A9 inverter. It is a different wire. V 8927 also feeds the decoder at the foot of column 17 beside V 6088, V 6203 (the Z5 and Z6 high inputs), so those look like mapped address bits.
+- **Traps:** V 4746 is two wires (break 16925-16960). V 5239 at 16155-16374 is the adder's own wire, not x5. V 9558 is two wires. V 11276 is two parallel wires, x 11270 (V 8927's branch to Z8) and x 11297 (the reset).
+- **Next:** V 6096, V 6088, V 6203, V 8416, V 8927, V 12018 back to their drivers = the memory mapper's outputs. Then A5-A8 of the adder and what HVEN does to the carry.
+
+## The RAM address pins Z0-Z8 are matched to their selectors; (2026-12-22)
+`verilog/gime_zmux.v` (inferred names are marked in it).
 
 | Pin | Pad y | Pad wire reaches | Selector (S1 row) | Route from the selector |
 |---|---|---|---|---|
@@ -1143,11 +1169,8 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 
 The pad wires are read on the photo (the tracer has nothing left of x 3700). Weakest links: Z7 at x 7860 (19650 to 19685) and Z8 at the centre of column 13, both taken as one wire. TEST (pad y 17238) goes to V 3757 -> 15975 -> column 17 10820.
 - **Address pads, bottom edge** (photo): A5 -> column 19 20936. A6 -> column 18 19854. A7 -> column 17 19962 -> column 19 21669. A8 -> 21643 -> column 16 inverter 21649-21688. A9 -> column 14 21262 -> column 15 21260. A10 -> column 13 20424 -> column 14 20037. A11 -> column 12 20501. A12 -> x 13272, runs up beyond y 10800, end not seen. A13 -> column 9 20885. A14 -> column 9 21446. A15 -> 21696 -> column 8.
-- **+105 = processor A(pin+1).** Whole path: A5 -> buffer 20736-20957 -> V 4157 -> 16332 = Z4. A9 -> inverter 21223 -> 21203 = Z8. One link not seen: A4 (V 5183, Z3), A6, A7, A8 (V 9182, Z7). A1-A3: by the pattern only.
-- **+35 = processor A(pin+10)** by the pattern; the Z8 one comes from column 12 20992, not a pad. LIKELY the memory mapper for A13-A18. Not traced.
-- **+140, +175 = video.** Z0 +175 is Q of the flip-flop column 18 17358-17918 (V 5268), Z1 +175 is Q of column 17 17312-17879 (V 6123). The others pass over cells to small gates: column 18 16818 (Z2), column 14 18673 and 18779 (Z2, Z3), column 13 18574 (Z1), column 12 18127 (Z0), column 10 21589 and column 11 21692 or 21516 (Z8). Those gates are not read, so the A3-A18 stages are not matched to pins.
+- **Which address bit goes where:** see the section above. (This section first said +35 = A(pin+10) and "A9 traced to Z8". Both wrong: V 8927 is not A9.)
 - **Traps:** V 5183 and V 4157 carry A4 and A5 into many cells of columns 15-17 (address decode), so they are not data lines. V 12753 is two wires (20702-21243, 21267-21529).
-- **Next:** the gates in front of the video inputs (columns 10-14), then +35 back into the memory mapper.
 
 ## The RAM address selectors: nine 4-to-1 selectors, and the clock of the scan-line counter (2026-12-22)
 - **Nine large selectors, one per RAM address pin (Z0-Z8).** Same kind as the 384 px selectors of columns 9 and 10. From the S1 end: 0 = S1, about +315 = output, about +384 = S2. Inside: two 2-to-1 choices on S1, then one on S2 (read on the photo of column 17 16201-16633). **The end row (+384) is a select, not the output.**

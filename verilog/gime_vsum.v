@@ -1,0 +1,23 @@
+// The video address as it reaches the RAM pins: start-of-row address (A3-A18) plus the horizontal counter FF9F (A1-A7). 1986 GIME.
+// READ gate for gate: the sum gates of A3 (column 18) and A4 (columns 13, 14); the half adders of A9, A10, A11, A13, A14 (columns 12-15).
+// PARTLY READ: A12, A15 (same cells, not every pin followed).
+// NOT READ, filled in with the same cells: A5-A8, A16-A18, and the carry into A3 (tied to 0 here).
+module vsum_full(input wire x, y, z, output wire s, co);        // column 18 16026-17259
+    wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
+    assign co = ~(nxy & nxz & nyz);                             // type 163: a NAND4 with two inputs tied, and an inverter for cb
+    wire cb = ~co;
+    assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb));   // type 204, a NAND4
+endmodule
+module vsum_half(input wire a, c, output wire s, co);           // e.g. A10: column 12 18023-18105, column 13 18380-18601
+    assign co = a & c;                                          // types 260 / 266
+    assign s  = ~(~(a | c) | co);                               // two NOR2 (types 306 / 268)
+endmodule
+module gime_vsum(input wire [18:3] start, input wire [7:1] x, output wire [18:1] a);
+    wire [19:3] c;
+    assign c[3] = 1'b0, a[2:1] = x[2:1];                        // A1, A2 come straight from two flip-flops
+    genvar i;
+    generate
+        for (i = 3; i < 8;  i = i + 1) begin : lo vsum_full f(start[i], x[i], c[i], a[i], c[i+1]); end
+        for (i = 8; i < 19; i = i + 1) begin : hi vsum_half h(start[i], c[i], a[i], c[i+1]); end
+    endgenerate
+endmodule
