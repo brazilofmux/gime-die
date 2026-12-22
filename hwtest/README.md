@@ -46,3 +46,30 @@ VCC takes rows above 7 from its own 12-row font table (`cc3Fontdata8x12`), not f
 
   - VCC differs only at LPR 7, where it draws no underline (Craig reports the same).
 - **Still open:** the same test on a 1987 GIME.
+
+# Hardware test: both colour bits on (CRESTEST.BAS)
+
+## Why
+- `$FF99` bits 1–0 (CRES) choose 2, 4 or 16 colours. The fourth setting, both bits on, is undocumented.
+- The die says the pixel register never loads in that setting, so every graphics pixel should be palette 0 (NOTES.md, "Graphics pixels"). Nobody has tried it for this project yet.
+
+## Running it
+1. RUN it on a real CoCo 3. An RGB monitor gives the colours named below; on composite they differ, which doesn't matter.
+2. It draws three solid bars on a red background. Red is palette 0.
+3. Press a key for each next screen. The number of beeps is the screen number. The memory never changes, only `$FF99`.
+
+| Screen | `$FF99` | Setting | Expected |
+|---|---|---|---|
+| 1 | `$14` | 2 colours | red, with two finely striped bars and one solid white bar |
+| 2 | `$15` | 4 colours | red, with white, green and blue bars |
+| 3 | `$16` | 16 colours | the same picture as screen 2 |
+| 4 | `$17` | both bits on | **the die says: solid red, no bars** |
+| 5 | `$15` | 4 colours again | the same as screen 2, proving the bars are still in memory |
+
+## What to record
+- Screen 4: solid red, or anything else? A photo is best if it isn't solid red.
+- Whether screens 1, 2, 3 and 5 look as listed. If they don't, screen 4 proves nothing.
+- The border may have its own colour. Ignore it.
+- The GIME's year, 1986 or 1987.
+
+VCC, for comparison: it returns without drawing anything when both bits are on (`tcc1014graphics.cpp`, the `Bpp=3` cases). Read from its source, not run.
