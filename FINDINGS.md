@@ -22,7 +22,7 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - A 16-way column select (glyph row bits 0–2 plus character bit 0) picks 5 of the 80 bits.
 - The interface block under the ROM is custom periphery, not standard cells:
   - 6 large drivers, which predecode the word lines;
-  - 4 identical slices, one per column-select bit.
+  - 4 identical slices. **Corrected 2026-12-22:** these are word-line (character code) address bits, not column-select bits; see section 7.
 - **Consequence:** with 9–12 lines per text row, scan lines 8+ are produced by logic outside the ROM: blank, a wrap of rows 0–3, or something else. `hwtest/` holds a CoCo 3 BASIC program that answers this on real hardware.
 
 ### 3. Die map and pinout (1986, VLSI VC2645QC, "TEQUILA")
@@ -67,12 +67,12 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - Cells span about ±190 px around the column centre; the rails (−93, +96) lie inside the cells.
 - **Cross-stitch follower** (`tools/followx86.py x,y`) and a **net↔cell graph** (`tools/netgraph86.py`).
 - **Via classifier** (`tools/viaclf86.py`): template match plus ring features. It was trained on about 180 crops labelled by eye; leave-one-out at p ≥ 0.7 gives precision 1.00 and recall about 0.92 on that set. It misses many pads inside cells.
-- **The four ROM column-select wires are traced most of the way** (`maps/colsel4_routes.png`).
+- **Four of the ROM's character-code address wires are traced most of the way** (called "column-select wires" until 2026-12-22, wrongly; see section 7) (`maps/colsel4_routes.png`).
   - They run down the channels beside column 3 and west across columns 3–6.
   - **Green is driven by a latch:** its wire starts at the output strap of an inverter (type 328) in column 4, y ≈ 19,580–19,650, fed by the D latch just below it. Checked by eye at its junctions, in metal and transistors.
   - **Red and green also each feed the D input of another latch** (instances 638 and 297).
   - **Red is driven the same way,** by the latch in column 5 at y ≈ 17,120–17,310. Its other branch, in column 6 at y ≈ 16,223, is in a cell not read yet.
-  - Which of the four select signals (glyph row bits 0–2, character bit 0) red and green carry is not known. Yellow turns a rounded corner at x 19,785 and runs west to a cell in column 6 at y ≈ 14,797. It meets only diffusion contacts there, no gate pad, so that cell is probably its driver; the cell has not been read. It is not a type-149 latch. Blue's end is still unread.
+  - Red carries RAM data bit 3 and green RAM data bit 1 (section 7). Yellow turns a rounded corner at x 19,785 and runs west to a cell in column 6 at y ≈ 14,797. It meets only diffusion contacts there, no gate pad, so that cell is probably its driver; the cell has not been read. It is not a type-149 latch. Blue's end is still unread.
 - **Withdrawn after checking** (details in NOTES.md):
   - a "10-latch register bank with a shared enable": it rested on unconfirmed wire ends;
   - several earlier driver attributions.
@@ -93,10 +93,29 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 ### 7. Registers and a data bus (2026-12-22)
 - **134 type-149 latches** found by matching the averaged cell along every scanned column (`tools/latches86.py`). Fits are 0.80 or better for all of them and below 0.60 for everything else. Columns 0, 1 and 16 are not covered.
 - **Nets on their pins** (`tools/latchnets86.py`): about 90 of the 134 have a traced wire on each input pin.
-- **Registers:** 111 latch pairs share a C wire and 124 a CB wire; 100 share both (chance: 1.5). They form 21 groups, the largest with 8 and 6 latches, then several of 4 and 3. Untraced pins mean some groups are probably incomplete.
-- **A shared data bus:** 26 latch pairs share a D wire, all in different registers (4 same-register pairs expected by shuffling, P = 0.006). Red's and green's registers are both on it. Whether it is the CPU's or the RAM's data bus is not traced. A hint from position only: the registers form two clusters (`maps/page/latches.jpg`), one at the lower right near the RAMD pads, which includes red's and green's, and one at the top on the CPUD side.
-- **A common clear:** one CLR net reaches 27 latches and another 22, probably the chip reset.
-- **Rows 8–11 are still open.** Red and green come from registers on a data bus, not directly from a counter.
+- **Registers:** 125 latch pairs share a C wire and 138 a CB wire; 114 share both (chance: 1.9). They form 21 groups, the largest with 8, 6 and 6 latches (`tools/latchmap86.py`, `maps/page/latches.jpg`). Untraced pins mean some groups are probably incomplete.
+- **Shared data buses:** 49 latch pairs share a D wire, all in different registers (5.4 same-register pairs expected by shuffling, P = 0.001). There are two buses: one for the lower-right cluster, one for the upper-left.
+- **The lower-right bus is the RAM data bus.** Each RAMD pad feeds an input buffer of the same type (input row at one end, output row about 175 px away), and the buffer outputs reach these latch D inputs:
+
+| Pad | Buffer (column, input y → output y) | Latches (ids in `cells86/latches.json`) |
+|---|---|---|
+| RAMD0 | 0, 18,505 → 18,330 | 3 |
+| RAMD1 | 0, 20,598 → 20,423 | 20, 32, 33 |
+| RAMD2 | 0, 21,157 → 20,983 | 19, 27, 29 |
+| RAMD3 | 0, 18,085 → 17,910 | 2, 15, 26 |
+| RAMD4 | 0, 21,681 → 21,507 | 4 |
+| RAMD5 | 0, 21,438 → 21,262 | not reached yet |
+| RAMD6 | 2, 21,712 → 21,536 | 11, 17, 21 |
+| RAMD7 | 3, 21,710 → 21,536 | 10 |
+
+  - RAMD6 and RAMD7 connect by tracer alone. The others were followed partly by eye where wires cross cell columns. The crossing of column 1 at y ≈ 20,775–20,845 (bits 1, 2 and 4) runs through a dense cell and is the least certain link.
+  - Check: latches 2, 3, 4, 10, 11, 19 and 20 share a clock wire and receive seven different bits. Random assignment would do that about 2% of the time.
+- **Correction: the "column-select" wires are character-code bits.** Red carries registered RAMD3 and green registered RAMD1, so neither can be a glyph row bit. The layout agrees: the four slices drive eight lines that run the full height of the ROM between its two arrays, beside the row decoders. With two more inputs at x ≈ 21,265 and 21,370, that makes six word-line address bits (character bits 1–6). The 16-way column select, which includes the glyph row, must enter at the top of the ROM.
+  - Not explained: red and green come from two different registers.
+  - The two extra inputs and green land on adjacent rows of one unread cell in column 4 (y ≈ 18,040–18,230). Red's far end is another copy of that cell.
+- **The upper-left bus is not traced to pads.** One of its registers has six latches on six different wires; MMU and palette registers are 6 bits wide, but nothing links them yet.
+- **A common clear:** one CLR net reaches 27 latches and another 25, probably the chip reset.
+- **Rows 8–11 are still open.** The answer is in the column-select circuit at the top of the ROM, which has not been traced.
 
 ---
 
@@ -104,8 +123,8 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 1. **Read the other common cell types** the way type 149 was read, and check each with a switch-level simulation.
 2. **Fix the tracer's known misses:** some rounded corners, and wires lost where they cross supply rails.
 3. **Improve via detection inside cells,** and cover column 16, which straddles two stitches.
-4. **Connect wires to pins,** starting with the four select wires. Then:
-   - name the select wires' drivers, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
+4. **Connect wires to pins,** starting with the ROM's column-select inputs at the top of the block (x ≈ 19,500–25,000, y ≈ 3,000–4,700). Then:
+   - name what drives them, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
    - name latches and flip-flops from their wiring;
    - settle MMU vs palette;
    - build a netlist, then Verilog.

@@ -18,15 +18,13 @@ def close(n, r):
         n, r = todo.pop()
         if (n, r) in _done: continue
         _done.add((n, r)); find(key(n, r))
-        for kind, c, a, b in F.segs(n, r):
-            for t in np.arange(a + 6, b, 40):
-                px, py = (t, c) if kind == 'H' else (c, t)
-                for m in F.S:
-                    if m == n: continue
-                    e = F.S[m]['ext']
-                    if e[0] + 20 <= px <= e[2] - 20 and e[1] + 20 <= py <= e[3] - 20:
-                        q = F.at(m, px, py, layer=kind)
-                        if q is not None: join(key(n, r), key(m, q)); todo.append((m, q))
+        for kind, px, py in F.centreline(n, r):
+            for m in F.S:
+                if m == n: continue
+                e = F.S[m]['ext']; u, v = F.conv(n, m, px, py)
+                if e[0] + 12 <= u <= e[2] - 12 and e[1] + 12 <= v <= e[3] - 12:
+                    q = F.at(m, u, v, layer=kind)
+                    if q is not None: join(key(n, r), key(m, q)); todo.append((m, q))
 def rownets(cx, y, half=185):
     """nets on horizontal tracks at row y inside the cell, with the span each covers"""
     c = collections.Counter()

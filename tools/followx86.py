@@ -3,7 +3,7 @@
 # Starting at a metal point, takes the net in every stitch covering it; samples each segment every 40 px and,
 # wherever a sample falls inside another stitch (20 px from its edge), joins the net found there. Repeats until
 # closed. Prints merged segments and every segment end with whether a via pad (both layers) is within 12 px.
-import sys, os, numpy as np
+import sys, os, json, numpy as np
 from scipy import ndimage as nd
 G = os.environ.get('GIME_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ST = ['strip22e', 'west22', 'westW', 'south22', 'eastA', 'eastB', 'northW', 'w1n', 'w1s', 'w2n', 'w2s', 'w3n', 'w3s']
@@ -15,6 +15,13 @@ for n in ST:
     S[n] = dict(Hl=Hl, Vl=Vl, nH=int(z['nH']), root=z['root'], ox=float(ox), oy=float(oy), PH=PH,
                 Hs=nd.find_objects(Hl), Vs=nd.find_objects(Vl), vias=z['vias'],
                 ext=(ox, oy, ox + Hl.shape[1] / PH, oy + Hl.shape[0] / PH))
+_f = f'{G}/tiles86/seams.json'; SEAM = json.load(open(_f)) if os.path.exists(_f) else {}
+def conv(n, m, x, y):
+    # the same place on the die, from stitch n's coordinates to stitch m's (seams86.py)
+    for a, b, s in ((n, m, 1), (m, n, -1)):
+        q = SEAM.get(f'{a}:{b}')
+        if q: u, v = (x - q['x0']) / 1000, (y - q['y0']) / 1000; return tuple(p + s * (c[0] + c[1] * u + c[2] * v) for p, c in ((x, q['dx']), (y, q['dy'])))
+    return x, y
 def at(n, mx, my, r=5, layer=None):
     # layer 'H' or 'V': look only on that layer (a sample on a crossing must not pick up the crossing wire)
     s = S[n]; x = int((mx - s['ox']) * s['PH']); y = int((my - s['oy']) * s['PH'])
@@ -24,6 +31,19 @@ def at(n, mx, my, r=5, layer=None):
     if layer in (None, 'V'): ids += [s['nH'] + int(v) for v in np.unique(s['Vl'][y - r:y + r + 1, x - a:x + a + 1]) if v]
     if layer in (None, 'H'): ids += [int(h) for h in np.unique(s['Hl'][y - a:y + a + 1, x - r:x + r + 1]) if h]
     return int(s['root'][ids[0]]) if ids else None
+def centreline(n, r, step=40):
+    # (kind, x, y) along every wire of a net, on the wire itself: long wires lean 10-15 px, so a straight line
+    # through the middle of the bounding box runs beside them near the ends
+    s = S[n]; out = []
+    for k in np.nonzero(s['root'] == r)[0]:
+        if k == 0: continue
+        h = k <= s['nH']; sl = (s['Hs'][k - 1] if h else s['Vs'][k - s['nH'] - 1]); lab = (s['Hl'] if h else s['Vl'])[sl] == (k if h else k - s['nH'])
+        if h: lab = lab.T
+        d = int(step * s['PH']); L = lab.shape[0]
+        for t in sorted(set(range(min(6, L - 1), L, d)) | {max(L - 7, 0)}):
+            c = np.nonzero(lab[t])[0]
+            if len(c): u = c.mean() + .5; x, y = (sl[1].start + t, sl[0].start + u) if h else (sl[1].start + u, sl[0].start + t); out.append(('H' if h else 'V', s['ox'] + x / s['PH'], s['oy'] + y / s['PH']))
+    return out
 def segs(n, r):
     s = S[n]; out = []
     for k in np.nonzero(s['root'] == r)[0]:
@@ -56,17 +76,15 @@ def follow(mx, my, VERBOSE=False, layer=None):
         for A, B in jn:
             if (n, r) in A or (n, r) in B: todo += [t for t in A | B if t[1] is not None]
         if len(seen) > 60: over = True; VERBOSE and print('stopping: net spans too many pieces (over-merge?)'); break
-        for kind, c, a, b in sg:
-            for t in np.arange(a, b + 1, 40):
-                px, py = (t, c) if kind == 'H' else (c, t)
-                for m in S:
-                    if m == n: continue
-                    x0, y0, x1, y1 = S[m]['ext']
-                    if x0 + 20 <= px <= x1 - 20 and y0 + 20 <= py <= y1 - 20:
-                        rr = at(m, px, py, layer=kind)
-                        if rr is not None and (m, rr) not in seen:
-                            todo.append((m, rr))
-                            if os.environ.get('WHY'): print(f'  link {n}:{r} -> {m}:{rr} at {kind} ({px:.0f},{py:.0f})')
+        for kind, px, py in centreline(n, r):
+            for m in S:
+                if m == n: continue
+                x0, y0, x1, y1 = S[m]['ext']; qx, qy = conv(n, m, px, py)
+                if x0 + 12 <= qx <= x1 - 12 and y0 + 12 <= qy <= y1 - 12:
+                    rr = at(m, qx, qy, layer=kind)
+                    if rr is not None and (m, rr) not in seen:
+                        todo.append((m, rr))
+                        if os.environ.get('WHY'): print(f'  link {n}:{r} -> {m}:{rr} at {kind} ({px:.0f},{py:.0f})')
     # merge segments seen in several stitches (same kind, same track within 6 px, overlapping span)
     flat = sorted(set(s for v in allsegs.values() for s in v))
     merged = []
