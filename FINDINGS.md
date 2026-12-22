@@ -93,7 +93,7 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 ### 7. Registers and a data bus (2026-12-22)
 - **134 type-149 latches** found by matching the averaged cell along every scanned column (`tools/latches86.py`). Fits are 0.80 or better for all of them and below 0.60 for everything else. Columns 0, 1 and 16 are not covered.
 - **Nets on their pins** (`tools/latchnets86.py`): about 90 of the 134 have a traced wire on each input pin.
-- **Registers:** 125 latch pairs share a C wire and 138 a CB wire; 114 share both (chance: 1.9). They form 21 groups, the largest with 8, 6 and 6 latches (`tools/latchmap86.py`, `maps/page/latches.jpg`). Untraced pins mean some groups are probably incomplete.
+- **Registers:** 298 latch pairs share a C wire and 300 a CB wire; 276 share both (chance: 10). The largest groups have 8 latches (`tools/registers86.py` lists them). Earlier counts (114 pairs, 21 groups) were low because half the latches were read on the wrong row. The picture `maps/page/latches.jpg` still shows the earlier groups.
 - **Shared data buses:** 49 latch pairs share a D wire, all in different registers (5.4 same-register pairs expected by shuffling, P = 0.001). There are two buses: one for the lower-right cluster, one for the upper-left.
 - **The lower-right bus is the RAM data bus.** Each RAMD pad feeds an input buffer of the same type (input row at one end, output row about 175 px away), and the buffer outputs reach these latch D inputs:
 
