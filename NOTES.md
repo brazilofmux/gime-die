@@ -1126,6 +1126,15 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## Nick Marentes' 256-colour page: a hardware match for FF99 D4, and nothing on a palette bypass (2026-12-22)
+Source: https://nickmarentes.com/ProjectArchive/256mode.html (from the Discord group, via the user).
+- **Robert Gault's observation, '86 GIME, CoCo 1/2 mode, PMODE 4:** with HRES = 1xx in FF99 only bit 7 of each screen byte counts. STA FFC1, FFC3, FFC5 cures it. He expected FF99 to do nothing there.
+- **The die explains it.** HRES2 (FF99 D4) has no CoCo 3 gate (found earlier). In PMODE 4 (GM = 7, A/G on, V0 = 0) HRES1 is on, so with D4 on no term of the dot rate gates fires and the rate falls to 1.79 MHz instead of 7.16. FFC1 sets V0, HRES1 goes off and the rate is 14.3 MHz. **Proved for every FF99 value** (`verilog/check_ff99old.py`); D0-D3 make no difference, as his "1xx" says. A copy with D4 masked fails.
+- **What it tells about loading (inference):** at 1.79 MHz a pixel lasts 16 crystal clocks. Only bit 7 showing means a new byte at least every 16 clocks, twice the normal PMODE 4 rate or more. At 14.3 MHz 8 pixels take 16 clocks, which fits one byte per 16. Use as a check when the load timing is read.
+- He also gives FFBA/FFBB (palettes 10, 11) for the PMODE 4 colours: our two colours with CSS on.
+- **The 256-colour theory:** the service manual's block diagram has a register that seems to carry the graphics shift register's output past the palette. On this die q4-q7 each drive exactly three gates, all of them the register's own shift gates (q4: 10731, 11675, 12199; q5: 7238, 10834, 10975; q6: 7902, 8285, 10521; q7: 8358, 10452, 11535). So no 8-bit pixel leaves this register. Not covered: the palette output side, the DACs, a path from the memory latches, the 1987 chip.
+- The page also says the 210-line setting repeats lines without end on both chips (FF99 D5/D6; vertical counter, not read).
+
 ## CoCo 1/2 colours: letters, semigraphics and graphics read (2026-12-22)
 Letters, semigraphics and graphics are read and proved.
 - **NAND8 pin rule:** nine rows. The end row with the metal strap via is the output, the other eight are inputs. Same as the lines-per-row NAND8.
