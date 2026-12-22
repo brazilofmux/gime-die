@@ -1126,6 +1126,32 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## FF9D is placed: the screen start address is complete, A3-A18, with the SAM offset switched in on A9-A15 (2026-12-22)
+`verilog/gime_vstart.v`, `check_vstart.py` (proved; three broken copies fail).
+- **FF9D = 59 69 73 71 85 86 62 63 = D0-D7** (columns 10-12). It loads A11-A18; FF9E D6, D7 (105, 106) load A9, A10.
+
+| Stage | Bit | Latch | Switch (type 150) | SAM pair | Flip-flop | Clear gate out | Set gate out |
+|---|---|---|---|---|---|---|---|
+| A9 | FF9E D6 | 105 | column 11 18421-18610 | column 7 18295-18587, V 17744 -> over columns 8, 9 -> V 14343 | column 12 18235-18873 | column 12 18999, V 11591 | column 11 20225, V 12052 |
+| A10 | FF9E D7 | 106 | column 14 13593-13781 | column 13 14597-14749, V 9965 | column 13 19279-19917 | column 13 17104, V 10174 | column 13 17559, V 10286 |
+| A11 | FF9D D0 | 59 | column 10 15703-15889 | column 10 15095-15248 + column 11 15336-15453, V 13788 | column 11 20489-21127 | column 11 21167-21176, V 12634 | column 11 21342, V 12663 |
+| A12 | D1 | 69 | column 11 16991-17177 | column 11 14511-14664 + 14779-14896, V 12673 | column 12 19473-20111 | column 12 17115, V 11996 (not joined by the tracer) | column 13 20006, V 11430 |
+| A13 | D2 | 73 | column 12 17789-18023 | column 15 17466-17607 + 18478-18595, V 8359 | column 14 21037-21675 | column 13 21402, V 10280 | column 13 21647, V 10033 |
+| A14 | D3 | 71 | column 12 16602-16791 | column 14 11733-11849 + 11883-12035, V 10275 | column 14 20339-20977 | column 13 21087 -> V 9587 (not joined by the tracer) | column 13 21332, V 10252 |
+| A15 | D4 | 85 | column 13 18624-18811 | column 14 12188-12305 + 12325-12477, V 9713 | column 13 20269-20907 | column 13 20948, V 10283 | column 13 20110, V 10254 |
+| A16 | D5 | 86 | none | none | column 12 20157-20795 | column 12 19419, V 12110 | column 12 19176, V 12015 |
+| A17 | D6 | 62 | none | none | column 10 19847-20485 | column 10 19669, V 13715 | column 10 19494, V 13781 |
+| A18 | D7 | 63 | none | none | column 10 20687-21325 | column 11 20400, V 13129 | column 9 21171, V 14303 |
+
+- **Ripple links, all nine:** V 11489; 19901 jogs to 19937 (photo) -> V 12696; V 12665; 19489 -> via at x 11620 -> 20741 over column 13 -> V 9798 (photo); V 9614; V 9644; V 11457 with a jog (photo); 20776 jogs to 20740 (photo) -> V 13612; V 13780.
+- **A8 to A9:** V 6161 (true output of A8) -> 12591 over column 15 (no pad under it on the photo) -> V 9160 -> V 10239 -> V 10694 -> column 12 inverter 16521/16557 -> V 12085. A8 has no direct inverse to A9; the inverter gives the same sense as the other links.
+- **Load** V 6688 -> V 11513 (all ten stages); **reset** V 11276. FF9E stages 0-5 have load V 4492 and reset V 4430. Whether the two loads fire together is not read.
+- **The switches:** select = NOT COCO (V 13135 / V 9683), +34 the register latch's inverse output, +141 the SAM pair, +175 out. A16-A18 and A3-A8 have no switch.
+- **The SAM pairs:** cross-coupled OAI21 and OAI211, the same circuit as V0-V2. Seven pairs on exactly A9-A15 = the documented F0-F6. INFERRED: the names (from position; their address decode is not read) and the direction of the select.
+- **So in CoCo 1/2 mode** the start address is SAM F0-F6 for A9-A15, FF9D D5-D7 for A16-A18, FF9E D0-D5 for A3-A8. FF9D D0-D4 and **FF9E D6-D7 are ignored**.
+- **VCC differs (read only, tcc1014graphics.cpp:10650):** 512 * SAM offset + (register & E0FF) * 8. It keeps FF9E D6-D7 and adds them. The die says the mask should be E03F. PREDICTION, not tested on hardware: in 32-column text POKE &HFF9E,64 changes nothing (VCC moves the screen start by 512 bytes); POKE &HFF9E,32 moves it by 256 bytes in both.
+- **Next:** the mode logic between stages A3-A8 (column 19 9400-12800), then what fires the two loads, then the path to the address pins.
+
 ## CORRECTION: that counter is FF9F, the horizontal offset; the byte beside it is FF9E; HVEN is read (2026-12-22)
 `verilog/gime_vaddr.v`, `check_vaddr.py` (proved; three broken copies fail).
 - **FF9F.** The register behind the seven-stage counter in the next section is 125 126 124 114 117 118 115 = D0-D6 and **121 = D7**. All eight share C (V 5576 / 5590) and CB (V 5605 / 5620); 121's data row 13260 jogs at x 6680 to row 13222 and joins the CPU D7 wire (13219, V 7811; photo). Seven counting bits and one switch is the documented layout of FF9F: X offset and HVEN. So "bit 7's stage" does not exist, and the earlier "FF9D or FF9E" is wrong.
@@ -1144,7 +1170,7 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 - **The register is complete:** 123 127 122 (column 16 12940) 120 119 105 106 = D0-D7. The column 16 latch was already listed as D3, clocked with 105, 106 and 122 (`latches16.json`). 120 = D4 is by its place in the chain. Bit 3's data: row 13121 -> V 6618 -> 15424 over column 17 -> column 18 inverter 15432-15480 (V 4713 = NOT, V 4781 = D3 as the gates use them).
 - **Trap:** V 4664 is two wires: the row counter's load (up to 9841) and this clock (9874 to 10295).
 - **Q outputs:** bit 0 V 4753, bit 1 V 4318 (upper part), bit 3 V 4494, bit 4 V 4787. They feed wide gates in column 19 10227-12580 with V 4286, V 4586, V 4462, V 4256: the mode logic between the stages (src and carry in the Verilog). Not read. Nor is V 4527's driver.
-- **Next:** bits 6 and 7. 105 -> V 10112 -> 14065 over column 13 -> V 11015 -> column 11 18443, beside the flip-flop copy at column 12 18235-18873. The FF9D stages should follow; the full 8-bit register 59 69 73 71 85 86 62 63 (columns 10-12) is the candidate.
+- **Next (done, see above):** bits 6 and 7. 105 -> V 10112 -> 14065 over column 13 -> V 11015 -> column 11 18443, beside the flip-flop copy at column 12 18235-18873. The FF9D stages should follow; the full 8-bit register 59 69 73 71 85 86 62 63 (columns 10-12) is the candidate.
 
 ## The horizontal offset counter (first taken for the upper byte of the screen address; see the correction above) (2026-12-22)
 `verilog/gime_vaddr.v`, `check_vaddr.py` (proved; two broken copies fail). Columns 17-19.
