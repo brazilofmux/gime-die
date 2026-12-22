@@ -917,3 +917,14 @@ B = the wire that gates T's clock and feeds the column 11 clock buffer. Its path
 - **50x frames:** `tools/tiles86.py` predicts positions about 235 px too small in x and 505 too small in y around (20400, 9900) (4 frames, NCC 0.69-0.73, runner-up 0.43-0.53). Near there, take the frame one row further up and register it against g2 first.
 - Tried and useless for telling vias from crossings: NCC against a mean via (plain crossings score as high), and dark-centre/bright-ring contrast (wire edges score as high).
 - The contradiction about C is **still open**. Next: simulate the T cell (column 0, 13573-14231) from its transistors, which does not depend on B.
+
+## The T cell simulated from its transistors: it does toggle (2026-12-22, night, last)
+Tool: `tools/tffsim86.py` (32 transistors, column 0, y 13573-14231). Transistors, gates and contacts are read from acid1; first-layer metal from the original 50x frames (archive 7, frames 6 and 63, registered to g2 at x 24588, y 13752 / 13422, NCC 0.57 and 0.50, 330 px apart as expected).
+- **Structure:** two clocked latches in a ring, two 2-input gates for the hold loops and clear, two output inverters, and a two-stage clock inverter (clock pin 14109 -> q -> p). No data input anywhere in the cell.
+- **Read directly in metal:** S (first latch) feeds gate A and the inverse-output inverter; A feeds the main-output inverter, the first latch's hold input, and runs down the right side (x 445) to the second latch's load input. That last wire closes the ring with an odd number of inversions.
+- **Not read directly:** which way round the second latch T and gate B join the poly nets F and H, and the short link between B's two n transistors. So all 256 ways of driving the four nets D, R, F, H were simulated: **exactly 1 toggles, 16 stand still, 239 short, oscillate or keep a power-up state.** The one that toggles is the one that agrees with the metal that can be read. The series link in B is assumed in all 256.
+- **It toggles on the RISING edge of the clock pin** (row 14109 = output of the NAND2 at 15320), once per clock.
+- **Clear (low) forces the main output low at once.** If the clock pin is low the cell stays cleared. If it is high, the main output goes back to 1 when clear is released. Rests on the assumed link in B, so medium confidence.
+- **The contradiction about C is narrower, not solved.** "The T cell is misread" is ruled out. What is left: C is a wire that changes in time and the colour gates are selected by it in turns, or T's clock only runs in some modes (needs B's driver and row 14214), or the path from T to C has a wrong join.
+- The earlier start simulation can drop its falling-edge half. With the rising edge, still idealised: NC runs at CK/4 for some start timings, and in others stands still or stops. Not established. B is not in that model.
+- Next: what sets row 14214 (the inverse output of a column 1 flip-flop, row 14843).

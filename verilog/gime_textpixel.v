@@ -1,6 +1,6 @@
 // 1986 GIME (TCC1014 / VC2645QC): end of the text pixel path, transcribed from the die photos. See NOTES.md.
 // Positions are metal-photo column and row. blink_on is named from how it is used.
-// en_c was attr_en and en_e in earlier versions: they are one wire. It is NOT Q of a flip-flop that appears to toggle
+// en_c was attr_en and en_e in earlier versions: they are one wire. It is NOT Q of a flip-flop that toggles (simulated)
 // (column 0, 13573-14231), clocked from the crystal oscillator through two more. The colour gates use it like "attributes on"; the conflict is open.
 module gime_textpixel (
     input  wire row3,       // row counter bit 3: 1 on text rows 8-15
