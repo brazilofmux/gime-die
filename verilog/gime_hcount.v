@@ -1,7 +1,8 @@
 // Position along the scan line (1986 GIME), columns 13-19. NOTES.md has the coordinates of every gate.
 // h = seven divide-by-two stages, each clocked by the inverse output of the one before (so it counts up). One count = 4 pixels of a 320-pixel line.
 // x5 = 1 for the wide picture (320 pixels, 40 columns). Its driver has not been found: the name comes from this file and from gime_vrow.v.
-// NOT READ: what clocks and clears the counter, so the length of a full line (about 114 counts) is not proved here.
+// Clock = NOT CK/16, the same wire that switches the RAM address selectors. So one count = 16 crystal clocks.
+// NOT READ: what clears the counter, so the length of a full line (about 114 counts) is not proved here.
 // p_idle, b_idle: outputs of two set/reset latches, 1 = that window is not open.
 module gime_hgates(input [6:0] h, input x5, p_idle, b_idle, output p_start, p_end, b_start, b_end);
   wire c = ~&{p_idle, h[3], ~h[2], h[4], h[1], h[0], ~x5, ~h[6]};          // column 16, output 17237 (V 6302)

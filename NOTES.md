@@ -1126,6 +1126,30 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## The RAM address selectors: nine 4-to-1 selectors, and the clock of the scan-line counter (2026-12-22)
+- **Nine large selectors, one per RAM address pin (Z0-Z8).** Same kind as the 384 px selectors of columns 9 and 10. From the S1 end: 0 = S1, about +315 = output, about +384 = S2. Inside: two 2-to-1 choices on S1, then one on S2 (read on the photo of column 17 16201-16633). **The end row (+384) is a select, not the output.**
+
+| Selector | S1 row | S2 row |
+|---|---|---|
+| column 17 14840-15248 | 15214 | 14829 |
+| column 17 16201-16633 | 16226 | 16610 |
+| column 17 18679-19209 | 19089 | 18704 |
+| column 16 15437-15835 | 15804 | 15419 |
+| column 16 15869-16289 | 16259 | 15873 |
+| column 16 16310-16707 | 16678 | 16293 |
+| column 15 21305-21701 | 21293 | 21678 |
+| column 14 about 19391-19821 | 19410 | 19793 |
+| column 12 21072-21502 | 21090 | 21482 |
+
+- **One output followed to the pad ring:** column 16 15944 -> x 6852 -> row 15874 over column 17 -> V 5362 -> 15665 over column 18 -> column 19 15629, a five-wide inverter (15463-15652), output 15523 -> left edge. Column 12's output 21411 goes into the same kind of inverter (21525-21712, output 21620 = V 11614). Which selector is which Z pin is not worked out. The data inputs are not named.
+- **S1 (row or column half, by its place in the design):** one wire from column 2 14660, a triple inverter, input 14557 = NAND2 14451 (14417, 14487). 14487 = V 23321 (start-up ring latch), 14417 = NOT V 23358. Route: V 22696 -> 19371 over column 3 -> 19403 over column 4 -> V 20832 -> 19577 over column 5 -> 19677 over column 6 -> V 18721 -> 19917 over column 7 -> V 17740 -> 20125 over column 8 -> V 16082 -> 20997 over column 9 -> 21029 over column 10 -> 21027 over column 11 -> column 12 21090 -> V 10752 -> 19410 -> V 8387 -> 21293 -> V 7406 -> 16678 -> V 6549. Which of the 8 crystal clocks it changes on is not worked out.
+- **S2 = NOT CK/16, buffered:** column 3 two-stage buffer 15327-15517, input 15498 = V 22514 (NOT N1), output 15355 = V 21904 -> 20033 over column 4 -> V 20388 -> 20311 over column 5 -> 20303 over column 6 -> V 17560 -> 21029 -> V 14977 -> 21064 -> V 11584 -> 19793 -> V 8327 -> column 15 19304 -> V 7507 -> 17202 -> crossing at x 6440-6515 -> V 5537. Two halves of 8 clocks: video and processor turns (LIKELY; needs the data inputs).
+- **The scan-line counter runs on S2: 16 crystal clocks per count, now from the wiring.** It agrees with the 80 and 64 count picture widths.
+- **CORRECTION: "Z also clocks the flip-flop at column 3 14724-15252 and feeds 15355, columns 5 and 6" is wrong.** Column 3 row 20034 starts at x 21910; V 21904 ends at a via at x 21890. Two wires. That flip-flop is clocked by S2.
+- **Traps:** row 15874 is two wires at x 6852/6879. V 12018 is three. The flip-flops' +418 row is a pass-through slot (wires on both sides in five copies), so it is not an output.
+- **Counter clears, still open:** V 8329 -> 18292 -> V 10140 -> 18187 over column 13 -> V 11587 -> column 12 17673. Delay-line clear V 5599 -> 17202 -> 17097 over column 15 -> V 8515 -> column 13 16614, column 14 17031, column 11 16419.
+- **How much is traced, rough:** 404 of 1630 logic cells over 30 px tall have two or more of their rows named in this file (34% by area). Memories, fillers and small pieces are not counted. A count of mentions, not of proofs.
+
 ## The scan-line position counter is read; x5 = the 320-pixel picture width (2026-12-22)
 `verilog/gime_hcount.v`, `check_hcount.py` (proved; three broken copies fail).
 - **Flip-flop pins (the 558-tall form of types 22, 25, 26, 32, 41, 42, 60), from the inverse-output end:** inverse +0, Q +72, clear +280, D +490, clock +524. The clock's own inverter is at the far end. D tied to the inverse output = divide by two.
@@ -1146,7 +1170,7 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 - **Picture latch:** column 17 185-type cell 17086-17264 (output 17168 = V 6208, 1 = idle) and OAI21 17948-18055 (output 17972 = V 5572, 1 = picture). Start reaches it through two flip-flops: column 18 19429 (D = V 5324, the start NAND2; Q = V 5687) and column 17 17322 (inverse output V 5359). Clock V 5537, clear V 5599.
 - **Outer latch:** column 16 206-type cell 17078-17231 (output 17135 = V 6186, 1 = idle) and column 17 OAI21 18060-18190 (output 18110 = V 6517). Opens at 10: column 16 NAND6 16729-16960, output 16717 = V 7896 (inputs NOT h6, NOT h2, h3, NOT h0, h1, V 6186). Closes at 109: column 16 NAND5 18579-18766, output 18564 = V 6758 (h6, h5, h3, h2, h0; h4 not looked at). Centre 59.5. LIKELY the edge of horizontal blanking; its loads are not followed.
 - **112 and up:** column 17 NAND3 18297-18435 (h6, h5, h4), output 18320 = V 6701 -> V 7954. Probably the end of the line; not followed.
-- **Not read:** the driver of the counter clock (column 15 19304; by the crossing at x 6440-6515 it is the same wire as V 5537), and of the clear (V 8329 = V 7437 = V 5626 = V 4160). So the full line length is not proved. 16 crystal clocks per count follows from the widths, not from the wiring.
+- **Clock:** NOT CK/16, see the section above. **Not read:** the driver of the clear (V 8329 = V 7437 = V 5626 = V 4160), so the full line length is not proved.
 - **Read by inference:** column 16 18460 = h6. V 6480 -> row 18392 -> V 6610 and V 6643 both end under row 18425; the 30 px between them are hidden. With h6 the gate gives 93.
 - **So the FF9F counter loads once per line, at the start of the picture** (through V 5324 / V 4341).
 - **Trap:** V 5628 is two wires: 18285/18496 (end, active high) and 18250/17133 (its inverse, after the inverter).
@@ -1450,7 +1474,7 @@ Letters, semigraphics and graphics are read and proved.
       - D = V 23596 / 23603 <- column 2 buffer, output 15744, input 15675 = **NOT CK/32** (column 0 inverter 11906).
       - Clock = V 23348 <- column 2 NOR2, output 16821 (series pair on the right), inputs 16753 = NAND2 14904 (14871, 14940) and 16787 = V 23331, true output of the latch at column 2 13370-13650. 14871 (V 23721, FF3), 14940 (V 23750, FF2's D) and the latch are taps of the start-up ring. With L = 1 the ring just shifts NOT T along, so this is a short pulse once per T cycle, every 8 crystal clocks, in every mode. Which of the 8 phases is not worked out.
       - So Z is NOT CK/32 delayed by a fixed few clocks: 16 clocks low, 16 high, one cycle per 32-column character. This holds for any phase of the pulse.
-      - Z also clocks the flip-flop at column 3 14724-15252 (clock 15252, D 15212 = the F1 AND F2 gate) and feeds column 3 15355, column 1, columns 5 and 6 (20311 / 20303). Not read.
+      - **WRONG, false join at x 21900, see the RAM address selectors:** Z also clocks the flip-flop at column 3 14724-15252 (clock 15252, D 15212 = the F1 AND F2 gate) and feeds column 3 15355, column 1, columns 5 and 6 (20311 / 20303). Not read.
       - Buffered NOT CK/32 (V 23596, V 24517) also feeds five gates of the mode-dependent bank in column 0 (16685-17804). That bank is the next place to look for the load signal.
     - **From HRES2 (FF99 D4), no CoCo 3 gate on it:** with D4 on in CoCo 1/2 text the right half never comes, so blocks would repeat their left half. The dot rate changes too. A prediction, not tested.
     - Not checked: that Z's edges line up with the pixels after the pipeline delay.
