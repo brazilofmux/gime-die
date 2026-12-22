@@ -1073,7 +1073,7 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
   - S reaches it by row 17517 -> V 20481 (upper wire) -> H 16186 -> jog x 19235 -> H 16120 -> V 18483 -> H 15873.
   - J reaches it by column 5 row 17131 -> V 19651 -> H 16046/16050 -> V 18610 -> H 16327 -> jog x 17246 -> H 16291 over column 8 -> V 15965 -> H 15835.
   - So input 15873 of the column 7 NAND5 (15942) is S too. Its input 15837 is still not named.
-- **A second pair on bits 1 and 2:** the same terms enabled by K, M and N instead of J and G. Bit 1: 20802 and 20835 (column 2). Bit 2: 20870 (column 4) and 20660 (column 3). All still take C. K = V 20298 / 21333 (lower) / 22632, from column 5 row 20974. M = V 21508 / 22338. N = the net of rows 21046, 20591, 20870 (column 3) and 21079 (column 4). None named.
+- **A second pair on bits 1 and 2:** the same terms enabled by K, M and N instead of J and G. Bit 1: 20802 and 20835 (column 2). Bit 2: 20870 (column 4) and 20660 (column 3). All still take C. K = V 20298 / 21333 (lower) / 22632, from column 5 row 20974. M = V 21508 / 22338. N = the net of rows 21046, 20591, 20870 (column 3) and 21079 (column 4). Named later (end of the CoCo 1/2 section): the pair can never act.
 - **Other terms, not read:** bit 1 19023 and 19375 (column 2; both take G); bit 2 V 20299 from column 5 row 18910; bit 3 16707, 15942, 15767 and 16218 (16218 = NAND3 with J).
 - **Two wires on one track, split on the photo:** x 22600 at 19546/19579, x 21333 at 20660/20695, x 22713 at 20803/20835, x 17251 at 16045/16118. Jogs missed by the tracer: x 21538 (19510 -> 19542, latch 5's wire), x 19235 (16120 -> 16186), x 17005 (16150 -> 16218), x 22275 (19510 -> 19687).
 - `verilog/gime_textcolor.v` replaces `gime_textcolor0.v`. `check_text.py` proves palette number = {1, fg} or {0, bg} with attributes and 1 or 0 without, for all inputs including K, M, N. Held inactive: the other terms and `kill`. Two broken copies fail the proof.
@@ -1201,13 +1201,18 @@ Letters, semigraphics and graphics are read and proved.
 | 3 | column 8 NAND3, out 20820 | 20855 = NOT G, 20892 = M (via V 16972; H 20822 stops outside the cell), 20927 = NOT C (V 17672 -> V 18115) |
 
   - Two colours = palettes 8/9, or 10/11 with CSS. Four colours = 0-3, or 4-7 with CSS. Same as VCC's `CC2PaletteSet` (8, 0, 10, 4).
-  - **Proved with yosys** (`check_oldgfx.py`): every byte, every pixel, all eight 6847 graphics modes with their documented SAM V0, and no effect in CoCo 3 mode. **Condition: K and M' (below) are not both 1.**
+  - **Proved with yosys** (`check_oldgfx.py`): every byte, every pixel, all eight 6847 graphics modes with their documented SAM V0, and no effect in CoCo 3 mode. No conditions left.
   - Routes: C = V 14988 -> 18483 -> V 15498 -> 18798 -> V 17034 -> 18906 -> V 18568; NOT C = column 6 inverter 21627 (in) -> 21592 (out), V 19366; q1 = column 11 9788 -> V 13701 -> 11777 -> V 14939 -> 12094 over column 9 -> V 15889 -> 12273 -> V 17228 -> 12978 -> V 18337 / 18324 -> 20478.
   - Two wires on one track, x 14983, split between 19079 and 19111: above = 18623's output, below = 20299's.
   - Every input of the four `old` collectors now has a named gate behind it.
   - **What the depth hangs on:** C depends on SAM V0 as well as GM. Only GM = 0 gives four colours with V0 = 1, and every GM but 7 gives four colours with V0 = 0. So a wrongly paired mode (GM = 1 with V0 = 0) should show four colours here, where a 6847 shows two. A prediction, not tested.
-- **The second attribute pair (K, M', N):** N = NOT G (net of V 18235), so it works only in CoCo 1/2 mode. K = output of a latch in column 5 (row 20974; rows 21045 and 21078 look like its clock pair). M' = V 21508 / 22338, reaches column 4 row 21011, driver not found. If K and M' were both 1 in a four-colour CoCo 1/2 mode the attribute latches would leak into the picture. What the pair is for is not known.
-- **Next:** M' and K's data, the left/right driver, then the load timing.
+- **The second attribute pair (K, M', N): SOLVED, it can never act.**
+  - N = NOT G (net of V 18235): CoCo 1/2 mode.
+  - M' = P = NOT A/G: column 7 row 21380 -> H 21381 -> jog at x 18315 (one unbroken wire on the photo) -> H 21348 over column 6 -> V 19701 -> H 21218 over column 5 -> V 20890 -> H 21011 over column 4 -> V 21508 -> 20801 -> V 22338.
+  - K = NOT R5: the inverse output (row 20904) of latch 34, D = 21114, shared with latch 18. **Correction:** row 20974 is a pass-over row of that latch, not its output.
+  - So the pair needs CoCo 1/2 mode, A/G off and C on. In CoCo 1/2 mode C needs A/G on (9955 and 9918 both take A/G). Proved in `check_oldgfx.v` for every register setting.
+  - It looks like colour attributes for CoCo 1/2 text, wired but never switched on. That is a guess about intent. It would need C with A/G off, and no gate gives that.
+- **Next:** the left/right driver, then the load timing.
 - **Tools:** `farnet86.py` follows one wire across the tile cuts; `pinnets86.py` lists every wire that meets two or more pins in given stretches of columns.
 
 ## Question from Discord: FF99 bits 6-5 = 10

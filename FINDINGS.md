@@ -150,7 +150,8 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - The bit names of the eight data wires come from the pattern of their 24 connections; they aren't followed back to the memory latches yet.
   - With both colour-depth bits of FF99 on (not documented), the register never loads and the gates give palette 0 for every pixel. Not tested on hardware.
   - **CoCo 1/2 text colours are read for all four bits and proved** (`verilog/gime_oldtext.v`, `gime_oldsemi.v`). Letters use palettes 12/13, or 14/15 with CSS on. A semigraphics block has one gate per quarter: lit quarters use palettes 0-7 from bits 6-4 of the byte, unlit ones palette 8. VCC does the same.
-  - **CoCo 1/2 graphics colours are read and proved too** (`verilog/gime_oldgfx.v`, `check_oldgfx.py`): two colours = palettes 8/9 (10/11 with CSS), four colours = 0-3 (4-7 with CSS), for all eight modes. The proof assumes two enables of an unexplained second set of attribute gates are never both on; one of them isn't traced.
+  - **CoCo 1/2 graphics colours are read and proved too** (`verilog/gime_oldgfx.v`, `check_oldgfx.py`): two colours = palettes 8/9 (10/11 with CSS), four colours = 0-3 (4-7 with CSS), for all eight modes.
+  - **The chip has a set of attribute colour gates for CoCo 1/2 text that can never switch on.** They need attributes on with A/G off in CoCo 1/2 mode, and no gate gives that. Proved for every register setting; why they're there is not known.
   - Not read: what times the loading, and the line shifted in behind the byte.
 - **Six more latches in column 16** (`tools/latches16_86.py`): 140 in total, 116 with a data bit. The counts below are for the original 134.
 - **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.

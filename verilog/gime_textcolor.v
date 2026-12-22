@@ -8,8 +8,9 @@ module gime_textcolor (
     input  wire text,
     input  wire attr_en,
     input  wire [5:0] attr,  // attribute byte: 2-0 background (latches 5, 14, 9), 5-3 foreground (latches 13, 6, 8)
-    input  wire k, m, n,     // enables of a second, identical pair of terms on bits 1 and 2. n = NOT coco3 (V 18235), k = output of a latch
-                             // (column 5 row 20974), m is not traced. What the pair is for is not known
+    input  wire k, m, n,     // enables of a second, identical pair of terms on bits 1 and 2: k = NOT screen byte bit 5 (latch 34, inverse output),
+                             // m = NOT A/G (V 17057 -> column 7 row 21380 -> V 19701), n = NOT coco3 (V 18235). They also need attr_en, which
+                             // in CoCo 1/2 mode needs A/G on, so the pair can never act (proved in check_oldgfx.v)
     input  wire       other0_n, // column 4 row 17830: gfx0_n
     input  wire [1:0] other1_n, // column 2 rows 20070, 20104: gfx1_n
     input  wire       other2_n, // column 4 row 20137: gfx2_n
