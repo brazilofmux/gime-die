@@ -103,10 +103,10 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 | RAMD1 | 0, 20,598 → 20,423 | 20, 32, 33 |
 | RAMD2 | 0, 21,157 → 20,983 | 19, 27, 29 |
 | RAMD3 | 0, 18,085 → 17,910 | 2, 15, 26 |
-| RAMD4 | 0, 21,681 → 21,507 | 4 |
-| RAMD5 | 0, 21,438 → 21,262 | not reached yet |
+| RAMD4 | 0, 21,681 → 21,507 | 4, 28, 40 |
+| RAMD5 | 0, 21,438 → 21,262 | 12, 18, 34 (by elimination) |
 | RAMD6 | 2, 21,712 → 21,536 | 11, 17, 21 |
-| RAMD7 | 3, 21,710 → 21,536 | 10 |
+| RAMD7 | 3, 21,710 → 21,536 | 10, 24, 25 |
 
   - RAMD6 and RAMD7 connect by tracer alone. The others were followed partly by eye where wires cross cell columns. The crossing of column 1 at y ≈ 20,775–20,845 (bits 1, 2 and 4) runs through a dense cell and is the least certain link.
   - Check: latches 2, 3, 4, 10, 11, 19 and 20 share a clock wire and receive seven different bits. Random assignment would do that about 2% of the time.
@@ -123,8 +123,12 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - Correction: an earlier version said wire 2 came from a 3-input gate, and that two NANDs pick out rows 7 and 15. Both were wrong. They rested on a smudge mistaken for a via.
   - One NAND goes low when all four bits are 1. Nearby gates form a set/reset latch that is cleared by that count. What the latch does isn't known yet.
   - **The bit order is known.** Each flip-flop's second output feeds the same input on the next one, so this is a ripple counter: wire 1 is bit 0, wire 2 is bit 1, wire 3 is bit 2 and the column 19 wire is bit 3.
-  - **The counter can be preloaded.** Each bit has its own pair of load gates, fed by one of four latches in column 19 (y ≈ 4,300–5,900). They take CPU data bits D0, D1, D4 and D3 for counter bits 0–3. The vertical-scroll register (FF9C) should use D0–D3, so that identification isn't confirmed.
-- **The CPU data bus is found, all eight bits.** It runs from the pads through an interface block; bits 0–5 then pass through the palette memory to the registers. This lets us name the data bit of any register latch.
+  - **The counter can be preloaded.** Each bit has its own pair of load gates, fed by one of four latches in column 19 (y ≈ 4,300–5,900). They take CPU data bits D0, D1, D2 and D3 for counter bits 0–3, as predicted before tracing, so this is very probably the vertical-scroll register (FF9C).
+  - Correction: an earlier version had D4 in place of D2. Two overlapping wires below the palette memory had been swapped.
+- **The CPU data bus is found, all eight bits.** It runs from the pads through an interface block; bits 0–5 then pass through the palette memory to the registers. This names the data bit of the register latches.
+- **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.
+  - On the RAM side, three 8-bit registers share the same eight wires, which matches the character, attribute and CPU-read latches on Craig's block diagram.
+  - On the CPU side, one register has all eight bits. Apart from the scroll register, none is matched to a documented address yet.
 - **Rows 8–11 are still open.** The vertical-scroll register is 4 bits, and the counter's fourth bit doesn't go to the ROM. By itself the ROM would repeat rows 0–3. Whether other logic blanks them is the open question.
 
 ## Remaining jobs (to resume)
@@ -171,6 +175,7 @@ Main tools:
   - `whichcell86.py` names the cell at a metal point;
   - `viaclf86.py` scores vias;
   - `rawview50.py` shows a point in every raw frame;
+  - `latchnets86.py`, `busbits86.py` and `registers86.py` give each latch's wires, its data bit, and the registers;
   - `viascan86.py` finds every via pad, and `viapins86.py` builds pin maps from them.
   - `metalcells86.py`, `acidcells86.py`, `metalsheet86.py` and `look86.py` make the matched cell pictures; `latch149.py` simulates type 149.
   - Superseded: `pinmapsall86.py` and `edgepins86.py` (pins from wire ends).

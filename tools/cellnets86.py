@@ -3,7 +3,7 @@ import sys,json,collections; sys.path.insert(0,'tools'); import latchnets86 as N
 # caution: a net can still merge two wires that share one vertical track; check the breaks by eye
 L={o['id']:o for o in N.L}; P={}
 for o in N.L:
-    q=N.rownets(o['cx'],o['rows']['D']+N.DY); [N.close(*k) for k in q]; [N.join(N.key(*q[0]),N.key(*k)) for k in q[1:]]; P[o['id']]=q
+    q=N.rownets(o['cx'],o['rows']['D']+N.dy(o)); [N.close(*k) for k in q]; [N.join(N.key(*q[0]),N.key(*k)) for k in q[1:]]; P[o['id']]=q
 mem=collections.defaultdict(list)
 for n,r in N._done: mem[N.find(N.key(n,r))].append((n,r))
 def merged(root):

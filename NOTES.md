@@ -740,7 +740,7 @@ The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two 
 - **Rows 8-11:** the ROM sees bits 0-2 only, so by itself it would repeat rows 0-3. What is open is whether logic using bit 3 blanks them.
 - New tools: `cellnets86.py` (nets on the rows of a cell), `viatile86.py` (claimed vias side by side).
 
-## CPU data bus found, D0-D7; the scroll-register test fails on one bit (2026-12-22)
+## CPU data bus found, D0-D7; the scroll-register test fails on one bit (2026-12-22) — D2 AND D4 ARE SWAPPED HERE, see next section
 - **Path:** each CPUD pad sends three wires into the 8-slice block at (16400-19500, 3090-3650). Traced by eye, 24 wires with none left over, slices left to right are D7..D0.
 - D7 and D6 leave the block to the left. D5-D0 enter the palette memory (columns fed from the top: 17105 = D5, 17240 = D4, 17375 = D3, 18425 = D2, 18290 = D1, 18145 = D0), run through it, and leave at the bottom as the register bus. Five rungs at y 8290-8400 plus one jog join each left column to its mirror on the right.
 - **Bus wires, for naming any latch's data bit** (x on metal 1, y about 8700): D0 18631, D1 18256, D2 18311, D3 18561, D4 18528, D5 18717. D6 is V 15607 (via at 15622, 3858); D7 is V about 15717 (via at 15717, 3895).
@@ -753,3 +753,24 @@ The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two 
 - **Reading:** four latches loading a counter from D0, D1, D3 and D4 is not a plain D0-D3 register. So "FF9C" is not supported as stated. Either the register is something else, or bit 2's source is still misread somewhere. Swapping the slice order does not rescue it: the D2 slice is not used by any of the four. The counter's bit order rests on the ripple links, not on this test.
 - **Traps met:** at column 10 rows 18727 and 18762 are different wires (I joined them, which gave a false D6 for bit 3). The west stitches are shifted sideways up to 50 px near y 13700-14010; use g2 there. go/cellnets can merge two wires on one track.
 - Next: name the data bit of all 134 latches from this bus. The pattern of bits in each register should identify the registers, including this one.
+
+## CORRECTION: D2 and D4 were swapped; 110 of 134 latches labelled; the preload register is D0-D3 (2026-12-22)
+- **The error.** Just below the palette memory two wires overlap at x 18318, y 8490-8570. On upper metal, D2's line comes down x 18318, takes a staircase right along H 8593 and drops through a via at (18525, 8593). On lower metal, D4's line comes from the via at (18598, 8493), runs left along H 8493 and turns down beside it. I had followed the wrong one of each. **Correct: D2 = V 18528, D4 = V 18311.** The other six are unchanged. The pinout was rechecked against the schematic (pin 12 = CPUD0 ... pin 19 = CPUD7).
+- **How it showed up.** After labelling, three separate registers held exactly "D0, D1, D3, D4". With the swap all three are D0-D3 and no register gets worse. The swap was then confirmed in the photo.
+- **The preload register now passes the test.** Latches 130, 132, 129, 131 (counter bits 0-3) take D0, D1, D2, D3, the prediction written down before tracing. So it is very probably FF9C, the vertical scroll register. Caveat: two other registers are also D0-D3, so it is the loading of the row counter that singles this one out.
+- **Second bug, fixed:** `latchnets86.py` used a -5 px row offset for every latch. It is -5 for flip 1 and +5 for flip 0 (Q and Q2 stay at -5). D, C, CB and CLR now have a wire on all 134 latches (was about 90), and the clock groups grew to full registers.
+- **Tools:** `busbits86.py` labels the latches (`cells86/latchbits.json`, 5 s); `registers86.py` lists the bits per clock group.
+- **Result: 110 labelled, 24 not.** 74 on the CPU bus: 66 by an eye-checked wire, 7 through same-row column crossings (all five D6, two of the D5), 1 by eye (latch 71 = D3: the tracer joins its bar to a D4 wire that ends at a via at x 12755). 36 on the RAM side. No wire carries two bits, and **no register has the same bit twice**.
+- **CPU-side registers** (shared clock; "?" = unlabelled):
+  - 8 bits: 59, 69, 73, 71, 85, 86, 62, 63 = D0-D7 complete.
+  - 8 latches: 126 D1, 124 D2, 114 D3, 118 D5, 115 D6, and 117, 121, 125 = ?
+  - 7 latches: 123, 127, 122 = D0-D2, 119 D5, 105 D6, 106 D7, 120 = ?
+  - 77, 79, 81, 76, 78, 82 = D0-D5. 97, 98, 103, 100, 111, 99 = D2-D7. 95, 96, 90, 89, 91 = D2, D3, D4, D5, D7. 104, 110, 113, 112 = D2, D4, D6, D7.
+  - 67, 58, 52, 68, 49 = D0-D4. 53, 54, 61, 72, 60 = D1-D5. 84, 93, 83 = D3-D5. 47, 48 = D4, D7. 133, 128 = D0, D2.
+  - Three D0-D3 registers: 74, 88, 87, 75; 108, 109, 94, 107; 130, 132, 129, 131.
+- **RAM side:** three 8-latch registers share one wire per bit: 3 20 19 2 4 12 11 10; 31 32 27 15 40 18 17 24; 30 33 29 26 28 34 21 25 (R0-R7 in order). That matches the three RAM-data latches on Craig's diagram (character, attribute, CPU read). R5 (12, 18, 34) and latch 31 are by elimination; R7's route to 10, 24, 25 was rechecked.
+  - Second stage, one latch each from the first register: 9 14 5 8 6 13 16 7 = R0-R7. From the third: 38 = R0, 37 = R3, 45 = R6, 43 = R7; 39, 41, 44, 46 are not settled.
+- **Not labelled (24):** 0, 1, 22, 23, 35, 36, 39, 41, 44, 46, 50, 51, 55, 56, 57, 64, 65, 66, 92, 102, 117, 120, 121, 125. Many are probably fed by logic, not a bus.
+- **Tried and rejected:** letting a wire cross a whole column on the same row (up to 330 px) labels more latches but gives wires carrying six bits at once. The limit stays at 80 px.
+- **Lead for lines per row (FF98 D0-D2), not a finding:** latches 133 (D0) and 128 (D2) share a clock in column 19 beside the row counter; latch 116 (D1) is in column 17 but its clock goes to a different net. The tracer also ties the 133/128 clock to D1's vertical at (4704, 6209); that is a mark on a crossing, not a via.
+- Next: find FF98's lines-per-row latches and follow them to V 6266 and R, then what counter bit 3 does to the pixels.

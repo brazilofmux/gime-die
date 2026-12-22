@@ -2,7 +2,8 @@
 # A pin's wire is the horizontal track on its row inside the cell (|dx| <= 185). Output: cells86/latchnets.json
 import sys, os, json, collections, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import followx86 as F
-G = F.G; L = json.load(open(f'{G}/cells86/latches.json')); DY = -5      # template row -> track row
+G = F.G; L = json.load(open(f'{G}/cells86/latches.json')); 
+def dy(o): return -5 if o['flip'] else 5      # template row -> track row; the sign follows the cell's orientation
 par = {}
 def find(a):
     par.setdefault(a, a)
@@ -39,7 +40,7 @@ if __name__ == '__main__':
     P = {}
     for o in L:
         for p, y in o['rows'].items():
-            q = rownets(o['cx'], y + DY)
+            q = rownets(o['cx'], y + (-5 if p in ('Q', 'Q2') else dy(o)))
             for n, r in q: close(n, r)
             for a in q[1:]: join(key(*q[0]), key(*a))             # one row = one wire (gaps are rails and pads)
             P[o['id'], p] = q
