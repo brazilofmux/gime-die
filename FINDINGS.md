@@ -119,18 +119,17 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - Three of the four meet at one 4-input NAND gate in column 11. Two of those three, plus that gate's output, feed a second 4-input NAND in column 8. Being decoded together fits a row counter, so they are probably glyph row bits 0–2.
   - The fourth feeds the data input of a latch, so it is probably character bit 0.
   - **Crossing flip-flops is safe.** Across 32 copies of the main flip-flop, five wire rows have a wire on both sides 79 times, on neither 79 times and on one side twice. Those rows pass straight through. The same test on 23 copies of column 1's cell confirms the RAMD1, 2 and 4 links.
-- **All three row wires are traced to their drivers**, on the left side of the chip. Wires 1 and 3 come from two copies of one flip-flop, in columns 17 (y ≈ 9,566) and 18 (y ≈ 9,317). Wire 2 comes from a 3-input gate in column 16 (y ≈ 9,147), probably a NOR.
-  - Wire 2's other end turned out to be the unknown input of the column 8 NAND, so both NANDs take all three row wires.
-  - An earlier doubt about wire 3's crossing in column 12 is withdrawn. Lining up the copies of that cell shows the wire always passes through.
-- **There is a good candidate for the fourth counter bit.** The last input of the column 11 NAND comes from a third copy of the same flip-flop, in column 19 (y ≈ 8,687), and that wire feeds the same gates as the row wires. If it is the fourth bit, the two NANDs pick out rows 7 and 15. The counter's logic hasn't been read, so this isn't proven.
-  - Still unexplained: why wire 2 comes from a gate and not a flip-flop.
+- **The row counter is found.** The three row wires come from three copies of one flip-flop, in columns 17 (y ≈ 9,566 and 8,098) and 18 (y ≈ 9,317). A fourth copy, in column 19 (y ≈ 8,687), drives a wire that is decoded together with them, so it is almost certainly the fourth counter bit.
+  - Correction: an earlier version said wire 2 came from a 3-input gate, and that two NANDs pick out rows 7 and 15. Both were wrong. They rested on a smudge mistaken for a via.
+  - One NAND goes low when all four bits are 1. Nearby gates form a set/reset latch that is cleared by that count. What the latch does isn't known yet.
+  - Which wire is which bit isn't known either.
 - **Rows 8–11 are still open.** The vertical-scroll register is 4 bits, so the counter should have a fourth bit the ROM never sees. What that bit does to the pixel outputs is the answer.
 
 ## Remaining jobs (to resume)
 1. **Read the other common cell types** the way type 149 was read, and check each with a switch-level simulation.
 2. **Fix the tracer's known misses:** some rounded corners, and wires lost where they cross supply rails.
 3. **Improve via detection inside cells,** and cover column 16, which straddles two stitches.
-4. **Connect wires to pins,** starting with the gate behind glyph-row wire 2 and the outputs of the two row-detecting NANDs. Then:
+4. **Connect wires to pins,** starting with the order of the four counter bits, the unknown inputs of the column 16 gates, and where the row latch goes. Then:
    - follow the fourth bit to the pixel outputs, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
    - name latches and flip-flops from their wiring;
    - settle MMU vs palette;

@@ -705,3 +705,21 @@ Supersedes "terminal identification is the bottleneck", "plain caps have no via"
 - **Open:** why W2 comes from a gate while the others come from flip-flops. A fourth copy (column 17, y 7607-8165; H 8098 -> 8202) feeds a 5-input gate in column 16 (instance 1962) together with W2 and W3. It may be the stored bit behind W2; no link found yet.
 - The NOR3's inputs: H 9043 (V 6534: column 16 rows 8064, 8098, 8447, 8764; column 17 row 8342), H 9077 (V 6142: 8237, 8413, 8658, 7051; V 7499: column 15 rows 7889, 8100), H 9112 (V 7249: column 16 rows 7540, 7992, 8377, 8622, 8798; column 15 inverter 7402).
 - Next: read the drivers of those three wires, then follow the outputs of NANDs a and b towards the pixel logic.
+
+## CORRECTION: wire 2 comes from a flip-flop; the four counter bits (2026-12-22, later)
+The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two places.
+- **(8355, 8800) is not a via.** Beside eight known vias (square pad, round dark centre) it is a ragged smear with no ring. So W2 and H 8799 are different nets. Call the second one N. The two ends "found separately" only confirmed N's route, not that N is W2.
+  - What exposed it: with W2 = NOR(P, Q, R), several column 16 gates that take W2 together with P, Q or R could never switch.
+- **W2 is joined to H 8098** at (6233, 8222), which was rejected earlier as a gap. The dark line there bottoms at 124; metal-2 stepping over metal-1 edges bottoms at about 75-95, a real gap at 21 (98 on metal-1). The wire's outline also runs on past the H 8202 branch to the pad. It is a step over the end of the metal-1 wire. So the follower was right.
+- **W2's driver is the flip-flop in column 17, y 7607-8165.** W1, W2, W3 and X come from four copies of one flip-flop: column 17 (y 9566), column 17 (8098), column 18 (9317), column 19 (8687).
+- By the same via standard, (4212, 8687) on X is also only a smear: treat V 4212 / H 8337 / H 8722 as a separate net.
+- **Logic read so far** (NAND/NOR as named; they swap if the wide half is N):
+  - b = NAND(W1, W2, W3, X), column 11: low when all four are 1 (count 15).
+  - N = NOR(P, Q, R), column 16 (output row 9147), goes to NAND a, NAND c and the column 15 NA04.
+  - a = NAND(W1, W3, N, b), column 8. **Not W2.** The "rows 7 and 15" reading is withdrawn.
+  - c = NAND(N, b, d), column 8 (instance 872, output 9235). d = NAND(a, c), column 7 (instance 775, output 8890).
+  - **c and d are cross-coupled: a set/reset latch.** a low sets it; N low or b low clears it. The loop closes on row 20997 (column 8 inverter): V 17343 -> H 20997, continuous -> V 16171/16181/16193 -> H 9202.
+  - d also goes to two type 91 cells in column 7 (rows 16607, 21415) and cells in columns 8 and 9 (rows 16950, 17579, 19494, 19948, 20227). Purpose unknown.
+  - Q = inverter of W3 (column 17, in 8273, out 8237). P = inverter of a net on V 6266 (column 17, in 8378, out 8342; that net also has H 5723, 7085, 7400, 8692, 7856). R (V 7249) drives an inverter in column 15 (in 7402, out 7367); its own driver is not found.
+- **Open:** which of W1, W2, W3, X is which counter bit; V 6266 and R (lines-per-row bits would fit, untested); what the latch does. Rows 8-11 still open.
+- **Rule from now on:** call a mid-wire mark a via only if it has the square pad and round centre. `scratch/viatest.py` style side-by-side against known vias before publishing.
