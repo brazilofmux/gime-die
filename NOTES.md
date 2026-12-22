@@ -1126,6 +1126,23 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## Column 16 wide gates: four 8-input NANDs in two pairs, one of each pair for x5 and one for NOT x5 (2026-12-22, PARTLY READ)
+- **Which row is the output:** the narrow half's series strip has two contacts at the supply end and one at the output end. The output is the row next to the single contact. So 17588 and 17237 are outputs (as noted before), and 18183 and 18495 are the other two. Rows 17901 and 17938 are both inputs.
+
+| Gate (column 16) | Output | x5 input | Other inputs, as the tracer names them |
+|---|---|---|---|
+| 17253-17546 | 17237 = V 6302 | NOT x5 (17484) | V 6208, 17308 (V 7575), V 6093, V 7098, V 7542, V 7673, V 6148 |
+| 17568-17882 | 17588 = V 6331 | x5 (17833) | V 6208, V 6435, 17694 (V 6093 or V 7474), V 4738, 17767, V 7673, V 6148 |
+| 17904-18196 | 18183 = V 6182 | x5 (17901, 17938, two pins) | V 7889, 18009, V 6121, V 6435, 18113 (V 6213 or V 7252), V 6480 |
+| 18230-18524 | 18495 = V 6609 | NOT x5 (18218) | V 7673, V 7889, 18319, 18357 (V 6512 or V 7282), V 6852, V 4738, V 6643 |
+
+- The left and right labels disagree at 17694, 18113 and 18357. Not settled on the photo.
+- **The first two feed one NAND2** (column 17 18598-18679, output 18634 = V 5324 lower piece), which goes to the NOR2s that load the FF9F counter. So that load comes at one of two decoded moments, chosen by x5. LIKELY a position along the scan line, different for 32 and 40 columns. Not proved: the counter is not read.
+- **Two wires called V 5324:** m64's piece ends at row 18214, the load's starts at 18634 (photo).
+- **Counter candidates** (`ffind86.py 15 17886 18445` and `17 17322 17870`): column 17 19117-19663 (V 6512, V 6148), column 18 19429-19975, column 19 19879-20425 (V 4738), 18261-18819, 18891-19449; and a second group in columns 13-15: 15 17889-18447, 15 18797-19355, 14 17997-18555, 13 17791-18349. V 4188 is shared by column 19 19402, 20446 and column 18 19050. Order, clocks and resets not read.
+- **x5's driver, all of it checked by photo and still not found:** V 4286 (9932-18042), V 5239 (17899-18040) and V 6821 (16992-17938) at 2 px per metal px, both ends of every row on them. No extra via. Every pin is an input; column 17 17879-17925 is a power tap.
+- **HRES0's own path:** latch 52 inverse V 15502 -> column 9 NAND2 16531 -> column 9 NAND2 18693 (both with V 16152) -> V 14471 / 13230 / 9988 -> column 14 17365-17483. No link from there to x5 has been seen.
+
 ## The row-length selects are traced to FF99: a 2-to-4 decoder at the foot of column 8 (2026-12-22)
 `verilog/gime_vsel.v`, `check_vsel.py` (proved for every mode; four broken copies fail). It also proves agreement with the fetch gates of `gime_fetch.v`, which were read separately: slots x 16 = bytes per row in every mode.
 - **Decoder, column 8, four NOR2** (output top row, poly pads on the lower two): 21064 = NOR(21099, 21135) = m16; 21273 = NOR(21310, 21347) = m64; 21378 = NOR(21415, 21452) = m128; 21518 = NOR(21552, 21589) = m32. P = V 18723 (rows 21347, 21452, 21624), Q = V 17144 (21203, 21415, 21552). NOT Q = inverter 21203 -> 21168 (V 16568: 21310, 21099); NOT P = inverter 21624 -> 21659 (V 16535: 21589, 21135).
@@ -1136,7 +1153,7 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 - **P = NAND(NAND(gfx, NOT HRES2), NAND3(text, NOT HRES2, NOT attr)):** column 1 NAND2 21683 (21648, 21718); NAND2 21299 (21265 = V 21345 gfx, 21335 = V 24174 NOT HRES2); NAND3 21615 (21508 = V 23740/24571 NOT attr, 21544 = V 24174, 21579 = V 23623/24638 text). Route: 21683 -> V 23200 -> 21500 over column 2 -> 21472/21464 over column 3 -> V 21422 -> 20452 over column 4 -> V 20293 -> 20274 over column 5 -> V 19772 -> 20093/20091 over column 6 -> V 18723.
 - **Q = NAND3 of three terms:** column 1 21474 (21369, 21406, 21439). 21369 <- V 24111 <- NAND2 20565 (20529 = V 23530 NOT HRES1, 20599 = gfx). 21406 <- V 24665 <- column 0 NAND3 20741 (NOT attr, text, HRES2). 21439 <- V 24172 <- column 0 NAND3 20916 (20811 = V 24455 attr, 20845 = NOT HRES2, 20881 = text). Route: 21474 -> V 23464 -> 21578 over column 2 -> V 21483 -> 21324 over column 3 -> 20486 over column 4 -> V 20238 -> 20068 over column 5 -> 20059 over column 6 -> V 17144.
 - **CORRECTION, wrong turns in the entry below:** m64 leaves column 13 at row 19588, not 19690. Row 19690 is a separate wire (V 9123, driven by column 15 NAND2 20979, a write strobe into latches), and so are its loads V 13480 / V 14950 (columns 9, 10). V 12698 -> column 11 16315 is an inverter input, a load of m32. V 13222 (column 11 NAND3 output 12509) and V 13230 share a track and are two wires.
-- **x5's DRIVER IS NOT FOUND.** Every pin seen on V 4286 / V 5239 / V 6821 reads as an input, including three the tracer missed (column 19 12500 and 17068, the column 18 inverter 12835). V 6821 also feeds column 16: the inverter 16992 -> 17027 = V 6792, and the wide gates at 17833 and 17938. So x5 also reaches the memory timing. One pin is doubtful: row 17901, the end row of the wide gate 17904-18196, where an output would sit. That x5 = HRES0 rests on the arithmetic only.
+- **x5's DRIVER IS NOT FOUND.** Every pin seen on V 4286 / V 5239 / V 6821 reads as an input, including three the tracer missed (column 19 12500 and 17068, the column 18 inverter 12835). V 6821 also feeds column 16: the inverter 16992 -> 17027 = V 6792, and the wide gates at 17833 and 17938. So x5 also reaches the memory timing. Row 17901 is an input too (section above). That x5 = HRES0 rests on the arithmetic only.
 - FF99 D4 (HRES2) is not masked in CoCo 1/2 mode, so there it lengthens the rows too (already known for the dot clock).
 
 ## The bytes-per-row adder: A3-A8 are not a ripple counter (2026-12-22)
