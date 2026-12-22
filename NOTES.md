@@ -1126,6 +1126,32 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## CoCo 1/2 colours: started, structure read, most inputs not named (2026-12-22)
+Nothing here is proved or in the Verilog yet.
+- **NAND8 pin rule:** nine rows. The end row with the metal strap via is the output, the other eight are inputs. Same as the lines-per-row NAND8.
+- **It is a sum of products.** Each `old` input comes from a wide NAND whose inputs are themselves NAND outputs, one per product term.
+- **old[1]** = column 7 NAND8, inputs 20473-20718, output 20751/20754 -> H 20754 -> V 18849 -> H 19606 -> V 19702 -> column 5 row 20764. (The tracer also joins row 20613 and the column 8 wire to the output. Two vias near x 17735 at rows 20613 and 20754 show that the column 8 wire goes to 20613.) Its eight terms:
+
+| Input row | Term | Term's inputs |
+|---|---|---|
+| 20473 | column 7 NAND4, out 20404 (V 17648) | 20265 = NOT P, 20300 = Q, 20336 = T, 20369 = NOT G |
+| 20509 | column 6 NAND4, out 20512 | 20371, 20407, 20442, 20475, not named |
+| 20547 | column 6 NAND4, out 20685 (V 18172) | 20545 = Q, 20581, 20616, 20652 = NOT G |
+| 20577 | column 7 NAND4, out 20160 (V 17740) | 20020 = U, 20056 = Q, 20092 = T, 20126 = NOT G |
+| 20613 | column 8 NAND8, out 20751 | 20472, 20507 = P, 20542, 20577, 20610, 20650, 20683, 20717 |
+| 20648 | column 7 NAND8, out 21031 (V 17650) | 21067, 21102, 21137 = R7 (latch 43), 21172 = R0 (latch 38), 21206, 21241, 21276 = P, 21312 = NOT G |
+| 20683 | column 7 NAND8, out 21625 (V 17622) | 21346 = NOT G, 21380 = P, 21415 = d, 21450, 21485, 21520 = R7 (latch 43), 21555, 21590 |
+| 20718 | column 8 NAND8, out 20437 (V 17092) | 20158, 20192 = P, 20228, 20264, 20299, 20334, 20370, 20403 |
+
+  - P, Q, T, U are only labels for unnamed wires: P = V 17057, Q = V 18379, T = V 18610, U = V 18258/17604/16339 (goes up to H 12622). NOT P = V 18408, from a column 7 inverter (19987 -> 19950).
+  - **d is the c/d latch beside the row counter.** Here it meets R7 (the semigraphics bit of a screen byte) and NOT G in one gate. That supports the older guess that d means "lower half of a semigraphics cell". Not proved.
+- **old[3]** = column 9 NAND5: output 18761 -> V 15469 -> column 8 row 17752. Inputs 18798 (V 14533, V 13419), 18830 (V 15466, column 8 row 20820), 18869 (V 15389, column 8 row 17123), 18902 (V 14856, column 9 row 20055), 18937 (V 16145, column 8 row 18101).
+- **old[0], old[2]:** column 6 rows 16295 and 18839, not read past the leads. 16186-16364 looks like a selector.
+- **Column 9, 19000-20580, is a bank of NAND8s and one NAND3**, probably more product terms. Their inputs come from the left, columns 10 and up. Not traced.
+- **Screen byte latches at the gates:** 38 true (R0) -> V 18824; 37 inverse (R3) -> V 18791; 45 inverse (R6) -> V 17033 and V 18754; 43 true (R7) -> V 18139. Latches 39, 41, 44, 46 have their outputs traced too, but not their bits. 39 and 41 appear to share one D wire, which could be a tracer merge.
+- **Next:** name P, Q, T, U and the vertical wires V 17493, 15996, 15649, 16111, 16327, 15904, 17500, 17029 by following them to CSS (latch 98), the GM bits, the graphics register and latches 39/41/44/46. Then the eight terms can be written out and tested against the old palettes.
+- **Tools:** `farnet86.py` follows one wire across the tile cuts; `pinnets86.py` lists every wire that meets two or more pins in given stretches of columns.
+
 ## Question from Discord: FF99 bits 6-5 = 10
 brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. Not traced: those are the two FF99 bits without a latch yet (D0-D4 = latches 67, 58, 52, 68, 49). To be answered when the vertical counter is read; not a priority by itself.
 
