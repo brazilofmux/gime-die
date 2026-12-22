@@ -1126,6 +1126,44 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## THE TIMER IS READ: ALL 12 BITS, RELOAD, INTERRUPT. PREDICTED PERIOD N + 2 (2026-12-22)
+`verilog/gime_timer.v`, `check_timer.py` (proved: gates; +1 through the ripple from every state; period for every N; seven broken copies fail).
+
+**Written and committed before opening the two measurement repositories announced on Discord the same day (Frozenbeefpie/gime-measurements, coco-workshop/gime-data).** What the die says for the 1986 chip:
+1. Writing FF94 loads the counter at once. Writing FF95 does not.
+2. The event comes one count clock after the counter reaches zero, and the reload is then held for one full clock. **Period = N + 2 count clocks**, for N = 1 to 4095.
+3. N = 0: the event goes active once and stays. The timer stops, no further interrupts.
+4. The event wire is high for one full count clock (it matters because an enable bit set during that time should set the flag at once).
+N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
+
+**Stages** (clear = AOI21 of reset, load, D; set = NAND2 of load, NOT D; so the stage holds the inverse and counts up):
+
+| Bit | Latch | Flip-flop | Clear out | Set out | Clock from |
+|---|---|---|---|---|---|
+| 0 | 108 | column 16 3446 | column 16 4394 -> V 6787 | 4115 -> V 6882 | count clock, 3382 |
+| 1 | 109 | column 16 4704 | column 15 4850 | column 16 4220 | bit 0, V 7317 (upper wire) |
+| 2 | 94 | column 15 4195 | column 13 6463 -> V 8480 | column 14 4262 -> V 9216 | bit 1, V 7317 (lower wire) |
+| 3 | 107 | column 15 3049 | column 15 3803 | column 15 3979 | bit 2, V 7988 |
+| 4 | 47 | column 6 12155 | column 8 12833 -> V 17260 | column 8 13113 -> V 18835 | column 8 12658 -> V 17262 |
+| 5 | 42 | column 7 12886 | column 7 12626 -> V 18268 | 12347 -> V 18208 | bit 4, V 18337 |
+| 6 | **column 6 12889 (new, D6)** | column 7 13997 | column 7 14967 -> V 18358 | 14687 -> V 18150 | bit 5, 13502 |
+| 7 | 48 | column 6 13265 | column 7 15106 -> V 18645 | 15316 -> V 18830 | bit 6, V 18706 |
+| 8 | 74 | column 12 3787 | column 12 4686 -> V 11623 | column 13 4823 -> V 11493 | column 7 12136 -> V 17540 -> V 16214 -> x 16033 -> 4590 -> V 14372 -> V 13779 -> 4377 |
+| 9 | 88 | column 13 4027 | column 13 5136 -> V 10723 | 5034 -> V 10319 | bit 8, V 10754 |
+| 10 | 87 | column 13 3245 | column 14 3736 -> V 10078 | 3562 | bit 9, V 10321 |
+| 11 | 75 | column 11 3131 | column 13 3844 -> V 11590 | column 12 3677 -> V 12116 | bit 10, x 12785 |
+
+- **FF95 D4-D7 found:** latches 47, 42, column 6 12889 and 48, on the clock pair V 15955 / V 16364 / V 17420 / V 17390. Each stage takes the data bit its place in the chain calls for: that is the independent test. The link from the clock pair back to FF95's strobe is NOT followed.
+- **Zero:** NAND4 column 14 5426 (low; out x 9672 -> 6255 over column 13 -> x 10686 -> 6364 over columns 12, 11 -> V 13674 -> 6612 over 10 -> 6754 over 9 -> V 16164), column 7 12676 (middle, V 17606), column 12 3372 (high; 3504 -> x 13192 -> 3610 -> 3683 -> x 16067 -> V 16250) -> NOR3 column 8 12535 -> V 17133 -> flip-flop column 8 14053.
+- **Event** = its output 14439 = V 15470 = V 14251 = V 13242 = V 12175, crossing columns 9, 10, 11 on the way to the two interrupt gates and to the load gate.
+- **Load gate:** column 12 11820 (type 255, OR2): 11844 = V 10878 = V 10284 = FF94's write pulse, 11878 = event, out 11914. The load wire: up V 12392 to the top; down V 12381 -> 12963 over column 11 -> x 13524 -> 13175 over 10 -> x 14835 -> 13003 over 9 -> 12904 over 8 -> V 17752.
+- **Count clock (one net):** V 8512 -> 9851 over column 14 -> 9887 over 13, 12 -> V 12461 -> 9925 over 11 -> 13210 over 10 -> V 14569 -> 12900 over 9 -> x 15425 -> column 8 12692 (carry) and 13989 (event flip-flop). **Its driver is not found**, so the FF91 D5 choice (latch 101) is open.
+- **By sense or by pattern:** the event flip-flop's output polarity; "same edge as bit 0" (clock inverter and first stage laid out alike, types 290 / 292).
+- **Pin rules:** type 255 / 254 (mirror) = OR2: out at +93 / -13, inputs at +24 and +58. Rows at the other end only pass over.
+- **Traps:** V 17606, V 12381, V 13674, V 15419, V 8364 and V 10694 are each several wires on one track. V 10749 / V 11002 is FF94's clock (scratch label said FF98). A guess during the work that FF95 D4-D7 were the eight latches at the top of columns 9-11 was wrong: those are the pixel pipeline.
+
+**Next:** compare with the measurements; the count clock's driver.
+
 ## INTERRUPTS ARE READ: FF92 AND FF93 COMPLETE, IRQ AND FIRQ FROM SOURCE TO PIN (2026-12-22)
 `verilog/gime_irq.v`, `check_irq.py` (gates proved, flip-flops stepped by the solver; six broken copies fail). `gime_regsel.v` now has FF93.
 
@@ -1174,7 +1212,7 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 
 **Prediction, untested:** the enable bit sits in front of the clock. So setting an enable bit while its event wire is already high should set the flag at once.
 
-**Next:** the timer (column 14 9879 -> V 9856, V 12175), FF94 / FF95 into it; FF95 D4-D7; then the write wire, V 6523 and V 5220.
+**Next (timer done, see above):** the write wire, V 6523 and V 5220.
 
 ## REGISTER DECODERS FINISHED EXCEPT FF93; THE SAM BITS ARE CONFIRMED BY ADDRESS; "FF9B" WAS WRONG (2026-12-22)
 `verilog/gime_regsel.v` (`gime_regsel`, new `gime_sam`), `check_regsel.py` (proved; six new broken copies fail).
