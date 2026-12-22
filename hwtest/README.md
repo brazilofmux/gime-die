@@ -36,4 +36,13 @@ VCC takes rows above 7 from its own 12-row font table (`cc3Fontdata8x12`), not f
 
 ## Results so far
 - **LPR 0** (one photo, chip revision not stated): one scan line per text row, only font row 0 visible, no underline. The coloured stripes filling most of the screen at this step are normal: the text takes only 24 scan lines, and the rest is RAM after the text screen shown as text.
-- **Still needed: LPR 4, 5 and 6.** Press a key four, five and six times after RUN. LPR 6 alone is enough to answer the main question.
+- **All settings, 1986 GIME (Craig, real CoCo 3, text report).** Craig added CHR$(128), the C with cedilla, whose last font row (7) is a single dot.
+  - Below the glyphs: blank. The C shows one dot under it in every mode; no part of the glyph repeats.
+
+  | LPR | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+  |---|---|---|---|---|---|---|---|---|
+  | underline row seen | none | none | none | 7 | 8 | 8 | 9 | 9 |
+  | underline row predicted from the die | none | none | none | 7 | 8 | 8 | 9 | 9 |
+
+  - VCC differs only at LPR 7, where it draws no underline.
+- **Still open:** the same test on a 1987 GIME.

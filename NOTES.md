@@ -1014,3 +1014,11 @@ Tools: `tools/longstrip86.py` (one vertical track over a long run, from the phot
 - **So "a wrong join between T and C" is now unlikely.** Left: the colour gates really are time-shared, i.e. in each 7.16 MHz period the chip works out the plain colour in one half and the attribute colour in the other, and a later stage picks one; or a gate was misread.
 - **Test, next:** the latch after colour bit 0 (column 4 cell with inputs 17729, 17762, 17797). If time-shared, its clock or a mux after it must depend on both C's phase and an attribute-enable bit. Also: no latch for FF99 D0 is matched yet.
 - `tools/crop50.py` now falls back to the quarter-size frames in tiles86/q (all 4275 are there), so nothing needs unpacking to follow a wire.
+
+## Hardware results from Craig: rows 8 and up are blank, underline rows match the die (2026-12-22)
+Reported by Craig in the Discord GIME thread, on a real CoCo 3 with a 1986 GIME. Text reports, no photo. Craig added CHR$(128) (C with cedilla) to LPRTEST.BAS.
+- **"Only one dot under the C, all LPR modes."** In the 1986 ROM row 7 of code 0x00/0x80 is one dot, `..#..`, and row 0 is `.###.`. So nothing is drawn below row 7. If the row counter wrapped, the top of the C (rows 0-2) would show again under the dot in LPR 4-6. It does not. **This confirms "glyph cleared from row 8 up" (shift register clear = NOR(counter bit 3, reset)).**
+- **Underline, by LPR:** 1, 2 not seen; 3 on the same line as the dot under C (row 7); 4 one blank line under the T, then the underline (row 8; the T ends on row 6); 5 the same as 4; 6 two blank lines, then the underline (row 9); 7 the same as 6.
+- **The die decoder (tools/lprdecode86.py, verilog/gime_rowdecode.v) says 7, 8, 8, 9, 9 for LPR 3-7 and none for 0-2. Eight of eight, LPR 0 from the earlier photo.** LPR 7 = row 9 was a prediction that differs from VCC (`UnderlineRow = -1` for 7), so it is an independent check of the gate reading, not just of the documents.
+- Not covered: a 1987 GIME.
+
