@@ -42,3 +42,9 @@ module check_timer_ripple (input [11:0] q, output ok);
     assign qn = q ^ (~before & after);
     assign ok = qn == q + 12'd1;
 endmodule
+
+// 4. FF91 bit 5: 1 = the 279 ns clock, 0 = the line clock.
+module check_timer_clk (input clk8, line_clk, tins, output ok);
+    wire tck; gime_timer_clk u (.clk8(clk8), .line_clk(line_clk), .tins(tins), .tck(tck));
+    assign ok = tck == (tins ? clk8 : line_clk);
+endmodule

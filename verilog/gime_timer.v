@@ -16,7 +16,7 @@
 //
 // Measured on real 1986 chips by Luc Dion (github.com/Frozenbeefpie/gime-measurements); timer_cases.py runs those cases.
 //
-// NOT read: what drives the count clock `tck` (V 8512 = V 12461 = V 15419), so how FF91 bit 5 picks it is open.
+// `tck` comes from gime_timer_clk below.
 // Polarity of the event flip-flop is by sense, and "same clock edge as bit 0" is from the matching cell layout.
 
 module gime_timer (
@@ -57,4 +57,15 @@ module gime_tstage (input ck, set_n, clr_n, output reg q);
     initial q = 0;
     always @(posedge ck or negedge clr_n or negedge set_n)
         if (!clr_n) q <= 1'b0; else if (!set_n) q <= 1'b1; else q <= ~q;
+endmodule
+
+// The count clock and FF91 bit 5 (latch 101). Three NAND2s and an inverter:
+//   column 15 10659 (T, bit 5) -> V 8948    column 15 10367 (line clock, NOT bit 5) -> V 8860    column 14 9789 -> 9851 = V 8512
+//   NOT bit 5 = column 15 10134.
+// clk8 = T, the crystal divided by 8: 279.4 ns. line_clk = V 7823, from a flip-flop at column 13 13999.
+// line_clk is horizontal sync by the documentation and by measurement; its source is NOT followed to the sync generator.
+module gime_timer_clk (input clk8, line_clk, tins, output tck);
+    wire fast_n = ~(clk8 & tins);
+    wire slow_n = ~(line_clk & ~tins);
+    assign tck  = ~(fast_n & slow_n);
 endmodule

@@ -1126,6 +1126,15 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## THE TIMER'S CLOCK IS READ: FF91 BIT 5 PICKS CRYSTAL / 8 OR THE LINE CLOCK (2026-12-22)
+`gime_timer_clk` in `verilog/gime_timer.v`, proved in `check_timer.py`.
+- **Driver of the count clock:** column 14 9789, a type 303 NAND2 (outer rows in, middle out): inputs 9815 = V 8860 and 9885 = V 8948, **output 9851** -> V 8512 and over columns 13, 12 (jog at x 12455), 11 -> V x 13263 -> 13210 over column 10 -> V x 14572 -> 12900 over 9 -> V x 15422 (12690-13982).
+- **Fast side:** column 15 10659 NAND2, 10686 = V 8981 = latch 101's true output (FF91 D5), 10756 = **T, crystal / 8 = 279.4 ns** (jogs x 8979 and 7856, already known), out 10722 = V 8948.
+- **Slow side:** column 15 10367 NAND2, 10370 = V x 7821 <- inverter column 15 10134 (in 10126 = V 8981), so NOT D5; 10442 = V 7823; out 10408 = V 8860.
+- So 1 = 279.4 ns, 0 = V 7823: the documented sense, and Daniel Spears measured 279.4 ns.
+- **V 7823 back to its source:** 10442 -> over column 14 -> V x 9883 (10444-14318) -> column 13 14318, output of the flip-flop column 13 13999 (type 78, inverter 14315 beside it). The same wire goes on over column 12 (14356) -> x 12676 (14357-14464) -> 14464 over column 11 to columns 10 and 9. Also an input (+140) of the clock selector column 16 10482, whose output V 5497 goes to columns 17 and 18. The flip-flop takes V 10182 from the flip-flop at column 13 11685, whose data looks like V 10683 = gate column 13 11398 (V 8797, V 7399, V 8620). **Not followed further**, so "the line clock is horizontal sync" rests on the documentation and the measurements.
+- **Corrections and traps:** x 12676 holds two wires end to end (14219-14324 belongs to the FF99 / speed gates; the clock starts at 14357). x 15568 (13456-14192) is not the count clock, the tracer had joined them: it runs from column 11 14081 over 10 and 9 to column 8 14195. Column 9 12668 and 12796, suspected before, belong to the MMU. In type 105 (clock buffer) the middle row is NOT a pin (3 bare copies).
+
 ## CHECKED AGAINST REAL CHIPS: TWO PUBLISHED SETS OF MEASUREMENTS (2026-12-22)
 Sources: **Luc Dion** (Frozenbeefpie), https://github.com/Frozenbeefpie/gime-measurements, 1986 and 1987 chips; **Daniel Spears**, https://github.com/coco-workshop/gime-data, 1987 chips. Read after the timer section below was committed (b720e45). Where a row says 1987 only, it doesn't test the 1986 die directly.
 
@@ -1180,12 +1189,12 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Zero:** NAND4 column 14 5426 (low; out x 9672 -> 6255 over column 13 -> x 10686 -> 6364 over columns 12, 11 -> V 13674 -> 6612 over 10 -> 6754 over 9 -> V 16164), column 7 12676 (middle, V 17606), column 12 3372 (high; 3504 -> x 13192 -> 3610 -> 3683 -> x 16067 -> V 16250) -> NOR3 column 8 12535 -> V 17133 -> flip-flop column 8 14053.
 - **Event** = its output 14439 = V 15470 = V 14251 = V 13242 = V 12175, crossing columns 9, 10, 11 on the way to the two interrupt gates and to the load gate.
 - **Load gate:** column 12 11820 (type 255, OR2): 11844 = V 10878 = V 10284 = FF94's write pulse, 11878 = event, out 11914. The load wire: up V 12392 to the top; down V 12381 -> 12963 over column 11 -> x 13524 -> 13175 over 10 -> x 14835 -> 13003 over 9 -> 12904 over 8 -> V 17752.
-- **Count clock (one net):** V 8512 -> 9851 over column 14 -> 9887 over 13, 12 -> V 12461 -> 9925 over 11 -> 13210 over 10 -> V 14569 -> 12900 over 9 -> x 15425 -> column 8 12692 (carry) and 13989 (event flip-flop). **Its driver is not found**, so the FF91 D5 choice (latch 101) is open.
+- **Count clock (one net):** V 8512 -> 9851 over column 14 -> 9887 over 13, 12 -> V 12461 -> 9925 over 11 -> 13210 over 10 -> V 14569 -> 12900 over 9 -> x 15425 -> column 8 12692 (carry) and 13989 (event flip-flop). Its driver: see the section on the timer's clock.
 - **By sense or by pattern:** the event flip-flop's output polarity; "same edge as bit 0" (clock inverter and first stage laid out alike, types 290 / 292).
 - **Pin rules:** type 255 / 254 (mirror) = OR2: out at +93 / -13, inputs at +24 and +58. Rows at the other end only pass over.
 - **Traps:** V 17606, V 12381, V 13674, V 15419, V 8364 and V 10694 are each several wires on one track. V 10749 / V 11002 is FF94's clock (scratch label said FF98). A guess during the work that FF95 D4-D7 were the eight latches at the top of columns 9-11 was wrong: those are the pixel pipeline.
 
-**Next (compared, see above):** the count clock's driver.
+**Next (done, see above).**
 
 ## INTERRUPTS ARE READ: FF92 AND FF93 COMPLETE, IRQ AND FIRQ FROM SOURCE TO PIN (2026-12-22)
 `verilog/gime_irq.v`, `check_irq.py` (gates proved, flip-flops stepped by the solver; six broken copies fail). `gime_regsel.v` now has FF93.
