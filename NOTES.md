@@ -870,3 +870,18 @@ The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two 
 - **False join split on the photo:** x 12689 at 10485/10517 (C is the upper wire; the lower one runs 10517-11112).
 - **Metal-2 jogs the tracer missed:** x 10965 (10723 -> 10650), x 8979 (10723 -> 10758), x 7856 (10756 -> 10861).
 - Verilog: en_e and attr_en merged into en_c.
+
+## C is a timing signal derived from the crystal clock, not a mode bit (2026-12-22, late)
+T = the column 0 flip-flop (13573-14231) whose output is NC. F1 = column 1 flip-flop 12137-12795, F2 = column 1 flip-flop 13043-13701. All three are the same double-output, no-D shape, cleared by the reset net.
+- **T's clock = NAND2(A, B), column 4, output 15320.**
+  - **B = reset.** Row 15354 -> V 20456 -> H 9938 over column 5 -> H 9765 over columns 6 and 7 -> metal-2 jog x 17519 -> H 9657 over column 8 -> V 16401 -> corner (16400, 8545) -> V 16200 (metal 1, passing under a metal-2 corner at y 7310) -> H 3650 and H 3303 at the top -> H 3298: the clear net of latches 50, 55, 56, 57, 64, 66.
+    - Crossings compared with copies: column 6 (23 of 29 both sides), column 8 (6 of 7), column 7 (only 4 copies, 3 both sides, 1 right only).
+  - **A = NOR2(A1, A2)**, column 4, inputs 15146 and 15181, output 15215. The via at (20939, 15215) belongs to a different wire.
+  - **A1 = inverse output of F2** (13688 -> V 23720 -> H 14381 -> V 22800 -> H 14451 -> V 21913 -> H 15147). **A2 = inverse output of F1** (12779 -> V 23427 -> H 12675 -> V 22770 -> H 13891 -> V 21583). So A is high when F1 and F2 are both 1.
+  - A1 and A2 also feed two column 4 NAND4s (14727-14867 and 14936-15079).
+- **CK = V 24525**, output 10859 of a chain of inverters in column 0 (10675-10900). Input row 10684 -> metal 1 -> V 25450 -> H 10240 -> the pad circuit of the pad at y 9950, EXTAL on the pad map: the oscillator, 28.636 MHz on a CoCo 3.
+  - The pad at y 9950 has output drivers fed from the small circuit of the pad at y 9100 (XTAL on the pad map). Electrically 9100 looks like the oscillator's input and 9950 its output, the reverse of the pad names. Not checked further; CK is the oscillator either way.
+- **F2's clock** = NOT CK (column 1 inverter, 13027 -> 13060). **F1's clock** = NAND2(CK, L) (column 1, 12885/12955 -> 12920).
+- **L is a set/reset latch:** column 0 NAND2 (12887 = NC, 12955 = L -> 12924) and column 1 NAND2 (14143 = 12924, 14214 -> 14179 = L). Row 14214 low sets it; NC low clears it. Row 14214 = V 23637 = row 14843, the inverse output of another column 1 flip-flop, not traced.
+- **Idealised simulation** (no delays, scratch only): NC stands still until row 14214 goes low, then for most start timings runs at CK/4 = 7.16 MHz. Some timings behave differently, and which clock edge toggles the cell is not known, so the start behaviour is NOT established.
+- **What follows:** C changes at pixel-clock rates. It cannot be a mode bit. **Problem to solve:** if C alternates, the pixel gate passes the bare glyph while C = 0, so underline and blink could only show if the gate's output is sampled while C = 1. Check what takes column 4 row 17062 and what clocks it.
