@@ -1050,3 +1050,8 @@ Asked: is C time-shared, i.e. does something after the colour gates sample at C'
 - **Dot clock, corrected with the same cell:** column 3 row 12497 is an INPUT too. The unnamed wire (V 24562) comes from **column 0 row 11838, the output of a toggle flip-flop with clear (11350-11838, clock 11382, clear 11626)**. So the dot clock = enable AND NOT that divider output. Its clock V 24653 -> H 12044 is not traced.
 - **Lesson:** a pin with a contact pad under it is not proof of an input. Check for bare copies on every cell in a chain, including the ones named early.
 
+## Verilog brought up to date (2026-12-22)
+- New: `gime_mode.v`, `gime_textcolor0.v`, `check_text.v`, `check_text.py`. `en_c` is `attr_en` again. `gime_rowdecode.v`: comment only.
+- `check_text.py`: proved for all inputs, against documented CoCo 3 text behaviour plus Craig's underline rows. A deliberately broken copy (plain gate enabled by attr_en) fails, so the check can fail. Held fixed: coco = 0, bp = 0, legacy1_n = legacy2_n = 1, other_n = 1, kill = 0, invert = 0, reset off.
+- Not modelled: the shift-register clear is an output only; the check feeds `pixel` freely, so it does not cover rows 8 and up being blank.
+

@@ -1,6 +1,7 @@
 // 1986 GIME (TCC1014 / VC2645QC): text-row decoders, transcribed gate by gate from the die photos.
 // Rows and columns are metal-photo positions; see NOTES.md. Only gates that were read are here.
 // Not here because it is not read: the counter's reset, and how code 110 (11 lines) ends its row.
+// The underline rows (none, none, none, 7, 8, 8, 9, 9 for lpr 0-7) were confirmed on a real CoCo 3 with a 1986 GIME.
 module gime_rowdecode (
     input  wire [2:0] lpr,        // lines-per-row code on the wires V 6266, V 6809 (upper), V 7249
     input  wire [3:0] row,        // row counter
