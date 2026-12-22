@@ -9,10 +9,18 @@ TERMS = {                                                        # column, rows 
     '100': lambda L2, L1, L0, b0, b1, b2, b3: L2 and not L1 and not L0 and b3 and b0,   # c15 7854 7889 7925 7958 7996
     '101': lambda L2, L1, L0, b0, b1, b2, b3: L2 and not L1 and L0 and b3 and b1,       # c16 8692 8656 8622 8586 8552
 }   # the eighth input (row 8344) comes from a cell in column 16 (row 9494) that is not read; 110 must end there
+# The underline row: three NANDs into a NAND3 (column 17 rows 8412 8447 8482, output 8517), so any true term marks it.
+UNDER = {
+    '10x': lambda L2, L1, L0, b0, b1, b2, b3: L2 and not L1 and b3 and not b2 and not b1 and not b0,      # c17 7050-7225
+    '11x': lambda L2, L1, L0, b0, b1, b2, b3: L2 and L1 and b3 and not b2 and not b1 and b0,              # c17 7259-7434
+    '011': lambda L2, L1, L0, b0, b1, b2, b3: not L2 and L1 and L0 and not b3 and b2 and b1 and b0,       # c16 8764-9006
+}
 DOC = {0: 1, 1: 1, 2: 2, 3: 8, 4: 9, 5: 10, 6: 11, 7: None}     # documented lines per row
+def fires(terms, code):
+    L = [code >> 2 & 1, code >> 1 & 1, code & 1]
+    return [n for n in range(16) if any(f(*L, *[n >> k & 1 for k in range(4)]) for f in terms.values())]
 if __name__ == '__main__':
-    print('LPR  fires at counts            first  documented')
+    print('LPR  row end fires at counts    first  documented  underline row')
     for c in range(8):
-        L = [c >> 2 & 1, c >> 1 & 1, c & 1]
-        hit = [n for n in range(16) if any(f(*L, *[n >> k & 1 for k in range(4)]) for f in TERMS.values())]
-        print(f'{c:03b}  {" ".join(map(str, hit)) or "-":26} {hit[0] if hit else "-":>5}  {DOC[c] or "no limit"}')
+        hit, u = fires(TERMS, c), fires(UNDER, c)
+        print(f'{c:03b}  {" ".join(map(str, hit)) or "-":26} {hit[0] if hit else "-":>5}  {DOC[c] or "no limit":>10}  {" ".join(map(str, u)) or "-"}')

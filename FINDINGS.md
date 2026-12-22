@@ -128,6 +128,8 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - **The CPU data bus is found, all eight bits.** It runs from the pads through an interface block; bits 0–5 then pass through the palette memory to the registers. This names the data bit of the register latches.
 - **FF98 is found.** Seven latches share one clock pair and take D0-D5 and D7, with D6 missing: FF98's documented layout. Its lines-per-row bits are the column 16 latch at row 6945 (D0), latch 116 (D1) and latch 95 (D2). D0 and D2 feed the logic beside the row counter, through selectors steered by bit 7 of an 8-bit register that is probably FF90 (COCO). Rows 8-11 are still open.
 - **The lines-per-row decoder is read** (`tools/lprdecode86.py`). Codes 001, 010, 011, 100 and 101 first fire when the row counter reaches 1, 2, 8, 9 and 10, exactly the documented lines per row; 111 never fires. Code 110 (11 lines) has its own path, not fully traced. The FF98 bits are used when bit 7 of the FF90-like register is 0, which matches COCO = 0.
+- **The underline-row decoder is read.** It marks row 7, 8, 8 or 9 for 8, 9, 10 or 11 lines per row, the same rows VCC underlines. It uses both the fourth counter bit and its inverse. No link from the fourth bit to a pixel gate has been found yet.
+- **The first Verilog is written:** `verilog/gime_rowdecode.v` holds the row-end and underline decoders, gate for gate. The 11-line row end and the counter are left out because they aren't fully read.
 - **Six more latches in column 16** (`tools/latches16_86.py`): 140 in total, 116 with a data bit. The counts below are for the original 134.
 - **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.
   - On the RAM side, three 8-bit registers share the same eight wires, which matches the character, attribute and CPU-read latches on Craig's block diagram.
@@ -160,6 +162,7 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 | `tiles86/` | 50x thumbnails, quarter-scale frames, stitches, `reg50.json` (large: ~68 GB) |
 | `tools/` | all scripts (Python 3 + numpy/scipy/Pillow; macOS `sips` and `7zz` for the raw frames) |
 | `docs/vti/` | VTI gate-array, cell-based design and ASIC manuals (from bitsavers) |
+| `verilog/` | Verilog of the logic read so far, with a check script (needs yosys) |
 | `hwtest/` | CoCo 3 test for lines-per-row / rows 8–11 |
 
 Main tools:
