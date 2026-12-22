@@ -139,7 +139,12 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - `verilog/check_text.py` proves with yosys that, in CoCo 3 text mode, these gates together give the documented behaviour for every input: attributes on and off, blink, and underline on the rows seen on hardware. The unread inputs are held inactive for that, and the sense of the invert input is assumed.
   - **Colour bit 3 has no attribute latch.** Its text gate takes only CoCo 3 mode, text mode, attributes on and "foreground pixel". That is why attribute foregrounds use palettes 8–15 and backgrounds 0–7, as documented.
   - Bits 1 and 2 have a second pair of attribute gates with three other enables, not named yet.
-  - Left out because they aren't fully read: the graphics and CoCo 1/2 colour terms, the counter, the dot clock and the 11-line row end.
+  - Left out because they aren't fully read: the graphics and CoCo 1/2 colour terms, the row counter and the 11-line row end.
+- **The dot clock is read: FF99 picks one of four pixel rates.** The 28.6 MHz crystal drives a plain synchronous divider (14.3, 7.16, 3.58, 1.79 MHz), and a selector passes one of them: 512/640 pixels and 80 columns at 14.3 MHz, 256/320 and 40 columns at 7.16, 128/160 at 3.58, fewer at 1.79.
+  - The selector's gates use HRES bits 2-1 and both CRES bits. HRES bit 0 plays no part.
+  - The line names come from fitting the gates to the documented modes. The fit predicted one gate that hadn't been read (the 16-colour modes), and reading it confirmed the prediction. HRES bit 2 is also traced to its latch.
+  - `verilog/gime_dotclock.v`, proved against the documented pixel counts by `verilog/check_dotclock.py`. The sources of its "graphics" and "text" inputs aren't traced, nor are the CoCo 1/2 modes.
+  - This corrects the divider rates given earlier in the notes, which were twice too fast from the second stage on.
 - **Six more latches in column 16** (`tools/latches16_86.py`): 140 in total, 116 with a data bit. The counts below are for the original 134.
 - **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.
   - On the RAM side, three 8-bit registers share the same eight wires, which matches the character, attribute and CPU-read latches on Craig's block diagram.

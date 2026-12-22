@@ -878,9 +878,10 @@ T = the column 0 flip-flop (13573-14231) whose output is NC. F1 = column 1 flip-
     - Crossings compared with copies: column 6 (23 of 29 both sides), column 8 (6 of 7), column 7 (only 4 copies, 3 both sides, 1 right only).
   - **A = NOR2(A1, A2)**, column 4, inputs 15146 and 15181, output 15215. The via at (20939, 15215) belongs to a different wire.
   - **A1 = inverse output of F2** (13688 -> V 23720 -> H 14381 -> V 22800 -> H 14451 -> V 21913 -> H 15147). **A2 = inverse output of F1** (12779 -> V 23427 -> H 12675 -> V 22770 -> H 13891 -> V 21583). So A is high when F1 and F2 are both 1.
-  - A1 and A2 also feed two column 4 NAND4s (14727-14867 and 14936-15079).
+  - A1 and A2 also feed two column 4 NOR4s (14727-14867 and 14936-15079). (First written as NAND4s; the series transistors are on the P side.)
 - **CK = V 24525**, output 10859 of a chain of inverters in column 0 (10675-10900). Input row 10684 -> metal 1 -> V 25450 -> H 10240 -> the pad circuit of the pad at y 9950, EXTAL on the pad map: the oscillator, 28.636 MHz on a CoCo 3.
   - The pad at y 9950 has output drivers fed from the small circuit of the pad at y 9100 (XTAL on the pad map). Electrically 9100 looks like the oscillator's input and 9950 its output, the reverse of the pad names. Not checked further; CK is the oscillator either way.
+- **CORRECTED LATER: F1's enable is F2's output, not L; F1 = CK/4, T = CK/8 (see "The dot clock is read").** Original text follows.
 - **F2's clock** = NOT CK (column 1 inverter, 13027 -> 13060). **F1's clock** = NAND2(CK, L) (column 1, 12885/12955 -> 12920).
 - **L is a set/reset latch:** column 0 NAND2 (12887 = NC, 12955 = L -> 12924) and column 1 NAND2 (14143 = 12924, 14214 -> 14179 = L). Row 14214 low sets it; NC low clears it. Row 14214 = V 23637 = row 14843, the inverse output of another column 1 flip-flop, not traced.
 - **Idealised simulation** (no delays, scratch only): NC stands still until row 14214 goes low, then for most start timings runs at CK/4 = 7.16 MHz. Some timings behave differently, and which clock edge toggles the cell is not known, so the start behaviour is NOT established.
@@ -1076,6 +1077,20 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 - **Other terms, not read:** bit 1 19023 and 19375 (column 2; both take G); bit 2 V 20299 from column 5 row 18910; bit 3 16707, 15942, 15767 and 16218 (16218 = NAND3 with J).
 - **Two wires on one track, split on the photo:** x 22600 at 19546/19579, x 21333 at 20660/20695, x 22713 at 20803/20835, x 17251 at 16045/16118. Jogs missed by the tracer: x 21538 (19510 -> 19542, latch 5's wire), x 19235 (16120 -> 16186), x 17005 (16150 -> 16218), x 22275 (19510 -> 19687).
 - `verilog/gime_textcolor.v` replaces `gime_textcolor0.v`. `check_text.py` proves palette number = {1, fg} or {0, bg} with attributes and 1 or 0 without, for all inputs including K, M, N. Held inactive: the other terms and `kill`. Two broken copies fail the proof.
+
+## The dot clock is read: FF99 picks one of four rates (2026-12-22, last)
+**Dot clock = F2 AND gate; gate = OR of four choices.** Column 6 NAND2 (14654 = F2, 14724 = gate -> 14689) and the inverter after it.
+- **Divider corrected: a plain synchronous counter.** F1's clock gate is NAND2(CK, 12955), and column 1 row 12955 is F2's output: V 23446 is one unbroken wire 12953 - 13619 (F2's output) - 14311. The start-up latch L is a separate wire that starts at a via at x 24113, one track from the end of row 12955. So **F2 = CK/2 (14.3 MHz), F1 = CK/4 (7.16), T = CK/8 (3.58), N1 = CK/16 (1.79), column 0 11350-11838 = CK/32.** Each stage toggles when all lower ones are 1: T's gate NOR2(NOT F1, NOT F2), N1's NOR3(NOT T, NOT F1, NOT F2), the last one's NOR4(NOT F1, NOT F2, NOT T, NOT N1) at column 4 14936.
+  - **Withdrawn:** F1 = CK/2, T = CK/4, N1 = CK/8, and "other power-up states can lock". What L does is open again.
+- **Withdrawn: the dot clock's second input is not the divider's.** Two wires share the track x 21880: vias (21880, 14833) and (21880, 14868). Row 14901 runs on over column 3 to V 22284 -> **column 2 NAND4, output 19061, inputs 19095, 19127, 19162, 19198.** Also withdrawn: an "extra pin 13513" on F2 (a pass-over).
+- **The four inputs (column 1):** 19760 = NOT D; 19583 = NAND2(F1, a621); 19408 = NAND3(F1, T, c); 19233 = NAND4(F1, T, NOT N1, none), none = NOR3(D, a621, c) = 19936. F1 is buffered (column 1 19726 -> 19655), T is buffered (column 4 12670 -> 12811), NOT N1 is buffered (column 3 14137 -> 14067).
+- **So the rates are 14.3 MHz (D), 7.16 (a621), 3.58 (c), 1.79 (none of them).**
+- **D, a621 and c are sums of products** (gates in `verilog/gime_dotclock.v`). Lines, by x: 24391 gfx; 24602 / 24232 HRES2 and inverse; 24488 / 24427 HRES1; 24455 / 24571 CRES0; 23370 / 24665 CRES1; 23623 = 24638 text.
+- **How the lines got their names.** Seven graphics terms were read first. Of the 1920 ways to give four lines the names HRES0-2, CRES0-1 (either sense), one fits every documented mode except 128 and 160 bytes at 16 colours; the next best misses 4. That left one unread term, and the prediction for it was HRES2, HRES1, CRES1. **Column 2 NAND4 20278 then read exactly so** (20314 gfx, 20348 HRES2, 20383 HRES1, 20418 CRES1). HRES2's wire also runs to latch 49, already labelled D4.
+- **Not traced:** where gfx and text come from (named by use), the four other lines back to their latches, what CoCo 1/2 modes do.
+- **Two-wires-on-one-track again, by photo:** x 24168/24225 at row 19796 (D and NOT HRES2 are separate); x 22600, 19547/19580 (RAM data 5 side); b's V 23665 starts at 12881 and never touches N1's wire. **One wire, not two:** V 24665 from 18572 to 20290.
+- **The three-row buffer again:** column 1 19655-19726, middle row 19691 (RAM data) passes over.
+- **Check:** `verilog/check_dotclock.py` counts pulses over a full turn of the divider and proves the rate for all documented graphics modes and for text. Two broken copies fail.
 
 ## Question from Discord: FF99 bits 6-5 = 10
 brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. Not traced: those are the two FF99 bits without a latch yet (D0-D4 = latches 67, 58, 52, 68, 49). To be answered when the vertical counter is read; not a priority by itself.
