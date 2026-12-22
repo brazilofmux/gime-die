@@ -1126,6 +1126,30 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## THE VERTICAL COUNTER IS READ; FF99 lines-per-field = 10 is decoded but NOT CONNECTED (2026-12-22)
+`verilog/gime_vcount.v`, `check_vcount.py` (proved for every line and setting; three broken copies fail). Line number = 16 x A + B.
+- **Toggle flip-flop signature** (scratch search over columns 0-9): row at +489 is on the net of row 0 (D = own inverse); Q +71, clear +281, own clock +524. Rows that the tracer splits at a cell centre are one wire.
+- **Low four bits, clear V 19395 (active low):** b0 column 6 11317-11896 (Q V 19846 = V 20404, inverse V 19537); b1 column 5 11826-12335 (Q V 19662, inverse V 20281, clock V 19537); b2 column 5 8974-9552 (Q V 20850 = V 19817, inverse V 20490; from the photo, no tracer data above y 9509); b3 column 4 8937-9535 (Q V 20431 = V 19879, inverse V 20950; photo).
+- **High five, clear V 21361:** a0 column 1 9237-9816 (Q V 23758 = V 22839 = V 21860, inverse V 23672 = V 22298); a1 column 1 10353-10921 (Q V 21586, inverse V 24129 = V 22479); a2 column 0 9170-9720 (Q V 24656 = V 23509, inverse V 22653); a3 column 2 9932-10510 (Q V 23239, inverse V 22810); a4 column 3 10020-10623 (Q V 20783, inverse V 22409). Each is clocked by the inverse of the one before where traced (b1, a1, a3, a4); the clocks of b0, b2, b3, a0, a2 and the link V 19395 to V 21361 are inferred.
+- **End of frame:** column 5 NAND4 11302 and column 4 NAND5 11304, joined by NAND2 11197 -> D (10951) of the flip-flop column 6 10471-11050 -> V 19395. Select V 20948 low: a4 b2 b0 = **line 261**. High: a4 a1 a0 b3 = **line 312**. That is a 262 or (inferred) 313 line frame, so V 20948 = 60/50 Hz. Expected to be FF98 bit 3 (latch 96); followed only as far as V 16525, not to the latch.
+- **The one-of-a-kind cell (column 4, 12986-14044) is a full 3-to-8 decoder:** eight NAND3 and three inverters on V 20948, D6, D5. Outputs in order 000 to 111: 13088, 13156, **13298**, 13436, 13612, 13680, **13856**, 13890. Six leave through inverters. **13298 and 13856 are capped at both ends (photo): setting 10 at 60 Hz and at 50 Hz goes nowhere.** The order was matched to the documented settings; the shared poly strips agree with it, the input wires inside the cell were not each followed.
+- **Six (select, first, end) sets.** NOR2s join an A decode and a B decode; NAND2s gate them with the select:
+
+| Select | FF99 | Frame | First line | End line | Height |
+|---|---|---|---|---|---|
+| V 21884 = V 20554 | 00 | 60 Hz | 41 | 233 | 192 |
+| V 21556 | 01 | 60 Hz | 39 | 238 | 199 |
+| V 21356 | 11 | 60 Hz | 24 | 249 | 225 |
+| V 20916 | 00 | 50 Hz | 68 | 260 | 192 |
+| V 20879 | 01 | 50 Hz | 64 | 265 | 201 |
+| V 21823 | 11 | 50 Hz | 51 | 276 | 225 |
+
+- **First-line gate:** column 4 NAND7 10857-11147 -> V 18838 -> column 7 11860, column 0 10403 and 11138. Its seventh input is the end-of-frame wire, so it also fires there in every setting. **End-line gate:** column 3 NAND6 11614-11836 -> V 20560 -> V 19274 -> column 6 9416, a latch set (9328-9479, 9537-9654) that the end of frame clears, both gated by V 17501.
+- **So with 10** the picture gets no first line of its own and no end line: the only first-line pulse is the one at the end of the frame, and the end latch is never set. That fits Marentes' report of lines repeating endlessly. What the latch and V 18838 do further on is not read, so the exact picture on screen is not derived.
+- 201 at 50 Hz (not 199) was rechecked on the photo: row 10360 is the B = 9 decode. Hardware could confirm it.
+- **Traps:** two wires in one track end to end (V 22347 at 11376 / 11411, V 22289 at 11516 / 11551 and 11658 / 11691, V 20879, V 20496): a NAND2 whose input and output seem to share a wire is this.
+- Not read: V 19451 (lines 260-261 or from 311, another latch at column 6 8945-9270), V 21914 (line 39) which goes to many places in columns 1-3.
+
 ## FF99 bits 5 and 6 found: latches 23 and 22; bit 7 is stored and unused (2026-12-22)
 - **Register, all eight bits:** 67, 58, 52, 68, 49 = D0-D4, **23 = D5, 22 = D6, 36 = D7**. D5 and D6 are the lines-per-field bits (LPF).
 - **Clock link:** CB row 13257 and C row 13362 pass over column 7 -> V 18796 and V 18515 -> rows 14519 and 14550 = CB and C of latch 36, shared with 22 and 23 (V 19810 / 19820, V 19623 / 19689).
@@ -1291,5 +1315,5 @@ Letters, semigraphics and graphics are read and proved.
 - **Tools:** `farnet86.py` follows one wire across the tile cuts; `pinnets86.py` lists every wire that meets two or more pins in given stretches of columns.
 
 ## Question from Discord: FF99 bits 6-5 = 10
-brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. **Where it latches is now known: latches 23 (D5) and 22 (D6), column 5; both feed one cell in column 4 (see "FF99 bits 5 and 6 found").** What 10 does is to be answered when that cell and the vertical counter are read; not a priority by itself.
+brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. **ANSWERED: latches 23 (D5) and 22 (D6) feed a 3-to-8 decoder whose two "10" outputs are not connected, so that setting has no first or end line (see "THE VERTICAL COUNTER IS READ")**; not a priority by itself.
 
