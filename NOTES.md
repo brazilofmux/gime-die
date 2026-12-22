@@ -1126,6 +1126,29 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## The RAM address pins Z0-Z8 are matched to their selectors; the processor's half is named (2026-12-22)
+`verilog/gime_zmux.v` (a model; no proof, because half its names are inferred and marked so).
+
+| Pin | Pad y | Pad wire reaches | Selector (S1 row) | Route from the selector |
+|---|---|---|---|---|
+| Z0 | 8670 | column 19 8232 | column 17 15214 | 14899 -> V 5169 -> 8722 over column 18 -> V 4212 -> column 19 8337 |
+| Z1 | 9768 | V 3701 -> column 19 12661 | column 16 16259 | 15944 -> V 6160 -> 12839 -> jog x 5335 -> column 19 12766 |
+| Z2 | 10938 | 12485 -> V 3790 -> column 19 12387 | column 16 15804 | 15490 -> V 6485 -> column 17 12600, inverter, 12490 -> 12455 over column 18 -> V 4177 |
+| Z3 | 14070 | column 19 15523 | column 16 16678 | 16364 -> V 6857 -> 15874 -> V 5362 -> 15665 -> column 19 15629 |
+| Z4 | 15114 | column 19 16116 | column 17 16226 | 16541 -> V 4554 -> column 19 16013 |
+| Z5 | 16218 | V 3657 -> column 19 19747 | column 15 21293 | 21609 -> V 7247 -> 20661 -> V 5176 -> 19786 -> V 4215 -> column 19 19853 |
+| Z6 | 18348 | column 19 19573 | column 17 19089 | 18773 -> V 4774 -> column 19 19468 |
+| Z7 | 19314 | column 19 20621 | column 14 19410 | 19723 -> V 7860 -> 19685 over column 16 -> V 6725 -> 19577 -> V 5206 -> 19822 -> V 4249 -> column 19 20515 |
+| Z8 | 20322 | column 19 21388 | column 12 21090 | 21411 -> inverter -> 21620 -> V 11614 -> 20776 over column 13 -> V 10224 -> 21156 -> V 9140 -> 21045 -> V 6571 -> 20833 -> V 5588 -> 21356 -> V 4769 |
+
+The pad wires are read on the photo (the tracer has nothing left of x 3700). Weakest links: Z7 at x 7860 (19650 to 19685) and Z8 at the centre of column 13, both taken as one wire. TEST (pad y 17238) goes to V 3757 -> 15975 -> column 17 10820.
+- **Address pads, bottom edge** (photo): A5 -> column 19 20936. A6 -> column 18 19854. A7 -> column 17 19962 -> column 19 21669. A8 -> 21643 -> column 16 inverter 21649-21688. A9 -> column 14 21262 -> column 15 21260. A10 -> column 13 20424 -> column 14 20037. A11 -> column 12 20501. A12 -> x 13272, runs up beyond y 10800, end not seen. A13 -> column 9 20885. A14 -> column 9 21446. A15 -> 21696 -> column 8.
+- **+105 = processor A(pin+1).** Whole path: A5 -> buffer 20736-20957 -> V 4157 -> 16332 = Z4. A9 -> inverter 21223 -> 21203 = Z8. One link not seen: A4 (V 5183, Z3), A6, A7, A8 (V 9182, Z7). A1-A3: by the pattern only.
+- **+35 = processor A(pin+10)** by the pattern; the Z8 one comes from column 12 20992, not a pad. LIKELY the memory mapper for A13-A18. Not traced.
+- **+140, +175 = video.** Z0 +175 is Q of the flip-flop column 18 17358-17918 (V 5268), Z1 +175 is Q of column 17 17312-17879 (V 6123). The others pass over cells to small gates: column 18 16818 (Z2), column 14 18673 and 18779 (Z2, Z3), column 13 18574 (Z1), column 12 18127 (Z0), column 10 21589 and column 11 21692 or 21516 (Z8). Those gates are not read, so the A3-A18 stages are not matched to pins.
+- **Traps:** V 5183 and V 4157 carry A4 and A5 into many cells of columns 15-17 (address decode), so they are not data lines. V 12753 is two wires (20702-21243, 21267-21529).
+- **Next:** the gates in front of the video inputs (columns 10-14), then +35 back into the memory mapper.
+
 ## The RAM address selectors: nine 4-to-1 selectors, and the clock of the scan-line counter (2026-12-22)
 - **Nine large selectors, one per RAM address pin (Z0-Z8).** Same kind as the 384 px selectors of columns 9 and 10. From the S1 end: 0 = S1, about +315 = output, about +384 = S2. Inside: two 2-to-1 choices on S1, then one on S2 (read on the photo of column 17 16201-16633). **The end row (+384) is a select, not the output.**
 
@@ -1141,7 +1164,7 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 | column 14 about 19391-19821 | 19410 | 19793 |
 | column 12 21072-21502 | 21090 | 21482 |
 
-- **One output followed to the pad ring:** column 16 15944 -> x 6852 -> row 15874 over column 17 -> V 5362 -> 15665 over column 18 -> column 19 15629, a five-wide inverter (15463-15652), output 15523 -> left edge. Column 12's output 21411 goes into the same kind of inverter (21525-21712, output 21620 = V 11614). Which selector is which Z pin is not worked out. The data inputs are not named.
+- **Pins and data inputs:** see the section above this one. (An earlier version followed column 16 15944 to column 19 15629. Wrong: V 6852 there belongs to the output 16364; 15944 passes over it.)
 - **S1 (row or column half, by its place in the design):** one wire from column 2 14660, a triple inverter, input 14557 = NAND2 14451 (14417, 14487). 14487 = V 23321 (start-up ring latch), 14417 = NOT V 23358. Route: V 22696 -> 19371 over column 3 -> 19403 over column 4 -> V 20832 -> 19577 over column 5 -> 19677 over column 6 -> V 18721 -> 19917 over column 7 -> V 17740 -> 20125 over column 8 -> V 16082 -> 20997 over column 9 -> 21029 over column 10 -> 21027 over column 11 -> column 12 21090 -> V 10752 -> 19410 -> V 8387 -> 21293 -> V 7406 -> 16678 -> V 6549. Which of the 8 crystal clocks it changes on is not worked out.
 - **S2 = NOT CK/16, buffered:** column 3 two-stage buffer 15327-15517, input 15498 = V 22514 (NOT N1), output 15355 = V 21904 -> 20033 over column 4 -> V 20388 -> 20311 over column 5 -> 20303 over column 6 -> V 17560 -> 21029 -> V 14977 -> 21064 -> V 11584 -> 19793 -> V 8327 -> column 15 19304 -> V 7507 -> 17202 -> crossing at x 6440-6515 -> V 5537. Two halves of 8 clocks: video and processor turns (LIKELY; needs the data inputs).
 - **The scan-line counter runs on S2: 16 crystal clocks per count, now from the wiring.** It agrees with the 80 and 64 count picture widths.
