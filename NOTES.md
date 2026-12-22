@@ -600,3 +600,18 @@ Not settled for the rest: whether differences are transcription errors in gimera
   - **All inward ends:** copies roughly tripled (t328 97, t149 55, t85 29), but each type still has at most one "pin", right at the chance limit, and the same offsets (L 60, R 26) recur across unrelated types. That is grid occupancy, not pins.
   - **Clean plain caps only** (`CAPONLY=1`: dark field 6–16 px past the end): only **t85 L ≈ 35–42** is robust (16 of 29 copies vs chance 11). t328 R 60 (22 vs 21) and t307 L 26 (13 vs 12) are marginal. Nothing else.
 - **Conclusion:** statistical edge-pin mapping gives one solid pin (t85 left, y ≈ 40) and otherwise does not work. Edge track ends are dominated by grid occupancy and lost tracks; most real pin contacts are not plain caps at the cell edge. Terminal identification is still the bottleneck.
+
+## Second look: the terminals ARE visible (2026-12-22)
+Supersedes "terminal identification is the bottleneck", "plain caps have no via", and "in-cell metal is invisible".
+- **What was missed:** H wires overshoot their via. The pad sits about 25 px *inside* the rounded cap; the classifier was only searched ±10 px around the cap, and the edge-pin maps counted wire ends, not vias.
+- `tools/viascan86.py` (dense scan, 13 stitches, about 1 min) → `tiles86/vias_all.npz`. `tools/viapins86.py` → `cells86/viapins.json`.
+- **Port columns:** in nearly every column, vias pile up at about −140 and +145 px from the centre, with almost none over the rails. Their midpoint registers each column in x from the metal alone.
+- **Track grid:** pitch 34.90 px (34.84–34.91) in all 16 columns measured. Usable as a y ruler.
+- **Pin maps (same grid-aligned null idea, 99%):** 19 of 55 types have pins. t180 6/6 copies at five places; t86 6/6; t149 31/55 (chance 14). `maps/viapins_t180_6copies.png`: six copies look the same, with in-cell metal 1 and contacts visible.
+- **Select-wire ends** (`maps/viapins_select_ends.png`):
+  - red (19163, 17200): continues over the rail to a via pair in t85 638;
+  - green (22179, 20905): via at (22143, 20907), p = 0.98, in t85 297. **Same pin as red** (dx ≈ +52, y 262 / 272 in cell coordinates; `maps/viapins_t85_mean_red_green.png`);
+  - green (20954, 19577): via about 25 px in from the cap; the 0.34 score is the classifier failing on this pad style, by-eye reading only;
+  - yellow (19785, 14724): not an end; a rounded corner the tracer missed;
+  - red (19154, 16223) looks like it continues too; blue (22073, 15845) and green at y 18148 / 18180 are still unread.
+- **Not done:** whether that t85 pin is the output (needs the acid overlay); classifier recall on in-cell pads is low; column 16 straddles w2/w3 and is not covered.

@@ -52,7 +52,7 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - Assumption: the wider diffusion half is P-channel. If that's backwards, NAND↔NOR and AOI↔OAI swap.
 - Browse `maps/cells86_catalog.html`. The data is in `cells86/library.json` and `cells86/templates/`.
 
-### 5. 50x metal frames: stitching and tracing (second pass, 2026-12-21)
+### 5. 50x metal frames: stitching and tracing (second pass 2026-12-21, corrected 2026-12-22)
 - The 15 archives × 285 raw frames form a 75 × 57 raster over the die (scan right to left, bottom to top).
 - **The whole standard-cell area is now stitched and traced:** 13 regions, about 15k × 19k metal px. `tools/realign50.sh` registers frame to frame, ties to the metal image, then stitches; `tools/stitchall86.sh` ran the batch.
   - Every region was checked against `gime86metal.tif`: wire tilt within 0.03°, local offset within ±10 px after correction.
@@ -66,35 +66,34 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - A corner counts only if neither wire continues past it.
   - Cells span about ±190 px around the column centre; the rails (−93, +96) lie inside the cells.
 - **Cross-stitch follower** (`tools/followx86.py x,y`) and a **net↔cell graph** (`tools/netgraph86.py`).
-- **Via classifier** (`tools/viaclf86.py`): template match plus ring features. It was trained on about 180 crops labelled by eye; leave-one-out at p ≥ 0.7 gives precision 1.00 and recall about 0.92.
-- **The four ROM column-select wires are traced to their far ends** (`maps/colsel4_routes.png`).
+- **Via classifier** (`tools/viaclf86.py`): template match plus ring features. It was trained on about 180 crops labelled by eye; leave-one-out at p ≥ 0.7 gives precision 1.00 and recall about 0.92 on that set. It misses many pads inside cells.
+- **The four ROM column-select wires are traced most of the way** (`maps/colsel4_routes.png`).
   - They run down the channels beside column 3 and west across columns 3–6.
-  - The ends land in latch-sized cells (types 85/86), a flip-flop-sized cell (type 22), a large one-of-a-kind cell (type 5) and a channel.
-  - **No end is confirmed as a pin.** None shows a via, and the photos are blurred at several of them.
+  - **Red and green each reach the same pin of the same latch-sized cell type** (type 85, copies 638 and 297): a via pair near one end of the cell.
+  - Whether that pin is the cell's output is not shown yet.
+  - Yellow's "end" is a rounded corner the tracer missed, so that wire goes further. Blue's end and two of green's are still unread.
 - **Withdrawn after checking** (details in NOTES.md):
   - a "10-latch register bank with a shared enable": it rested on unconfirmed wire ends;
-  - a via on the green wire that turned out to be a plain wire end;
   - several earlier driver attributions.
-- **What ends look like:** a via pad; a plain rounded cap with no via; or a track lost in texture. Plain caps cluster at cell side edges (|dx| 141–184), just short of a narrow continuous band.
-- **Statistical edge-pin maps from metal alone** (`tools/pinmapsall86.py`, null aligned to the routing grid) found one robust pin: type 85, left edge, y ≈ 40 (16 of 29 copies vs 11 by chance). Nothing else was significant. **The method does not generalise.**
+- **Correction (2026-12-22): the pins are visible.** An earlier version of this file said wire ends show no vias and that finding pins was the bottleneck. That was wrong.
+  - Wires overshoot their vias: the pad sits about 25 px *inside* the rounded cap, and the earlier search looked only within 10 px of the tip.
+  - The cells' own metal and contacts are visible in the 50x stitches too.
+- **Pins from vias** (`tools/viascan86.py`, `tools/viapins86.py`, output `cells86/viapins.json`):
+  - In nearly every cell column, vias pile up in two port columns, about −140 and +145 px from the centre. Their midpoint positions the column in x from the metal alone.
+  - The track pitch is 34.90 px in all 16 columns measured, which gives a ruler in y.
+  - 19 of 55 cell types have pins above chance (99%, windows started at real cell edges). Type 180 has vias at the same five places in 6 of 6 copies (`maps/page/cell_copies.jpg`).
 
 ---
 
 ## Remaining jobs (to resume)
-**The bottleneck is terminals, not routing:** knowing which pin of which cell a wire lands on. Routing traces well. Pin identification needs acid↔metal registration well under 10 px, and over routed areas we have about ±20 px (features are about 20 px).
-
-1. **Contact-level registration.** In sharp frames, metal over contacts shows small rings at contact positions. Match those to the acid contact pattern cell by cell for sub-5-px alignment. Then wire ends can be mapped to cell pins directly.
-2. **Better focus where it matters.** Some areas are blurred in every covering frame (e.g. column 3 around y 20,900). Only a re-shoot or another image set can fix those.
-3. **With terminals:**
-   - name the select wires' drivers;
-   - answer the rows 8–11 question on the die (`hwtest/` answers it on hardware);
+1. **Metal template per cell type.** Average the copies of each type, registered by port columns and track grid, and read its pins and in-cell metal from the result.
+2. **Fix the tracer's known misses:** some rounded corners, and wires lost where they cross supply rails.
+3. **Improve via detection inside cells,** and cover column 16, which straddles two stitches.
+4. **Connect wires to pins,** starting with the four select wires. Then:
+   - name the select wires' drivers, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
    - name latches and flip-flops from their wiring;
    - settle MMU vs palette;
    - build a netlist, then Verilog.
-4. **Possible now without terminals:**
-   - die-wide routing statistics;
-   - long global nets (clock spines, buses);
-   - a pass over the 1987 die at the same level.
 5. **Smaller items:**
    - map the 1987 pinout;
    - extend the cell catalog past the top 100 types;
@@ -130,7 +129,8 @@ Main tools:
   - `whichcell86.py` names the cell at a metal point;
   - `viaclf86.py` scores vias;
   - `rawview50.py` shows a point in every raw frame;
-  - `pinmapsall86.py` and `edgepins86.py` build statistical edge pins.
+  - `viascan86.py` finds every via pad, and `viapins86.py` builds pin maps from them.
+  - Superseded: `pinmapsall86.py` and `edgepins86.py` (pins from wire ends).
   - Older: `trace86b/c.py`, `follow86.py`, `overlay86.py`.
 
 Coordinates: unless stated otherwise they're gime86metal.tif pixels (28708 × 24298). acid1 is the same image turned 180°.
