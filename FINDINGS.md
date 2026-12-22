@@ -137,6 +137,7 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - **Rows 8–11 are blank (read from the die, not yet confirmed on a CoCo 3).** The five ROM pixels load straight into a shift register, and the register's clear is NOR(counter bit 3, reset). So from row 8 up the glyph is cleared, even though the ROM is still addressed with rows 0–3. The underline joins after the shift register, so it still shows on row 8 or 9.
   - Weakest points: one crossing of a column 9 cell that has only 4 copies, and "cleared means background", which is inferred.
   - The underline gates also take attribute bit 6 from latch 16, the documented underline enable. That confirms the decoder's name.
+  - The same gates take attribute bit 7 (blink) from latch 7, a blink phase from a flip-flop, and an attributes-on/off pair (one wire and its inverse). One more enable is unnamed, and the drivers of the enables are not traced.
   - Earlier versions said no link from bit 3 to the pixels had been found. The tracer had stopped at a gate the wire passes through.
   - For VCC: its font is already blank on rows 9–11. Only code 0x00 (Ç, and its copy 0x80) has a pixel on row 8, which the chip can't draw.
 

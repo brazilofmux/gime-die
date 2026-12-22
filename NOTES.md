@@ -844,3 +844,14 @@ The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two 
 - **Weakest points:** (1) the crossing of column 9 on row 9267: only 4 copies of that cell, though all 4 have a wire on both sides; (2) "cleared" means background: taken from the reset reasoning and from what makes sense, not from the flip-flop's transistors.
 - `verilog/gime_textpixel.v` holds the clear and the foreground decision.
 - **VCC:** its 12-row font is already blank on rows 9-11. Only code 0x00 (C cedilla) and its copy 0x80 have ink on row 8 (0x08). The ROM's last row for it is row 7, so on the chip row 8 is blank.
+
+## Text pixel gate: blink named, attributes on/off (2026-12-22, night)
+- **B (V 21844) = true output of latch 7 = second-stage RAM bit 7 = attribute bit 7, BLINK.** The track at x 21843 holds two wires: the upper one ends at the via (21843, 17418) into latch 7's row 17414; another starts at y 17453. The tracer had merged them.
+- **F (V 20907)** = column 5 row 13819, a large buffer (13760-13835) on a flip-flop just above it (13390-13740). Used as the blink on/off phase. Its clock is not traced.
+- **X (V 20395) = NOT C (V 20511).** Column 6 rows 15805-15908 is a large inverter: C in on 15805, X out on 15908 -> V 18544 -> H 16014 -> V 19413 -> H 16221 over column 5 -> V 20395.
+- So C reads as "attributes on" and X as "attributes off": X passes the bare glyph pixel, C is needed for blinking characters. Named from use, not from a driver.
+- **C's route west:** H 15805 -> across column 7 -> H 15797 -> V 15393 -> H 9756 across column 9 -> V 14425 -> H 9545 over the column 10 flip-flop -> V 13212 -> column 11 rows 8565 (inverter input) and 9020 (NOR2 input). Every end read so far is an input or a crossing. Driver not found; column 9 row 9756 and column 4 row 20975 are the ends not read.
+- **E (V 22541):** loads in columns 0-4, among them inverter input column 1 row 18326 (NOT E = row 18291, V 23740), then H 18329 -> V 24455 -> column 0. Driver not found. E enables the non-blinking terms, so it should follow C in attribute modes, but no link has been read.
+- **More pixel gates:** column 4 NAND4 17517-17657 (V 20481, V 20640, P, X -> 17657) and NAND4 18250-18391 (C, P, 18356, 18391 -> 18250). Not followed.
+- **False joins split on the photo:** x 19651 at 16017/16052 (C above; the lower wire goes to columns 5-7), x 21843 at 17418/17453.
+- Checks on the Verilog: with attributes and E on, fg = (glyph OR underline-enable AND underline row), gated by the blink phase only when bit 7 is set; with both off, fg = glyph.
