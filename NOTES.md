@@ -615,3 +615,14 @@ Supersedes "terminal identification is the bottleneck", "plain caps have no via"
   - yellow (19785, 14724): not an end; a rounded corner the tracer missed;
   - red (19154, 16223) looks like it continues too; blue (22073, 15845) and green at y 18148 / 18180 are still unread.
 - **Not done:** whether that t85 pin is the output (needs the acid overlay); classifier recall on in-cell pads is low; column 16 straddles w2/w3 and is not covered.
+
+## Clean metal pictures of the cells, aligned to the transistor level (2026-12-22)
+- `tools/metalcells86.py` → `cells86/metal/tN.npz` + `index.json` (about 1 min). `tools/acidcells86.py` gives the acid1 average in the same frame. `tools/metalsheet86.py` → `maps/metal_cells86.jpg` (all types), `maps/metal_acid_t328_t149.png` (overlay).
+- **Result:** 77 types with ≥ 4 copies; 892 of 923 copies used. Split-half correlation ≥ 0.85 for 70 types. Control: *different* types of equal height already give about 0.7, so only values well above that mean anything.
+- **What made it work:**
+  - x: match each column's supply-rail profile per 500-px block, linear in y per stitch. Residual 0.6 px median. The columns drift 8–17 px along their length. All columns have the rails the same way round.
+  - y: **a constant −20 px error** between the acid cell list and the metal. Upright and upside-down copies were displaced in opposite directions, about one track pitch (35 px) apart. Share of copies fitting, by offset: 0.55 at 0, 0.82 at −18, back to 0.59 at −12.
+  - Orientation: 90 of the copies needed turning over relative to the acid library (21 of t149).
+- **Acid ↔ metal:** hand-marked contacts in t149, t205 and t151 give the same offset, about (dy +1, dx +16..23) in 1.26-scale px; dx is the rail centre vs the acid column centre. Two automatic versions of this test failed first (bad contact detector); an automatic check over all types is still to do.
+- **t85 = t328 + t149** (high-drive inverter on the 191-tall cell, joined by one poly wire). It is a composite, not a cell. The pin shared by red and green is in the t149 part.
+- **Not settled:** the function of t149. Its red/green strap has a poly (gate) contact right beside the via pair, so that pin may be an *input*. The earlier "latch drives the ROM" reading needs the strap traced first.

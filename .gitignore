@@ -32,6 +32,9 @@
 !/cells86/templates/
 /cells86/templates/*
 !/cells86/templates/*.json
+!/cells86/metal/
+/cells86/metal/*
+!/cells86/metal/*.json
 
 /tiles86/*
 !/tiles86/*.json
