@@ -14,6 +14,8 @@
 // zero: NAND4s column 14 5426, 7 12676, 12 3372 -> NOR3 column 8 12535 -> flip-flop column 8 14053, on the count clock.
 // Its output `event` is the timer interrupt (V 12175) and, ORed with the FF94 write pulse, the load (column 12 11820).
 //
+// Measured on real 1986 chips by Luc Dion (github.com/Frozenbeefpie/gime-measurements); timer_cases.py runs those cases.
+//
 // NOT read: what drives the count clock `tck` (V 8512 = V 12461 = V 15419), so how FF91 bit 5 picks it is open.
 // Polarity of the event flip-flop is by sense, and "same clock edge as bit 0" is from the matching cell layout.
 

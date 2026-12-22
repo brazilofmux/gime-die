@@ -28,3 +28,13 @@ module check_vlatches(input [8:0] line, input h50, input [1:0] lpf, input border
       (lpf == 2 ? border == border_prev                       // setting 10: whatever it was, it stays
                 : border_prev != b0 || border == b1));        // the others: border outside the documented lines
 endmodule
+
+// pos counts lines from the start of the last line: last, 0, 0, 1, 2 ... It must agree with the counter all the way
+// round and come back to 0 after exactly 263 or 314 lines.
+module check_vframe(input [8:0] pos, input h50, input [1:0] lpf, output ok);
+  wire [8:0] last = h50 ? 9'd312 : 9'd261, len = h50 ? 9'd314 : 9'd263;
+  function [8:0] ln(input [8:0] p, input [8:0] l); ln = p == 0 ? l : p == 1 ? 9'd0 : p - 9'd2; endfunction
+  wire [8:0] nl, np = pos + 9'd1 == len ? 9'd0 : pos + 9'd1; wire ne;
+  gime_vstep s(ln(pos, last), pos == 1, h50, lpf, nl, ne);
+  assign ok = pos >= len || (nl == ln(np, last) && ne == (np == 1));
+endmodule

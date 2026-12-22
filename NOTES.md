@@ -1126,6 +1126,29 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## CHECKED AGAINST REAL CHIPS: TWO PUBLISHED SETS OF MEASUREMENTS (2026-12-22)
+Sources: **Luc Dion** (Frozenbeefpie), https://github.com/Frozenbeefpie/gime-measurements, 1986 and 1987 chips; **Daniel Spears**, https://github.com/coco-workshop/gime-data, 1987 chips. Read after the timer section below was committed (b720e45). Where a row says 1987 only, it doesn't test the 1986 die directly.
+
+| From the die | Measured | Chip |
+|---|---|---|
+| Timer period N + 2 | N + 2 (Luc) | 1986 |
+| Timer, 1986 cases: value 0 written while running gives an event on the next clock; FF95 then FF94 from a stopped timer gives N + 2, but N + 1 if a clock falls between; FF94 first gives N + 2; a reload already pending stays pending | the same, each one (Luc). `verilog/timer_cases.py` | 1986 |
+| Enabling an interrupt whose signal is already active sets the flag at once | yes: vertical border (Luc, both chips), horizontal and vertical border, timer stopped at 0 (Daniel, 1987) | both |
+| 20-byte rows step by 16 | yes (Luc) | both |
+| 40-byte rows: one in 32 leads 256 bytes too low | seen on the 1986, absent on the 1987 (Luc) | 1986 |
+| CRES = 3 is palette 0 | yes (Luc) | both |
+| Lines per field = 10 freezes picture/border | yes, and the address runs on through all of memory (Luc) | both |
+| End lines 233, 238, 249 / 260, 265, 276 | vertical border interrupt 235, 240, 251 / 262, 267, 278 lines after sync (Luc) | both |
+| Start lines 68, 64, 51 at 50 Hz | 70-71, 66-67, 53-54 lines after sync (Daniel) | 1987 |
+
+**So 201 lines for setting 01 at 50 Hz stands** (66 to 267), at least on the 1987 chip.
+
+**Correction from this: a frame is 263 or 314 lines, not 262 or 313.** Luc reported the difference. The end-of-frame flip-flop (column 6 10471, output 10463 = V 19269) feeds the counter clear directly: column 6 11980 is a type 266, AND2, with inputs 12002 (flip-flop) and 12070 (reset), and 12037 only passes over. So the clear lasts one full line and **line 0 comes twice**. The latch V 17633 is then high for the last line, 0, 0 and 1: four lines, the measured length of field sync, and the end lines land exactly 2 lines later after sync than their numbers, as measured, all six. `gime_vstep`, `check_vframe`. Still by inference: that the flip-flop and the counter step together. The same delay (a registered end, then one clock of reset) makes the timer N + 2.
+
+**Also new to us, from the measurements:** VCC-relevant 1986/1987 differences: FF9D taken at the first active line on the 1986, about 4 lines after sync on the 1987; the row step glitch when FF99 changes late in a line exists only on the 1986, and Luc's simulation of `gime_vrow.v` explains most of it (not the 80/40 and 5/4 changes).
+
+**Open for Luc's machines:** 1986, line clock: writing FF94 to a RUNNING timer, no event pending, should give the first event after N + 1, then N + 2 (stopped start: N + 2). Also 1986: with the timer stopped at 0, writing FF95 alone should start it, because the load is held open (Luc's V0.6 report has an FF95-alone test, but its codes are not explained, so not compared). The FF9E POKE test in CoCo 1/2 mode.
+
 ## THE TIMER IS READ: ALL 12 BITS, RELOAD, INTERRUPT. PREDICTED PERIOD N + 2 (2026-12-22)
 `verilog/gime_timer.v`, `check_timer.py` (proved: gates; +1 through the ripple from every state; period for every N; seven broken copies fail).
 
@@ -1162,7 +1185,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Pin rules:** type 255 / 254 (mirror) = OR2: out at +93 / -13, inputs at +24 and +58. Rows at the other end only pass over.
 - **Traps:** V 17606, V 12381, V 13674, V 15419, V 8364 and V 10694 are each several wires on one track. V 10749 / V 11002 is FF94's clock (scratch label said FF98). A guess during the work that FF95 D4-D7 were the eight latches at the top of columns 9-11 was wrong: those are the pixel pipeline.
 
-**Next:** compare with the measurements; the count clock's driver.
+**Next (compared, see above):** the count clock's driver.
 
 ## INTERRUPTS ARE READ: FF92 AND FF93 COMPLETE, IRQ AND FIRQ FROM SOURCE TO PIN (2026-12-22)
 `verilog/gime_irq.v`, `check_irq.py` (gates proved, flip-flops stepped by the solver; six broken copies fail). `gime_regsel.v` now has FF93.
@@ -1631,13 +1654,13 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
   - V 19398, 9243-9591: column 5 NOR3 output 9589 -> column 6 row 9243.
   - V 19395, 9627-10567: **first-line pulse**, column 4 row 10885 -> V 20496 -> row 10567 over column 5 -> column 6 row 9627.
   - V 19395, 10603-10741: column 5 NOR2 output 10741 -> row 10603 over column 6 -> V 18812 -> column 7 row 10497.
-  - V 19430, from 9243 (going right) down to 12001: **the counter clear.** Rows 11580 (b0) and 12001 (b1); its driver looks like the gate column 6 11980-12095, output 11965, inputs 12002 = V 19269 (the end-of-frame flip-flop's output, 10463), 12037, 12070 = reset. So the flip-flop does not drive the clear directly, as the section below says.
+  - V 19430, from 9243 (going right) down to 12001: **the counter clear.** (CORRECTED at the top of these notes: the flip-flop does drive it, 12037 only passes over.) Rows 11580 (b0) and 12001 (b1); its driver looks like the gate column 6 11980-12095, output 11965, inputs 12002 = V 19269 (the end-of-frame flip-flop's output, 10463), 12037, 12070 = reset. So the flip-flop does not drive the clear directly, as the section below says.
 - **One circuit, three copies:** two cross-coupled AND-OR-INVERT gates. q = NOT(reset V 17550 | out | strobe V 17501 & start), out = NOT(q | strobe & stop). Reset leaves out high.
 
 | Latch | out | goes high at | goes low at | so high for |
 |---|---|---|---|---|
 | column 6 9328-9654 | V 18177 -> V 13674 | end line | first line | everything outside the picture |
-| column 7 10302-10591 | V 17633 | end of frame (V 18277) | line 2 (NOR of a4, NOT b1) | 3 lines: last, 0, 1 |
+| column 7 10302-10591 | V 17633 | end of frame (V 18277) | line 2 (NOR of a4, NOT b1) | 4 lines: last, 0, 0, 1 |
 | column 6 8945-9270 | V 16316 | V 19451, lines 260-261 or from 311 | line 5 (NOR of a4, NOT b0, NOT b2) | 7 lines around it |
 
 - **With 10** neither pulse comes, so the first latch keeps the state it had: change FF99 to 10 inside the picture and the picture never ends; change it in the border and the border never ends. A reset gives border. That fits the "zero/infinite lines" usually documented for this setting, and Marentes' report. **Prediction, not tested:** which of the two you get depends on the line where FF99 is written.
@@ -1649,7 +1672,7 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
 - **Toggle flip-flop signature** (scratch search over columns 0-9): row at +489 is on the net of row 0 (D = own inverse); Q +71, clear +281, own clock +524. Rows that the tracer splits at a cell centre are one wire.
 - **Low four bits, clear V 19395 (active low):** b0 column 6 11317-11896 (Q V 19846 = V 20404, inverse V 19537); b1 column 5 11826-12335 (Q V 19662, inverse V 20281, clock V 19537); b2 column 5 8974-9552 (Q V 20850 = V 19817, inverse V 20490; from the photo, no tracer data above y 9509); b3 column 4 8937-9535 (Q V 20431 = V 19879, inverse V 20950; photo).
 - **High five, clear V 21361:** a0 column 1 9237-9816 (Q V 23758 = V 22839 = V 21860, inverse V 23672 = V 22298); a1 column 1 10353-10921 (Q V 21586, inverse V 24129 = V 22479); a2 column 0 9170-9720 (Q V 24656 = V 23509, inverse V 22653); a3 column 2 9932-10510 (Q V 23239, inverse V 22810); a4 column 3 10020-10623 (Q V 20783, inverse V 22409). Each is clocked by the inverse of the one before where traced (b1, a1, a3, a4); the clocks of b0, b2, b3, a0, a2 and the link V 19395 to V 21361 are inferred.
-- **End of frame:** column 5 NAND4 11302 and column 4 NAND5 11304, joined by NAND2 11197 -> D (10951) of the flip-flop column 6 10471-11050 -> V 19395. Select V 20948 low: a4 b2 b0 = **line 261**. High: a4 a1 a0 b3 = **line 312**. That is a 262 or (inferred) 313 line frame, so V 20948 = 60/50 Hz. Expected to be FF98 bit 3 (latch 96); followed only as far as V 16525, not to the latch.
+- **End of frame:** column 5 NAND4 11302 and column 4 NAND5 11304, joined by NAND2 11197 -> D (10951) of the flip-flop column 6 10471-11050 -> V 19395. Select V 20948 low: a4 b2 b0 = **line 261**. High: a4 a1 a0 b3 = **line 312**. That is a 263 or (inferred) 314 line frame (corrected: line 0 comes twice), so V 20948 = 60/50 Hz. Expected to be FF98 bit 3 (latch 96); followed only as far as V 16525, not to the latch.
 - **The one-of-a-kind cell (column 4, 12986-14044) is a full 3-to-8 decoder:** eight NAND3 and three inverters on V 20948, D6, D5. Outputs in order 000 to 111: 13088, 13156, **13298**, 13436, 13612, 13680, **13856**, 13890. Six leave through inverters. **13298 and 13856 are capped at both ends (photo): setting 10 at 60 Hz and at 50 Hz goes nowhere.** The order was matched to the documented settings; the shared poly strips agree with it, the input wires inside the cell were not each followed.
 - **Six (select, first, end) sets.** NOR2s join an A decode and a B decode; NAND2s gate them with the select:
 

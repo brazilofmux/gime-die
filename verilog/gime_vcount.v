@@ -1,7 +1,7 @@
 // Vertical line counter, first/last line gates and the FF99 lines-per-field decoder (1986 GIME), columns 0-5.
 // Gates as read from the die unless marked. All wires named by function; NOTES.md has the coordinates.
 //   line[3:0] = four ripple stages (columns 6, 5, 5, 4), line[8:4] = five more (columns 1, 1, 0, 2, 3).
-// INFERRED, not traced: h50 = FF98 bit 3 (it selects a 262 or 313 line frame), and a few decode inputs identified by being
+// INFERRED, not traced: h50 = FF98 bit 3 (it selects a 263 or 314 line frame), and a few decode inputs identified by being
 // the only bit missing from a full decode (bit 2 of a4, bit 1 of a2, bit 3 of a14, bits of a17 and a15).
 module gime_vcount(input [8:0] line, input h50, input [1:0] lpf,   // lpf = FF99 bits 6-5
                    output last_n, first, final_, output [7:0] sel_n);
@@ -46,9 +46,19 @@ module gime_vlatches(input [8:0] line, input h50, input [1:0] lpf, input rst, g,
   gime_vcount u(line, h50, lpf, last_n, first, final_, sel_n);
   // column 6 9328-9654, output V 18177 -> V 13674: high outside the picture. Nothing else moves it, so lpf = 10 leaves it as it was.
   gime_vlatch b(border_prev, rst, g, final_, first, border);
-  // column 7 10302-10591, output V 17633: high for the last line and lines 0 and 1. Vertical sync by its shape; not followed to the pin.
+  // column 7 10302-10591, output V 17633: high for the last line and lines 0 and 1 (four lines: 0 comes twice, see gime_vstep). Vertical sync by its shape; not followed to the pin.
   gime_vlatch v(vsync_prev, rst, g, ~last_n, ~line[8] & line[1], vsync);
   // column 6 8945-9270, output V 16316: also high the line before and until line 5. Use not known. Its start decode (V 19451) is
   // written here by the lines it covers, not gate by gate.
   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
+endmodule
+
+// One line forward. The last line sets the flip-flop column 6 10471 (end_q), which clears the counter through the AND2
+// column 6 11980. It stays set for one whole line, so the counter starts late and LINE 0 COMES TWICE: 263 or 314 lines.
+// Not traced: that the flip-flop and the counter step together, once per line.
+module gime_vstep(input [8:0] line, input end_q, h50, input [1:0] lpf, output [8:0] line_next, output end_next);
+  wire last_n, first, final_; wire [7:0] sel_n;
+  gime_vcount u(line, h50, lpf, last_n, first, final_, sel_n);
+  assign end_next = ~last_n;
+  assign line_next = (end_q | end_next) ? 9'd0 : line + 9'd1;
 endmodule
