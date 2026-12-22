@@ -10,6 +10,8 @@ Reverse-engineering the CoCo 3 GIME chip, 1986 (VLSI VC2645QC) and 1987, from di
 
 **Credits.** The die scans are the work of **Sean Riddle, Erik Gavriluk and Roger Taylor**, and any distribution must credit them. The 1987 ROM transcription (`rom/gimeraw.bin`, `rom/gimecharset.*`) is Sean Riddle's. The pinout comes from Ty Sopko's revised CoCo 3 schematic.
 
+**Measurements of working chips** used to check the readings: Luc Dion's [gime-measurements](https://github.com/Frozenbeefpie/gime-measurements) (1986 and 1987, CC BY 4.0) and Daniel Spears' [gime-data](https://github.com/coco-workshop/gime-data) (1987, CC BY-SA 4.0). Craig tested the text rows on a 1986 machine.
+
 This repository holds only code, notes and small derived data. The die images, 50x raw frames and stitches (about 250 GB) are not included; get the images from their source. The tools expect them under `1986 GIME/` and `tiles86/`.
 
 Tools need Python 3 with numpy, scipy and Pillow, plus macOS `sips` and `7zz` for the raw frames.
