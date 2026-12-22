@@ -21,7 +21,7 @@ def hops(q):
     for k,c,a,b in q:
         if k=='H':
             for x,s in ((b,1),(a,-1)):
-                if min(abs(x-z) for z in CC)>230: continue
+                if min(abs(x-z) for z in CC)>170: continue   # a gap further out is a capped end beside a via, not a cell crossing (seen at 7231-7247, 5723)
                 for g in range(12,81,6):
                     r=go(x+s*g,c)
                     h=[t for t in r if t[0]=='H' and abs(t[1]-c)<=6 and t[2]-8<=x+s*g<=t[3]+8]

@@ -126,6 +126,8 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - **The counter can be preloaded.** Each bit has its own pair of load gates, fed by one of four latches in column 19 (y ≈ 4,300–5,900). They take CPU data bits D0, D1, D2 and D3 for counter bits 0–3, as predicted before tracing, so this is very probably the vertical-scroll register (FF9C).
   - Correction: an earlier version had D4 in place of D2. Two overlapping wires below the palette memory had been swapped.
 - **The CPU data bus is found, all eight bits.** It runs from the pads through an interface block; bits 0–5 then pass through the palette memory to the registers. This names the data bit of the register latches.
+- **FF98 is found.** Seven latches share one clock pair and take D0-D5 and D7, with D6 missing: FF98's documented layout. Its lines-per-row bits are the column 16 latch at row 6945 (D0), latch 116 (D1) and latch 95 (D2). D0 and D2 feed the logic beside the row counter, through selectors steered by bit 7 of an 8-bit register that is probably FF90 (COCO). Rows 8-11 are still open.
+- **Six more latches in column 16** (`tools/latches16_86.py`): 140 in total, 116 with a data bit. The counts below are for the original 134.
 - **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.
   - On the RAM side, three 8-bit registers share the same eight wires, which matches the character, attribute and CPU-read latches on Craig's block diagram.
   - On the CPU side, one register has all eight bits. Apart from the scroll register, none is matched to a documented address yet.

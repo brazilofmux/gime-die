@@ -774,3 +774,21 @@ The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two 
 - **Tried and rejected:** letting a wire cross a whole column on the same row (up to 330 px) labels more latches but gives wires carrying six bits at once. The limit stays at 80 px.
 - **Lead for lines per row (FF98 D0-D2), not a finding:** latches 133 (D0) and 128 (D2) share a clock in column 19 beside the row counter; latch 116 (D1) is in column 17 but its clock goes to a different net. The tracer also ties the 133/128 clock to D1's vertical at (4704, 6209); that is a mark on a crossing, not a via.
 - Next: find FF98's lines-per-row latches and follow them to V 6266 and R, then what counter bit 3 does to the pixels.
+
+## FF98 found; six latches in column 16; what feeds V 6266 and R (2026-12-22)
+- **Column 16 has at least six more type-149 latches** (`tools/latches16_86.py` -> `cells86/latches16.json`; each checked on the transistor photo). C rows 6350 (D5), 6945 (D0), 12940 (D3), 18810 (D0), 19265 (D3), 19580 (D1). Total now **140 latches, 116 labelled**. Not covered by the bus search: a latch in column 16 whose register or data wire is not already known. Columns 0 and 1 are still unsearched.
+- **FF98 = column 16 latch at 6945 (D0), 116 (D1), 95 (D2), 96 (D3), 90 (D4), 89 (D5), 91 (D7).** Bits D0-D5 and D7 with D6 missing is FF98's documented layout (LPR 0-2, H50, MOCH, BPI, BP), and no other video register has it. So **lines per row = the 6945 latch, 116, 95**.
+  - The link between the two halves is a pass-through of latch 110's cell (column 15): C on rows 6912/6915, CB on 6878/6879. Test over all 134 latches: template rows +140 and +175 carry a wire on both sides (62 and 65 cells) or neither (54 and 54); the one-sided cases checked by eye (12 of 33) all end or turn outside the cell. Same for this one.
+- **A full 8-bit register:** column 16 at 18810 (D0), 19580 (D1), 104 (D2), 19265 (D3), 110 (D4), 6350 (D5), 113 (D6), 112 (D7). Probably FF90 (its D7 is COCO), because D7 selects between a lines-per-row bit and something else. FF9D, FF9E, FF9F and FF95 are also 8 bits wide, so not proven.
+- 123, 127, 122, 119, 105, 106 gain D3 (12940); 120 is then D4 by elimination.
+- **Latch outputs:** from the output stage, Q2 follows the D input and Q is its inverse (two inverters: Q's gate is on FB, Q2's on X). This is relative to the wire at the D pin; whether the internal bus is inverted against the pads is not known.
+- **V 6266 is a 2-to-1 selector** (column 16, rows 5478-5864): V 6266 = A if S = 1, else B. S = latch 112 Q2 (D7).
+  - A = NOT latch 95 Q2 (FF98 D2), through the column 15 inverter 6074 -> 6038.
+  - B = the wire V 7894 = H 5025/5029 = V 8362 = H 4680 = V 9766, a long net with many loads. Its driver is not found. The column 15 inverter 5025 -> 5060 makes NOT B on V 7569.
+- **R (V 7249) = NAND(t1, t2, t3)**, column 16, output row 7540:
+  - t3 (row 7503, V 7500, row 7365) = NAND(S, x); x (rows 7330, 7260) = NOT latch-6945 Q (FF98 D0). So R is high when S and x are both 1.
+  - t1 (row 7435) = output 6772 of a wide gate on V 7460, V 7502, V 7336, V 7569, V 7311. t2 (row 7470) = output 7296 of a gate in column 15 on V 8987, V 7534, V 7569, V 7311. These inputs are not traced.
+- **So two of the three lines-per-row bits steer N = NOR(NOT V 6266, NOT W3, R)**, the term that sets and clears the c/d latch at the row counter. D1's (116) use is not traced.
+- **Open:** polarity (does S = 1 mean COCO set or clear?), B's driver, t1 and t2, and what the c/d latch and counter bit 3 do to the pixels. Rows 8-11 are NOT answered.
+- `busbits86.py`: a same-row column crossing is now only allowed when the gap edge is within 170 px of the column centre (was 230), so it cannot jump two capped ends. Labels unchanged. A false link of latch 108 to V 6266 (capped gap at 7231/7247) was caught this way and never published.
+- New tool `acidmetal86.py`: transistor photo and metal side by side for any column, with y marks.
