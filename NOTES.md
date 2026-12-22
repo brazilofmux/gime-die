@@ -941,3 +941,11 @@ Tool: `tools/clkring86.py`. Every link below was checked for pin offset (within 
 - **What this leaves for C:** C alternates at 7.16 MHz, one half period being one 14.3 MHz (640-wide) dot. Either the colour gates really are time-shared, or the path from T to C has a wrong join. Next: check the colour gates' other enables J and G for the same rate.
 - **Corrections:** the column 2 cell 13700-13840 is an OR-AND-invert (13754 = NOT(13719 AND (13789 OR 13823))), not an OR2; 13719 is an input. False join split: V 23665 and V 23722 at H 15999, whose via is on a third track (23740). V 23665 (row 12810) ends as an input at column 1 rows 19306 and 19446; its driver is not known.
 - NAND5 column 1 15380-15590 (inputs N1 and four taps of the ring, output 15577 -> V 24438): not followed.
+
+## First hardware photo of LPRTEST.BAS: step LPR 0 (2026-12-22)
+A tester's photo of a CRT, chip revision not stated. It shows the first of the eight steps, before any key press.
+- **Which step:** the label line shows only font row 0 of "LPR 0  - ANY KEY". Marks fall at the columns of P, R, the digit and E. The digit is about 15 px wide, against 18 for P (4 dots), so it is a 0 (3 dots), not a 1 (1 dot).
+- **One scan line per row at code 0:** the four stacked text lines give T = solid square (row 0 is a full bar), H = two thin marks, underscore = nothing. All as font row 0 in the ROM.
+- **No underline at code 0:** the underlined copies look the same as the plain ones. Agrees with the underline decoder, which only fires for 8 to 11 lines per row.
+- **The striped area below is expected:** 24 text rows take 24 scan lines, and the rest of the picture is whatever RAM follows the text screen, drawn as text.
+- **Does not test rows 8-11.** That needs steps 4, 5 and 6 (9, 10 and 11 lines per row).

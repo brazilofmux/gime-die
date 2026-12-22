@@ -33,3 +33,7 @@ For each LPR value 0–7, ideally with a phone photo of the screen:
 | underline row | – | – | – | 7 | 8 | 8 | 9 | – |
 
 VCC takes rows above 7 from its own 12-row font table (`cc3Fontdata8x12`), not from a 3-bit wrap.
+
+## Results so far
+- **LPR 0** (one photo, chip revision not stated): one scan line per text row, only font row 0 visible, no underline. The coloured stripes filling most of the screen at this step are normal: the text takes only 24 scan lines, and the rest is RAM after the text screen shown as text.
+- **Still needed: LPR 4, 5 and 6.** Press a key four, five and six times after RUN. LPR 6 alone is enough to answer the main question.
