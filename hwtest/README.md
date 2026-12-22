@@ -44,5 +44,5 @@ VCC takes rows above 7 from its own 12-row font table (`cc3Fontdata8x12`), not f
   | underline row seen | none | none | none | 7 | 8 | 8 | 9 | 9 |
   | underline row predicted from the die | none | none | none | 7 | 8 | 8 | 9 | 9 |
 
-  - VCC differs only at LPR 7, where it draws no underline.
+  - VCC differs only at LPR 7, where it draws no underline (Craig reports the same).
 - **Still open:** the same test on a 1987 GIME.
