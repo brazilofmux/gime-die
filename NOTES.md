@@ -635,3 +635,12 @@ Supersedes "terminal identification is the bottleneck", "plain caps have no via"
 - **The red/green pin (dx +52) is D, an input.** Withdrawn: "the selects come from this pin".
 - **Green's driver:** type 328 output rows at y 19580 and 19650, column 4 (`look86.py 4 19440 19690`). Its gate poly goes down to the latch at y ≈ 19670–19860.
 - Red (19154, 16223): the row reaches a gate pad at (19037, 16220) among others. Input or output not decided.
+
+## 134 latches, registers, data bus; red's driver (2026-12-22)
+- `latches86.py` → `cells86/latches.json` (24 s): fit histogram is empty between 0.60 and 0.80. `latchnets86.py` → `cells86/latchnets.json` (4 s). Pin row = template row − 5 px; a row inside the cell counts as one wire.
+- Internal check: pairs sharing C 111, CB 124, both 100, chance 1.5. D shared: 26 pairs, 0 in the same register (shuffle mean 4.1, P(0) 0.006).
+- 11 latch pairs have one's C on the other's CB, and 4 latches have C = CB on one net: opposite-phase clocks for some, tracer shorts for others (the 4 are certainly shorts).
+- **Green** = Q of latch 20 (register R1: 3, 4, 10, 11, 19, 20; latch 2 joins by C only), and D of latch 14. **Red** = Q of latch 26 (8-latch register R0), and D of latch 37. Red's via at (20425, 17027) checked by eye.
+- **Prediction that failed:** R1 as the 7-bit character register. Of its outputs only green reaches the ROM; the others stop locally or have no traced wire. Not disproved, just unsupported.
+- Blue and yellow: no latch pin on their nets.
+- Next: follow the shared D wires to their source (CPUD or RAMD pads), and trace the six word-line drivers' inputs down from the ROM.

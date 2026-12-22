@@ -71,7 +71,8 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - They run down the channels beside column 3 and west across columns 3–6.
   - **Green is driven by a latch:** its wire starts at the output strap of an inverter (type 328) in column 4, y ≈ 19,580–19,650, fed by the D latch just below it. Checked by eye at its junctions, in metal and transistors.
   - **Red and green also each feed the D input of another latch** (instances 638 and 297).
-  - Red's driver is not identified; its other end is in a cell that has not been read (column 6, y ≈ 16,190–16,370). Yellow's "end" is a rounded corner the tracer missed. Blue's end is still unread.
+  - **Red is driven the same way,** by the latch in column 5 at y ≈ 17,120–17,310. Its other branch, in column 6 at y ≈ 16,223, is in a cell not read yet.
+  - Which of the four select signals (glyph row bits 0–2, character bit 0) red and green carry is not known. Yellow's "end" is a rounded corner the tracer missed. Blue's end is still unread.
 - **Withdrawn after checking** (details in NOTES.md):
   - a "10-latch register bank with a shared enable": it rested on unconfirmed wire ends;
   - several earlier driver attributions.
@@ -88,6 +89,14 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - The old ±20 px limit between the photo sets was largely a constant 20 px vertical error, plus columns drifting 8–17 px sideways. Both are corrected.
 - **Type 149 is a transparent D latch with an asynchronous clear or set.** Its 12 transistors were read from the pictures, and a switch-level simulation (`tools/latch149.py`) behaves as a latch for every input, with no shorts or conflicts. Whether the forced value is 0 or 1 depends on which diffusion is N-channel, which is not confirmed.
 - **Type 85 is that latch plus a strong output inverter** (type 328). With type 149 alone (56 copies) and type 85 (33), it is one of the most common functions on the die.
+
+### 7. Registers and a data bus (2026-12-22)
+- **134 type-149 latches** found by matching the averaged cell along every scanned column (`tools/latches86.py`). Fits are 0.80 or better for all of them and below 0.60 for everything else. Columns 0, 1 and 16 are not covered.
+- **Nets on their pins** (`tools/latchnets86.py`): about 90 of the 134 have a traced wire on each input pin.
+- **Registers:** 111 latch pairs share a C wire and 124 a CB wire; 100 share both (chance: 1.5). They form 21 groups, the largest with 8 and 6 latches, then several of 4 and 3. Untraced pins mean some groups are probably incomplete.
+- **A shared data bus:** 26 latch pairs share a D wire, all in different registers (4 same-register pairs expected by shuffling, P = 0.006). Red's and green's registers are both on it. Whether it is the CPU's or the RAM's data bus is not known.
+- **A common clear:** one CLR net reaches 27 latches and another 22, probably the chip reset.
+- **Rows 8–11 are still open.** Red and green come from registers on a data bus, not directly from a counter.
 
 ---
 
