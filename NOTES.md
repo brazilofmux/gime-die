@@ -966,3 +966,16 @@ Tools: `tools/longstrip86.py` (one vertical track over a long run, from the phot
 - **What this means for C.** J is steady within a mode, so the other enables do not show time-sharing at dot rate. C's path was rechecked at its three risky places: V 13212 (five vias, one unbroken wire), V 15393-15404 (unbroken from 9756 to 15797) and the nested corner of NC (V 16080 -> H 8635 -> V 16284, redrawn at 6x). No wrong join found. **The contradiction stays open:** in text mode C chooses between attribute colours and plain ones, yet its source reads as CK/4. Least certain link now: B, the other input of T's clock gate, whose driver is unknown. If B is held still in some modes, T stops.
 - **False joins split on the photo:** x 20833 at 18322/18358 (J above, latch 19's output below); x 16981 at 14857-14927 / 14963 (latch 49's output -> H 14931 above, M below); V 14288 does not join H 12406 or V 14702 (tile cut). Jog missed by the tracer: x 17246, 16327 -> 16291.
 - Next: B's driver, or name the other four inputs of G.
+
+## B is the crystal clock CK (2026-12-22)
+**B's "missing driver" was a missed branch.** The wire on column 4 row 15634 goes on out of the EAST side of the cell. It had been listed as an unread end.
+- **Route:** H 15634 -> V 21371 -> H 15565 (over and into column 3) -> V 22378 -> H 13684 over column 2 -> V 23604 -> H 13023 -> column 1 cell 13020-13060, same row on both sides -> **V 24525 = CK**, output 10859 of the column 0 inverter chain from the oscillator pads.
+- **Pins on the new part are all inputs or crossings:** column 3 rows 15565 (NAND3 15531-15637, output 15531), 13716 (clock inverter of the start-up ring) and 12357 (NAND2); column 1 row 13023 (inverter, output 13060).
+- **The risky joint, checked:** at x 22379 two vias sit 35 px apart (13683, 13718), the pattern that five times meant two wires end to end. Here it is one wire. In the five known breaks the picture 12 px either side of the track centre is bare chip (78-120); here it is dark wire edge (44 and 38). Tool: `tools/viajoint86.py`. V 22378 (13716-15565) and V 23604 (13023-13684) were drawn as strips: unbroken.
+- **Column 8 row 9657 is a pass-through, now shown directly.** The flip-flop part of that cell has about 14 look-alike copies in columns 8-11, and two of them (column 11 row 10415, column 9 row 11083) have no wire on that row at all. Tool: `tools/barerow86.py`.
+- **What follows:**
+  - T's clock = NAND2(CK, NOR2(A1, A2)). This confirms what the simulation had assumed, so T = CK/4 = 7.16 MHz, always, after reset.
+  - The column 11 clock buffer (outputs 6610 and 6262) carries CK: latches 50-57 and 64-66 are clocked at the crystal rate, so they are pipeline or timing stages, not registers.
+  - **"B stops in some modes" is ruled out as the way out of the C contradiction.** With the source solid, what is left is a wrong join between T and C, a wrong reading of the colour gates, or C really switching at 7.16 MHz. Not decided.
+- Next: C also feeds G and the text pixel gate, and latch 66 (clocked by CK) stores NC. Follow latch 66 and the other four inputs of G.
+- `tools/crop50.py`: crops an unpacked 50x frame around a metal position. If it answers "no ... margin -N", use a smaller half width or unpack the frames it lists.
