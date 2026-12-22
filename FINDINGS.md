@@ -94,7 +94,7 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - **134 type-149 latches** found by matching the averaged cell along every scanned column (`tools/latches86.py`). Fits are 0.80 or better for all of them and below 0.60 for everything else. Columns 0, 1 and 16 are not covered.
 - **Nets on their pins** (`tools/latchnets86.py`): about 90 of the 134 have a traced wire on each input pin.
 - **Registers:** 111 latch pairs share a C wire and 124 a CB wire; 100 share both (chance: 1.5). They form 21 groups, the largest with 8 and 6 latches, then several of 4 and 3. Untraced pins mean some groups are probably incomplete.
-- **A shared data bus:** 26 latch pairs share a D wire, all in different registers (4 same-register pairs expected by shuffling, P = 0.006). Red's and green's registers are both on it. Whether it is the CPU's or the RAM's data bus is not known.
+- **A shared data bus:** 26 latch pairs share a D wire, all in different registers (4 same-register pairs expected by shuffling, P = 0.006). Red's and green's registers are both on it. Whether it is the CPU's or the RAM's data bus is not traced. A hint from position only: the registers form two clusters (`maps/page/latches.jpg`), one at the lower right near the RAMD pads, which includes red's and green's, and one at the top on the CPUD side.
 - **A common clear:** one CLR net reaches 27 latches and another 22, probably the chip reset.
 - **Rows 8–11 are still open.** Red and green come from registers on a data bus, not directly from a counter.
 
