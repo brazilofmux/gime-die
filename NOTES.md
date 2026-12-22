@@ -901,3 +901,19 @@ T = the column 0 flip-flop (13573-14231) whose output is NC. F1 = column 1 flip-
   - The first three outputs go to one column 4 cell (rows 17729, 17762, 17797): colour bit 0.
 - **So with C = 1 the colour comes from the attribute byte, and with C = 0 it does not.** This is what "attributes on" would do, and it independently confirms latches 8 and 9 as foreground and background bits.
 - **OPEN CONTRADICTION:** C's use reads as a mode, C's source reads as a toggling flip-flop. The statements "C is a timing signal" and "cannot be a mode bit" in the previous section were too strong. Candidates: T toggles only in some modes (its clock needs B and the start latch), or the T cell is misread. Next: B's driver, then what sets row 14214.
+
+## B's driver: not found; every known pin and crossing on the wire checked (2026-12-22, night, later still)
+B = the wire that gates T's clock and feeds the column 11 clock buffer. Its path, end to end, and what each place is:
+- column 4 rows 15354 and 15634: **inputs** of two NAND2s of the same shape (outer rows inputs, middle row output). Outputs 15320 (T's clock) and 15669.
+- column 5 row 9938: over a tap strip, no cell.
+- column 6 row 9762: a mux pass-through row (+140 / +175 of the mux, either way up).
+- column 7 row 9763: runs through a flip-flop. Same row wired on both sides in 3 of 4 copies, each to a different wire. Read as a pass-through. A poly jumper at 9752 lies beside it; whether the wire uses it is not settled.
+- column 8 row 9657: row +231 of a D flip-flop, upside down (match 0.88 to the column 7 copies). No via pad on that row in any of 5 copies, while the output row +161 shows two. Read as a pass-through, **medium confidence: this is the weakest link**, because all 5 copies have a wire there, so no copy shows the bare row.
+- column 9 row 6580: tap strip. Column 10 row 6578: mux pass-through.
+- column 11 row 6473: **input** of a two-phase clock buffer, 6250-6615. Outputs 6610 (C, V 13510) and 6262 (CB, V 13375); the CB rows of latches 64-66 match. (Corrects "6300-6610, one output".)
+- So nothing found drives B. Either one of the pass-through readings is wrong or a branch is missing.
+- **Ruled out:** a mark at the crossing (20442, 9943) looks like a via at half scale. In the 50x frame (archive 10, frame 16) it is a pit: half the size of the real via beside it, no pad.
+- The column 7/8 D flip-flop is one cell about 590 tall, not two: from the output end, +88 shared control, +161 output, +368 shared clear, +582 D. The upside-down one in column 8 has D = 9307 (V 16344, the shift load input) and output 9727 (V 17081).
+- **50x frames:** `tools/tiles86.py` predicts positions about 235 px too small in x and 505 too small in y around (20400, 9900) (4 frames, NCC 0.69-0.73, runner-up 0.43-0.53). Near there, take the frame one row further up and register it against g2 first.
+- Tried and useless for telling vias from crossings: NCC against a mean via (plain crossings score as high), and dark-centre/bright-ring contrast (wire edges score as high).
+- The contradiction about C is **still open**. Next: simulate the T cell (column 0, 13573-14231) from its transistors, which does not depend on B.
