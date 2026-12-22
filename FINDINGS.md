@@ -115,7 +115,11 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - The two extra inputs and green land on adjacent rows of one unread cell in column 4 (y ≈ 18,040–18,230). Red's far end is another copy of that cell.
 - **The upper-left bus is not traced to pads.** One of its registers has six latches on six different wires; MMU and palette registers are 6 bits wide, but nothing links them yet.
 - **A common clear:** one CLR net reaches 27 latches and another 25, probably the chip reset.
-- **Rows 8–11 are still open.** The answer is in the column-select circuit at the top of the ROM, which has not been traced.
+- **The ROM's top inputs are found.** Four wires enter there, as a 16-way column select needs, and the five pixel outputs leave beside them.
+  - Three of the four meet at one 4-input NAND gate in column 11. Two of those three, plus that gate's output, feed a second 4-input NAND in column 8. Being decoded together fits a row counter, so they are probably glyph row bits 0–2.
+  - The fourth feeds the data input of a latch, so it is probably character bit 0.
+  - **Weakest link:** these routes cross several tall flip-flop-class cells, and it is assumed that a wire entering on one side is the same net as the wire leaving on the same row. RAMD1, 2 and 4 above depend on the same assumption in column 1.
+- **Rows 8–11 are still open.** The source of the three row wires (the counter) has not been found, and neither gate's fourth, unknown input has been traced.
 
 ---
 
@@ -123,8 +127,8 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 1. **Read the other common cell types** the way type 149 was read, and check each with a switch-level simulation.
 2. **Fix the tracer's known misses:** some rounded corners, and wires lost where they cross supply rails.
 3. **Improve via detection inside cells,** and cover column 16, which straddles two stitches.
-4. **Connect wires to pins,** starting with the ROM's column-select inputs at the top of the block (x ≈ 19,500–25,000, y ≈ 3,000–4,700). Then:
-   - name what drives them, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
+4. **Connect wires to pins,** starting with the tall flip-flop cells (types 4, 21, 39): read one the way type 149 was read, to learn whether its rows pass straight through and which is the output. Then:
+   - find the counter that drives the three glyph-row wires, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
    - name latches and flip-flops from their wiring;
    - settle MMU vs palette;
    - build a netlist, then Verilog.

@@ -658,3 +658,19 @@ Supersedes "terminal identification is the bottleneck", "plain caps have no via"
 - The other two bottom inputs: V 21616 -> H 18077 and V 21645 -> H 18112, both into column 4, same cell as green's branches at 18148 and 18180. Red's column 6 cell (row 16223) is a copy, offset 1852 px.
 - Prediction to test: the six bottom inputs carry six different RAMD bits (1-6, if the font is indexed directly).
 - Next: the wires entering the top of the ROM (y 3000-4700) and the bundle on its left side (x about 19500-19900): glyph row, character bit 0, and the rows 8-11 answer.
+
+## Top of the ROM: pixel outputs, and four column-address wires (2026-12-22)
+- **Pixel outputs:** five wires leave the top (x 20205, 21115 | 23100, 23970, 24250), run at y 3090-3210, and go down the left side at x 19530-19650.
+- **Column address:** four metal-1 wires at x 19688, 19718, 19750, 19783 (W1-W4) go up the left side into the block between the arrays (x 21400-22400, y 3400-4700). Four wires = 16-way select = glyph row r0-r2 + character bit 0. A fifth wire (metal 2, x 19730 -> H 8280) goes to the bottom drivers: enable or clock, unread.
+- **W1:** H 8590 -> V 19800 -> H 8932/8857 across column 6 -> V 18875 -> H 9240 across column 7 -> V 17463 -> H 8921 across column 8 -> V 15733 -> H 9130 to column 9 -> V 14243 -> H 9056 across column 10 -> jog at x 13430 -> H 9087 into column 11.
+- **W2:** V 19706 -> H 14098 across column 8 (type 39, instance 840) -> V 16555 -> H 8711 -> V 16015 -> H 8500 across column 9 -> V 15034 -> H 9022 across column 10 -> V 13504 -> H 9122 across column 11 -> H 9085 into column 12.
+- **W3:** V 19865 -> H 8967/8893 across column 6 -> V 18169 -> H 9135 across column 7 -> V 17141 -> H 8958 across column 8 -> V 15801 -> H 9060 across column 9 -> jog x 14362 -> H 9092 across column 10 -> jog x 13704 -> H 9158 across column 11 -> H 9122 into column 12.
+- **W4:** H 8543 -> V 20254/20242 -> H 19083 -> V 19343 -> H 17270 = the D pin row of latch 38 (column 6); branch H 17409 into column 5 (type 135, unread).
+- **Two 4-input NANDs (type 205) join W1-W3:**
+  - NAND "b", column 11, instance 1235: inputs 9087 = W1, 9122 = W2, 9158 = W3, 9193 = unknown (left: V 12460 -> H 8980); output 9228.
+  - NAND "a", column 8, instance 875: inputs 8888 = output of b, 8921 = W1, 8958 = W3, 8993 = unknown (V 16344, up the main channel); output 8855.
+  - b -> a: H 9230 -> V 13839 -> H 8673 across column 10 -> V 14273 -> H 8185 across column 9 -> V 15437 -> H 8887. The same net also goes to H 9166, a 3-input NAND in column 8 (instance 872).
+- **Reading:** W1-W3 are decoded as a group, so they are taken as glyph row r0-r2. W4 feeds a latch's D, so it is taken as character bit 0. Both are inferences. Which of W1-W3 is which bit is unknown.
+- **Weakest links:** the wires cross tall flip-flop-class cells (W1 in columns 7, 9, 10; W2 in 8, 10; W3 in 7, 10; b -> a in 9, 10) where the metal-2 row is broken up inside the cell. The left and right ends are assumed to be one net. For: three wires enter column 10 on adjacent rows, leave on the same rows, and then meet at one NAND. Against: at least one row clearly has a real gap (column 12, type 190, row 9122: ends at x 11680, restarts at 11825), and in column 9 row 9128 lands on different contacts left and right. The same doubt applies to RAMD1, 2 and 4 in column 1.
+- **Not found:** what drives W1-W3 (the row counter), so rows 8-11 are still open.
+- Next: read one tall flip-flop cell the way type 149 was read. It settles left/right pins and shows which row is Q, which finds the counter.
