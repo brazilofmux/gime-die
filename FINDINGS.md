@@ -118,17 +118,18 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - **The ROM's top inputs are found.** Four wires enter there, as a 16-way column select needs, and the five pixel outputs leave beside them.
   - Three of the four meet at one 4-input NAND gate in column 11. Two of those three, plus that gate's output, feed a second 4-input NAND in column 8. Being decoded together fits a row counter, so they are probably glyph row bits 0–2.
   - The fourth feeds the data input of a latch, so it is probably character bit 0.
-  - **Weakest link:** these routes cross several tall flip-flop-class cells, and it is assumed that a wire entering on one side is the same net as the wire leaving on the same row. RAMD1, 2 and 4 above depend on the same assumption in column 1.
-- **Rows 8–11 are still open.** The source of the three row wires (the counter) has not been found, and neither gate's fourth, unknown input has been traced.
-
----
+  - **Crossing flip-flops is safe.** Across 32 copies of the main flip-flop, five wire rows have a wire on both sides 79 times, on neither 79 times and on one side twice. Those rows pass straight through. The same test on 23 copies of column 1's cell confirms the RAMD1, 2 and 4 links.
+- **Two of the three row wires are traced to twin flip-flops** on the left side of the chip, in columns 17 (y ≈ 9,566) and 18 (y ≈ 9,317). The cells are copies of one type, one of them upside down. All three wires meet again in the gates of column 16, as a counter's next-state logic would.
+  - The third wire's driver is not found. A third copy of the flip-flop feeds the same gates and may be the fourth counter bit.
+  - **Weakest link:** the wire to column 18 crosses a type 190 cell in column 12 where the metal has a gap, so that row may be a pin instead of a crossing.
+- **Rows 8–11 are still open.** The vertical-scroll register is 4 bits, so the counter should have a fourth bit the ROM never sees. What that bit does to the pixel outputs is the answer.
 
 ## Remaining jobs (to resume)
 1. **Read the other common cell types** the way type 149 was read, and check each with a switch-level simulation.
 2. **Fix the tracer's known misses:** some rounded corners, and wires lost where they cross supply rails.
 3. **Improve via detection inside cells,** and cover column 16, which straddles two stitches.
-4. **Connect wires to pins,** starting with the tall flip-flop cells (types 4, 21, 39): read one the way type 149 was read, to learn whether its rows pass straight through and which is the output. Then:
-   - find the counter that drives the three glyph-row wires, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
+4. **Connect wires to pins,** starting with the third glyph-row wire's driver and the counter's fourth bit (columns 15–18, y ≈ 7,400–10,100). Then:
+   - follow the fourth bit to the pixel outputs, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
    - name latches and flip-flops from their wiring;
    - settle MMU vs palette;
    - build a netlist, then Verilog.
