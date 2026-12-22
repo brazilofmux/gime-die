@@ -1126,6 +1126,18 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## FF99 bits 5 and 6 found: latches 23 and 22; bit 7 is stored and unused (2026-12-22)
+- **Register, all eight bits:** 67, 58, 52, 68, 49 = D0-D4, **23 = D5, 22 = D6, 36 = D7**. D5 and D6 are the lines-per-field bits (LPF).
+- **Clock link:** CB row 13257 and C row 13362 pass over column 7 -> V 18796 and V 18515 -> rows 14519 and 14550 = CB and C of latch 36, shared with 22 and 23 (V 19810 / 19820, V 19623 / 19689).
+- **D5:** latch 23 D 15039 <- V 19531 <- 13712 over column 6 (photo) <- V 18708, the D5 wire at latch 42.
+- **D6:** latch 22 D 14690 <- V 19783 <- 12873 over latch 35 <- V 18557 <- 10882 over column 7 <- V 17487 / 17476 <- 17267 over column 8 <- 17264 -> V 15598 / **V 15607 = the CPU's D6 wire**.
+- **D7:** latch 36 D 14585 <- via at x 18485; the D7 wire of latch 48 comes over column 7 to V 18486 (13704-14593). Both output rows of latch 36 (14306, 14377) are capped at both ends (photo): **FF99 bit 7 is stored and goes nowhere.**
+- **Another register completed:** 47, 42, 35, 48 = D4, D5, D6, D7 (35 has latch 22's data wire). Not named.
+- **Trap:** the tracer's FF99 clock net also holds V 14331, a flip-flop output (column 10 row 8740). False join near V 13492, where two wires share the track (12713-12941 and 12987-13399).
+- **Where D5 and D6 go:** only to the column 4 cell at 12986-14044 (type 0, one of a kind: best match elsewhere 0.33). D6 true output 14410 -> V 20404 -> row 13505. D5 true output 14759 -> V 20875 -> row 13994. Their inverse outputs are capped, so nothing else on the chip sees these bits.
+- **The cell's other wires, not named:** 12984 = V 20948 (four gates in column 4, 11340-11828), 13052 = V 21884 (column 3 10957) and V 20554, 13087 -> 13192 west, 13156 -> inverter 14135, 13398 (V 21671), 13436 <- inverter 12880/12917, 13612 <- inverter 12564/12601, 13680 = V 20281, 13712 (V 21851), 13890 <- inverter 12318/12357.
+- **Guess, not a finding:** it picks a line count, fed by the wide gates in column 4 rows 11000-12300. Next: name those gates' shared wires (vertical counter bits?), then read inside the cell.
+
 ## The fetch slots are read: which screen-memory register is filled when (2026-12-22)
 The column 0 bank (16580-18225) picks the 16-clock slots in which screen memory is taken. `verilog/gime_fetch.v`, `check_fetch.py`. **Partly read, see the end.**
 - **Strobe:** column 1 NAND5 15578 = N1 and four taps of the start-up ring: once per 16 crystal clocks. V 24438 -> column 0 inverters 15684 and 16126.
@@ -1279,5 +1291,5 @@ Letters, semigraphics and graphics are read and proved.
 - **Tools:** `farnet86.py` follows one wire across the tile cuts; `pinnets86.py` lists every wire that meets two or more pins in given stretches of columns.
 
 ## Question from Discord: FF99 bits 6-5 = 10
-brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. Not traced: those are the two FF99 bits without a latch yet (D0-D4 = latches 67, 58, 52, 68, 49). To be answered when the vertical counter is read; not a priority by itself.
+brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. **Where it latches is now known: latches 23 (D5) and 22 (D6), column 5; both feed one cell in column 4 (see "FF99 bits 5 and 6 found").** What 10 does is to be answered when that cell and the vertical counter are read; not a priority by itself.
 
