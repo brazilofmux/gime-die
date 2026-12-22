@@ -72,7 +72,7 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - **Green is driven by a latch:** its wire starts at the output strap of an inverter (type 328) in column 4, y ≈ 19,580–19,650, fed by the D latch just below it. Checked by eye at its junctions, in metal and transistors.
   - **Red and green also each feed the D input of another latch** (instances 638 and 297).
   - **Red is driven the same way,** by the latch in column 5 at y ≈ 17,120–17,310. Its other branch, in column 6 at y ≈ 16,223, is in a cell not read yet.
-  - Which of the four select signals (glyph row bits 0–2, character bit 0) red and green carry is not known. Yellow's "end" is a rounded corner the tracer missed. Blue's end is still unread.
+  - Which of the four select signals (glyph row bits 0–2, character bit 0) red and green carry is not known. Yellow turns a rounded corner at x 19,785 and runs west to a cell in column 6 at y ≈ 14,797. It meets only diffusion contacts there, no gate pad, so that cell is probably its driver; the cell has not been read. It is not a type-149 latch. Blue's end is still unread.
 - **Withdrawn after checking** (details in NOTES.md):
   - a "10-latch register bank with a shared enable": it rested on unconfirmed wire ends;
   - several earlier driver attributions.

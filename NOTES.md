@@ -644,3 +644,8 @@ Supersedes "terminal identification is the bottleneck", "plain caps have no via"
 - **Prediction that failed:** R1 as the 7-bit character register. Of its outputs only green reaches the ROM; the others stop locally or have no traced wire. Not disproved, just unsupported.
 - Blue and yellow: no latch pin on their nets.
 - Next: follow the shared D wires to their source (CPUD or RAMD pads), and trace the six word-line drivers' inputs down from the ROM.
+
+## Yellow's corner; follower seeding bug (2026-12-22)
+- Yellow: H 14724 → metal-2 jog at x 19785 → H 14793 west, capped at x 18883 in column 6. The row there has diffusion contacts and no gate pad: probably an output. Cell (y about 14780 onward) unread.
+- `followx86.py` seeded on a crossing took both wires (it wrongly put yellow on latch 36's D; there is no via at (19843,14730)). It now follows one layer and says so; add H or V to choose. Corners checked by eye go in its `JOINS` list. Finding such corners automatically is still open. latchnets86 output is unchanged.
+- Red's second branch, column 6 row y 16223: the row passes a gate pad near (19035,16221), whose poly gates both strips just below the output row at y 16190, but also lies over several diffusion contacts. Latch 26 already drives red, so an input is expected; the cell is not read.

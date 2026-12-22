@@ -1,5 +1,5 @@
 # Follow a net across several traced stitches (trace86d npz files), in metal coordinates.
-# usage: followx86.py mx,my [out.png]
+# usage: followx86.py mx,my [H|V]
 # Starting at a metal point, takes the net in every stitch covering it; samples each segment every 40 px and,
 # wherever a sample falls inside another stitch (20 px from its edge), joins the net found there. Repeats until
 # closed. Prints merged segments and every segment end with whether a via pad (both layers) is within 12 px.
@@ -35,13 +35,26 @@ def segs(n, r):
             sl = s['Vs'][k - s['nH'] - 1]; x = s['ox'] + (sl[1].start + sl[1].stop) / 2 / s['PH']
             out.append(('V', round(x), round(s['oy'] + sl[0].start / s['PH']), round(s['oy'] + sl[0].stop / s['PH'])))
     return out
-def follow(mx, my, VERBOSE=False):
-    todo = [(n, at(n, mx, my)) for n in S]; todo = [t for t in todo if t[1] is not None]
+# Same-layer corners the tracer misses (it splits metal into H and V runs), checked by eye: (point, layer) = (point, layer)
+JOINS = [((19900, 14730), 'H', (19700, 14797), 'H')]      # yellow ROM select wire: metal-2 jog at x 19785
+def follow(mx, my, VERBOSE=False, layer=None):
+    # On a crossing the two layers are different wires: without a layer, take the one found in the first stitch, not both.
+    if layer is None:
+        for n in S:
+            v, h = at(n, mx, my, layer='V'), at(n, mx, my, layer='H')
+            if v is not None or h is not None:
+                layer = 'V' if v is not None else 'H'
+                if v is not None and h is not None and v != h: print(f'note: ({mx:.0f},{my:.0f}) is on two crossing wires; following the vertical one (give H or V to choose)', file=sys.stderr)
+                break
+    todo = [(n, at(n, mx, my, layer=layer)) for n in S]; todo = [t for t in todo if t[1] is not None]
+    jn = [({(n, at(n, *p, layer=a)) for n in S}, {(n, at(n, *q, layer=b)) for n in S}) for p, a, q, b in JOINS]
     seen = set(); allsegs = {}; ends = []; over = False
     while todo:
         n, r = todo.pop()
         if (n, r) in seen: continue
         seen.add((n, r)); allsegs[(n, r)] = sg = segs(n, r)
+        for A, B in jn:
+            if (n, r) in A or (n, r) in B: todo += [t for t in A | B if t[1] is not None]
         if len(seen) > 60: over = True; VERBOSE and print('stopping: net spans too many pieces (over-merge?)'); break
         for kind, c, a, b in sg:
             for t in np.arange(a, b + 1, 40):
@@ -92,4 +105,4 @@ def follow(mx, my, VERBOSE=False):
     return merged, ends, seen, over
 if __name__ == '__main__':
     _mx, _my = map(float, sys.argv[1].split(','))
-    follow(_mx, _my, VERBOSE=True)
+    follow(_mx, _my, VERBOSE=True, layer=next((a for a in sys.argv[2:] if a in 'HV'), None))
