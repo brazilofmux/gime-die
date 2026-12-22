@@ -1055,3 +1055,28 @@ Asked: is C time-shared, i.e. does something after the colour gates sample at C'
 - `check_text.py`: proved for all inputs, against documented CoCo 3 text behaviour plus Craig's underline rows. A deliberately broken copy (plain gate enabled by attr_en) fails, so the check can fail. Held fixed: coco = 0, bp = 0, legacy1_n = legacy2_n = 1, other_n = 1, kill = 0, invert = 0, reset off.
 - Not modelled: the shift-register clear is an output only; the check feeds `pixel` freely, so it does not cover rows 8 and up being blank.
 
+## Colour bits 1-3 read for text (2026-12-22)
+S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = CoCo 3 mode.
+- **Rule found: in NAND5 cells the end row with the three oval contacts is an input too.** The output is the other end row. In NAND6 cells (seven rows) one end row is the output and the other six rows are inputs.
+- **Output register D rows (column 6) and the gates behind them:**
+
+| bit | D row | NOR2 output | wide NAND output | its inputs |
+|---|---|---|---|---|
+| 1 | 20337 | col 5 20792 | col 2 20033 (NAND6) | 20070, 20104, 20139, 20174, 20209, 20243 |
+| 2 | 18490 | col 5 18560 | col 4 20311 (NAND5) | 20137, 20172, 20210, 20241, 20277 |
+| 3 | 19326 | col 8 17789 | col 8 16183 (NAND5) | 16010, 16045, 16084, 16115, 16150 |
+
+- **Bit 1:** background 21079 = NAND(G, C, J, NOT S, latch 14) -> 20139. Foreground 21289 = NAND(G, C, J, S, latch 6) -> 20174.
+- **Bit 2:** background 19683 = NAND(latch 5, J, NOT S, C, G) -> 20172. Foreground 20101 = NAND(G, C, S, J, latch 13) -> 20241.
+- **Bit 3:** 15940 = NAND(C, J, S, G) -> 16045. No attribute latch: foreground = palettes 8-15, background 0-7, as documented. This also supports S = 1 meaning foreground.
+  - S reaches it by row 17517 -> V 20481 (upper wire) -> H 16186 -> jog x 19235 -> H 16120 -> V 18483 -> H 15873.
+  - J reaches it by column 5 row 17131 -> V 19651 -> H 16046/16050 -> V 18610 -> H 16327 -> jog x 17246 -> H 16291 over column 8 -> V 15965 -> H 15835.
+  - So input 15873 of the column 7 NAND5 (15942) is S too. Its input 15837 is still not named.
+- **A second pair on bits 1 and 2:** the same terms enabled by K, M and N instead of J and G. Bit 1: 20802 and 20835 (column 2). Bit 2: 20870 (column 4) and 20660 (column 3). All still take C. K = V 20298 / 21333 (lower) / 22632, from column 5 row 20974. M = V 21508 / 22338. N = the net of rows 21046, 20591, 20870 (column 3) and 21079 (column 4). None named.
+- **Other terms, not read:** bit 1 19023 and 19375 (column 2; both take G); bit 2 V 20299 from column 5 row 18910; bit 3 16707, 15942, 15767 and 16218 (16218 = NAND3 with J).
+- **Two wires on one track, split on the photo:** x 22600 at 19546/19579, x 21333 at 20660/20695, x 22713 at 20803/20835, x 17251 at 16045/16118. Jogs missed by the tracer: x 21538 (19510 -> 19542, latch 5's wire), x 19235 (16120 -> 16186), x 17005 (16150 -> 16218), x 22275 (19510 -> 19687).
+- `verilog/gime_textcolor.v` replaces `gime_textcolor0.v`. `check_text.py` proves palette number = {1, fg} or {0, bg} with attributes and 1 or 0 without, for all inputs including K, M, N. Held inactive: the other terms and `kill`. Two broken copies fail the proof.
+
+## Question from Discord: FF99 bits 6-5 = 10
+brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. Not traced: those are the two FF99 bits without a latch yet (D0-D4 = latches 67, 58, 52, 68, 49). To be answered when the vertical counter is read; not a priority by itself.
+
