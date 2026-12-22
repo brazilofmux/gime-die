@@ -69,9 +69,9 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - **Via classifier** (`tools/viaclf86.py`): template match plus ring features. It was trained on about 180 crops labelled by eye; leave-one-out at p ≥ 0.7 gives precision 1.00 and recall about 0.92 on that set. It misses many pads inside cells.
 - **The four ROM column-select wires are traced most of the way** (`maps/colsel4_routes.png`).
   - They run down the channels beside column 3 and west across columns 3–6.
-  - **Red and green each reach the same pin of the same latch-sized cell type** (type 85, copies 638 and 297): a via pair near one end of the cell.
-  - Whether that pin is the cell's output is not shown yet.
-  - Yellow's "end" is a rounded corner the tracer missed, so that wire goes further. Blue's end and two of green's are still unread.
+  - **Green is driven by a latch:** its wire starts at the output strap of an inverter (type 328) in column 4, y ≈ 19,580–19,650, fed by the D latch just below it. Checked by eye at its junctions, in metal and transistors.
+  - **Red and green also each feed the D input of another latch** (instances 638 and 297).
+  - Red's driver is not identified; its other end is in a cell that has not been read (column 6, y ≈ 16,190–16,370). Yellow's "end" is a rounded corner the tracer missed. Blue's end is still unread.
 - **Withdrawn after checking** (details in NOTES.md):
   - a "10-latch register bank with a shared enable": it rested on unconfirmed wire ends;
   - several earlier driver attributions.
@@ -83,10 +83,16 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - The track pitch is 34.90 px in all 16 columns measured, which gives a ruler in y.
   - 19 of 55 cell types have pins above chance (99%, windows started at real cell edges). Type 180 has vias at the same five places in 6 of 6 copies (`maps/page/cell_copies.jpg`).
 
+### 6. Cells read at metal and transistor level (2026-12-22)
+- **77 cell types** have an averaged metal picture and a matching transistor-level picture in the same frame (`maps/page/metal_cells86.jpg`, `maps/page/metal_transistors.jpg`). 892 of 923 copies were used. Tools: `metalcells86.py`, `acidcells86.py`, `metalsheet86.py`; `look86.py` shows both levels at any spot.
+- The old ±20 px limit between the photo sets was largely a constant 20 px vertical error, plus columns drifting 8–17 px sideways. Both are corrected.
+- **Type 149 is a transparent D latch with an asynchronous clear or set.** Its 12 transistors were read from the pictures, and a switch-level simulation (`tools/latch149.py`) behaves as a latch for every input, with no shorts or conflicts. Whether the forced value is 0 or 1 depends on which diffusion is N-channel, which is not confirmed.
+- **Type 85 is that latch plus a strong output inverter** (type 328). With type 149 alone (56 copies) and type 85 (33), it is one of the most common functions on the die.
+
 ---
 
 ## Remaining jobs (to resume)
-1. **Metal template per cell type.** Average the copies of each type, registered by port columns and track grid, and read its pins and in-cell metal from the result.
+1. **Read the other common cell types** the way type 149 was read, and check each with a switch-level simulation.
 2. **Fix the tracer's known misses:** some rounded corners, and wires lost where they cross supply rails.
 3. **Improve via detection inside cells,** and cover column 16, which straddles two stitches.
 4. **Connect wires to pins,** starting with the four select wires. Then:
@@ -130,6 +136,7 @@ Main tools:
   - `viaclf86.py` scores vias;
   - `rawview50.py` shows a point in every raw frame;
   - `viascan86.py` finds every via pad, and `viapins86.py` builds pin maps from them.
+  - `metalcells86.py`, `acidcells86.py`, `metalsheet86.py` and `look86.py` make the matched cell pictures; `latch149.py` simulates type 149.
   - Superseded: `pinmapsall86.py` and `edgepins86.py` (pins from wire ends).
   - Older: `trace86b/c.py`, `follow86.py`, `overlay86.py`.
 

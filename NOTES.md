@@ -626,3 +626,12 @@ Supersedes "terminal identification is the bottleneck", "plain caps have no via"
 - **Acid ↔ metal:** hand-marked contacts in t149, t205 and t151 give the same offset, about (dy +1, dx +16..23) in 1.26-scale px; dx is the rail centre vs the acid column centre. Two automatic versions of this test failed first (bad contact detector); an automatic check over all types is still to do.
 - **t85 = t328 + t149** (high-drive inverter on the 191-tall cell, joined by one poly wire). It is a composite, not a cell. The pin shared by red and green is in the t149 part.
 - **Not settled:** the function of t149. Its red/green strap has a poly (gate) contact right beside the via pair, so that pin may be an *input*. The earlier "latch drives the ROM" reading needs the strap traced first.
+
+## Type 149 read: a D latch with clear; green's driver (2026-12-22)
+- Read from the metal and acid averages (positions in `tools/latch149.py`). Left strip: Y-D-CB-supply-C-FB-Y, then CLR in series Y-X. Right strip: supply-D-C-X, X-CB-FB-supply, CLR supply-X. Inverter X → FB; FB also goes to type 328's gate in type 85.
+- Ports: D = M2 row with via (308,43) onto poly pad (274,40); C = left port (66,123); CB = right port (418,92) and pads (203,92), (268,118); CLR = right port (418,202).
+- Switch-level simulation: all 16 input cases for each N/P assignment give a legal, short-free state. Transparent for C one way, holds the other way, CLR forces one value.
+- The 1 inferred link (metal 1 hidden under metal 2) is CB pad to pad; the rest is visible.
+- **The red/green pin (dx +52) is D, an input.** Withdrawn: "the selects come from this pin".
+- **Green's driver:** type 328 output rows at y 19580 and 19650, column 4 (`look86.py 4 19440 19690`). Its gate poly goes down to the latch at y ≈ 19670–19860.
+- Red (19154, 16223): the row reaches a gate pad at (19037, 16220) among others. Input or output not decided.
