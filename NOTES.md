@@ -723,3 +723,19 @@ The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two 
   - Q = inverter of W3 (column 17, in 8273, out 8237). P = inverter of a net on V 6266 (column 17, in 8378, out 8342; that net also has H 5723, 7085, 7400, 8692, 7856). R (V 7249) drives an inverter in column 15 (in 7402, out 7367); its own driver is not found.
 - **Open:** which of W1, W2, W3, X is which counter bit; V 6266 and R (lines-per-row bits would fit, untested); what the latch does. Rows 8-11 still open.
 - **Rule from now on:** call a mid-wire mark a via only if it has the square pad and round centre. `scratch/viatest.py` style side-by-side against known vias before publishing.
+
+## Bit order: it is a ripple counter with a 4-bit preload (2026-12-22)
+- **Order: W1 = bit 0, W2 = bit 1, W3 = bit 2, X = bit 3.** Each flip-flop's second output (row k = -2) runs to the same row (k = 15) of the next. Row k is out +/- 34.9k from the main output, inside the cell.
+  - W1: 9494 -> V 5711 -> H 7575 (W2's k = 15; also H 7225).
+  - W2: 8167 -> V 5527 -> H 8795 (W3's k = 15; also H 7329, 7154).
+  - W3: 9386 -> metal-2 jog (4700, 9405) -> H 9421 -> V 4633 -> H 9213 (X's k = 15).
+  - All vias pass the side-by-side check. The four cells share no clock wire, so k = 15 is read as the clock of a ripple counter. The cell's transistors are not simulated.
+  - Bit 0's k = 15: H 10086 -> V 5345 -> H 11062, column 18. That should be the once-per-line clock; not followed.
+- **Preload.** Rows k = 8 and 9 are separate wires per bit, each from its own gate in column 18 or 19. All eight gates share one input, V 4664 (ten vias checked): "load".
+- **The other gate inputs come from latches 129-132, column 19.** 130 -> bit 0 (V 4479), 132 -> bit 1 (V 4186), 129 -> bit 2 (V 4729), 131 -> bit 3 (V 3811). The four share CB (V 3749).
+  - The complements come from small inverters, e.g. column 19 at 9454 (in, from 130) / 9490 (out) -> V 4729 -> 9806.
+  - Probably the vertical scroll register (FF9C, 4 bits). Not proven: the D wires are not traced to the CPU data pads. If right, 130, 132, 129, 131 must take D0, D1, D2, D3. That is an independent test of the bit order.
+- **Two merges by the follower:** V 4764 breaks between 9003 and 9037, V 4729 between 9456 and 9490. Each is two wires on one track (seen in the crop).
+- **Reading the gates with this order:** b goes low at count 15. a needs bits 0 and 2 both 1 and count not 15, so rows 5, 7 or 13, further limited by V 6266 = 1 and R = 0.
+- **Rows 8-11:** the ROM sees bits 0-2 only, so by itself it would repeat rows 0-3. What is open is whether logic using bit 3 blanks them.
+- New tools: `cellnets86.py` (nets on the rows of a cell), `viatile86.py` (claimed vias side by side).

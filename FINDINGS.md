@@ -122,14 +122,15 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - **The row counter is found.** The three row wires come from three copies of one flip-flop, in columns 17 (y ≈ 9,566 and 8,098) and 18 (y ≈ 9,317). A fourth copy, in column 19 (y ≈ 8,687), drives a wire that is decoded together with them, so it is almost certainly the fourth counter bit.
   - Correction: an earlier version said wire 2 came from a 3-input gate, and that two NANDs pick out rows 7 and 15. Both were wrong. They rested on a smudge mistaken for a via.
   - One NAND goes low when all four bits are 1. Nearby gates form a set/reset latch that is cleared by that count. What the latch does isn't known yet.
-  - Which wire is which bit isn't known either.
-- **Rows 8–11 are still open.** The vertical-scroll register is 4 bits, so the counter should have a fourth bit the ROM never sees. What that bit does to the pixel outputs is the answer.
+  - **The bit order is known.** Each flip-flop's second output feeds the same input on the next one, so this is a ripple counter: wire 1 is bit 0, wire 2 is bit 1, wire 3 is bit 2 and the column 19 wire is bit 3.
+  - **The counter can be preloaded.** Each bit has its own pair of load gates, fed by one of four latches in column 19 (y ≈ 4,300–5,900). That is probably the vertical-scroll register (FF9C); its data wires aren't traced to the CPU pins yet.
+- **Rows 8–11 are still open.** The vertical-scroll register is 4 bits, and the counter's fourth bit doesn't go to the ROM. By itself the ROM would repeat rows 0–3. Whether other logic blanks them is the open question.
 
 ## Remaining jobs (to resume)
 1. **Read the other common cell types** the way type 149 was read, and check each with a switch-level simulation.
 2. **Fix the tracer's known misses:** some rounded corners, and wires lost where they cross supply rails.
 3. **Improve via detection inside cells,** and cover column 16, which straddles two stitches.
-4. **Connect wires to pins,** starting with the order of the four counter bits, the unknown inputs of the column 16 gates, and where the row latch goes. Then:
+4. **Connect wires to pins,** starting with where counter bit 3 goes, the unknown inputs of the column 16 gates, and where the row latch goes. Then:
    - follow the fourth bit to the pixel outputs, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
    - name latches and flip-flops from their wiring;
    - settle MMU vs palette;
