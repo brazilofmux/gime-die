@@ -1,12 +1,13 @@
 // Test only, not chip logic: joins the text modules and compares them with the DOCUMENTED behaviour of CoCo 3 hi-res text.
 module check_text (
+    input wire [3:0] ff99hi, input wire [2:0] gm, input wire v0,   // free: none of these may matter in CoCo 3 text
     input wire [2:0] lpr, input wire [3:0] row, input wire pixel, blink_on, cres0, ag, k, m, n, input wire [7:0] attr,
     output wire ok
 );
     wire underline, coco3, text, attr_en, fg;
     wire [3:0] color, color_d;
     gime_rowdecode rd (.lpr(lpr), .row(row), .row_end(), .count11_n(), .underline(underline));
-    gime_mode md (.coco(1'b0), .bp(1'b0), .cres0(cres0), .ag(ag), .legacy1_n(1'b1), .legacy2_n(1'b1),
+    gime_mode md (.coco(1'b0), .bp(1'b0), .ff99({ff99hi, cres0}), .ag(ag), .gm(gm), .v0(v0),
                  .coco3(coco3), .text(text), .attr_en(attr_en));
     gime_textpixel tp (.row3(row[3]), .reset_n(1'b1), .pixel(pixel), .underline(underline), .attr6(attr[6]), .attr7(attr[7]),
                       .attr_en(attr_en), .blink_on(blink_on), .shift_clr_n(), .fg(fg));

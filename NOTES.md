@@ -1087,10 +1087,27 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 - **So the rates are 14.3 MHz (D), 7.16 (a621), 3.58 (c), 1.79 (none of them).**
 - **D, a621 and c are sums of products** (gates in `verilog/gime_dotclock.v`). Lines, by x: 24391 gfx; 24602 / 24232 HRES2 and inverse; 24488 / 24427 HRES1; 24455 / 24571 CRES0; 23370 / 24665 CRES1; 23623 = 24638 text.
 - **How the lines got their names.** Seven graphics terms were read first. Of the 1920 ways to give four lines the names HRES0-2, CRES0-1 (either sense), one fits every documented mode except 128 and 160 bytes at 16 colours; the next best misses 4. That left one unread term, and the prediction for it was HRES2, HRES1, CRES1. **Column 2 NAND4 20278 then read exactly so** (20314 gfx, 20348 HRES2, 20383 HRES1, 20418 CRES1). HRES2's wire also runs to latch 49, already labelled D4.
-- **Not traced:** where gfx and text come from (named by use), the four other lines back to their latches, what CoCo 1/2 modes do.
+- **Not traced (now done, next section):** where gfx and text come from (named by use), the four other lines back to their latches, what CoCo 1/2 modes do.
 - **Two-wires-on-one-track again, by photo:** x 24168/24225 at row 19796 (D and NOT HRES2 are separate); x 22600, 19547/19580 (RAM data 5 side); b's V 23665 starts at 12881 and never touches N1's wire. **One wire, not two:** V 24665 from 18572 to 20290.
 - **The three-row buffer again:** column 1 19655-19726, middle row 19691 (RAM data) passes over.
 - **Check:** `verilog/check_dotclock.py` counts pulses over a full turn of the divider and proves the rate for all documented graphics modes and for text. Two broken copies fail.
+
+## The dot rate gates' inputs, all six traced to register bits (2026-12-22, last)
+**gfx = M** (graphics mode): V 24391 = V 23494, column 2 row 18850 is its inverter input. **text = NOT M through a second inverter:** V 23623 -> H 18710 -> V 22635 (18708-19999) -> column 3 row 19999 (NAND3 input, passes) -> V 21662 (16435-19998) -> column 4 inverter 16401 -> 16435.
+- **HRES2 = latch 49's true output (FF99 D4), with no CoCo 3 gate:** V 23420 -> 16018 -> V 22768 -> 17311 -> V 21798 -> 15111 -> 15073 over column 5 -> 14933 over column 6 -> 14931 over column 7 -> column 8 row 14860.
+- **CRES0 = C**, the attribute enable: 18329 <- 18326 <- V 23377 <- 18915 <- V 22541 (= E = C).
+- **CRES1 = G AND FF99 D1:** V 23370 <- 19266 <- via (22276, 19269) <- 19160 over column 3 <- V 21307 <- 19053 over column 4 <- V 20543 <- 18873 over column 5 (3 bare copies) <- V 19216 <- 18735 over column 6 <- V 18204 <- 18592 over column 7 <- V 17565 (16811-18602) <- 16813 <- V 16356 <- 14051 over column 9 <- V 15034 <- 13906 <- V 13279 <- 13695 = output of the column 11 inverter, input 13766 = 13838 = NAND2(13800, 13871). 13800 = latch 58's data (12859 inverse -> column 10 inverter 12721 -> 12686 -> V 13197); 13871 = G.
+  - The track x 12745 (8462-13695) is one wire; its via at 8740 takes it west to column 12 row 8735, not read.
+  - **NOR2 with the poly pads on the lower two rows** (column 11 8423-8496 and 8948-9020): inputs are those two rows, output the top row. 8948 = NOR2(CRES1, C), a "two colours" signal with six loads.
+- **HRES1 = column 14 NAND3, output 11561, inputs 11596, 11632, 11667:** V 22791 <- 17275 over column 3 <- V 21314 <- 12144 <- 12071 over column 5 <- 12037 (column 6 NAND2 input) <- 11959 over 7, 8 <- 11954 over column 9 -> V 14325 -> 11847 over column 10 (1 bare copy) <- 11811 over column 11 <- 11704 over columns 12, 13 <- V 10277 <- 11561.
+  - 11667 = 12087 = NAND2(12050 = G, 12122 = latch 68's data = FF99 D3).
+  - 11632 = 11493 = NAND2(11456 = COCO = latch 112's true output 11244, 11528 = NOT A/G = latch 99's inverse output).
+  - 11596 = column 15 NAND3 10929 (10965 = X, 11002 = A/G, 11036 = COCO).
+- **X = NOT V0.** Column 15 OAI21 (10231, 10264, 10336 -> 10301) and OAI211 (10475, 10512, 10581, 10617 -> 10546) are cross-coupled. The same pair is repeated in column 14 (11736-12017, 12190-12471). All share a set line (V 9076) and a clear line (V 8379), and each pair has its own select. That is how the SAM's bits must work (FFC0/FFC1 clear and set V0). 10512 looks like reset and clears it. The address decode is not read: **V0 is named from its use.**
+- **C in CoCo 1/2 mode, now named:** 9955 = NAND4(9148 = NOT(GM = 7), A/G, 9218 = NOT V0, COCO); 9918 = NAND6(COCO, NOT GM2, A/G, NOT GM1, V0, NOT GM0). So four colours when the row is 32 bytes and GM is not 7, or 16 bytes and GM = 0. V0's row 7122 bends straight onto row 7089, the input of the inverter that drives 9218 (photo).
+- **Two consequences read straight from the gates.** FF99 D4 is not masked in CoCo 1/2 mode. And CRES0 and CRES1 both on: the 16-colour gates (20278, 20354) ignore CRES0, so CRES = 3 clocks like CRES = 2 at HRES 4 and up. What its colours do is not read.
+- **Check:** `verilog/check_dotclock.py` now starts at the register bits and covers the CoCo 3 modes, the eight VDG graphics modes and 32-column text. Three broken copies fail.
+- **Confidence up:** the D2-D7 register was only "probably FF22". Its D7-D4 now work as A/G, GM2, GM1, GM0 in the gates above.
 
 ## Question from Discord: FF99 bits 6-5 = 10
 brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. Not traced: those are the two FF99 bits without a latch yet (D0-D4 = latches 67, 58, 52, 68, 49). To be answered when the vertical counter is read; not a priority by itself.

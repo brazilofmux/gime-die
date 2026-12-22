@@ -1,13 +1,13 @@
 // 1986 GIME (TCC1014 / VC2645QC): how the chip picks its dot rate, transcribed from the die photos. See NOTES.md.
-// Positions are metal-photo column and row. HRES and CRES are FF99's documented fields. HRES2's wire runs to latch 49, which
-// was labelled FF99 D4 for other reasons; the other four names come from the one assignment that fits the documented modes.
+// Positions are metal-photo column and row. gfx, txt, hres and cres come from gime_mode.v (cres[0] = attr_en); each is traced
+// back to its register bits there.
 
 // FF99 -> one of four dot rates. All three outputs low means the slowest rate.
 module gime_dotrate (
     input  wire [2:1] hres,     // [2] V 24602, inverse V 24232; [1] V 24488, inverse V 24427. HRES0 is not used here.
     input  wire [1:0] cres,     // [0] V 24455, inverse V 24571; [1] V 23370, inverse V 24665
-    input  wire       gfx,      // V 24391. High in CoCo 3 graphics, by its use; its source is not traced
-    input  wire       txt,      // V 23623 / V 24638. High in text, by its use; its source is not traced
+    input  wire       gfx,      // V 24391. graphics from gime_mode
+    input  wire       txt,      // V 23623 / V 24638. NOT graphics
     output wire       sel14,    // column 0 NAND3, output 18886: 512 and 640 pixels, 80-column text
     output wire       sel7,     // column 0 NAND4, output 19412: 256 and 320 pixels, 40-column text
     output wire       sel3      // column 1 NAND3, output 20389: 128 and 160 pixels

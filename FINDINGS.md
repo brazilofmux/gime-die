@@ -143,7 +143,8 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - **The dot clock is read: FF99 picks one of four pixel rates.** The 28.6 MHz crystal drives a plain synchronous divider (14.3, 7.16, 3.58, 1.79 MHz), and a selector passes one of them: 512/640 pixels and 80 columns at 14.3 MHz, 256/320 and 40 columns at 7.16, 128/160 at 3.58, fewer at 1.79.
   - The selector's gates use HRES bits 2-1 and both CRES bits. HRES bit 0 plays no part.
   - The line names come from fitting the gates to the documented modes. The fit predicted one gate that hadn't been read (the 16-colour modes), and reading it confirmed the prediction. HRES bit 2 is also traced to its latch.
-  - `verilog/gime_dotclock.v`, proved against the documented pixel counts by `verilog/check_dotclock.py`. The sources of its "graphics" and "text" inputs aren't traced, nor are the CoCo 1/2 modes.
+  - All six inputs of these gates are traced back to register bits, including the CoCo 1/2 path: the graphics and GM bits of the chip's FF22 copy, plus a set/clear bit that behaves like the old SAM's V0 (its address decode isn't read).
+  - `verilog/gime_mode.v` and `gime_dotclock.v`; `verilog/check_dotclock.py` proves the pixel rate from register bits for every documented CoCo 3 mode and all the VDG modes.
   - This corrects the divider rates given earlier in the notes, which were twice too fast from the second stage on.
 - **Six more latches in column 16** (`tools/latches16_86.py`): 140 in total, 116 with a data bit. The counts below are for the original 134.
 - **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.
