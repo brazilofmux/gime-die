@@ -1126,8 +1126,8 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
-## CoCo 1/2 colours: letters and semigraphics read, graphics not finished (2026-12-22)
-Letters and semigraphics are read and proved. The graphics terms are not finished.
+## CoCo 1/2 colours: letters, semigraphics and graphics read (2026-12-22)
+Letters, semigraphics and graphics are read and proved.
 - **NAND8 pin rule:** nine rows. The end row with the metal strap via is the output, the other eight are inputs. Same as the lines-per-row NAND8.
 - **It is a sum of products.** Each `old` input comes from a wide NAND whose inputs are themselves NAND outputs, one per product term.
 - **old[1]** = column 7 NAND8, inputs 20473-20718, output 20751/20754 -> H 20754 -> V 18849 -> H 19606 -> V 19702 -> column 5 row 20764. (The tracer also joins row 20613 and the column 8 wire to the output. Two vias near x 17735 at rows 20613 and 20754 show that the column 8 wire goes to 20613.) Its eight terms:
@@ -1190,7 +1190,24 @@ Letters and semigraphics are read and proved. The graphics terms are not finishe
   - Right = V 17706 -> 18208 -> V 15649 / 15659; left = V 18352, column 7 inverter 19117 (in) -> 19079 (out).
   - **Supply ties:** column 7 row 20229 (V 17029) and column 9 row 17820 (V 14790) are tap strips with one contact missing on the right, where the wire picks up the supply. They hold spare gate inputs on.
   - **Not traced:** what drives V 18352 (left half: column 6 row 20023, column 5 row 20033) and V 15912. V 15912 is taken as "left" from its place in the pattern only.
-- **Next (old graphics terms):** column 6 NAND4 outputs 20512 and 20685, V 19366 ("two colours"), V 18568, and column 8 NAND3 20820; then a proof for the CoCo 1/2 graphics modes.
+- **Old graphics, all four bits** (`verilog/gime_oldgfx.v`). M = graphics, C = four colours in graphics, q0/q1 = pixel register:
+
+| bit | gate | inputs |
+|---|---|---|
+| 0 | column 5 NAND2, out 18700 | M, q0. Shared with the CoCo 3 modes |
+| 1 | column 6 NAND4, out 20512 | 20371 = C, 20407 = M, 20442 = NOT G, 20478 = q1 |
+| 1 | column 6 NAND4, out 20685 | 20545 = CSS, 20581 = NOT C, 20616 = M, 20652 = NOT G |
+| 2 | column 9 NAND4, out 18623 | 18483 = C, 18519 = CSS, 18554 = M, 18587 = NOT G |
+| 3 | column 8 NAND3, out 20820 | 20855 = NOT G, 20892 = M (via V 16972; H 20822 stops outside the cell), 20927 = NOT C (V 17672 -> V 18115) |
+
+  - Two colours = palettes 8/9, or 10/11 with CSS. Four colours = 0-3, or 4-7 with CSS. Same as VCC's `CC2PaletteSet` (8, 0, 10, 4).
+  - **Proved with yosys** (`check_oldgfx.py`): every byte, every pixel, all eight 6847 graphics modes with their documented SAM V0, and no effect in CoCo 3 mode. **Condition: K and M' (below) are not both 1.**
+  - Routes: C = V 14988 -> 18483 -> V 15498 -> 18798 -> V 17034 -> 18906 -> V 18568; NOT C = column 6 inverter 21627 (in) -> 21592 (out), V 19366; q1 = column 11 9788 -> V 13701 -> 11777 -> V 14939 -> 12094 over column 9 -> V 15889 -> 12273 -> V 17228 -> 12978 -> V 18337 / 18324 -> 20478.
+  - Two wires on one track, x 14983, split between 19079 and 19111: above = 18623's output, below = 20299's.
+  - Every input of the four `old` collectors now has a named gate behind it.
+  - **What the depth hangs on:** C depends on SAM V0 as well as GM. Only GM = 0 gives four colours with V0 = 1, and every GM but 7 gives four colours with V0 = 0. So a wrongly paired mode (GM = 1 with V0 = 0) should show four colours here, where a 6847 shows two. A prediction, not tested.
+- **The second attribute pair (K, M', N):** N = NOT G (net of V 18235), so it works only in CoCo 1/2 mode. K = output of a latch in column 5 (row 20974; rows 21045 and 21078 look like its clock pair). M' = V 21508 / 22338, reaches column 4 row 21011, driver not found. If K and M' were both 1 in a four-colour CoCo 1/2 mode the attribute latches would leak into the picture. What the pair is for is not known.
+- **Next:** M' and K's data, the left/right driver, then the load timing.
 - **Tools:** `farnet86.py` follows one wire across the tile cuts; `pinnets86.py` lists every wire that meets two or more pins in given stretches of columns.
 
 ## Question from Discord: FF99 bits 6-5 = 10

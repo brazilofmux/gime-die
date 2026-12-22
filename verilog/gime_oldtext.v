@@ -1,6 +1,6 @@
 // 1986 GIME (TCC1014 / VC2645QC): the CoCo 1/2 colours of ordinary letters, from the die photos. See NOTES.md.
 // These are only the letter terms of the four `old` gates of gime_textcolor. The semigraphics terms are in gime_oldsemi.v.
-// The old graphics terms are not all read.
+// The old graphics terms are in gime_oldgfx.v.
 // Every bit comes from a pair of gates, one with "bit 7 is 0" and one with "not old text mode". Together a pair says
 // NOT (bit 7 AND old text mode) = "not a semigraphics block".
 module gime_oldtext (

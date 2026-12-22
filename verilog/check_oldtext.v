@@ -3,7 +3,7 @@
 // 2. CoCo 3 text: these gates never change the colour, whatever FF22 or the screen byte hold.
 // 3. CoCo 1/2 semigraphics (bit 7 = 1): a lit quarter shows palette 0-7 from bits 6-4, an unlit one palette 8. Bits 3, 2, 1, 0 are
 //    the upper left, upper right, lower left and lower right quarters (the documented block format).
-// The old graphics terms are held off, since they are not all read. S = 1 gives the odd palette of the pair.
+// The old graphics terms are left out: they all need graphics = 1 (see check_oldgfx.v). S = 1 gives the odd palette of the pair.
 module check_oldtext (
     input wire bp, input wire [4:0] ff99, input wire [2:0] gm, input wire v0, css, lower, right, ag, input wire [7:0] r, input wire fg, invert, k, m, n, input wire [5:0] attr,
     output wire ok
