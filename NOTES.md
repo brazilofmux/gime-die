@@ -55,7 +55,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
 - Sides: top = A1, A0, IL2-0, IRQ, FIRQ, CPUD7-0, WE1, WE0. Right = RESET, R/W, Q, E, CAS, RAS, XTAL, EXTAL, VSS, R, G, B, CVIDEO, RAMD0-3. Bottom = RAMD4-7, HSYNC, VSYNC, A15-A5. Left = A4, Z8-6, TEST, Z5-3, VDD x2, Z2-0, S0-2, A3, A2.
 - Blocks: the font ROM (64x80 = 128 x 5x8, see above) and the SRAM, two arrays each 16 words x 6 bits (8 row-decoder groups x 2 word lines; 6 columns at a 140 px pitch) = 16 MMU registers + 16 palette registers. Which array is the MMU and which the palette isn't settled yet. They sit at the top right, between the CPU data pads (top) and the video DACs (right).
 - Logic: 20 vertical columns of standard cells (11 full height on the left, 9 under the ROM/SRAM on the right), with routing channels between them. This is standard cells, not a gate array: the column widths and spacing differ.
-- MMU vs palette (2026-12-20): not settled. Both arrays send their read outputs down into a shared horizontal bus (metal y about 8300-8450), and from there they cross each other. Following them by eye at full resolution of gime86metal.tif isn't reliable. Wires come in three brightness levels: bright horizontals about 180, gray horizontals about 100, verticals about 145, against a background of about 133. So separating the layers by a brightness threshold alone doesn't work (`tools/nets86.py` is a first attempt). Tracing the nets needs edge-based wire segmentation, preferably on the 50x tiles.
+- MMU vs palette: SETTLED 2026-12-22, right = MMU, left = palette. Older text: (2026-12-20) not settled. Both arrays send their read outputs down into a shared horizontal bus (metal y about 8300-8450), and from there they cross each other. Following them by eye at full resolution of gime86metal.tif isn't reliable. Wires come in three brightness levels: bright horizontals about 180, gray horizontals about 100, verticals about 145, against a background of about 133. So separating the layers by a brightness threshold alone doesn't work (`tools/nets86.py` is a first attempt). Tracing the nets needs edge-based wire segmentation, preferably on the 50x tiles.
 
 ## 1986 50x metal frames (gime86metal50x1..15.7z)
 - These are not stitched images. Each archive holds 285 raw Canon CR3 frames (6240x4160); macOS `sips` decodes them.
@@ -88,7 +88,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
 - `tools/stitch50.py x0 y0 x1 y1 out.png` stitches quarter-scale 50x frames over any metal-coordinate box (2.52 px per metal px). It flat-fields each archive and aligns each frame to gime86metal.tif within +-40 px. The seams are clean, and the vias and wire edges are sharp.
 - Each of the 12 SRAM columns (6 per array) sends 2 vertical wires down. About five horizontal lines just under the arrays connect columns of the left array to the matching columns of the right array, which looks like a shared write-data bus (CPU data into both arrays).
 - The remaining lines split by direction. From the left array they turn left, toward the 11-column logic block and the Z (DRAM address) pads. From the right array they turn down and right, toward the video side.
-- Working guess: left array = MMU, right array = palette. Not proven. The video DACs (right edge, metal y 12900-17400) are fed by short wires from the rightmost logic column, not directly from the SRAM, so the palette path goes through latches. Confirming it means tracing through that logic.
+- (WRONG, see 2026-12-22: it is the other way round.) Working guess: left array = MMU, right array = palette. Not proven. The video DACs (right edge, metal y 12900-17400) are fed by short wires from the rightmost logic column, not directly from the SRAM, so the palette path goes through latches. Confirming it means tracing through that logic.
 - Full stitch `tiles86/romsram86.png` (22932x17640, 2.52 px per metal px) covers metal x 16300-25400, y 3000-10000, built from 420 frames: the SRAM, the ROM with its decoders and sense logic, and the top of the logic columns. A preview at 1/4 scale is in `maps/romsram86_50x_quarter.png`. The band above y of about 3100 is empty because only 20 frames of archive 14 were kept.
 - Cell identification: the metal images can't show it, because routing runs over the cells. acid1 at its native resolution shows diffusion, poly gates and contacts clearly. So identify cell types in acid1 (and acid2/acid3) and take the wiring from the 50x metal stitch.
 
@@ -1125,6 +1125,33 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **CRES = 3 (not documented):** S1 = S2 = 1, so the register never loads, and none of the three shift lines is on, so q0-q6 go to 0. Every pixel is palette 0. (In text, CRES1 is not used by the colour gates read so far.)
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
+
+## THE MEMORY MAPPER'S OUTPUTS ARE READ; right array = MMU, left = palette (the working guess was backwards) (2026-12-22)
+`verilog/gime_mmu.v`, `check_mmu.py` (proved through to the pins with `gime_zmux.v`; three broken copies fail).
+
+**Array outputs.** Each column has one output beside its data-bus wire. Left to right the left array is D5..D0, the right array D0..D5. Outputs just under the arrays: right D0 V 18439, D1 V 18750, D2 V 18139, D3 V 18410, D4 V 18283, D5 V 19306; left D0 V 18343, D1 V 17402, D2 V 17085, D3 V 17112, D4 V 17052, D5 V 17266.
+
+**Six two-way selectors** (types 150, 126, 127, 146 are the same circuit). From the output end: +0 out, +35 array, +140 mapper off, +175 select.
+
+| Bit | Array route | Selector (out / array / off / select) | Off value | On to |
+|---|---|---|---|---|
+| D0 = A13 | column 7 14515 -> V 17502 -> 15206 over column 8 -> V 15564 | column 9: 15936 / 15901 / 15797 / 15761 | V 9987 = processor A13 (column 9 20718) | V 14348 -> 15618 -> V 11995 -> 15543 -> V 10860 -> 15598 over column 14 -> V 7839 -> V 6096 = Z4 |
+| D1 = A14 | column 7 19290 -> 19390 over column 8 -> V 16500 | column 9: 21101 / 21064 / 20961 / 20928 | V 14402 = processor A14 (column 9 21277) | V 14170 -> 20785 -> V 12365 -> 20880 over column 12 -> 20807 -> V 9920 -> 21329 = Z5 |
+| D2 = A15 | column 7 17302 -> 17371 -> V 16603 -> 18031 -> V 14250 -> 18621 -> V 12082 -> 18721 -> V 10222 | column 14: 19198 / 19233 / 19340 / 19374 | V 9742 = processor A15 (below) | V 7340 -> V 6203 = Z6 |
+| D3 = A16 | column 7 14548 -> V 17572 -> 15522 -> V 16546 | column 9: 16145 / 16112 / 16007 / 15970 | V 14790 = NOT V 14632 (column 12 12471, an AND) | 16772 -> V 13194 -> 16873 -> V 12555 (lower) -> 18753 -> V 11620 -> 19442 = Z7 |
+| D4 = A17 | column 7 9938 -> 10110 over columns 8, 9 -> V 14841 -> 10346 -> V 13501 -> 10730 -> V 12627 -> 11075 -> V 10279 | column 14: 11177 / 11212 / 11317 / 11352 | V 9605 = column 14 NAND2 11493 (V 8350, V 9765) | V 8927 = Z8 |
+| D5 = A18 | column 6 17723 -> 17755 -> V 17183 -> 17822 -> V 16542 | column 9: 17960 / 17996 / 18100 / 18135 | V 16111 = column 8 NAND8 20717 | V 14627 -> 20854 -> V 13612 -> 20996 -> V 12575 -> 21132 = Z8 |
+
+- **Order check, not assumed beforehand:** the array's D1 meets the processor's A14, D0 meets A13, D2 meets A15. The same bits then arrive at Z4, Z5, Z6, Z7, Z8, Z8, the order inferred for them earlier.
+- **One select for all six:** V 9123 -> 19690 / 19702 over columns 13-11 -> V 13480 -> 19251 over column 10 -> V 14950. Driver: column 15 NAND2 (type 333), out 20981.
+- **FF90 is confirmed.** That gate's input 20944 is the output 20910 of latch 113, joined by a U-turn on upper metal at x 8330. Latch 113 = D6 of the 8-bit register whose D7 is COCO. D6 of FF90 is the documented MMU enable.
+- The gate's other input, 21013, is the output of column 16 NAND2 20975 (inputs 20940 and 21010 = V 6117). Not followed. By use it should force the mapper off for some addresses.
+- **With the mapper off, A16-A18 are not wired high.** They come from the three gates above; their inputs are not read.
+- **Left array = palette:** its address wire V 17006 comes from a two-way selector (type 186, column 8 15243) whose input V 17253 = row 15248 of column 6 = the inverse output of colour bit 0's flip-flop (D 15736). The other three selectors of that type in columns 7 and 8 (17162, 17842, 18855) share its select wires V 17123 and V 17313.
+- **Traps:** V 12555 is two wires, broken between rings at 16838 and 16873 (upper = processor A15, lower = mapped A16). V 13194 is two wires, broken between 16735 and 16771. V 15017 breaks between 16112 and 16145. Row 11315 left of column 14 is two wires (V 9192 stops short of the cell). Row 8781 over column 6 drops to lower metal at x 19257 and runs under another wire to x 19306.
+- **Processor A15:** pad -> 21696 -> column 9 21520 -> V 14919 -> 17470 over column 10 -> V 13280 -> 16838 -> V 12555 (upper) -> 16348 -> V 11046 -> 16231 over column 13 -> V 9742.
+- **Senses not read:** select, and the array outputs (true or inverse). By use FF90 D6 = 1 picks the array.
+- **Next:** the right array's address wires (V 19552 -> column 9 10489 and column 8 11227; V 19581 -> column 6 10882; V 19609 -> 10845; V 19638; V 19702 -> column 8 14098): A13-A15, the task bit and the write address. Then the inputs of the three off-value gates.
 
 ## The video address is a sum: row start + FF9F counter; Z0-Z7 = A1-A8 / A9-A16, Z8 = A17 / A18 (2026-12-22)
 `verilog/gime_vsum.v`, `check_vsum.py` (proved with `gime_zmux.v`; four broken copies fail). The proof fills A5-A8, A12, A15-A18 and a zero carry into A3 with the same cells; those are not read.

@@ -7,7 +7,7 @@
 module gime_zmux(
     input  wire        s1,       // column 2 14660: picks the half of the address, tapped from the start-up ring
     input  wire        s2,       // column 3 15355: NOT CK/16
-    input  wire [18:1] cpu,      // A1-A12 from the pins, A13-A18 from the memory mapper; A0 picks the byte
+    input  wire [18:1] cpu,      // A1-A12 from the pins, A13-A18 from gime_mmu.v; A0 picks the byte
     input  wire [18:1] vid,      // gime_vsum.v
     output wire [8:0]  z);
     wire [8:0] c = s1 ? {cpu[18], cpu[16:9]} : {cpu[17], cpu[8:1]};   // inputs at +35 and +105
