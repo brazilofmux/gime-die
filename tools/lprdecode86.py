@@ -1,0 +1,18 @@
+# The 1986 GIME's end-of-row decoder as read from the die (NOTES.md, "Lines-per-row decoder read"), evaluated for every
+# lines-per-row code and row count. L2 L1 L0 = the three code wires, b0..b3 = row counter bits. Each term is a NAND
+# whose output goes to one 8-input NAND in column 15 (rows 8344-8588, output 8625), so any true term ends the row.
+TERMS = {                                                        # column, rows of the inputs
+    '000': lambda L2, L1, L0, b0, b1, b2, b3: not L2 and not L1 and not L0,             # c15 8064 8101 8135
+    '001': lambda L2, L1, L0, b0, b1, b2, b3: not L2 and not L1 and L0 and b0,          # c16 8447 8413 8377 8342
+    '010': lambda L2, L1, L0, b0, b1, b2, b3: not L2 and L1 and not L0 and b1,          # c16 8098 8132 8168 8202+8237
+    '011': lambda L2, L1, L0, b0, b1, b2, b3: not L2 and L1 and L0 and b3,              # c16 8064 8030 7992 7958
+    '100': lambda L2, L1, L0, b0, b1, b2, b3: L2 and not L1 and not L0 and b3 and b0,   # c15 7854 7889 7925 7958 7996
+    '101': lambda L2, L1, L0, b0, b1, b2, b3: L2 and not L1 and L0 and b3 and b1,       # c16 8692 8656 8622 8586 8552
+}   # the eighth input (row 8344) comes from a cell in column 16 (row 9494) that is not read; 110 must end there
+DOC = {0: 1, 1: 1, 2: 2, 3: 8, 4: 9, 5: 10, 6: 11, 7: None}     # documented lines per row
+if __name__ == '__main__':
+    print('LPR  fires at counts            first  documented')
+    for c in range(8):
+        L = [c >> 2 & 1, c >> 1 & 1, c & 1]
+        hit = [n for n in range(16) if any(f(*L, *[n >> k & 1 for k in range(4)]) for f in TERMS.values())]
+        print(f'{c:03b}  {" ".join(map(str, hit)) or "-":26} {hit[0] if hit else "-":>5}  {DOC[c] or "no limit"}')
