@@ -186,7 +186,7 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 4. **Connect wires to pins,** starting with where counter bit 3 goes, the unknown inputs of the column 16 gates, and where the row latch goes. Then:
    - (done: the fourth bit clears the pixels on rows 8 and up; `hwtest/` can confirm it on hardware)
    - name latches and flip-flops from their wiring;
-   - read the MMU's address side (A13–A15, task bit);
+   - settle which wire in the memory mapper is A0 and which is A1;
    - build a netlist, then Verilog.
 5. **Smaller items:**
    - map the 1987 pinout;
