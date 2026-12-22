@@ -1126,6 +1126,30 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## THE SCREEN ADDRESS COUNTER IS FOUND: upper byte read, D0-D6 (2026-12-22)
+`verilog/gime_vaddr.v`, `check_vaddr.py` (proved; two broken copies fail). Columns 17-19.
+- **How it was found:** `ffind86.py 17 9470 10110` and `18 8770 9410` (the row counter's flip-flop) give about 20 copies, most in columns 17-19 beside two 8-bit CPU registers. Two forms: one with its clock inverter built in (about 647 tall, types 10 and 12), one 558 tall (type 26, 32) with the clock inverter as a separate cell next to it (types 342, 340, 352).
+- **Upper byte. The ripple order and the data bits agree at every stage:**
+
+| Bit | Latch | Flip-flop | Clear gate (AOI21) out | Set gate (NAND2) out | Clocked from |
+|---|---|---|---|---|---|
+| 0 | 125 | column 18 17358-17918 | column 17 15736 -> V 5689 -> 17515 | V 4165 (17550, column 19 16536) | V 5210 (17307), source not read |
+| 1 | 126 | column 18 18148-18708 | column 18 19260 -> V 4679 -> 18530 | 18912 -> V 4708 -> 18492 | bit 0 inverse, V 4777 |
+| 2 | 124 | column 19 17238-17885 | column 19 18071 -> V 3754 -> 17619 | 17933 -> V 3787 -> 17582 | bit 1 inverse, V 4744 |
+| 3 | 114 | column 19 6823-7386 | column 19 6660 -> V 3746 -> 6975 | 6488 -> V 3779 -> 7011 | bit 2 inverse, 17233 -> far-left vertical x about 3625-3650, unbroken on the photo -> 6766 |
+| 4 | 117 | column 18 5757-6315 | column 17 5304 -> V 5683 -> 6142 | column 18 7923 -> V 5176 -> 6105 | bit 3 inverse, V 4637 |
+| 5 | 118 | column 18 7182-7829 | column 18 6907 -> V 5439 -> 7431 | 6629 -> V 5350 -> 7467 (joined on the photo) | bit 4, V 5229 |
+| 6 | 115 | column 19 7436-8083 | column 18 6558 -> V 4672 -> 7671 | column 18 7085 -> V 4768 -> 7709 | bit 5 inverse, V 4800 |
+
+- **Gates:** clear = NOT(reset V 4430 | load & NOT D), set = NAND(load, D). All seven clear gates take the latch's INVERSE output (D -/+ 216), as that needs. Latches 125 (D0) and 117 (D4) had no data bit before; the ripple order gives them. The other five already had theirs (126 D1, 124 D2, 114 D3, 118 D5, 115 D6) and all five fall in the right place, which is the independent test.
+- **It counts up** (inverse output clocks the next stage, as in the row counter), so it is not the timer, which counts down. It and the lower byte share the reset V 4430. So: very probably FF9D/FF9E. **Which register is the upper byte is not settled.**
+- Latch 118 to bit 5: row 6875 jogs up at x about 5440 into rows 6769 and 6803 (photo; the tracer drops the jog).
+- **Bit 7 not found.** Latch 121 is in the same clock group but its output V 5300 goes to column 18 14514, a gate among the clock selectors of the other byte. It may not belong to this register.
+- **Lower byte, partly read:** same gates with load V 4492 and the same reset. 123 (D0) -> column 18 12972-13517; 127 (D1) -> column 18 14806-15367; 122 (D2) -> column 18 13844-14410; 119 (D5) -> column 18 11853-12414; 120 -> column 18 10353-10912. A further stage at column 19 14574-15221. **Its stage clocks pass through selector gates** (column 18 12628-12741, 13617-13732, 11661-11743), unlike the upper byte: probably the different ways of counting in the old modes, or FF9F.
+- **Load of the upper byte:** V 4341 = column 18 double NOR2 18993-19146 of V 5324 and V 4188. V 5324 = column 17 NAND2 18598-18679 of V 6302 and V 6331, the outputs of very wide gates in column 16 (17237, 17586) fed by the counters in columns 14-17. That looks like a timing sequencer; not read. What starts the load (first line? end of frame?) is therefore open.
+- **Traps:** V 4492 also collects cells that may not be on it (BIG); V 5688 (bit 4's clear gate load) is not joined to V 4341 by the tracer; toggle searches by row spacing alone give false hits where two small cells sit 489 apart (column 16 18249/18740).
+- **Picture/border signal V 13674, looked at, not read:** its gates in columns 9-11 (19576-19716, 20307-20423, 21090-21296, 21319-21400, 21151-21233) all sit beside flip-flops of columns 10-11, and several also take V 13841 (column 9 17540). A divide-by-two is at column 10 19284-19773 (inverse V 13813, Q V 13750).
+
 ## The three frame latches: FF99 lines-per-field = 10 FREEZES the picture/border switch (2026-12-22)
 `gime_vlatches` in `verilog/gime_vcount.v`, proved line by line in `check_vcount.py` (three broken copies fail).
 - **The track at x 19395 holds three wires end to end, with a fourth beside it at 19430 (photo).** The tracer had merged all four into "V 19395":
