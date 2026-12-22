@@ -4,8 +4,8 @@
 // only while the page strobe is low and `wr_n` is low. The NOR3 outputs go to the clock buffers of the latches.
 // The same NANDs also serve the SAM bits at FFC0-FFDF (gime_sam below).
 //
-// Read, decoder to latch clock: FF90-FF92, FF94, FF95 (its low four bits), FF98-FF9A, FF9C-FF9F, FF22, FF23.
-// Not found: the write gate of FF93, and FF95 bits 4-7. FF9B has no register: number B only serves the SAM.
+// Read, decoder to latch clock: FF90-FF94, FF95 (its low four bits), FF98-FF9A, FF9C-FF9F, FF22, FF23.
+// Not found: FF95 bits 4-7. FF9B has no register: number B only serves the SAM.
 //
 // Inferred names: `ph` (V 6523) and `q` (V 5220) are timing or read/write signals of unknown source.
 // `wr_n` is the NOR3s' third input. Its source is not traced; the gates need it low, so probably R/W.
@@ -26,6 +26,7 @@ module gime_regsel (
     wire n0 = ~(~a[3] & ~a[2] & ~a[1] & ~a[0]);   // column 16 11528
     wire n1 = ~(~a[3] & ~a[2] & ~a[1] &  a[0]);   // column 16 11311
     wire n2 = ~(~a[3] & ~a[2] &  a[1] & ~a[0]);   // column 14 14432
+    wire n3 = ~(~a[3] & ~a[2] &  a[1] &  a[0]);   // column 14 14641, NOR3 column 10 14920
     wire n4 = ~(~a[3] &  a[2] & ~a[1] & ~a[0]);   // column 16 11876
     wire n5 = ~(~a[3] &  a[2] & ~a[1] &  a[0]);   // column 16 10936
     wire n8 = ~( a[3] & ~a[2] & ~a[1] & ~a[0]);   // column 13 14993
@@ -39,7 +40,7 @@ module gime_regsel (
     assign wr9x = { ~(nF | page9x_n | wr_n), ~(nE | page9x_n | wr_n), ~(nD | page9x_n | wr_n), ~(nC | page9x_n | wr_n),
                     1'b0, ~(nA | page9x_n | wr_n), ~(n9 | page9x_n | wr_n), ~(n8 | page9x_n | wr_n),
                     2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
-                    1'b0, ~(n2 | page9x_n | wr_n), ~(n1 | page9x_n | wr_n), ~(n0 | page9x_n | wr_n) };
+                    ~(n3 | page9x_n | wr_n), ~(n2 | page9x_n | wr_n), ~(n1 | page9x_n | wr_n), ~(n0 | page9x_n | wr_n) };
 
     wire n22 = ~(~a[3] & ~a[2] & a[1] & ~a[0] & ph);   // column 15 12370
     wire n23 = ~(~a[3] & ~a[2] & a[1] &  a[0] & ph);   // column 15 11985

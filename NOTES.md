@@ -1126,6 +1126,56 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## INTERRUPTS ARE READ: FF92 AND FF93 COMPLETE, IRQ AND FIRQ FROM SOURCE TO PIN (2026-12-22)
+`verilog/gime_irq.v`, `check_irq.py` (gates proved, flip-flops stepped by the solver; six broken copies fail). `gime_regsel.v` now has FF93.
+
+**Shape, the same twice:** event AND enable bit (AND2) -> clock of a flip-flop whose data input is tied high -> two NOR3 -> NAND2 -> NAND2 with the master enable -> driver -> pin.
+
+**The pins:**
+
+| Pin | Route |
+|---|---|
+| IL2 | column 19 3098 -> 3240 = V 4221 |
+| IL1 | V 7640 -> column 16 3102, out 3241 = V 7287 (tracer: BIG), row 5373 |
+| IL0 | V 8807 -> column 15 5095, out 5235 = V 7608, row 5410 (columns 14-16) -> jog at x 6090 -> column 17 5478 -> V 5179 |
+| IRQ | driver column 14 3121 -> 3177 -> column 13 3075 -> x 11190 |
+| FIRQ | driver column 14 3330 -> 3387 -> column 12 3325 -> x 12430 |
+
+**Last gates:**
+- IRQ: NAND2 column 14 3892 = V 9154 (enable) and V 8868 (any) -> V 9594. V 8868 = NAND2 column 15 8215 of V 7403 and V 8836.
+- FIRQ: NAND2 column 14 7570 = V 8357 (enable) and V 11325 (any; column 13 7652 -> V 12362 -> x 12345 -> column 11 14708) -> V 9623 -> x 9622 -> 3492. V 11325 = NAND2 column 11 14687 of V 13674 and V 12644.
+- **Enables = FF90:** latch 110 (D4) = FIRQ. Column 16 6108 (D = V 6174 = D5, clock V 7337) = IRQ. As documented.
+
+**IRQ sources (NOR3 column 17 4753 -> V 6120 / V 7403; NOR3 column 14 15655 -> V 8817 -> V 8836):**
+
+| Bit | Event | Enable (FF92) | AND2 | Clock buffer | Flag, out |
+|---|---|---|---|---|---|
+| 0 EI0 | IL0, V 5179 | latch 133, 5893 -> V 4769 | column 18 5577 | V 4771 -> column 18 5464 | column 18 4858 -> V 5656 |
+| 1 EI1 | IL1, V 7287 | column 16 7685 (NEW latch) -> V 7437 | column 16 5339 | V 6090 -> column 17 3951 | column 17 4060-4656 -> V 6121 |
+| 2 EI2 | IL2, V 4221 | latch 128 | column 19 3842 | V 4773 -> column 18 4146 | column 18 4244 -> 4639 -> V 5720 |
+| 3 vertical border | V 12408 (column 12 17186) | latch 84 -> V 12087 | column 11 16397 | V 12317 / V 10790 -> column 13 16929 | column 13 16324 -> V 10110 |
+| 4 horizontal border | V 11469 (column 12 10552) | latch 93 -> V 10667 | column 13 17263 | V 10233 / V 8519 -> column 15 17201 | column 15 16596 -> V 8614 |
+| 5 timer | V 12175 (column 12 11878) | latch 83 -> x 12015 | column 12 15486 | V 10979 -> column 13 18278 | column 13 17686 -> V 10143 |
+
+- **FF92 D0-D2** are on V 4210 / V 4244 (D1 also V 5685), which are V 8398 / V 8847 across column 15 row 11767. The old label "lpr" for that pair was wrong.
+
+**FIRQ side:**
+- **FF93's write gate:** 0011 -> V 10268 -> row 13542 over columns 13 and 12 -> V 12677 -> column 11 13485 -> V 13490 -> NOR3 column 10 14920 (strobe V 13254 at 14990, write wire at 14954) -> V 13488 -> column 11 15164 -> V 13252 / V 13352.
+- **Enables:** latches 70, 53, 54, 61, 72, 60 = D0-D5.
+- Flags: columns 10 14064, 10 15935, 9 17224, 10 18162, 11 18670, 11 19402. NOR3s: column 10 15270 -> V 13674 (inputs V 14726, V 14315, 15304), column 11 18143 -> V 12644 (V 13846, V 12667, V 12640).
+- Event gates read: timer, column 11 17968 (V 13785, V 12175 -> V 12730); IL2, column 10 14794 (V 14598, V 4221 -> V 13790). The other four are by pattern.
+
+**Reading a register clears its flags:**
+- V 5201 = V 8899 = clear of all six IRQ flags = NOR3 column 17 11478 of number 2 (V 5492) and V 5493.
+- The NOR3 next to it, column 17 11350, has number 3 (V 5705) and V 5467 -> V 6130 -> column 16 13575. The FIRQ clear is V 13519. The link between V 6130 and V 13519 is NOT followed.
+- Numbers 2 and 3 come from a second decoder, NAND5s in column 17 11792 and 12037. V 5493 / V 5467 are page strobes (NAND5 column 17 11106 / 10896).
+
+**Not settled:** which edge at the pin counts (the inversions in the input cells are not read); the flags' other shared input (V 5688 = V 7973, V 8612; V 13611); the event sources themselves; the second users of IL0-IL2 (column 15 4195, column 13 4027, column 16 13517), probably for reading.
+
+**Prediction, untested:** the enable bit sits in front of the clock. So setting an enable bit while its event wire is already high should set the flag at once.
+
+**Next:** the timer (column 14 9879 -> V 9856, V 12175), FF94 / FF95 into it; FF95 D4-D7; then the write wire, V 6523 and V 5220.
+
 ## REGISTER DECODERS FINISHED EXCEPT FF93; THE SAM BITS ARE CONFIRMED BY ADDRESS; "FF9B" WAS WRONG (2026-12-22)
 `verilog/gime_regsel.v` (`gime_regsel`, new `gime_sam`), `check_regsel.py` (proved; six new broken copies fail).
 
@@ -1143,6 +1193,7 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 | **FF9D** | column 12 14892 (1101), V 12350 | over column 11 14815 -> V 13453 / V 13442 -> NOR3 column 10 13783 -> V 14352 -> inverter 13957 -> V 14351 -> clock buffer column 10 15422 |
 
 - Strobe in columns 10-13: V 10054 -> 13275 over column 11 -> V 13221.
+- **(FF93 and FF92 D0-D2 are found since, see the section above.)**
 - **FF93:** decoder 0011 with reset at column 14 14641 -> 14796 -> V 10268. Its two loads are both SAM bits. No write gate for FF93 found.
 
 **The SAM bits.** Each is an OAI21 (set, odd address) cross-coupled with an OAI211 (clear, even address, reset). The earlier names came from use; the addresses agree wherever both inputs are read:

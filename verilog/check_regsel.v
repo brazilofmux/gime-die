@@ -2,7 +2,7 @@ module check_regsel (input [15:0] a, input ph, q, wr_n, reset_n, input [10:0] wa
     wire [15:0] w; wire w22, w23, m;
     gime_regsel u (.a(a), .ph(ph), .q(q), .wr_n(wr_n), .wr9x(w), .wr22(w22), .wr23(w23), .mmu_sel(m));
     // documented addresses, only for the registers whose path is read
-    localparam [15:0] READ = 16'hF737;
+    localparam [15:0] READ = 16'hF73F;
     wire en = ph & ~wr_n;
     wire [15:0] want = (en && a[15:4] == 12'hFF9) ? ((16'd1 << a[3:0]) & READ) : 16'd0;
     wire mirror = a[15:5] == 11'b1111_1111_001;        // FF20-FF3F
