@@ -949,3 +949,20 @@ A tester's photo of a CRT, chip revision not stated. It shows the first of the e
 - **No underline at code 0:** the underlined copies look the same as the plain ones. Agrees with the underline decoder, which only fires for 8 to 11 lines per row.
 - **The striped area below is expected:** 24 text rows take 24 scan lines, and the rest of the picture is whatever RAM follows the text screen, drawn as text.
 - **Does not test rows 8-11.** That needs steps 4, 5 and 6 (9, 10 and 11 lines per row).
+
+## J = "text mode", read back to the registers; G contains C (2026-12-22)
+Tools: `tools/longstrip86.py` (one vertical track over a long run, from the photo) and `tools/cellsheet86.py` (transistors and metal of several cells on one sheet). Every long vertical named below was looked at as a strip.
+- **J's driver:** column 2 inverter, input 18850, output 18810 (-> V 22366 -> H 19544 -> V 21875 -> the colour gates). So J = NOT M.
+- **M's route:** V 23496 (many loads in columns 1 and 2) -> H 17452 -> V 22608 -> H 17240 -> V 21345 -> column 4 row 16401 (passes through as an inverter input) -> V 20540 -> column 5 row 18735 (NAND2 input, passes through) -> V 19461 -> H 20616 -> V 18665 -> H 20822 -> V 16972 / 16981 -> H 18521 -> H 18554 -> V 14288-14301 (one unbroken wire, y 6368-18554) -> H 6368 -> V 13744 -> H 6017 over latch 66 -> H 5945 over a column 12 cell -> H 5940 over latch 88 -> **column 14 buffer, input 5867, inverse 5901, output 5938.**
+- **The decode, column 14:** 4994 = NAND2(4958, 5029), 4889 = NAND2(4854, 4925), 4889 is wired to 4958. 5029 = column 15 NAND2 5306 (inputs 5272, 5342).
+  - 4854 = row 11314 = inverse output of latch 112 (D7 of the FF90-like register) = "COCO is 0" (the S of the lines-per-row selectors; not the S of the colour gates).
+  - 4925 = inverter 6567 -> 6531, from row 9503 = inverse output of **latch 91 = FF98 D7 (BP)**. So 4925 = BP.
+  - 5342 = column 16 inverter 5618 -> 5582 = NOT row 11314 = COCO.
+  - 5272 = column 15 inverter 5025 -> 5060. Its input = V 8362 -> H 4680 -> V 9765 -> row 8243 = inverse output of **latch 99 (D7)**. So 5272 = latch 99's data.
+- **M = (COCO = 0 AND BP) OR (COCO = 1 AND latch 99) = graphics mode. J = NOT M = text mode.**
+- **Latch 99's register is probably the snooped FF22:** latches 97, 98, 103, 100, 111, 99 share one clock pair and take D2-D7. FF22 bits 3-7 are the old VDG mode bits (CSS, GM0-GM2, A/G), and bit 7 = A/G = graphics is exactly how latch 99 is used here. D2 is not explained. The B input of the lines-per-row selector V 6266 is this same wire, NOT latch 99.
+- This also supports two earlier names from a different direction: FF98 (its D7 is used as BP) and FF90 (its D7 picks between CoCo 3 and CoCo 1/2 settings).
+- **G is not a setting. G = NAND5, column 7, output 15942,** inputs 15769, 15800 (= C), 15837, 15873, 15908. The other four are not named. Route: 15942 -> V 17749 -> 15559 -> V 18827 -> H 15770 -> V 19235 -> H 15980 over column 5 -> V 20640 -> column 4 row 17553 -> V 21547 -> V 22575. All other pins are inputs. G is always 1 while C = 0.
+- **What this means for C.** J is steady within a mode, so the other enables do not show time-sharing at dot rate. C's path was rechecked at its three risky places: V 13212 (five vias, one unbroken wire), V 15393-15404 (unbroken from 9756 to 15797) and the nested corner of NC (V 16080 -> H 8635 -> V 16284, redrawn at 6x). No wrong join found. **The contradiction stays open:** in text mode C chooses between attribute colours and plain ones, yet its source reads as CK/4. Least certain link now: B, the other input of T's clock gate, whose driver is unknown. If B is held still in some modes, T stops.
+- **False joins split on the photo:** x 20833 at 18322/18358 (J above, latch 19's output below); x 16981 at 14857-14927 / 14963 (latch 49's output -> H 14931 above, M below); V 14288 does not join H 12406 or V 14702 (tile cut). Jog missed by the tracer: x 17246, 16327 -> 16291.
+- Next: B's driver, or name the other four inputs of G.
