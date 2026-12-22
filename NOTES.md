@@ -962,7 +962,7 @@ Tools: `tools/longstrip86.py` (one vertical track over a long run, from the phot
 - **M = (COCO = 0 AND BP) OR (COCO = 1 AND latch 99) = graphics mode. J = NOT M = text mode.**
 - **Latch 99's register is probably the snooped FF22:** latches 97, 98, 103, 100, 111, 99 share one clock pair and take D2-D7. FF22 bits 3-7 are the old VDG mode bits (CSS, GM0-GM2, A/G), and bit 7 = A/G = graphics is exactly how latch 99 is used here. D2 is not explained. The B input of the lines-per-row selector V 6266 is this same wire, NOT latch 99.
 - This also supports two earlier names from a different direction: FF98 (its D7 is used as BP) and FF90 (its D7 picks between CoCo 3 and CoCo 1/2 settings).
-- **G is not a setting. G = NAND5, column 7, output 15942,** inputs 15769, 15800 (= C), 15837, 15873, 15908. The other four are not named. Route: 15942 -> V 17749 -> 15559 -> V 18827 -> H 15770 -> V 19235 -> H 15980 over column 5 -> V 20640 -> column 4 row 17553 -> V 21547 -> V 22575. All other pins are inputs. G is always 1 while C = 0.
+- **WRONG, see the correction at the end of this file (false join at x 17749):** **G is not a setting. G = NAND5, column 7, output 15942,** inputs 15769, 15800 (= C), 15837, 15873, 15908. The other four are not named. Route: 15942 -> V 17749 -> 15559 -> V 18827 -> H 15770 -> V 19235 -> H 15980 over column 5 -> V 20640 -> column 4 row 17553 -> V 21547 -> V 22575. All other pins are inputs. G is always 1 while C = 0.
 - **What this means for C.** J is steady within a mode, so the other enables do not show time-sharing at dot rate. C's path was rechecked at its three risky places: V 13212 (five vias, one unbroken wire), V 15393-15404 (unbroken from 9756 to 15797) and the nested corner of NC (V 16080 -> H 8635 -> V 16284, redrawn at 6x). No wrong join found. **The contradiction stays open:** in text mode C chooses between attribute colours and plain ones, yet its source reads as CK/4. Least certain link now: B, the other input of T's clock gate, whose driver is unknown. If B is held still in some modes, T stops.
 - **False joins split on the photo:** x 20833 at 18322/18358 (J above, latch 19's output below); x 16981 at 14857-14927 / 14963 (latch 49's output -> H 14931 above, M below); V 14288 does not join H 12406 or V 14702 (tile cut). Jog missed by the tracer: x 17246, 16327 -> 16291.
 - Next: B's driver, or name the other four inputs of G.
@@ -979,3 +979,20 @@ Tools: `tools/longstrip86.py` (one vertical track over a long run, from the phot
   - **"B stops in some modes" is ruled out as the way out of the C contradiction.** With the source solid, what is left is a wrong join between T and C, a wrong reading of the colour gates, or C really switching at 7.16 MHz. Not decided.
 - Next: C also feeds G and the text pixel gate, and latch 66 (clocked by CK) stores NC. Follow latch 66 and the other four inputs of G.
 - `tools/crop50.py`: crops an unpacked 50x frame around a metal position. If it answers "no ... margin -N", use a smaller half width or unpack the frames it lists.
+
+## CORRECTION: G is not the column 7 NAND5's output; G is a widely used control wire (2026-12-22)
+**Wrong before:** "G = NAND5, column 7, output 15942" and everything built on it ("G contains C", "G is always 1 while C = 0", "all other pins are inputs" with that output as driver).
+- **The false join:** V 17749 is two wires end to end. The upper one ends at a via on row 15906, the lower one starts at a via on row 15942, 35 px further down. A band of bare chip runs between them (photo at 6x). First sign of trouble: with one wire, the NAND5's fifth input was the inverse of its own output.
+- **The NAND5 (output 15942)** goes only to column 8 row 16084, one of five inputs of a second NAND5 (column 8, inputs 16010, 16045, 16084, 16115, 16150; output 16183 -> V 16544 -> row 17718). So the first is one product term of a pixel selector.
+  - Its inputs: 15769 = true output of latch 43 (bit 7 of the third screen-memory register), 15800 = C, 15837 and 15873 not named, **15908 = NOT G**.
+- **NOT G** = column 7 inverter, input 15559 (G), output 15524 -> V 18235, about 20 pins in columns 2 to 7.
+- **G's real route from the colour gates:** V 20640 <- H 15980 <- V 19235 <- H 15770 <- V 18827 <- H 15559 <- V 17749 (upper) <- H 15906 over column 8 (also an input there) <- V 16414..16433 (one wire, 8525-18728) <- corner (16433, 8525) <- V 16203 <- H 3650 and H 3303 <- H 3298 <- V 13156 (3298-18410).
+  - V 16203 is the wire once wrongly given to B. It passes under a metal-2 corner at y 7310; the photo shows it going on.
+- **What G does:** enables colour gates; drives the clear pins of latches 50, 51, 55, 56, 57, 64, 65, 66; drives the select row of four 2-to-1 muxes (column 11 rows 5878, 16978, 18410; column 10 row 15864); inputs of about ten NANDs (column 11 rows 12546 and 13871, column 9 rows 16564 and 18728, column 8 rows 15906, 16743 and 18556, column 7 row 15385, columns 2 to 4).
+  - The tracer missed two vias on V 13156: row 12546 and row 4414 (latch 65 clear).
+  - This is the use of a steady mode signal, not of a clock.
+- **G's driver: NOT FOUND.** Every pin seen is an input or a crossing.
+- **Hypothesis, not a finding: G = "CoCo 3 mode" (COCO = 0).** NOT G AND screen bit 7 is the semigraphics condition of the old video chip. COCO's inverse drives the same select pin of the same mux type (column 14 row 13574). Against: no wire from latch 112's outputs (rows 11242, 11314; inverter 5582) reaches G. All their traced pins were listed.
+- **Latch 66** (stores NC on CK): its inverse output, row 5983, goes to column 10 row 6402, a mux input. The other output is not wired.
+- **C:** nothing here explains C. J and G both look like modes; C alone comes from a fast flip-flop.
+- Next: G's driver. Candidates to test: a crossing that is really an output, or a missed via on V 16414 or V 16203.
