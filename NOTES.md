@@ -1034,3 +1034,19 @@ Asked: is C time-shared, i.e. does something after the colour gates sample at C'
 - **Input 14724:** V 19258 -> H 14864 -> H 14901 -> H 14691 -> H 14833 -> V 22830 -> H 15675 -> V 23260 -> H 15368 -> V 24682 -> column 0 row 11906, output of an inverter, input 11837. That wire (V 24562, H 12395) reaches column 3 row 12497, column 0 row 12816, column 1 row 13513 (an extra pin of the same flip-flop) and column 3 row 13651. **Its driver is not found.** By design habit it should be a crystal-rate clock; that is a guess.
 - **Result for C: still open.** The dot clock is gated by an enable that can change on any crystal clock, so its rate is not fixed. Whether it samples both halves of C depends on that flip-flop's D and on the unnamed clock.
 
+## SOLVED: C = attributes on = FF99 bit 0. The T-to-C link was a misread cell (2026-12-22)
+- **The mistake:** the three-row buffer cell (copies: column 3 12497-12567, column 3 14137-14067, column 1 16578-16650, column 19 6312-6242, column 14 ~5866-5934, column 13 10692-10762). I had read it as an inverter with its MIDDLE row as input. The middle row is a **pass-through**: bare in 2 of 6 copies (column 1 16614, column 19 6278), wired on both sides in the other 4.
+  - Correct reading: input = the end row with the two separate small poly pads (12497, 14137, 16578, 10692), output = the other end row. Two inverters in a row, non-inverting. In the column 1 copy the two end rows are the only wired ones.
+- **So row 10723 (T) only passes over the column 13 cell.** "NC" is just T, and C was never T. Real input of C's driver: **row 10692.**
+- **10692 -> V 9856. Two wires share that track:** vias at (9850, 9991) and (9850, 10025). The upper one is the CB clock of latches 80, 92, 101, 102. The lower one goes to H 10025 west -> **column 14 NAND3, 9918-10025, output 10025, inputs 9918, 9955, 9990.** (H 10025 is also split: a separate via at x 9886 starts the C clock wire going east.)
+- **9990, the CoCo 3 path:** V 9614 -> H 10169 over the column 13 cell -> V 10933 -> H 10271 over a column 12 flip-flop (bare in 2 of 4 copies) -> V 12537 -> **column 11 NAND2, output 12579, inputs 12546 and 12615.**
+  - 12546 -> V 13144 = **G (CoCo 3 mode)**.
+  - 12615 = 12649 = inverter output, input 12684 -> V 13359 -> H 12930 = **inverse output of latch 67** (D - 210).
+- **Latch 67 = CPU data bit 0**, in the register 67, 58, 52, 68, 49 = D0-D4. FF99 bit 0 is the documented attribute enable for hi-res text.
+- **Result: in CoCo 3 mode C = FF99 bit 0 = attributes on.** C = 0: palette 1 on 0; C = 1: colours from the attribute byte. This is how the colour gates and the pixel gate use it. No time-sharing. **This also matches that register to FF99** (HRES/CRES, D0-D4); D5 and D6 (LPF) are not placed.
+- **Weaker link:** at column 13 row 10169 the wire is on both sides in all copies, so "passes over" is not proven by a bare copy. The far end is an output, which supports it.
+- **In CoCo 1/2 mode** 9918 and 9955 turn C on: 9955 = NAND4 (column 15, 9148, 9183 = A/G, 9218, 9254 = COCO -> 9290), 9918 = NAND6 (column 15, COCO, 9393, A/G, 9463 = latch 100, 9497, 9533 = latch 103 -> 9568). Some old graphics modes, then. Not worked out.
+- **Withdrawn:** "C comes from a flip-flop at 7.16 MHz", "NC = NOT C", "C alternates", "C is 1 after reset", "true time-sharing or a misread gate". The divider, ring and T = CK/4 readings are not affected.
+- **Dot clock, corrected with the same cell:** column 3 row 12497 is an INPUT too. The unnamed wire (V 24562) comes from **column 0 row 11838, the output of a toggle flip-flop with clear (11350-11838, clock 11382, clear 11626)**. So the dot clock = enable AND NOT that divider output. Its clock V 24653 -> H 12044 is not traced.
+- **Lesson:** a pin with a contact pad under it is not proof of an input. Check for bare copies on every cell in a chain, including the ones named early.
+
