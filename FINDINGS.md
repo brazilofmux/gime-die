@@ -146,6 +146,10 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - All six inputs of these gates are traced back to register bits, including the CoCo 1/2 path: the graphics and GM bits of the chip's FF22 copy, plus a set/clear bit that behaves like the old SAM's V0 (its address decode isn't read).
   - `verilog/gime_mode.v` and `gime_dotclock.v`; `verilog/check_dotclock.py` proves the pixel rate from register bits for every documented CoCo 3 mode and all the VDG modes.
   - This corrects the divider rates given earlier in the notes, which were twice too fast from the second stage on.
+- **The CoCo 3 graphics pixels are read, from screen byte to palette number.** An 8-bit register loads the byte in one of three bit orders and shifts by 1, 2 or 4, for 2, 4 or 16 colours. `verilog/check_gfx.py` proves the result against the documented pixel layout for every byte.
+  - The bit names of the eight data wires come from the pattern of their 24 connections; they aren't followed back to the memory latches yet.
+  - With both colour-depth bits of FF99 on (not documented), the register never loads and the gates give palette 0 for every pixel. Not tested on hardware.
+  - Not read: the CoCo 1/2 colours, what times the loading, and the line shifted in behind the byte.
 - **Six more latches in column 16** (`tools/latches16_86.py`): 140 in total, 116 with a data bit. The counts below are for the original 134.
 - **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.
   - On the RAM side, three 8-bit registers share the same eight wires, which matches the character, attribute and CPU-read latches on Craig's block diagram.

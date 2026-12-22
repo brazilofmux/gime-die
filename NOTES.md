@@ -1109,6 +1109,23 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 - **Check:** `verilog/check_dotclock.py` now starts at the register bits and covers the CoCo 3 modes, the eight VDG graphics modes and 32-column text. Three broken copies fail.
 - **Confidence up:** the D2-D7 register was only "probably FF22". Its D7-D4 now work as A/G, GM2, GM1, GM0 in the gates above.
 
+## Graphics pixels: the 8-bit register, its loader and the four colour bits (2026-12-22, last+1)
+**The register.** Eight flip-flops share a clear (V 13633) and a clock pair (V 13366 / 13572, inverters in column 10 at 8637 and 8567). Outputs: q0 = column 11 row 11985, q1 = 9788, q2 = 10347, q3 = 11080 (all column 11), q4 = column 10 9161, q5 = 9717, q6 = 9893, q7 = column 9 11150.
+- **Each D comes from its own copy of a 4-to-1 selector, 384 px tall** (six in column 9, two in column 10). From the end with the second select S2: 0 = S2, +70 out, +140 and +175 pass over, +210, +245, +280, +350 = data, +384 = S1. In q3's copy (column 9, 13492-13876) the V tracks x 14390 and 14426 cross over at 13725, so 13806 is its output and 13876 is S2.
+- **S1 = shift OR C** (column 11, output 8808). **S2 = shift OR CRES1** (column 12, output 8700). shift = column 12 8771 = column 11 8843 = H 8988 -> column 9 row 8987; source not traced.
+- **Rows:** +350 (S1 = S2 = 1) shift; +280 (0, 1) 16-colour load; +245 (1, 0) 4-colour load; +210 (0, 0) 2-colour load.
+- **Shift by 1, 2 or 4** on three lines: 8948 = NOR(CRES1, C), 8423 = NOR(CRES1, NOT C), 9435 = NOR(C, 9507 = NOT CRES1). Terms: q0 <- q1, q2, q4 (column 10 11638); q1 <- q2, q3, q5 (11358); q2 <- q3, q4, q6 (column 9 12584); q3 <- q4, q5, q7 (11290); q4 <- q5, q6 (column 11 7344); q5 <- q6, q7 (column 10 8221); q6 <- q7 (AND2, 10485); q7 <- V 16344, not named.
+- **Data bits by pattern.** The 24 load pins sit on 8 wires in the only arrangement that suits a byte with its leftmost pixel in the high bits, for all three sizes. That names the wires: D0 V 15426/17108, D1 V 15723, D2 V 16010/17447, D3 V 16525, D4 V 14735/14800, D5 V 14321, D6 V 14607, D7 V 14702. **Not yet followed back to the memory latches,** which would be an independent check.
+- False joins split on the photo: x 14735 at 12060/12094 (q6's D above, D4 below); x 14607/14572 at 13313; row 11290 is not on q3's wire. Jogs the tracer missed: D7 13561 -> 13598, x 14494 11392 -> 11430, x 17285 12835 -> 12798, x 18291 19187 -> 19255.
+**The colour bits in graphics** (M = graphics, G = CoCo 3):
+- bit 0 = M AND q0: column 5 NAND2 18700. Route: 11985 -> 12755 -> 12798 over column 8 -> 12835 over columns 7, 6 -> V 19594 -> 18665.
+- bit 1 = G AND M AND q1 AND (C OR CRES1): column 2 NAND4s 19023 (18884, 18919, 18954, 18989) and 19375 (19231, 19266, 19302, 19335). 18954 is M through a via at (23490, 18954). The wire that ends at (22823, 18949) just left of it is something else (a buffered 7-input decode).
+- bit 2 = G AND M AND CRES1 AND q2: column 8 NAND4 18589 -> 18698 over column 7 (bare in two copies) -> 18910 -> column 4 20137.
+- bit 3 = G AND M AND CRES1 AND q3: column 8 NAND4 16707 -> 16010.
+**CRES = 3 (not documented):** S1 = S2 = 1, so the register never loads, and none of the three shift lines is on, so q0-q6 go to 0. Every pixel is palette 0. (In text, CRES1 is not used by the colour gates read so far.)
+**Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
+**Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
+
 ## Question from Discord: FF99 bits 6-5 = 10
 brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. Not traced: those are the two FF99 bits without a latch yet (D0-D4 = latches 67, 58, 52, 68, 49). To be answered when the vertical counter is read; not a priority by itself.
 

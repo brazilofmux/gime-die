@@ -12,7 +12,7 @@ module check_text (
     gime_textpixel tp (.row3(row[3]), .reset_n(1'b1), .pixel(pixel), .underline(underline), .attr6(attr[6]), .attr7(attr[7]),
                       .attr_en(attr_en), .blink_on(blink_on), .shift_clr_n(), .fg(fg));
     gime_textcolor tc (.fg(fg), .invert(1'b0), .coco3(coco3), .text(text), .attr_en(attr_en), .attr(attr[5:0]), .k(k), .m(m), .n(n),
-                      .other0_n(1'b1), .other1_n(2'b11), .other2_n(1'b1), .other3_n(4'b1111), .kill(4'b0), .color(color), .color_d(color_d));
+                      .other0_n(1'b1), .other1_n(2'b11), .other2_n(1'b1), .other3_n(4'b1111), .old(4'b0), .color(color), .color_d(color_d));
 
     // documented: attributes off = palette 1 on 0. On = attribute byte: 7 blink, 6 underline,
     // 5-3 foreground (palettes 8-15), 2-0 background (palettes 0-7).

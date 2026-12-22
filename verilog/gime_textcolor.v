@@ -1,5 +1,6 @@
 // 1986 GIME (TCC1014 / VC2645QC): the 4-bit text colour, up to the output register. From the die photos, see NOTES.md.
-// Read for text. Graphics and CoCo 1/2 terms share the last gate of each bit and are left as other*_n inputs (1 = inactive).
+// Read for text. Other terms share the last gate of each bit and come in as other*_n (1 = inactive): the CoCo 3 graphics terms are
+// in gime_gfx.v, the rest are not read.
 module gime_textcolor (
     input  wire fg,          // from gime_textpixel
     input  wire invert,      // column 5 row 21392 side of the XOR; its source is not traced (screen invert is a guess)
@@ -8,11 +9,12 @@ module gime_textcolor (
     input  wire attr_en,
     input  wire [5:0] attr,  // attribute byte: 2-0 background (latches 5, 14, 9), 5-3 foreground (latches 13, 6, 8)
     input  wire k, m, n,     // enables of a second, identical pair of terms on bits 1 and 2; not named
-    input  wire       other0_n, // column 4 row 17830
-    input  wire [1:0] other1_n, // column 2 rows 20070, 20104
-    input  wire       other2_n, // column 4 row 20137
-    input  wire [3:0] other3_n, // column 8 rows 16010, 16084, 16115, 16150
-    input  wire [3:0] kill,  // not read; forces the register input to 0 colour (blanking?). Column 5 rows 17654, 20764, 18597; column 8 row 17752
+    input  wire       other0_n, // column 4 row 17830: gfx0_n
+    input  wire [1:0] other1_n, // column 2 rows 20070, 20104: gfx1_n
+    input  wire       other2_n, // column 4 row 20137: gfx2_n
+    input  wire [3:0] other3_n, // column 8 rows 16010 ([0]: gfx3_n), 16084, 16115, 16150
+    input  wire [3:0] old,   // 1 = turn this colour bit on, whatever the other terms say. From four wide gates that look like the CoCo 1/2
+                             // colours; not read. Column 5 rows 17654, 20764, 18597; column 8 row 17752
     output wire [3:0] color, // palette number: 0-7 background, 8-15 foreground with attributes; 1 on 0 without
     output wire [3:0] color_d // D of the output register (column 6), inverted colour
 );
@@ -47,5 +49,5 @@ module gime_textcolor (
 
     // NOR2s: column 5 outputs 17619 (bit 0), 20792 (bit 1), 18560 (bit 2); column 8 output 17789 (bit 3)
     // register D rows, column 6: bit 0 from H 15736, bit 1 20337, bit 2 18490, bit 3 19326
-    assign color_d = ~(kill | color);
+    assign color_d = ~(old | color);
 endmodule
