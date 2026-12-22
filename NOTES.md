@@ -1126,10 +1126,30 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
-## THE SCREEN ADDRESS COUNTER IS FOUND: upper byte read, D0-D6 (2026-12-22)
+## CORRECTION: that counter is FF9F, the horizontal offset; the byte beside it is FF9E; HVEN is read (2026-12-22)
+`verilog/gime_vaddr.v`, `check_vaddr.py` (proved; three broken copies fail).
+- **FF9F.** The register behind the seven-stage counter in the next section is 125 126 124 114 117 118 115 = D0-D6 and **121 = D7**. All eight share C (V 5576 / 5590) and CB (V 5605 / 5620); 121's data row 13260 jogs at x 6680 to row 13222 and joins the CPU D7 wire (13219, V 7811; photo). Seven counting bits and one switch is the documented layout of FF9F: X offset and HVEN. So "bit 7's stage" does not exist, and the earlier "FF9D or FF9E" is wrong.
+- **HVEN.** 121 true output V 5300 -> column 18 inverter 14479-14526 -> V 4554 -> one input of FIVE NAND3s, the clock gates of the stages loaded from bits 0-4 of the other byte. With HVEN on, none of the five can clock.
+
+| Bit | Address | Latch | Stage (flip-flop) | Clock gate | Other inputs |
+|---|---|---|---|---|---|
+| 0 | A3 | 123 | column 18 12972-13517 | column 18 13617-13732 -> V 5333 | 13640, V 4716 |
+| 1 | A4 | 127 | column 18 14806-15367 | column 18 12628-12741 -> V 5216 | V 4230, V 4527 |
+| 2 | A5 | 122 | column 18 13844-14410 | column 19 13182-13302 -> V 4785 | V 4225, V 4527 |
+| 3 | A6 | column 16 12940 | column 19 14574-15221 | column 19 13022-13138 -> V 3791 | V 3762, V 4527 |
+| 4 | A7 | 120 | column 18 10353-10912 | column 19 9773-9913 -> V 4664 | V 3739, V 4527 |
+| 5 | A8 | 119 | column 18 11853-12414 | column 18 NAND2 11661-11743 -> V 5196 | V 4178, V 5224: no HVEN input |
+
+- **So the byte is FF9E** (A3-A10): HVEN makes a row 256 bytes, which is exactly A0-A7 not counting and A8 stepping once per row. V 5224 = inverse of V 6463 (column 17 inverter 10303-10350), from column 16 9285/9320/9915 near the row counter: the once-per-row step. The address numbers are from the documentation, the split between bits 4 and 5 is from the die.
+- **The register is complete:** 123 127 122 (column 16 12940) 120 119 105 106 = D0-D7. The column 16 latch was already listed as D3, clocked with 105, 106 and 122 (`latches16.json`). 120 = D4 is by its place in the chain. Bit 3's data: row 13121 -> V 6618 -> 15424 over column 17 -> column 18 inverter 15432-15480 (V 4713 = NOT, V 4781 = D3 as the gates use them).
+- **Trap:** V 4664 is two wires: the row counter's load (up to 9841) and this clock (9874 to 10295).
+- **Q outputs:** bit 0 V 4753, bit 1 V 4318 (upper part), bit 3 V 4494, bit 4 V 4787. They feed wide gates in column 19 10227-12580 with V 4286, V 4586, V 4462, V 4256: the mode logic between the stages (src and carry in the Verilog). Not read. Nor is V 4527's driver.
+- **Next:** bits 6 and 7. 105 -> V 10112 -> 14065 over column 13 -> V 11015 -> column 11 18443, beside the flip-flop copy at column 12 18235-18873. The FF9D stages should follow; the full 8-bit register 59 69 73 71 85 86 62 63 (columns 10-12) is the candidate.
+
+## The horizontal offset counter (first taken for the upper byte of the screen address; see the correction above) (2026-12-22)
 `verilog/gime_vaddr.v`, `check_vaddr.py` (proved; two broken copies fail). Columns 17-19.
 - **How it was found:** `ffind86.py 17 9470 10110` and `18 8770 9410` (the row counter's flip-flop) give about 20 copies, most in columns 17-19 beside two 8-bit CPU registers. Two forms: one with its clock inverter built in (about 647 tall, types 10 and 12), one 558 tall (type 26, 32) with the clock inverter as a separate cell next to it (types 342, 340, 352).
-- **Upper byte. The ripple order and the data bits agree at every stage:**
+- **The ripple order and the data bits agree at every stage:**
 
 | Bit | Latch | Flip-flop | Clear gate (AOI21) out | Set gate (NAND2) out | Clocked from |
 |---|---|---|---|---|---|
@@ -1142,11 +1162,11 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 | 6 | 115 | column 19 7436-8083 | column 18 6558 -> V 4672 -> 7671 | column 18 7085 -> V 4768 -> 7709 | bit 5 inverse, V 4800 |
 
 - **Gates:** clear = NOT(reset V 4430 | load & NOT D), set = NAND(load, D). All seven clear gates take the latch's INVERSE output (D -/+ 216), as that needs. Latches 125 (D0) and 117 (D4) had no data bit before; the ripple order gives them. The other five already had theirs (126 D1, 124 D2, 114 D3, 118 D5, 115 D6) and all five fall in the right place, which is the independent test.
-- **It counts up** (inverse output clocks the next stage, as in the row counter), so it is not the timer, which counts down. It and the lower byte share the reset V 4430. So: very probably FF9D/FF9E. **Which register is the upper byte is not settled.**
+- **It counts up** (inverse output clocks the next stage, as in the row counter), so it is not the timer, which counts down. It and the lower byte share the reset V 4430. First read as FF9D/FF9E; it is FF9F (above).
 - Latch 118 to bit 5: row 6875 jogs up at x about 5440 into rows 6769 and 6803 (photo; the tracer drops the jog).
-- **Bit 7 not found.** Latch 121 is in the same clock group but its output V 5300 goes to column 18 14514, a gate among the clock selectors of the other byte. It may not belong to this register.
-- **Lower byte, partly read:** same gates with load V 4492 and the same reset. 123 (D0) -> column 18 12972-13517; 127 (D1) -> column 18 14806-15367; 122 (D2) -> column 18 13844-14410; 119 (D5) -> column 18 11853-12414; 120 -> column 18 10353-10912. A further stage at column 19 14574-15221. **Its stage clocks pass through selector gates** (column 18 12628-12741, 13617-13732, 11661-11743), unlike the upper byte: probably the different ways of counting in the old modes, or FF9F.
-- **Load of the upper byte:** V 4341 = column 18 double NOR2 18993-19146 of V 5324 and V 4188. V 5324 = column 17 NAND2 18598-18679 of V 6302 and V 6331, the outputs of very wide gates in column 16 (17237, 17586) fed by the counters in columns 14-17. That looks like a timing sequencer; not read. What starts the load (first line? end of frame?) is therefore open.
+- **No bit 7 stage:** latch 121 is the HVEN switch (above).
+- **The other byte (FF9E, see above), first reading:** same gates with load V 4492 and the same reset. 123 (D0) -> column 18 12972-13517; 127 (D1) -> column 18 14806-15367; 122 (D2) -> column 18 13844-14410; 119 (D5) -> column 18 11853-12414; 120 -> column 18 10353-10912. A further stage at column 19 14574-15221. **Its stage clocks pass through selector gates** (column 18 12628-12741, 13617-13732, 11661-11743), unlike the upper byte: probably the different ways of counting in the old modes, or FF9F.
+- **Load of the FF9F counter:** V 4341 = column 18 double NOR2 18993-19146 of V 5324 and V 4188. V 5324 = column 17 NAND2 18598-18679 of V 6302 and V 6331, the outputs of very wide gates in column 16 (17237, 17586) fed by the counters in columns 14-17. That looks like a timing sequencer; not read. What starts the load (first line? end of frame?) is therefore open.
 - **Traps:** V 4492 also collects cells that may not be on it (BIG); V 5688 (bit 4's clear gate load) is not joined to V 4341 by the tracer; toggle searches by row spacing alone give false hits where two small cells sit 489 apart (column 16 18249/18740).
 - **Picture/border signal V 13674, looked at, not read:** its gates in columns 9-11 (19576-19716, 20307-20423, 21090-21296, 21319-21400, 21151-21233) all sit beside flip-flops of columns 10-11, and several also take V 13841 (column 9 17540). A divide-by-two is at column 10 19284-19773 (inverse V 13813, Q V 13750).
 

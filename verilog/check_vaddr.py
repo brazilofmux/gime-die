@@ -1,4 +1,4 @@
-# Proves with yosys that the read stages of the screen address counter count, load and clear (YOSYS=path to override).
+# Proves with yosys that the horizontal offset counter counts, loads and clears, and that HVEN freezes A3-A7 (YOSYS=path to override).
 import os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
 cmd = ('read_verilog gime_vaddr.v check_vaddr.v; hierarchy -check -top check_vaddr; proc; flatten; opt; check -assert; '
