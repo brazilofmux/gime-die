@@ -1126,6 +1126,41 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## THE MAPPER ENABLE IS READ (FF90 D6, FF90 D3, addresses FE00-FFFF); A0/A1 CONFLICT SOLVED (2026-12-22)
+`verilog/gime_mmu.v`, `check_mmu.py` (proved; six broken copies fail).
+
+**A0 / A1: the trace had started one pad too far right.** Checked on gime86metal.tif, top-left corner:
+
+| Pad | Pad x (metal) | Wire leaves at | Receiver and buffer | Net |
+|---|---|---|---|---|
+| **A1** (pin 26) | 2046 | x 2560, steps right to x 4200, down | column 19: in 3553, out 3728 | V 4192 -> 3905 over column 18 -> V 5411 -> V 6337 (11913-15567, = V 6335) -> jog x 6548 -> V 7476 -> **V 8872** |
+| **A0** (pin 25) | 4500 | x 4035, right to x 5488, down | column 18: in 3835, out 4012 | V 5381 -> ... -> V 7550 -> **V 13196** |
+| IL2 (pin 24) | 5928 | x 6390 -> V 6516 | column 19: in 3098, out 3240 | V 4221 -> column 15 4363, column 13 4472, column 16 13648, column 10 14816 |
+
+- So the use-based names were right and the pins are as on the schematic. A0-A3 and A13-A15 are now all traced from their pads. V 4221 is IL2, a start for the interrupt logic.
+- V 8872's other ends, all loads or crossings: V 12058 -> V 13414 -> 17575 -> jog -> V 13713 -> column 10 17434 -> V 14923 (17366-17436 only) -> column 9 17366 -> V 16206 -> column 8 NAND4s 18695, 18903.
+- **Trap:** V 14923 at 17331-17470 is three wires (17331; 17366-17436; 17470). The tracer joins them.
+- Type 382 (35 tall) is a full inverter. Column 15 15722: in 15738 = A1, out 15703 = V 7101 = NOT A1.
+
+**The enable gate.** select = NAND2(FF90 D6, NAND2(FF90 D3, top)):
+
+| Signal | Route |
+|---|---|
+| FF90 D3 | latch at column 16 19265, output 19509 = V 6752 -> **row 20940**; also column 16 20242, column 17 20384. Same output pin as latch 113 (D6), so the same sense. |
+| NOT top | column 14 NAND, 16283-16562: A9 16297, A10 16333, A11 16367, A14 16404, A12 16437, A13 16475, A15 16508 -> out 16542 = V 8781 -> V 7225 / V 6849 -> column 17 20485 -> V 5413 |
+| top | column 18 inverter 21331-21413 (in 21393, out 21320) = V 5532 -> 19507 over column 17 -> V 6117 -> **21010** |
+
+- A14's wire V 10206 / 10212 is one wire from 12492 to 16404 (checked over the whole length).
+- **Meaning:** FF90 D3 = 1 forces the mapper off for FE00-FFFF, so those addresses always go to 7FE00-7FFFF. This is the documented "constant RAM at FExx" bit (MC3). It confirms FF90 D3 independently of the data bus.
+- **The FFxx detector is next to it:** column 14 NAND8, 15934-16260, A8-A15 -> out 15947 = V 7279, low for FF00-FFFF.
+- **"Last 8K block":** column 17 21090-21311, a NAND of six mapped bits (A14 = V 6088, A15 = V 6203; the other four by use) -> V 5622 -> inverter column 18 20529 -> V 4771. Column 18 20074-20296 combines it with five more wires, V 5413 among them. Not read further; probably ROM and chip-select decoding.
+- **Type 315** (82 tall) is an inverter with two fingers: middle row passes over, one end row in, the other out. The output row has ONE contact on the left side, the input row two (3 copies agree).
+
+**Doubt about types 342 / 337 / 290 settled: no result changes.** They are the clock inverters beside flip-flops. The middle row has a via in every copy and is the input. The far outer row has none; a wire there belongs to the neighbouring flip-flop (column 5 11791 carries that flip-flop's own inverse output). So V 14790 there ties a pin of the neighbour high. No earlier result used the outer rows as outputs.
+
+- **Not read:** the driver and sense of the register select V 10729; the strobe V 19552; the sense of the array's outputs.
+- **Next:** the register address decoders in columns 12-16 (they take A0, A1, NOT A1, A2, A3, V 6849): they give each register's number directly, V 10729's driver, and a test of latch 80 = FF91.
+
 ## THE MAPPER'S ADDRESS SIDE IS READ; CORRECTION: with the mapper off, A16-A18 are constants, not gates (2026-12-22)
 `verilog/gime_mmu.v` (new module `gime_mmu_addr`), `check_mmu.py` (proved for any register contents; four broken copies fail).
 
@@ -1134,7 +1169,7 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 - A16: V 14790 crosses the same kind of strip at column 9 row 17820. It also feeds first inputs of wide NANDs (column 9 19321, 19776, 20335): spare inputs tied high. It is not "NOT V 14632".
 - A18: V 16111 reaches the selector and inputs of three NAND8s in column 8 (19845, 20403, 20717) and no output. Row 20717 is an input, not the output. So it is a constant 1 too; the tie itself is not found (inferred).
 - This is the documented behaviour: mapper off = blocks 38-3F.
-- **Doubt raised:** the outer rows of the two-gate cells 342, 337 and 290 (column 9 17191, column 10 18133, 14642, 16003) sit on this tied net, so in those copies an outer row is not an output. The rule "input middle, outputs outer rows" for types 342 / 337 needs rechecking wherever it was used.
+- **(Settled, see the section above.)** Doubt raised: the outer rows of the two-gate cells 342, 337 and 290 (column 9 17191, column 10 18133, 14642, 16003) sit on this tied net, so in those copies an outer row is not an output. The rule "input middle, outputs outer rows" for types 342 / 337 needs rechecking wherever it was used.
 
 **The array's address wires** leave its right side at the top and turn down at y 8600-8900 (50x stitch). There are five, plus one more from the control block:
 
@@ -1153,16 +1188,15 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 
 | Register bit | Selector (out / normal / other / select) | Normal input | Other input |
 |---|---|---|---|
-| 0 | column 9: 12794 / 12827 / 12934 / 12968 | **A13**: V 14230 -> 14851 = V 9987 | V 14640 -> 14744 -> V 13196 = A0 (by elimination) |
+| 0 | column 9: 12794 / 12827 / 12934 / 12968 | **A13**: V 14230 -> 14851 = V 9987 | V 14640 -> 14744 -> V 13196 = A0 |
 | 1 | column 13: 12458 / 12492 / 12598 / 12633 | **A14**: 12542 -> V 12620 -> 12719 -> V 13482 -> 12932 -> V 14402, unbroken to 21277 | V 8872 = A1 |
 | 2 | column 13: 16266 / 16231 / 16126 / 16091 | **A15**: V 9742 | V 9902 = V 6825 = **A2**, from its pad |
 | 3 | column 13: 11181 / 11215 / 11321 / 11356 | V 11640 = output of **latch 80 (D0)**, column 12 | V 10115 = V 6858 = V 5181 = **A3**, from its pad |
 
 - Latch 80 is the task bit FF91 D0: right data bit, right place. Its clock group also holds latch 101 = D5 (FF91 D5 is the timer source bit). Inferred, not decoded.
 - V 8872 = A1: column 15 15738 -> V 7476 -> column 16 15600 -> jog x 6548 -> V 6335 -> column 17 15107, the low processor input of the Z0 selector. The same input of Z1 is A2 and of Z2 is A3, both now traced from the pads, so the "low processor half = A(pin+1)" pattern is confirmed for them.
-- **OPEN CONFLICT.** The pad labelled A1 (pin 26, Sopko schematic) goes to column 18 3835, buffer out 4012 = V 5381 -> column 17 12182 -> V 6495 -> column 16 11346 -> V 7550 -> column 15 13256 -> V 8422 -> column 14 14655 -> V 9746 -> column 13 14834 -> V 10861 -> column 12 14915 = **V 13196**, which by use must be A0. V 5381 was checked over its whole length: one wire. The A0 pad's wire goes to V 4221, which ends at column 16 13648 and column 10 14816 and not at V 8872. Either one step in these chains is wrong or the two pins are the other way round. V 8872's driver is not found.
-- **Not read:** the select's driver and sense; V 6117 and row 20940, the inputs of the mapper-enable gate.
-- **Next:** V 8872's driver (settles the conflict), the select and strobe (V 10729, V 19552), then the enable gate.
+- **(SOLVED, see the section above: wrong starting pads.)** OPEN CONFLICT. The pad labelled A1 (pin 26, Sopko schematic) goes to column 18 3835, buffer out 4012 = V 5381 -> column 17 12182 -> V 6495 -> column 16 11346 -> V 7550 -> column 15 13256 -> V 8422 -> column 14 14655 -> V 9746 -> column 13 14834 -> V 10861 -> column 12 14915 = **V 13196**, which by use must be A0. V 5381 was checked over its whole length: one wire. The A0 pad's wire goes to V 4221, which ends at column 16 13648 and column 10 14816 and not at V 8872. Either one step in these chains is wrong or the two pins are the other way round. V 8872's driver is not found.
+- **Not read:** the select's driver and sense. (V 6117 and row 20940: read, see above.)
 
 ## THE MEMORY MAPPER'S OUTPUTS ARE READ; right array = MMU, left = palette (the working guess was backwards) (2026-12-22)
 `verilog/gime_mmu.v`, `check_mmu.py` (proved through to the pins with `gime_zmux.v`; three broken copies fail).
