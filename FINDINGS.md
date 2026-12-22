@@ -126,22 +126,26 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - **The counter can be preloaded.** Each bit has its own pair of load gates, fed by one of four latches in column 19 (y ≈ 4,300–5,900). They take CPU data bits D0, D1, D2 and D3 for counter bits 0–3, as predicted before tracing, so this is very probably the vertical-scroll register (FF9C).
   - Correction: an earlier version had D4 in place of D2. Two overlapping wires below the palette memory had been swapped.
 - **The CPU data bus is found, all eight bits.** It runs from the pads through an interface block; bits 0–5 then pass through the palette memory to the registers. This names the data bit of the register latches.
-- **FF98 is found.** Seven latches share one clock pair and take D0-D5 and D7, with D6 missing: FF98's documented layout. Its lines-per-row bits are the column 16 latch at row 6945 (D0), latch 116 (D1) and latch 95 (D2). D0 and D2 feed the logic beside the row counter, through selectors steered by bit 7 of an 8-bit register that is probably FF90 (COCO). Rows 8-11 are still open.
+- **FF98 is found.** Seven latches share one clock pair and take D0-D5 and D7, with D6 missing: FF98's documented layout. Its lines-per-row bits are the column 16 latch at row 6945 (D0), latch 116 (D1) and latch 95 (D2). D0 and D2 feed the logic beside the row counter, through selectors steered by bit 7 of an 8-bit register that is probably FF90 (COCO). 
 - **The lines-per-row decoder is read** (`tools/lprdecode86.py`). Codes 001, 010, 011, 100 and 101 first fire when the row counter reaches 1, 2, 8, 9 and 10, exactly the documented lines per row; 111 never fires. Code 110 (11 lines) has its own path, not fully traced. The FF98 bits are used when bit 7 of the FF90-like register is 0, which matches COCO = 0.
-- **The underline-row decoder is read.** It marks row 7, 8, 8 or 9 for 8, 9, 10 or 11 lines per row, the same rows VCC underlines. It uses both the fourth counter bit and its inverse. No link from the fourth bit to a pixel gate has been found yet.
-- **The first Verilog is written:** `verilog/gime_rowdecode.v` holds the row-end and underline decoders, gate for gate. The 11-line row end and the counter are left out because they aren't fully read.
+- **The underline-row decoder is read.** It marks row 7, 8, 8 or 9 for 8, 9, 10 or 11 lines per row, the same rows VCC underlines. It uses both the fourth counter bit and its inverse.
+- **The first Verilog is written:** `verilog/gime_rowdecode.v` holds the row-end and underline decoders, gate for gate, and `verilog/gime_textpixel.v` the shift-register clear and the foreground/background decision. The 11-line row end and the counter are left out because they aren't fully read.
 - **Six more latches in column 16** (`tools/latches16_86.py`): 140 in total, 116 with a data bit. The counts below are for the original 134.
 - **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.
   - On the RAM side, three 8-bit registers share the same eight wires, which matches the character, attribute and CPU-read latches on Craig's block diagram.
   - On the CPU side, one register has all eight bits. Apart from the scroll register, none is matched to a documented address yet.
-- **Rows 8–11 are still open.** The vertical-scroll register is 4 bits, and the counter's fourth bit doesn't go to the ROM. By itself the ROM would repeat rows 0–3. Whether other logic blanks them is the open question.
+- **Rows 8–11 are blank (read from the die, not yet confirmed on a CoCo 3).** The five ROM pixels load straight into a shift register, and the register's clear is NOR(counter bit 3, reset). So from row 8 up the glyph is cleared, even though the ROM is still addressed with rows 0–3. The underline joins after the shift register, so it still shows on row 8 or 9.
+  - Weakest points: one crossing of a column 9 cell that has only 4 copies, and "cleared means background", which is inferred.
+  - The underline gates also take attribute bit 6 from latch 16, the documented underline enable. That confirms the decoder's name.
+  - Earlier versions said no link from bit 3 to the pixels had been found. The tracer had stopped at a gate the wire passes through.
+  - For VCC: its font is already blank on rows 9–11. Only code 0x00 (Ç, and its copy 0x80) has a pixel on row 8, which the chip can't draw.
 
 ## Remaining jobs (to resume)
 1. **Read the other common cell types** the way type 149 was read, and check each with a switch-level simulation.
 2. **Fix the tracer's known misses:** some rounded corners, and wires lost where they cross supply rails.
 3. **Improve via detection inside cells,** and cover column 16, which straddles two stitches.
 4. **Connect wires to pins,** starting with where counter bit 3 goes, the unknown inputs of the column 16 gates, and where the row latch goes. Then:
-   - follow the fourth bit to the pixel outputs, which answers the rows 8–11 question on the die (`hwtest/` answers it on hardware);
+   - (done: the fourth bit clears the pixels on rows 8 and up; `hwtest/` can confirm it on hardware)
    - name latches and flip-flops from their wiring;
    - settle MMU vs palette;
    - build a netlist, then Verilog.
