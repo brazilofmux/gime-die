@@ -1126,6 +1126,27 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## The bytes-per-row adder: A3-A8 are not a ripple counter (2026-12-22)
+`verilog/gime_vrow.v`, `check_vrow.py` (proved over every state, row length and HVEN; three broken copies fail). All rows below read on the photo.
+- **CORRECTION.** V 4527, called hold_n before, is the inverted row pulse: via (4523, 11678) -> row 11688 -> jog at x 4750 -> row 11657 = V 5224. So ALL of A3-A7 have clock = NAND3(t, NOT HVEN, NOT row pulse) and A8 = NAND2(t, NOT row pulse). They turn over together, once per row, at the start of the pulse, where t = 1. V 4716 is stage A3's own t. "src" and "carry5" in the old Verilog were not ripple clocks.
+- **Selects** (one of four, plus x5): V 4653 = 16, V 4586 = 32, V 4256 (4263) = 64, V 4462 = 128, V 4286 = x5 (times 5/4), V 4195 = NOT x5 (column 18 inverter 12802/12835). Names from the arithmetic. NOT traced back to the FF99 bits. Ends followed so far: V 4286 to about (6805, 17900) beside column 16; V 4256 to (8480, 18706); V 4586 = row 17906 = V 9928 -> column 12 16975 -> V 12698 -> column 11 16315; V 4462 to column 11 13727 -> x 13200; V 4653 to V 14677 / column 11 10764.
+- Q wires: A3 V 4753, A4 V 4318/4380, A5 V 4319 -> 14270 jog -> column 18 14302, A6 V 4494, A7 V 4787. Inverses: A3 V 4751, A4 V 4525, A5 14370 (column 18 14372), A6 V 3760.
+
+| Bit | t is on when | Gates (column 19 unless noted) |
+|---|---|---|
+| A3 | x5 m32 | column 18 14526-14676 -> V 4716 |
+| A4 | x5 m64; x5 m32 a3; m16 | 9978; column 18 10119; column 18 10992; sum 10055-10204 |
+| A5 | m16 a4; nx m32; x5 m32 NOT(a3 a4); x5 m64 a4; x5 m128 | 17130; 16675; 15872; column 18 17967; 17025; sum 16743-16930 |
+| A6 | x5 m128 a5; x5 m64 NOT(a4 a5); nx m64; m32 a5; x5 m32 a3 a4; m16 a4 a5 | 13570; 14231; 14058; 13361; 12979; 13881; sum 13613-13824 |
+| A7 | x5 m32 a3 a4 a6; x5 m64 a4 a5; m64 a6; x5 m128 NOT(a5 a6); m32 a5 a6; m16 a4 a5 a6; nx m128 | 10400; 11095; 10468; 14406; column 18 10049; 10885; column 18 11412 (two pins); sum 10579-10858 |
+| A8 | x5 m64 a4 a5 a7; x5 m128 a5 a6; x5 m128 a7; nx m128 a7; m64 a6 a7; m32 a5 a6 a7; m16 a4 a5 a6 a7; HVEN | 11444; 12415; column 18 11588; column 18 12487; 11829; 12002; 12177; V 4554; sum 11519-11820 |
+
+- **Result:** 16, 32, 64, 80, 128, 160 and HVEN (256) add exactly, from every state.
+- **40 bytes: one carry is missing.** A7 has the term x5 m32 a3 a4 a6; A8 has no matching x5 m32 a3 a4 a6 a7. The 8-input NAND has exactly eight gates and all eight are accounted for (photo). From a[7:3] = 11011 the next row is 256 bytes too low. Starting at 0 that is after row 31 (counting from 0), so a 24-row text screen never meets it, and a 40-byte graphics screen would. PREDICTION, not tried on hardware: `hwtest/ROW40.BAS`.
+- **20 bytes: the step is 16.** No gate takes x5 with m16. The register stops at A3, so it cannot hold a step of 4 anyway. Whether something else supplies the 4 is not read.
+- A web search found no report of either.
+- **Next:** the selects back to FF99 / the old modes, then what fires the two loads, then the address pins.
+
 ## FF9D is placed: the screen start address is complete, A3-A18, with the SAM offset switched in on A9-A15 (2026-12-22)
 `verilog/gime_vstart.v`, `check_vstart.py` (proved; three broken copies fail).
 - **FF9D = 59 69 73 71 85 86 62 63 = D0-D7** (columns 10-12). It loads A11-A18; FF9E D6, D7 (105, 106) load A9, A10.
@@ -1153,7 +1174,7 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 - **Next:** the mode logic between stages A3-A8 (column 19 9400-12800), then what fires the two loads, then the path to the address pins.
 
 ## CORRECTION: that counter is FF9F, the horizontal offset; the byte beside it is FF9E; HVEN is read (2026-12-22)
-`verilog/gime_vaddr.v`, `check_vaddr.py` (proved; three broken copies fail).
+`verilog/gime_vaddr.v`, `check_vaddr.py`; the HVEN gates are now in `gime_vrow.v`. **The clock column below is right, but these stages do not ripple: see "The bytes-per-row adder" above.**
 - **FF9F.** The register behind the seven-stage counter in the next section is 125 126 124 114 117 118 115 = D0-D6 and **121 = D7**. All eight share C (V 5576 / 5590) and CB (V 5605 / 5620); 121's data row 13260 jogs at x 6680 to row 13222 and joins the CPU D7 wire (13219, V 7811; photo). Seven counting bits and one switch is the documented layout of FF9F: X offset and HVEN. So "bit 7's stage" does not exist, and the earlier "FF9D or FF9E" is wrong.
 - **HVEN.** 121 true output V 5300 -> column 18 inverter 14479-14526 -> V 4554 -> one input of FIVE NAND3s, the clock gates of the stages loaded from bits 0-4 of the other byte. With HVEN on, none of the five can clock.
 
