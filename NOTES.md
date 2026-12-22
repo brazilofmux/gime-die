@@ -1126,6 +1126,25 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## The load timing is read: when the graphics register takes a new byte (2026-12-22)
+**LOAD = ring pulse AND enable.** The pulse is column 2 NAND2 14904 (V 22583), the one that clocks Z: once per 8 crystal clocks. The enable picks which pulses load. `verilog/gime_load.v`, proved by `verilog/check_load.py`.
+- **Route back from the register:** 8988 <- 8987 over column 9 <- jog x 16015 <- column 8 inverter 9100 -> 9062 <- V 17231 <- 12242 <- V 18364 <- 14025 over column 6 <- V 19491 <- **column 5 buffer 20240 -> 20378** (also clocks the flip-flop at column 4 21107-21612) <- V 20892 <- 19682 over latch 20 (pass-over row, photo) <- V 21576 <- **column 3 NOR2, output 18147**, inputs 18113 = the pulse, 18077 = V 22312 <- 18183 over the column 2 cell <- V 23223 <- **column 1 NOR2, output 18744**.
+- **The enable is a sum of products,** two NAND3s (column 1 18012 and 18781):
+  | Gate | Term | One load per |
+  |---|---|---|
+  | column 2 NAND6 17837 | gfx, NOT HRES2, NOT HRES1, NOT N1, CK/32, CK/64 | 64 clocks |
+  | column 1 NAND5 17839 | gfx, NOT HRES2, HRES1, NOT N1, CK/32 | 32 |
+  | column 1 NAND4 18082 | text, NOT HRES2, NOT N1, CK/32 | 32 |
+  | column 1 NAND4 18921 | gfx, HRES2, NOT HRES1, NOT N1 | 16 |
+  | column 2 NAND3 18779 | text, HRES2, NOT N1 | 16 |
+  | column 2 NAND3 20452 | gfx, HRES2, HRES1 | 8 |
+- **Lines:** V 23530 = NOT HRES1 (= V 24427 through row 20074), V 23709 = HRES1 (= V 24488 through 20111), V 23560 = V 22522 = NOT N1, V 23446 (16430-18225) = buffered CK/32 (row 16437 bends onto it). Row 17662 of column 1 is row 17592 bent down on metal 2 (photo), not V 23530. HRES0 and CRES are not used.
+- **A sixth divider stage, CK/64:** toggle flip-flop, column 3 15700-16280 (type 22; no D row), clock 15742 = column 4 NAND2 15669 (start line, NOR5 14867). NOR5 inputs: 14691 = NOT CK/32, 14727, 14763, 14798, 14833 = the CK/32 stage's four. This corrects the older "two NOR4s". Clear 15988 (V 22344), source not read.
+- **Proof:** one load per byte in all 32 FF99 settings in CoCo 3 graphics, in both text widths and in all CoCo 1/2 modes; and the pixels of one byte exactly fill the time to the next load in every mode tested. Three broken copies fail.
+  - The pixel test leaves out CRES = 3, more than 640 pixels, and 16 colours in 16 or 20 bytes (32 or 40 pixels): no dot rate is slow enough for that last one, so it would shift 4 times for 2 pixels.
+- **Gault's PMODE 4 result:** with HRES2 on the register loads every 8 clocks and the dots come every 16, so only bit 7 is ever shown. With V0 set it is one load per 16 clocks at 14.3 MHz: all 8 bits. His result is explained at both ends. Not read: whether memory also delivers bytes faster, or the same byte is loaded again.
+- **Not read:** the absolute position of the pulse within the 8 clocks against the dot clock, the CK/64 sense, and what fetches the bytes. The column 0 bank 16475-17804 also mixes mode bits with NOT CK/32 and is not this signal; it may be the fetch or address timing. Next.
+
 ## Nick Marentes' 256-colour page: a hardware match for FF99 D4, and nothing on a palette bypass (2026-12-22)
 Source: https://nickmarentes.com/ProjectArchive/256mode.html (from the Discord group, via the user).
 - **Robert Gault's observation, '86 GIME, CoCo 1/2 mode, PMODE 4:** with HRES = 1xx in FF99 only bit 7 of each screen byte counts. STA FFC1, FFC3, FFC5 cures it. He expected FF99 to do nothing there.
@@ -1233,7 +1252,7 @@ Letters, semigraphics and graphics are read and proved.
   - K = NOT R5: the inverse output (row 20904) of latch 34, D = 21114, shared with latch 18. **Correction:** row 20974 is a pass-over row of that latch, not its output.
   - So the pair needs CoCo 1/2 mode, A/G off and C on. In CoCo 1/2 mode C needs A/G on (9955 and 9918 both take A/G). Proved in `check_oldgfx.v` for every register setting.
   - It looks like colour attributes for CoCo 1/2 text, wired but never switched on. That is a guess about intent. It would need C with A/G off, and no gate gives that.
-- **Next:** the load timing, starting with the column 0 gates 16651-17270 that mix mode bits with NOT CK/32.
+- **Next (done, see "The load timing is read"):** the load timing.
 - **Tools:** `farnet86.py` follows one wire across the tile cuts; `pinnets86.py` lists every wire that meets two or more pins in given stretches of columns.
 
 ## Question from Discord: FF99 bits 6-5 = 10

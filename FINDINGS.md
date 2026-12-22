@@ -154,7 +154,8 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
   - **The chip has a set of attribute colour gates for CoCo 1/2 text that can never switch on.** They need attributes on with A/G off in CoCo 1/2 mode, and no gate gives that. Proved for every register setting; why they're there is not known.
   - **A known hardware oddity explained:** Robert Gault found that on a 1986 GIME, FF99 with HRES = 1xx spoils PMODE 4 so that only bit 7 of each byte counts ([Nick Marentes' page](https://nickmarentes.com/ProjectArchive/256mode.html)). On the die that bit isn't masked in CoCo 1/2 mode, and it makes the dots four times too slow. `verilog/check_ff99old.py` proves the rates.
   - **No sign of a 256-colour bypass at the graphics shift register:** its upper four bits go only to its own shift gates. The palette and DAC side isn't read.
-  - Not read: what times the loading, and the line shifted in behind the byte.
+  - **When it loads is read:** one byte per 64, 32, 16 or 8 crystal clocks, picked by the top two HRES bits and text/graphics. `verilog/gime_load.v`; `check_load.py` proves it is one load per byte in every documented mode. The clock divider has a sixth stage, crystal / 64, for the slowest rate.
+  - Not read: what fetches the bytes from memory, and the line shifted in behind the byte.
 - **Six more latches in column 16** (`tools/latches16_86.py`): 140 in total, 116 with a data bit. The counts below are for the original 134.
 - **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.
   - On the RAM side, three 8-bit registers share the same eight wires, which matches the character, attribute and CPU-read latches on Craig's block diagram.
