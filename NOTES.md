@@ -855,3 +855,18 @@ The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two 
 - **More pixel gates:** column 4 NAND4 17517-17657 (V 20481, V 20640, P, X -> 17657) and NAND4 18250-18391 (C, P, 18356, 18391 -> 18250). Not followed.
 - **False joins split on the photo:** x 19651 at 16017/16052 (C above; the lower wire goes to columns 5-7), x 21843 at 17418/17453.
 - Checks on the Verilog: with attributes and E on, fg = (glyph OR underline-enable AND underline row), gated by the blink phase only when bit 7 is set; with both off, fg = glyph.
+
+## C and E are one wire, driven from a flip-flop that appears to toggle (2026-12-22, night)
+- **C = E.** V 22541 -> via (22541, 20770), missed by the tracer -> H 20767 across column 3 -> V 21362 -> H 20976 across column 4 -> V 20511. Correction to the previous section: they are not two enables. E also feeds a column 0 NAND3 (via (24450, 15500), H 15509).
+- **Driver of C: the column 13 inverter, input 10723, output 10762.** C ... V 13212 -> column 11 row 9367 (input) -> V 12689 -> H 10481 over the column 12 flip-flop -> via (10933, 10483) -> V 10933 -> H 10762.
+- **Its input NC (= NOT C)** has other loads: column 15 NAND2 (10756), column 16 inverter (10858), and D of latch 66 (column 11 row 6192).
+- **NC's route to its driver:** H 10655 -> V 12662 -> H 6192 -> V 13674 -> H 6263 over columns 10 and 9 -> V 16083 -> corner at y 8635 -> V 16284 -> H 8818 over columns 8, 7 and 6 (tap strips) -> via (19256, 8823) -> metal-1 jog -> via (19278, 9000) -> H 9000 -> V 19894 -> H 8825 over column 5 (tap strip) -> V 20323 -> H 12811 = output of a column 4 buffer (12660-12810; input 12670, read as non-inverting).
+- **Buffer input:** H 12670 -> V 21856 -> column 3 row 12531 (inverter input) -> V 22293 -> H 12462/12466 over column 2 -> V 23639 -> column 1 row 12150 (input) -> V 24621 -> column 0 row 12887 (input) and **row 13658, main output of a flip-flop (column 0, 13573-14231).**
+  - The column 2 crossing: row 171 of that cell has a wire on both sides in 23 of 29 copies, on one side in none.
+- **The flip-flop has four outside connections:** inverse output 13584 (V 24250), output 13658, clear 13866 (V 24443), clock 14109 (V 24617; the row feeds an inverter whose output runs down both sides of the cell). No D stub. It is the same shape as the row counter's bits, and the VTI library has a TF02, "toggle flip-flop w/clear". So it is read as dividing its clock by two. Not simulated from its transistors.
+- **Clear** (V 24443) also reaches other column 0 rows (11626, 12292, 13271, 14776) and, across column 1 row 14495, the net that clears latch groups L0 and L1: reset, by its loads.
+- **Clock:** V 24617 -> H 15091 over column 1 -> V 23720 -> H 15256 over the column 2 flip-flop -> V 22727 -> H 15320 over column 3 -> **column 4 NAND2, output 15320, inputs 15285 and 15354.** The inputs are not named (15285 -> V 21343 -> row 15215; 15354 -> V 20456 -> H 9938 -> V 19787).
+- **"Attributes on/off" is withdrawn as the name of C and X.** A mode bit would come from a register latch, not from a flip-flop that toggles. C is 1 after reset. What the pixel gate does with C is unchanged. The name waits for the clock NAND2.
+- **False join split on the photo:** x 12689 at 10485/10517 (C is the upper wire; the lower one runs 10517-11112).
+- **Metal-2 jogs the tracer missed:** x 10965 (10723 -> 10650), x 8979 (10723 -> 10758), x 7856 (10756 -> 10861).
+- Verilog: en_e and attr_en merged into en_c.
