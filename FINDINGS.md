@@ -149,8 +149,9 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 - **The CoCo 3 graphics pixels are read, from screen byte to palette number.** An 8-bit register loads the byte in one of three bit orders and shifts by 1, 2 or 4, for 2, 4 or 16 colours. `verilog/check_gfx.py` proves the result against the documented pixel layout for every byte.
   - The bit names of the eight data wires come from the pattern of their 24 connections; they aren't followed back to the memory latches yet.
   - With both colour-depth bits of FF99 on (not documented), the register never loads and the gates give palette 0 for every pixel. Not tested on hardware.
-  - CoCo 1/2 colours, started: the four gates are sums of products, one NAND per colour term. The gate for colour bit 1 has its eight terms laid out; **ordinary letters are now read for all four bits and proved: palettes 12/13, or 14/15 with CSS on, the numbers VCC uses.** Two-colour graphics lands on palettes 8-11 as expected. Semigraphics and graphics are not finished (NOTES.md, "CoCo 1/2 colours: started").
-  - Not read: the CoCo 1/2 colours, what times the loading, and the line shifted in behind the byte.
+  - **CoCo 1/2 text colours are read for all four bits and proved** (`verilog/gime_oldtext.v`, `gime_oldsemi.v`). Letters use palettes 12/13, or 14/15 with CSS on. A semigraphics block has one gate per quarter: lit quarters use palettes 0-7 from bits 6-4 of the byte, unlit ones palette 8. VCC does the same.
+  - CoCo 1/2 graphics colours: started. Two-colour graphics lands on palettes 8-11 as expected; the rest isn't finished (NOTES.md, "CoCo 1/2 colours").
+  - Not read: the CoCo 1/2 graphics colours, what times the loading, and the line shifted in behind the byte.
 - **Six more latches in column 16** (`tools/latches16_86.py`): 140 in total, 116 with a data bit. The counts below are for the original 134.
 - **110 of the 134 latches now have a data bit:** 74 on the CPU bus and 36 on the RAM data side. No register has the same bit twice. Seven of the CPU labels depend on wires passing straight through cell columns.
   - On the RAM side, three 8-bit registers share the same eight wires, which matches the character, attribute and CPU-read latches on Craig's block diagram.
