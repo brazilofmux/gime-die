@@ -5,7 +5,7 @@ module gime_mode (
     input  wire coco,        // latch 112: D7 of an 8-bit register, taken as FF90 bit 7 (1 = CoCo 1/2 mode)
     input  wire bp,          // latch 91: FF98 bit 7 (1 = graphics)
     input  wire [4:0] ff99,  // latches 49, 68, 52, 58, 67 = D4-D0: HRES2-0, CRES1-0. Bit 2 (HRES0) is not used here
-    input  wire ag,          // latch 99: D7 of a D2-D7 register, taken as the chip's copy of FF22 (1 = graphics)
+    input  wire ag,          // latch 99: D7 of the chip's copy of FF22 (1 = graphics)
     input  wire [2:0] gm,    // latches 111, 100, 103 = D6-D4 of the same register, GM2-0
     input  wire v0,          // cross-coupled pair, column 15 rows 10231-10617: set and cleared like the old SAM's V0
                              // (1 = 16 bytes per row). Named from its use; its address decode is not read

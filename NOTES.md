@@ -1126,6 +1126,57 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## THE REGISTER ADDRESS DECODERS ARE READ, MOST OF THEM (2026-12-22)
+`verilog/gime_regsel.v`, `check_regsel.py` (proved; six broken copies fail).
+
+**How it works.** Each register has a 4-input NAND on A0-A3 (types 204, 205, 68). Its low output goes to a NOR3 (types 257, 258, 259) with a page strobe and one common wire. The NOR3 output goes to a clock buffer (types 105, 85, 99, 35, 89, 112, 138), and that gives the latch clocks C and CB.
+
+| Register | Decoder | Route to the latches |
+|---|---|---|
+| **FF90** | column 16 11528 (0000) | out 11665 -> V 7235 -> row 10581 over column 15 -> V 8379 -> NOR3 column 14 10893 -> V 8720 -> buffer column 15 12544 -> V 7337 |
+| **FF91** | column 16 11311-11471 (0001) | V 7488 -> row 10264/10268 over column 15 -> V 9076 -> NOR3 column 14 11035 -> V 9731 (x 9695) -> buffer column 14 9361 -> V 9886 / V 9856 = latches 80, 92, 101, 102 |
+| **FF94** | column 16 11876 (0100) | V 7947 -> NOR3 column 15 10788 -> V 10284 -> column 13 7720 -> V 10749 / V 11002 = latches 74, 88, 87, 75 (D0-D3) |
+| **FF95**, low four bits | column 16 10936 (0101) | V 7911 -> NOR3 column 15 11099 -> V 7916 -> column 15 11803 -> V 8766 / V 9174 = latches 108, 109, 94, 107 (D0-D3) |
+| **FF98** | column 13 14993 (1000) | out 14975, V x 11375 -> NOR3 column 13 13179 -> V 10149 -> column 13 6847 -> V 10133 / V 9019 |
+| **FF9A** | column 13 15762 (1010) | V 11596 -> column 12 15032 (NOR and buffer in one cell, strobe V 12618) -> V 12115 / V 12027 = six bits, D0-D5 |
+| **FF9E** | column 15 12963 (1110) | V 7867 -> NOR3 column 15 13695 -> V 7934 -> buffer column 15 13351 -> V 6556 / V 5667 |
+| **FF9F** | column 15 13171 (1111) | V 7771 -> NOR3 column 15 14208 -> V 7285 -> inverter column 16 14182 -> V 6220 -> buffer column 17 14526 -> V 5576 / V 5605 |
+
+- **So latch 80 is FF91 bit 0, the task bit.** Before this it was a guess from use. FF90, FF98, FF9E and FF9F were named from use too; their numbers now say the same.
+- **FF92 to FF95:** the 12-bit timer's top half (FF94) is four bits, as documented. FF95's D4-D7 are not found. FF92 and FF93 are not found.
+
+**Page strobes** (all low when active). A4-A7 true or inverted; V 6797 = high for FFxx; V 6765 = NOT A6; V 4653 / V 7807 = NOT A5; V 7292 = NOT A7:
+
+| Wire | Gate | Range |
+|---|---|---|
+| V 7416 (= V 8798 = V 10054) | column 16 13261, NAND6: A4, NOT A5, NOT A6, A7, FFxx, V 6523 | FF90-FF9F |
+| V 7873 | column 16 12716, NAND5: NOT A7, NOT A6, A5, FFxx, V 5220 | FF20-FF3F |
+| V 7481 (= V 9057 = V 10146) | column 16 14565, NAND5: A7, NOT A6, A5, FFxx, V 5220 | FFA0-FFBF |
+
+- **What selects the MMU registers:** V 7481 -> inverter column 13 13285 -> V 10729, the select of the mapper's four address switches. High for FFA0-FFBF. A4 is not in the gate, so the palette page FFB0-FFBF switches it too. That does no harm: page FF is never mapped memory. Which of the two arrays is written is decided elsewhere, not read (strobe V 19552).
+- V 6523 (inverter column 17 12783) and V 5220 come from timing or read/write logic. Not traced. V 5220 is part of a merged net in the tracer.
+- The NOR3s' common input is the "BIG" net that also reaches the latches' clear pins, so probably reset, high when active. By use.
+
+**The chip's FF22 copy is confirmed, and it obeys FF23 like the PIA.** Two more decoders use the FF20-FF3F strobe:
+- 0010, column 15 12370 -> V 7935 -> NOR3 column 15 12810 -> V 8754 -> AND2 column 14 12502 -> V 9998 -> column 14 10758 -> V 9146 / V 8894 = latches 97, 98, 103, 100, 111, 99 (D2-D7).
+- 0011, column 15 11985 -> V 7882 -> NOR3 column 15 12196 -> row 12294 -> V 9070 -> column 14 12981 -> storage cell column 14 12795, whose data is V 8903 = **data bit 2** -> V 9781 -> the AND2's other input.
+- So FF22 is copied only while FF23 bit 2 is 1. In the PIA that bit picks the data register over the direction register, so this is the right thing to do. A4 is not decoded: FF32 and FF33 work as well.
+
+**Still open:**
+- **FF99:** decoder 1001 at column 13 14819 -> V 11441 -> row 14392 over column 12 -> column 11 14324, an OAI21 with V 12265 and V 12676; its output V 13559 goes on to column 11 14163 and column 10. NOT a NOR3 like the rest. FF99's clocks V 13452 / V 10213 have not been followed back to it.
+- **A decoder for 1011 exists** (column 13 15762-16088, V 11371) and ends in the same kind of OAI21 (column 11 15336). FF9B is not a documented register. What it does is not read.
+- **FF9C:** decoder 1100 at column 16 11702 -> V 7493 -> NOR3 column 15 11555 -> V x 7280, up to 7040 -> column 17 6980 (V 6469). The last step to V 3749 / V 3715 is missing.
+- **FF9D:** no 1101 decoder found.
+- Column 17 has a third pair of decoders for 0010 / 0011 (11792, 12037) with A0-A7 page gates 10896 and 11106. Read-back or another page; not read.
+- Latches 83, 84, 93 (V 8398 / V 8847): register not known.
+
+**Traps:**
+- V 9856 is two wires: 9117-9985 (FF91's CB) and 10022-10692. Same for V 7279 (11559 up to 7061 is a separate wire). "V 11374" at column 13 13192 and 14975 is NOT A2 but number 8.
+- NOR3 types 257-259 and 244: the output is at the end with ONE contact on the wide strip. NAND4 / NAND5: the output is at the end with one contact on the series strip.
+- Type 265 is an OAI21, type 270 an OR2, type 266 at column 14 12502 an AND2, type 336 an inverter.
+
+**Next:** FF99 and FF9C to the end, FF92 / FF93; V 6523 and V 5220; the array write strobes; then the interrupt logic from IL2 (V 4221).
+
 ## THE MAPPER ENABLE IS READ (FF90 D6, FF90 D3, addresses FE00-FFFF); A0/A1 CONFLICT SOLVED (2026-12-22)
 `verilog/gime_mmu.v`, `check_mmu.py` (proved; six broken copies fail).
 
