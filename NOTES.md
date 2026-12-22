@@ -1189,13 +1189,19 @@ Letters, semigraphics and graphics are read and proved.
   - Wires: R0 = V 16058 (from V 17002, latch 38); R1 = V 17213 / 16027 / 15705, inverse from column 9 20645 -> 20613; R2 = V 18757 -> 18243 -> V 17685 -> 18381 -> 18449 -> V 15621, inverse 18346; R3 = V 17500, inverse 15452; R4 = V 17747 -> 17546 -> V 15497; R5 = V 19518 -> 21138 -> jog x 18848 -> 21103 -> V 17493; R6 = V 17033 -> 19879 -> V 16344; R7 = V 18139 and V 16000. NOT d = column 8 inverter 20997 -> 20962 -> V 16318 / 16327 / 16111.
   - Right = V 17706 -> 18208 -> V 15649 / 15659; left = V 18352, column 7 inverter 19117 (in) -> 19079 (out).
   - **Supply ties:** column 7 row 20229 (V 17029) and column 9 row 17820 (V 14790) are tap strips with one contact missing on the right, where the wire picks up the supply. They hold spare gate inputs on.
-  - **Left and right, traced (left = NOT (text AND CK/32 AND Z)):**
+  - **Left and right, traced: left = NOT (text AND NOT HRES2 AND Z), Z = the half-character clock.**
     - V 15912 = V 18352, one wire: column 8 row 16497 -> jog at x 16990 -> H 16531 -> column 7 row 16534. No longer an assumption.
     - Back to the driver: V 18352 -> 20023 over column 6 -> 20033 over column 5 -> jog x 20236 -> H 19891 over column 4 (cell with input 19961, outputs 19926 / 19996; row 19891 has no pin) -> jog x 21785 -> **column 3 NAND3, output 19927, inputs 19962, 19997, 20034.**
-    - 19962 <- V 22763 <- column 2 row 17696, strapped to 17766 <- V 22643 / 22655 <- 12567 = output of the column 3 buffer, input 12497 <- H 12392 <- V 24562 = **CK/32** (column 0 row 11838), 0.895 MHz. One period is one 32-column character cell, so it is low for one half and high for the other.
+    - 19962 <- V 22763 <- 17696 over column 2 -> via (23200, 17696) -> metal 1 -> via (23200, 17767) -> H 17767 -> 17768 over column 1 -> V 24238 = **NOT HRES2** (V 24232 of the dot rate gates). **CORRECTION: the first reading of this input was CK/32, wrong.** Row 17766 left of the column (V 22643, buffered CK/32) ends at x 23129; the wire at x 23191 is another one (photo).
     - 19997 = V 22635 = V 21662 = text (NOT M).
-    - 20034 = **Z, not named.** Many ends: V 21904 (column 3 rows 15252, 15355), V 22278 -> H 21604 over column 2 -> V 23676 -> H 21123 at column 1, V 20388 -> 20311 at column 5 -> column 6 20303. Driver not found. The flip-flop at column 3 14725-15304 was a candidate; its rows 14833, 14901 and 14938 are only crossings and its pins are not settled.
-    - Not checked: that the edges of CK/32 line up with the pixels after the pipeline delay.
+    - 20034 = **Z = output of a D flip-flop, column 1 20669-21193**: inverse output 21193 (not wired), output 21123, clear 20914 (V 23463, source not traced), D 20704, clock 20669 (own clock buffer at +524, the same place as F2's).
+      - D = V 23596 / 23603 <- column 2 buffer, output 15744, input 15675 = **NOT CK/32** (column 0 inverter 11906).
+      - Clock = V 23348 <- column 2 NOR2, output 16821 (series pair on the right), inputs 16753 = NAND2 14904 (14871, 14940) and 16787 = V 23331, true output of the latch at column 2 13370-13650. 14871 (V 23721, FF3), 14940 (V 23750, FF2's D) and the latch are taps of the start-up ring. With L = 1 the ring just shifts NOT T along, so this is a short pulse once per T cycle, every 8 crystal clocks, in every mode. Which of the 8 phases is not worked out.
+      - So Z is NOT CK/32 delayed by a fixed few clocks: 16 clocks low, 16 high, one cycle per 32-column character. This holds for any phase of the pulse.
+      - Z also clocks the flip-flop at column 3 14724-15252 (clock 15252, D 15212 = the F1 AND F2 gate) and feeds column 3 15355, column 1, columns 5 and 6 (20311 / 20303). Not read.
+      - Buffered NOT CK/32 (V 23596, V 24517) also feeds five gates of the mode-dependent bank in column 0 (16685-17804). That bank is the next place to look for the load signal.
+    - **From HRES2 (FF99 D4), no CoCo 3 gate on it:** with D4 on in CoCo 1/2 text the right half never comes, so blocks would repeat their left half. The dot rate changes too. A prediction, not tested.
+    - Not checked: that Z's edges line up with the pixels after the pipeline delay.
 - **Old graphics, all four bits** (`verilog/gime_oldgfx.v`). M = graphics, C = four colours in graphics, q0/q1 = pixel register:
 
 | bit | gate | inputs |
@@ -1218,7 +1224,7 @@ Letters, semigraphics and graphics are read and proved.
   - K = NOT R5: the inverse output (row 20904) of latch 34, D = 21114, shared with latch 18. **Correction:** row 20974 is a pass-over row of that latch, not its output.
   - So the pair needs CoCo 1/2 mode, A/G off and C on. In CoCo 1/2 mode C needs A/G on (9955 and 9918 both take A/G). Proved in `check_oldgfx.v` for every register setting.
   - It looks like colour attributes for CoCo 1/2 text, wired but never switched on. That is a guess about intent. It would need C with A/G off, and no gate gives that.
-- **Next:** name Z (third input of the left/right gate), then the load timing.
+- **Next:** the load timing, starting with the column 0 gates 16651-17270 that mix mode bits with NOT CK/32.
 - **Tools:** `farnet86.py` follows one wire across the tile cuts; `pinnets86.py` lists every wire that meets two or more pins in given stretches of columns.
 
 ## Question from Discord: FF99 bits 6-5 = 10
