@@ -1,4 +1,4 @@
-# Proves with yosys the memory mapper output selectors, through to the pins Z0-Z8 (YOSYS=path to override).
+# Proves with yosys the memory mapper (register choice and output selectors), through to the pins Z0-Z8 (YOSYS=path to override).
 import os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
 cmd = ('read_verilog gime_mmu.v gime_zmux.v check_mmu.v; hierarchy -check -top check_mmu; proc; flatten; opt; check -assert; '
