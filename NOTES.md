@@ -1126,6 +1126,31 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## The scan-line position counter is read; x5 = the 320-pixel picture width (2026-12-22)
+`verilog/gime_hcount.v`, `check_hcount.py` (proved; three broken copies fail).
+- **Flip-flop pins (the 558-tall form of types 22, 25, 26, 32, 41, 42, 60), from the inverse-output end:** inverse +0, Q +72, clear +280, D +490, clock +524. The clock's own inverter is at the far end. D tied to the inverse output = divide by two.
+- **Seven stages, each clocked by the inverse of the one before, so it counts up:**
+
+| Bit | Flip-flop | Q | Inverse (clocks the next stage) |
+|---|---|---|---|
+| h0 | column 15 18797-19355 | V 7673 | V 7737 -> 18392 |
+| h1 | column 15 17889-18447 | V 7542 | V 7889 = V 9056 -> column 14 18047 |
+| h2 | column 14 17997-18555 (upside down) | V 7439 | V 8898 = V 7474 = V 6093 -> column 17 19159 |
+| h3 | column 17 19117-19663 (upside down) | V 6852 = V 7575 | V 6435 = V 5625 = V 4773 -> column 19 19923 |
+| h4 | column 19 19879-20425 (upside down) | V 4738 = V 6723 | V 4188 = V 6213 = V 7252 -> column 19 19402 |
+| h5 | column 19 18891-19449 | V 4190 = V 5150 = V 6121 | V 4219 = V 6512 -> column 19 18769 |
+| h6 | column 19 18261-18819 | 18317 = V 6480 | V 4454 = V 6148 |
+
+- **The four wide gates (section below), decoded.** Start: 27 with x5 off (h = xx11011, h6 = 0), 19 with x5 on (xx10011, h6 = 0). h5 is not looked at; the latch output V 6208 (= not started yet) keeps 51 and 59 from firing. End: 93 with x5 off (17 18461), 101 with x5 on: gate 18183 matches 100 and 101, and the column 17 OAI21 (inputs 18461, 18530 = NOT h0 on V 6577, 18565, output 18496) drops the 100.
+- **Lengths: 101 - 19 = 82 = 80 + 2 and 93 - 27 = 66 = 64 + 2.** At 4 pixels of 320 per count, 80 and 64 are 320 and 256 pixels. Both windows are centred on 60. So **x5 = 1 is the 320/640-pixel width, HRES0**, by its use in two independent places (row length and line timing). Its driver is still not found. The extra 2 is not explained.
+- **Picture latch:** column 17 185-type cell 17086-17264 (output 17168 = V 6208, 1 = idle) and OAI21 17948-18055 (output 17972 = V 5572, 1 = picture). Start reaches it through two flip-flops: column 18 19429 (D = V 5324, the start NAND2; Q = V 5687) and column 17 17322 (inverse output V 5359). Clock V 5537, clear V 5599.
+- **Outer latch:** column 16 206-type cell 17078-17231 (output 17135 = V 6186, 1 = idle) and column 17 OAI21 18060-18190 (output 18110 = V 6517). Opens at 10: column 16 NAND6 16729-16960, output 16717 = V 7896 (inputs NOT h6, NOT h2, h3, NOT h0, h1, V 6186). Closes at 109: column 16 NAND5 18579-18766, output 18564 = V 6758 (h6, h5, h3, h2, h0; h4 not looked at). Centre 59.5. LIKELY the edge of horizontal blanking; its loads are not followed.
+- **112 and up:** column 17 NAND3 18297-18435 (h6, h5, h4), output 18320 = V 6701 -> V 7954. Probably the end of the line; not followed.
+- **Not read:** the driver of the counter clock (column 15 19304; by the crossing at x 6440-6515 it is the same wire as V 5537), and of the clear (V 8329 = V 7437 = V 5626 = V 4160). So the full line length is not proved. 16 crystal clocks per count follows from the widths, not from the wiring.
+- **Read by inference:** column 16 18460 = h6. V 6480 -> row 18392 -> V 6610 and V 6643 both end under row 18425; the 30 px between them are hidden. With h6 the gate gives 93.
+- **So the FF9F counter loads once per line, at the start of the picture** (through V 5324 / V 4341).
+- **Trap:** V 5628 is two wires: 18285/18496 (end, active high) and 18250/17133 (its inverse, after the inverter).
+
 ## Column 16 wide gates: four 8-input NANDs in two pairs, one of each pair for x5 and one for NOT x5 (2026-12-22, PARTLY READ)
 - **Which row is the output:** the narrow half's series strip has two contacts at the supply end and one at the output end. The output is the row next to the single contact. So 17588 and 17237 are outputs (as noted before), and 18183 and 18495 are the other two. Rows 17901 and 17938 are both inputs.
 
