@@ -1,7 +1,7 @@
 # What is at a cell: every wire end of a 1987 column between two rows, and where those wires go.  usage: at87.py dir column y0 y1 [column y0 y1 ...]
 # A row with an end on both sides (marked =) is often one wire passing over the cell.
 import numpy as np,sys
-S=sys.argv[1]; z=np.load(S+'/nets87j.npz'); seg,root=z['seg'],z['root']; cells={c:np.load(f'{S}/c87_{c:02d}.npz') for c in range(38)}; X={c:int(cells[c]['x']) for c in cells}
+S=sys.argv[1]; z=np.load(S+'/nets87k.npz'); seg,root=z['seg'],z['root']; cells={c:np.load(f'{S}/c87_{c:02d}.npz') for c in range(38)}; X={c:int(cells[c]['x']) for c in cells}
 def cell(c,y):
     b=[(p[2],int(p[3]),int(p[0]),int(p[1]),'u' if p[4] else '') for p in cells[c]['cells'] if p[0]-3<=y<=p[1]+3]
     if not b: return 'gap'
