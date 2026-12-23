@@ -1126,6 +1126,30 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## COMPOSITE VIDEO READ: hue, burst, mono and the level gates; the pad's side is still open (2026-12-22)
+Read with the tracer, checked on the metal and transistor photos. `verilog/gime_composite.v`, `check_composite.py` (proves the two tables below from the gates; it fails if one hue wire is swapped).
+- **The colour clock is a delay line.** The clock divider's 3.58 MHz output (T, V 12662) enters a chain of eight latches and moves one latch per HALF crystal clock, because the clock pair V 13510 / V 13375 is swapped at every other latch. Eight latches with true and inverse outputs give 16 phases, 22.5 degrees apart. Order: c11 6025 -> c11 4350 -> c11 3831 -> c10 5265 -> c10 5582 -> c10 3235 -> c9 3161 -> c9 3558. V 13135 clears them. (Latch outputs: D-210 inverse, D-280 true, as before.)
+- **Hue = colour bits D3-D0.** Fifteen five-input NANDs, each with four colour bits and one phase wire. Hues 1-11 are 11-21 half steps late (h + 10), hues 12-15 are 23-26 (h + 11). **One step of the 16 is skipped, between hues 11 and 12.** Two wide NANDs collect them, then a cell at c11 5191; its output is V 12254.
+- **No colour** (c11 7563, V 12281): hue 0, colour 63 (six-input NAND c10 7697, so it detects all ones), or FF98 D4.
+- **FF98 D4 = monochrome, confirmed by use.** Latch 90 -> inverter c13 6616 -> V 11154 -> V 12191. It stops both the colour and the burst.
+- **Burst:** c12 5783 takes the phase wire V 13276 (hue 11's; the inverse is hue 3's) and FF98 D5 (latch 89), so D5 = burst phase invert as documented. Whether D5 = 0 gives hue 3 or hue 11 is not read (inversions of that cell). Hue 3 fits a CoCo 3: yellow, which is close to the burst phase, is hue 4. The window comes on V 9933 from low in the chip, not followed.
+- **Three outputs** a (c12 7563, V 12073), b (c14 8708, V 7305), c (c13 8490 / 8594, V 10908), each an OR of products. As a code {c,a,b}:
+
+| | code |
+|---|---|
+| sync | 0 |
+| blank | 2 |
+| burst | 3 / 1 |
+| grey, intensity 0-3 | 2, 3, 5, 7 |
+| colour, intensity 0-3 | 5/1, 6/2, 7/3, 7/5 |
+
+  So the brightest colours swing less, which fits their pale look, and black equals blank.
+- **OPEN, and it matters:** the voltages. In the pad (RGB pads are the same cell) the three inputs drive equal amounts of transistor: 4 gates x one half, 4 x the other half, 2 x both. Three equal units give only 4 levels, so either there is another block between a, b, c and the pad, or the units differ in a way not seen. a, b and c are each followed to column 9-16 cells but not joined to the pad's three wires. Do not read the code as a voltage.
+- **Joined by elimination, not seen:** the vias at (12106, 8146) and (12106, 8180) must be one wire (all other ends are inputs).
+- **Traps found:** V 12755 joins c12 5911 to c11 5774 only, not to c11 5911 (that error first put the burst on hue 7). V 9677 at c12 11003 is a separate wire from V 9794 at c13 11006.
+- **Craig, CRESTEST.BAS, 1986 GIME:** screen 4 (CRES = 3) is one solid colour; screens 2, 3 and 5 show white, green and blue. Fits CRES = 3 = palette 0.
+- **FF9E test programs:** `hwtest/FF9ETEST.BAS` (ours) and Luc Dion's GIMEF9E (not in this repo). VCC's source masks FF9D/FF9E with E0FF in CoCo 1/2 mode, so it does not ignore 64 and 128; the chip's mask is E03F (die, and both chips measured by Luc).
+
 ## PALETTE TO THE RGB PINS, all six bits; composite sync goes on to column 11 (2026-12-22)
 Followed with the tracer and checked by eye on the metal photo wherever wires jog or stack. In the staircase near (16000, 8700), D3 and D4 are matched by the order of the parallel tracks, not each followed alone.
 - **Pads.** R, G, B and CVIDEO have the same circuit with three inputs: a top bar, a centre block, a bottom bar. On R, G and B the centre and bottom are one wire, so 2 bits per colour, the high bit driving two of three inputs. On CVIDEO all three are separate wires.
@@ -1205,7 +1229,7 @@ Sources: **Luc Dion** (Frozenbeefpie), https://github.com/Frozenbeefpie/gime-mea
 
 **Open for Luc's machines:** 1986, line clock: writing FF94 to a RUNNING timer, no event pending, should give the first event after N + 1, then N + 2 (stopped start: N + 2). Also 1986: with the timer stopped at 0, writing FF95 alone should start it, because the load is held open (Luc's V0.6 report has an FF95-alone test, but its codes are not explained, so not compared). The FF9E POKE test in CoCo 1/2 mode.
 
-**ANSWERED by Luc Dion, 2026-12-22, all three as predicted:** (1) FF94 alone on a running timer with no reload pending: first interrupt after N + 1 on the 1986 (M5_V0.6_1986 Z067-Z068, M5_V0.8_1986 Z034, Z036), then N + 2 (M5_V0.7_1986 Z053, Z055). (2) FF95 alone with the timer stopped at 0 starts it, first interrupt after N + 2, on the 1986 AND the 1987 (M5_V0.6 Z037-Z048, Z061, Z063). (3) FF9E in 32-column text, 1986 and 1987, with photos: 64 and 128 change nothing, 32 moves the screen by 8 rows, 1 moves it by 8 characters. He notes that the N + 2 in his table for FF95 then FF94 is for a stopped timer.
+**ANSWERED by Luc Dion, 2026-12-22, all three as predicted:** (1) FF94 alone on a running timer with no reload pending: first interrupt after N + 1 on the 1986 (M5_V0.6_1986 Z067-Z068, M5_V0.8_1986 Z034, Z036), then N + 2 (M5_V0.7_1986 Z053, Z055). (2) FF95 alone with the timer stopped at 0 starts it, first interrupt after N + 2, on the 1986 AND the 1987 (M5_V0.6 Z037-Z048, Z061, Z063). (3) FF9E in 32-column text, 1986 and 1987, with photos: 64 and 128 change nothing, 32 moves the screen by 8 rows, 1 moves it by 8 characters. Luc notes that the N + 2 in his table for FF95 then FF94 is for a stopped timer.
 
 ## THE TIMER IS READ: ALL 12 BITS, RELOAD, INTERRUPT. PREDICTED PERIOD N + 2 (2026-12-22)
 `verilog/gime_timer.v`, `check_timer.py` (proved: gates; +1 through the ripple from every state; period for every N; seven broken copies fail).
