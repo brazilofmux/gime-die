@@ -1148,7 +1148,7 @@ Read with the tracer, checked on the metal and transistor photos. `verilog/gime_
 - **Joined by elimination, not seen:** the vias at (12106, 8146) and (12106, 8180) must be one wire (all other ends are inputs).
 - **Traps found:** V 12755 joins c12 5911 to c11 5774 only, not to c11 5911 (that error first put the burst on hue 7). V 9677 at c12 11003 is a separate wire from V 9794 at c13 11006.
 - **Craig, CRESTEST.BAS, 1986 GIME:** screen 4 (CRES = 3) is one solid colour; screens 2, 3 and 5 show white, green and blue. Fits CRES = 3 = palette 0.
-- **FF9E test programs:** `hwtest/FF9ETEST.BAS` (ours) and Luc Dion's GIMEF9E (not in this repo). VCC's source masks FF9D/FF9E with E0FF in CoCo 1/2 mode, so it does not ignore 64 and 128; the chip's mask is E03F (die, and both chips measured by Luc).
+- **FF9E test programs:** `hwtest/FF9ETEST.BAS` (ours) and Luc Dion's GIMEF9E (not in this repo). VCC's source masks FF9D/FF9E with E0FF in CoCo 1/2 mode, so it does not ignore 64 and 128; the chip's mask is E03F (die, and both chips measured by Luc). Confirmed by running GIMEF9E in VCC 771267d (reported by the VCC session): 0, 1 and 32 match the chips, 64 and 128 move the screen by 512 and 1024 bytes. With E03F in a scratch build all six screens match.
 
 ## PALETTE TO THE RGB PINS, all six bits; composite sync goes on to column 11 (2026-12-22)
 Followed with the tracer and checked by eye on the metal photo wherever wires jog or stack. In the staircase near (16000, 8700), D3 and D4 are matched by the order of the parallel tracks, not each followed alone.
