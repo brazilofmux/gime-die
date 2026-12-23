@@ -1,7 +1,8 @@
-// Any address, any old value: only the documented bit changes, to 1 at its odd address and to 0 at its even one.
-module check_sam87 (input [15:0] a, input ph, reset_n, input [11:0] was, output ok);
+// Any address, any old value: only the documented bit changes, only in a write with E high, to 1 at its odd address and to 0 at its even one.
+module check_sam87 (input [15:0] a, input e, rw, reset_n, input [11:0] was, output ok);
     wire [11:0] now, now_n;
-    gime87_sam s (.a(a), .ph(ph), .reset_n(reset_n), .was(was), .now(now), .now_n(now_n));
+    gime87_sam s (.a(a), .e(e), .rw(rw), .reset_n(reset_n), .was(was), .now(now), .now_n(now_n));
+    wire ph = e & ~rw;
     reg [11:0] exp;  integer k;
     always @* begin
         exp = was;

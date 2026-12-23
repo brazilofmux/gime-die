@@ -20,11 +20,13 @@ module gime87_numdec (input a0, a1, en_n, output [3:0] n);
 endmodule
 
 // c_n / d_n: strobes of FFC0-FFCF / FFD0-FFDF, low when selected.
-// ph = when in the CPU cycle the strobe is given; not read on the 1987, so it is an input here.
+// e = the CPU clock pin E, followed to the pad. rw = R/W (high = read), named by use only, its wire is not joined to the pin.
+// A bit changes as soon as E goes high in a write cycle.
+// Q has no part in it, unlike the palette and the mapper registers (gime87_palctl.v: E and Q both high).
 // Order as in gime_sam: V0 V1 V2 F0 F1 F2 F3 F4 F5 F6 R1. ty = all-RAM (FFDE/FFDF).
-module gime87_sam (input [15:0] a, input ph, reset_n, input [11:0] was, output [11:0] now, now_n);
-    wire pg = &a[15:8] & a[7] & a[6] & ~a[5] & ph;
-    wire c_n = ~(pg & ~a[4]);         // 32 18640 (NAND7)
+module gime87_sam (input [15:0] a, input e, rw, reset_n, input [11:0] was, output [11:0] now, now_n);
+    wire pg = &a[15:8] & a[7] & a[6] & ~a[5] & e & ~rw;
+    wire c_n = ~(pg & ~a[4]);         // 32 18640 (NAND7), buffer 31 19758
     wire d_n = ~(pg &  a[4]);         // 32 18326 (NAND7), buffer 33 16135
     wire [3:0] g_n;  wire [15:0] n;
     gime87_group g (.a2(a[2]), .a3(a[3]), .g_n(g_n));
