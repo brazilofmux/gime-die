@@ -5,7 +5,7 @@
 // and the inputs of the 50 Hz gate, of which four are followed. BY USE: what the six border cells do with blank.
 module gime87_hblank (input [6:0] h, input sb_n, reset_n, on_in, off_in, output on, off);
     wire open_n  = ~&{~h[6], ~h[5], h[4]};                // NAND3 column 8 6510, out 6528 = V 15389: counts 16-31
-    wire close_n = ~&{h[6], h[5], h[3], h[2], h[1]};      // NAND5 column 9 5334, out 5516 = V 16543: count 110 (and 111)
+    wire close_n = ~&{h[6], h[5], h[3], h[2], h[0]};      // NAND5 column 9 5334, out 5516 = V 16543: count 109 (and 111)
     assign on  = ~((open_n | sb_n) & off_in);             // OAI21 column 7 5674, out 5762, also the data of E's flip-flop
     assign off = ~((close_n | sb_n) & reset_n & on_in);   // OAI211 column 8 6648, out 6737 = V 15279 = V 16602: 1 = blanked
 endmodule

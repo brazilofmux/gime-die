@@ -4,8 +4,8 @@
 //
 // NOT read, so inputs here or taken from the 1986:
 //  - burst polarity: the cell at column 10 8995-9195 has the size and place of an XOR; written as on the 1986,
-//  - what feeds the phase line. By use the 3.58 MHz clock; the wire followed so far (V 17230) does not show it,
 //  - the registers behind mono and bpi, and the latch behind burst_win,
+//    (the phase line's clock IS read: V 17230 <- driver 10 9650 <- the crystal/8 stage 13 6291, 3.58 MHz)
 //  - inversions through the selectors and the switch (the same for all hues, so they cannot mix hues up).
 
 module gime87_mux8 (input [2:0] s, input [7:0] d, output y);

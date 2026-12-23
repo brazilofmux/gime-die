@@ -9,7 +9,7 @@ module check_blank87 (input [6:0] h, input [8:0] line, input sb_n, g, fifty, res
     gime87_vblank e (line, fifty, g, ~reset_n, q1, vb1, q2, vb2);
     gime87_vblank f (line, fifty, g, ~reset_n, q2, vb2, q3, vb3);
     gime87_blank o (off3, vb3, blank);
-    wire open = ~sb_n & h >= 16 & h <= 31, close = ~sb_n & (h == 110 | h == 111);   // 111 repeats 110, already closed
+    wire open = ~sb_n & h >= 16 & h <= 31, close = ~sb_n & (h == 109 | h == 111);   // 111 repeats 109, already closed
     wire last = fifty ? line == 311 : line >= 260, five = line == 5 | line == 7;
     wire hw = ~reset_n | close | (hp & ~open), vw = ~(g & five) & (~reset_n | (g & last) | vp);  // the line-5 strobe wins even over reset
     // lines past 312 and counts past 113 do not occur; line 13 and up repeat "line 5" harmlessly, vblank is off by then

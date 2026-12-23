@@ -1,9 +1,10 @@
 # 1987 scan line: try every combination of the points that are inferred and not read, compare with Luc Dion's measurements.
-# Read: gates 114 (h6 h5 h4 h1), 102 (h6 h5 NOTh4 NOTh3 h2 h1), 8 (NOTh6 NOTh5 NOTh4 h3); h0-h2 synchronous, h3-h6 ripple;
+# Read: gates 113 (h6 h5 h4 h0), 101 (h6 h5 NOTh4 NOTh3 h2 NOTh1 h0), 8 (NOTh6 NOTh5 NOTh4 h3); h0-h2 synchronous, h3-h6 ripple;
 #       end-of-line flip-flop clears h1-h6 (not h0) from the strobe of one count to the strobe of the next.
 # Not read, varied: sense of h0, h1, h2 at the gates; value the clear forces on h1, h2; whether it acts at once or on the
 #       next count edge; the h2 edge that clocks h3; set or clear of the sync latch seen one count late.
 # Wanted: line 114 counts, picture end to sync start 12, sync 9.
+# CORRECTED 2026-12-23: the end gates' lowest input is h0 (joined at (17097,7086)), not h1; before that this gave sync 8.
 import itertools
 def run(inv,force,sync,edge,late):
     r=[0,0,0]; hi=0; clr=False; ev=[]; q=0; pend=None
@@ -16,12 +17,12 @@ def run(inv,force,sync,edge,late):
         if clr: r[1]=r[2]=force
         if clr: hi=0
         elif (r[2]!=old) and r[2]==edge: hi=(hi+1)&15
-        a=d(); g114=(hi>>1)==7 and a[1]; g102=(hi>>1)==6 and not hi&1 and a[2] and a[1]; g8=hi==1
+        a=d(); gend=(hi>>1)==7 and a[0]; gpic=(hi>>1)==6 and not hi&1 and a[2] and not a[1] and a[0]; g8=hi==1
         # strobe, middle of the count
-        if g102: ev.append(('pic',t))
-        if g114: ev.append(('set',t))
+        if gpic: ev.append(('pic',t))
+        if gend: ev.append(('set',t))
         if g8: ev.append(('clr',t))
-        n=bool(g114)
+        n=bool(gend)
         if n:
             hi=0
             if not sync:
