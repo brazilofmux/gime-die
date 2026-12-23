@@ -71,5 +71,5 @@
 1190 5880 12 CPUD0
 1190 4928 11 WE1
 1190 3668 10 WE0
-1190 1190 - extra pad, use not known
-22778 22848 - extra pad, use not known
+1190 1190 - extra corner pad, bonded, in the wide outer ring metal, likely a supply
+22778 22848 - extra corner pad, bonded, in the wide outer ring metal, likely a supply
