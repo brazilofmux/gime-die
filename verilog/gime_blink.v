@@ -1,8 +1,8 @@
 // The blink phase of the 1986 GIME. Read from the die (NOTES: "THE BLINK CLOCK IS THE TIMER").
 // Two toggle flip-flops in a row, column 5 12595 and 13275, both on the chip's reset (V 19754).
 // `event_q` is the timer's reached-zero flip-flop (gime_timer.v). So the phase changes at every second timer expiry:
-// measured on a 1987 with the timer at $0FFF as one change every 31.25 frames.
-// The wire from the timer is LIKELY: one crossing (column 7, row 11822) could not be followed by eye; the measurement supports it.
+// measured by Luc Dion on a 1986 and a 1987 with the timer at $0FFF, $07FF and $03FF.
+// The wire from the timer is LIKELY: one crossing (column 7, row 11822) could not be followed by eye; the 1986 measurement confirms it by behaviour.
 // Which clock edge toggles each stage, and the phase after reset, are not settled.
 module gime_blink (input event_q, reset, output blink_on);
     reg s0, s1;

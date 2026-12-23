@@ -4,6 +4,7 @@
 //
 // NOT read, so inputs here or taken from the 1986:
 //  - burst polarity: the cell at column 10 8995-9195 has the size and place of an XOR; written as on the 1986,
+//    (measured by Luc Dion on both chips: FF98 bit 5 turns every hue by half a circle, as an XOR here would)
 //  - the registers behind mono and bpi, and the latch behind burst_win,
 //    (the phase line's clock IS read: V 17230 <- driver 10 9650 <- the crystal/8 stage 13 6291, 3.58 MHz)
 //  - inversions through the selectors and the switch (the same for all hues, so they cannot mix hues up).
