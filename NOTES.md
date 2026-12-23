@@ -981,8 +981,24 @@ Not settled for the rest: whether differences are transcription errors in gimera
               | D6 | A17 | 27 16618 | 27 16946 |
               | D7 | A18 | 27 16174 | 27 16492 |
             - D0 to D4 were tied to A11 to A15 before, through the SAM switches; the strobe now says the same from the other side. For D5 to D7 the address line is from the documented layout; their outputs were not followed to the counter. D7 of 27 16174 rests on the older net data.
-            - The strobe also goes V 18880 -> 13388 = inverter 34 13336 -> 13352 -> V 18916 -> 13875 = a pin of 33 13870. By place this may start the counter's load; not read.
+            - The strobe also goes V 18880 -> 13388 = inverter 34 13336 -> 13352 -> V 18916 -> 13875 = an input of AND2 33 13870; see "FF9E IS COMPLETE", last part.
             - **FF90 D6 (MMU enable) = latch 25 14288:** the FF90 strobe goes on from 14053 -> V 13293 -> 13843 over 26 -> V 12004 -> 14647 = buffer 25 14606 beside it. Its data D6 is from the net data; output 14298 not followed.
+          - **FF9E IS COMPLETE, 1987 (2026-12-23): EIGHT LATCHES ON ONE STROBE, BITS D0 TO D7.**
+            - **Driver:** NOR2 28 14278 (X and number E) -> 14296 -> bend at x 15090 -> 14261 = input of the buffer 28 14174 -> 14191 -> bend at x 14830 -> 14157 = input of the strong inverter 28 14066-14168 -> **14087**, low when written.
+            - **Strobe route:** west: 14087 -> V 13943 -> 17405 -> buffer 27 17366, and on over 27 -> V 13032 -> 18800 at column 26 (use not read). East: 14087 steps down at x 14890 -> 14121 over 29 (passes) -> V 15681 -> 15134 over 30 -> via (16665,15134) -> V 16640 -> bend -> 15238 over 31 -> V 17270 (16529, 17263, 17368); 17263 over 32 -> V 18170 (15726, 16389, 16843, 17297). Ends and bends looked at in the photo; rows inside the cell columns only in and out.
+            - | bit | line | latch | strobe buffer |
+              |---|---|---|---|
+              | D0 | A3 | 32 17410 | 32 17314 |
+              | D1 | A4 | 32 16898 | 32 17226 |
+              | D2 | A5 | 33 17352 | 33 17244 |
+              | D3 | A6 | 32 16582 | 32 16476 |
+              | D4 | A7 | 33 16432 | 33 16336 |
+              | D5 | A8 | 33 16886 | 33 16790 |
+              | D6 | A9 | 27 17038 | 27 17366 |
+              | D7 | A10 | 33 15770 | 33 15674 |
+            - Data: D0 = 17438 -> V 17176 (the wire of F2 and MC0); D1 = 17193; D2 = 17367; D3 = 16598 -> V 17481 -> 17298, also the data pin of MC3's latch 31 17270 -> via (16310,17298) -> V 16310 -> 16286 -> V 14926 = D3, which also proves MC3 = D3; D4, D5 from the FF98 work; D6, D7 from the SAM work. Each buffer is matched to its latch by place. Address lines A3 to A8 are from the documented layout.
+            - **The extra gates on FF9D's strobe, PARTLY READ:** inverter 34 13336 turns the strobe over: 13352 = high while FF9D is written. AND2 33 13870 = (FF9D being written) AND w -> 13980. NAND2 34 13406 = NOT(w AND FF9D not being written) (its input 13491 is the strobe, via (18875,13491)) -> 13456 -> 14154 at flip-flop 33 14086 and 13631 at flip-flop 32 13422. w = V 18774 (13526 to 13910) = 13770, 13421, 13875 (at 32 13422 +453), 14155 (at NAND2 30 14068). So w is steered to one of two wires by whether FF9D is being written. **w's driver and the purpose are OPEN**; perhaps the flip-flop's own output. AND2 33 13730 = 13735 AND w -> 13840 -> V 18574 -> 14259.
+            - **Trap:** x 18774 holds two wires: w (13421 to 13910) and FF9D's strobe (14399 to 14923).
           - **Delay line, where it stood (SOLVED above):** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
