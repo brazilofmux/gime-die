@@ -1126,7 +1126,31 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
-## COLOUR BURST WINDOW READ: counts 10 to 15, ten colour cycles (2026-12-22, latest)
+## BORDER COLOUR AND BLANKING: the other side of the RGB switches, and one wire that does three jobs (2026-12-22, latest)
+`verilog/gime_border.v`, `check_border.py` (proved; four broken copies fail). Six border bits pass a CoCo 3 / CoCo 1-2 selector, then a NOR3 with the two blanking wires, then the RGB switch.
+
+| Bit | Colour | FF9A latch | Selector | NOR3 | RGB switch |
+|---|---|---|---|---|---|
+| D0 | B low | column 12 6510, inverter 6469 = V 12085 | column 12 3128, old input 3251 | column 11 4842 -> V 13310 | column 10 6508 |
+| D1 | G low | column 12 7076, 7129 = V 12025 | column 12 4874, old input 4998 -> 5037 -> 5178 over column 11 -> V 13475 | column 10 6146 -> V 14244 | column 10 6311 |
+| D2 | R low | column 12 14018, inverter 13972 = V 12378 | column 12 13705 -> V 12506 = V 12521 | column 11 7917 -> V 13272 | column 10 7221 |
+| D3 | B high | column 12 6162, inverter 6117 = V 12112 | column 12 4479, old input 4615 -> V 12669 | column 11 5017 -> V 13809 | column 10 6975 |
+| D4 | G high | column 12 6824, V 12785 | in column 11 5575 (5843; old input 5737; select 5878; out 5702) | column 11 5549 -> V 13212 | column 10 6764 |
+| D5 | R high | column 12 14255, 14323 = V 12144 | column 12 13459 -> V 12005 | column 12 8840 | column 12 9030 |
+
+- **The bit order is an independent check.** The latches' bits were labelled long before, from the data bus. All six arrive at the right colour, the documented R1 G1 B1 R0 G0 B0.
+- **Horizontal blanking** = V 6186, the outer window latch: on outside counts 10-109. V 6186 -> 16923 over column 16 -> 16890 -> V 8713 -> 16752 -> V 11310 -> V 12022 -> 8039 over column 11 -> V 13639.
+- **Vertical blanking** = V 16316, the vertical counter's third latch: 7 lines around field sync. 9028 -> x 16318 up through the bends (counted on the photo: leaves at x 16117) -> V 16124 -> 6336 over column 9 -> V 15006 -> 6193 over column 10 -> V 13709 -> column 11 5597 -> V 12695.
+- **So the border is forced to black in both**, before the switch. V 12754 (to the composite logic) = the two wires ORed, column 11 7426.
+- **The switch's select** (V 12164 = V 13434) = NOR2 column 12 9225 of horizontal border (V 11482) and vertical border: 1 inside the picture.
+- **Vertical border is one wire with three jobs.** V 18177 -> 20439 -> V 16597 -> 21203 over column 9 -> V 14245 -> 19600 over column 10 -> V 13674 (lower) -> 16456 over column 11 -> V 12408 -> 17186 over column 12 -> V 11530. It is (1) this select, (2) the vertical border interrupt, FF92/FF93 D3, (3) **the load of the start address counter, all stages, both bytes**: V 11530 -> 17045 over column 13 -> V 10178 -> 14202 -> 14163 -> V 7589 -> 13748 over column 16 -> V 5330 -> 15874 -> V 4618.
+  - So FF9D and FF9E load together (an open point until now), and the load stays on for the whole vertical border. A new start address written in the border counts at once; written inside the picture it waits for the next border.
+- **CoCo 1/2 border colour.** Blue (both bits) = A/G and CSS. Green high = A/G, or GM2 and not GM1 and not CSS. Green low = A/G, or GM2 and not GM1. That gives green 12 or buff 3F around graphics, black around text, and with GM2 = 1, GM1 = 0 (FF22 = 40 or 48 hex) a green (12) or orange (26) border around text, as on the CoCo 2B's 6847T1. GM2's use here fits; that GM1 must be 0 is what the gate says.
+- **NOT READ: the old red wire.** The two red selectors' old inputs (column 12 13483 and 13727) are joined at x 12009, and no driver is visible there. By use it should be CSS and (A/G or the text border). It is an input in the Verilog. **Test for a real machine:** border colour with POKE &HFF22,&H40 and &H48 in 32-column text.
+- **Senses not read:** the selectors, so which wires carry a bit or its inverse.
+- **CORRECTIONS to older sections:** (a) V 13674 is two wires, stacked vias at (13683, 16421) and (13683, 16457). The upper one (14673, 15271, 15303, 16415) is the FIRQ collector; only the lower one (17644, 19530, 19600, 20331, 21239, 21379 and 16456) is the border signal. (b) The load wire is not "V 6688": that name mixes it with NOT A0 (stacked vias at x 10178, y 14490). (c) The load wire, the Z3 address output (vias at x 5330 and 5362, y 15878) and the line clock V 5537 (x 7512) are three wires that the tracer joins.
+
+## COLOUR BURST WINDOW READ: counts 10 to 15, ten colour cycles (2026-12-22, earlier)
 `gime_burst` in `verilog/gime_hline.v`, `check_burst` (proved; two broken copies fail).
 - **The latch:** column 14 16583 (type 209 = the sync latch's cell upside down; output 16647 = V 9652) and 16804 (type 265, output 16823 = V 9929 = V 9933). V 9933 runs up x 9930 to column 13 11041, the burst gate. Same gating wire V 8612 and reset V 8515 as the sync latch.
 - **Opens at 10:** row 16893 <- jog x 8740 <- via (8643, 16932) <- V 8643 <- 17308 over column 15 <- V 7896 = the count-10 gate (column 16 16729) that also opens the outer window.
@@ -1187,7 +1211,7 @@ Followed with the tracer and checked by eye on the metal photo wherever wires jo
 
 - This is the documented order R1 G1 B1 R0 G0 B0, for all six. The two ends were traced separately, so it also checks the palette memory's bit order.
 - Flip-flop to inverter is taken from position (each inverter sits just above its flip-flop); the short wires between them were not each followed.
-- **Selector (type 162):** output +0, one input +34 (left side), one +141 (right side, the palette flip-flop), select +175 = V 13434, shared. The left inputs come from the FF9A side of the chip, so palette or border colour is the likely choice. NOT FOLLOWED. Types 190 (G low, R high) are the same job with a different layout, not read.
+- **Selector (type 162):** output +0, one input +34 (left side), one +141 (right side, the palette flip-flop), select +175 = V 13434, shared. The left inputs come from the FF9A side of the chip, so palette or border colour is the likely choice. (CONFIRMED, see "BORDER COLOUR AND BLANKING".) Types 190 (G low, R high) are the same job with a different layout, not read.
 - Flip-flop clocks V 13180 and V 13341, from column 10 7434 (type 138).
 - **All six bits meet at one gate:** column 10 7697 (type 121), a six-input NAND, output V 13741 -> column 11 7552. It sees one extreme, all ones or all zeros. The six wires also run up to many gates in columns 9 and 10, rows 3500-6000, and R high and G high to columns 11-14. Probably the composite colour circuit. NOT READ.
 - **Composite sync, corrected:** 8430 passes over column 9, jogs to 8393 over column 10, V 13214 -> column 11 8146 (NOR2 8124-8205) and 8253 (inverter 8229-8276). R high and G high reach the same cluster.
@@ -1700,7 +1724,7 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
 
 - **Ripple links, all nine:** V 11489; 19901 jogs to 19937 (photo) -> V 12696; V 12665; 19489 -> via at x 11620 -> 20741 over column 13 -> V 9798 (photo); V 9614; V 9644; V 11457 with a jog (photo); 20776 jogs to 20740 (photo) -> V 13612; V 13780.
 - **A8 to A9:** V 6161 (true output of A8) -> 12591 over column 15 (no pad under it on the photo) -> V 9160 -> V 10239 -> V 10694 -> column 12 inverter 16521/16557 -> V 12085. A8 has no direct inverse to A9; the inverter gives the same sense as the other links.
-- **Load** V 6688 -> V 11513 (all ten stages); **reset** V 11276. FF9E stages 0-5 have load V 4492 and reset V 4430. Whether the two loads fire together is not read.
+- **Load** V 6688 -> V 11513 (all ten stages); **reset** V 11276. FF9E stages 0-5 have load V 4492 and reset V 4430. (They do, on one wire: see "BORDER COLOUR AND BLANKING".)
 - **The switches:** select = NOT COCO (V 13135 / V 9683), +34 the register latch's inverse output, +141 the SAM pair, +175 out. A16-A18 and A3-A8 have no switch.
 - **The SAM pairs:** cross-coupled OAI21 and OAI211, the same circuit as V0-V2. Seven pairs on exactly A9-A15 = the documented F0-F6. INFERRED: the names (from position; their address decode is not read) and the direction of the select.
 - **So in CoCo 1/2 mode** the start address is SAM F0-F6 for A9-A15, FF9D D5-D7 for A16-A18, FF9E D0-D5 for A3-A8. FF9D D0-D4 and **FF9E D6-D7 are ignored**.
@@ -1767,7 +1791,7 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
 | column 6 8945-9270 | V 16316 | V 19451, lines 260-261 or from 311 | line 5 (NOR of a4, NOT b0, NOT b2) | 7 lines around it |
 
 - **With 10** neither pulse comes, so the first latch keeps the state it had: change FF99 to 10 inside the picture and the picture never ends; change it in the border and the border never ends. A reset gives border. That fits the "zero/infinite lines" usually documented for this setting, and Marentes' report. **Prediction, not tested:** which of the two you get depends on the line where FF99 is written.
-- **Not proved:** what V 18177 switches further on (12 gates in columns 9-11: 14673, 15271, 15303, 16415, 17644, 19530, 19600, 20331, 21203, 21239, 21379) and column 8 20785. V 17633 looks like vertical sync (3 lines) but goes to column 8 15071 and a NOR in column 5 (16431 -> V 19743 -> column 6 19989); not followed to the VSYNC pin. V 16316 goes up from (16310, 9028). When in the line the strobe V 17501 comes is not read.
+- **(Partly SOLVED, and the list below mixes two wires: see "BORDER COLOUR AND BLANKING".)** what V 18177 switches further on (12 gates in columns 9-11: 14673, 15271, 15303, 16415, 17644, 19530, 19600, 20331, 21203, 21239, 21379) and column 8 20785. V 17633 looks like vertical sync (3 lines) but goes to column 8 15071 and a NOR in column 5 (16431 -> V 19743 -> column 6 19989); not followed to the VSYNC pin. V 16316 goes up from (16310, 9028). When in the line the strobe V 17501 comes is not read.
 - V 18838 has nothing to do with the vertical counter. It reaches column 0 buffers whose outputs head for the CAS/RAS/E/Q side of the pads.
 
 ## THE VERTICAL COUNTER IS READ; FF99 lines-per-field = 10 is decoded but NOT CONNECTED (2026-12-22)

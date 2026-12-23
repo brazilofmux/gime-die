@@ -44,7 +44,7 @@ module gime_vlatches(input [8:0] line, input h50, input [1:0] lpf, input rst, g,
                      input border_prev, vsync_prev, wide_prev, output border, vsync, wide);
   wire last_n, first, final_; wire [7:0] sel_n;
   gime_vcount u(line, h50, lpf, last_n, first, final_, sel_n);
-  // column 6 9328-9654, output V 18177 -> V 13674: high outside the picture. Nothing else moves it, so lpf = 10 leaves it as it was.
+  // column 6 9328-9654, output V 18177 -> V 13674 (lower) = V 12408: high outside the picture. Nothing else moves it, so lpf = 10 leaves it as it was.
   gime_vlatch b(border_prev, rst, g, final_, first, border);
   // column 7 10302-10591, output V 17633: high for the last line and lines 0 and 1 (four lines: 0 comes twice, see gime_vstep). Vertical sync by its shape; not followed to the pin.
   gime_vlatch v(vsync_prev, rst, g, ~last_n, ~line[8] & line[1], vsync);
