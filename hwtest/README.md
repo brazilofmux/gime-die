@@ -77,5 +77,5 @@ VCC, for comparison: it returns without drawing anything when both bits are on (
 # ROW32.BAS: does the 1987 GIME carry too often in 32-byte rows?
 - The 1986 GIME loses a carry in 40-byte rows (ROW40.BAS). The 1987 die has one extra gate that supplies it, but the gate also works in 32-byte rows, where it should not.
 - The program shows 32-byte text rows starting 24 bytes into the screen. **Look at the 8th row from the top.** D = the address is fine. G = one carry too many.
-- Expected from the dies: **1986 D, 1987 G.** Not run yet. Please note which GIME it is.
+- Predicted from the dies: **1986 D, 1987 G.** **Confirmed by Luc Dion on real 1986 and 1987 machines.** First letter of each row, 1986: `AABBBCCDDDEEFFFGGHHHIIJJ`; 1987: `AABBBCCGGHHHIIJMNNNOOPPT` (it jumps at rows 8, 16 and 24). With the screen start at 0 both are normal.
 - Every second character is an attribute byte shown as a character. That is normal.
