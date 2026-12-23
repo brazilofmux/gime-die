@@ -19,7 +19,8 @@ module gime_hstep(input [6:0] h, input q, reset_n, output [6:0] h_next, output q
 endmodule
 
 // The sync latch, column 14 16944 (type 206) and 17119 (type 265). sync = V 9596, high from 112 to 8, also after reset.
-// ck_n = V 8612: the decodes only count while it is low. Its source is NOT READ; the sense follows from the gates.
+// ck_n = V 9832 = V 5537, the line counter's own clock (NOT CK/16): the decodes only count while it is low.
+// Both ends of the pulse are gated by the same clock, so the gating cannot change its length.
 module gime_hsync(input ck_n, eol_n, eight_n, reset_n, input sync_in, other_in, output sync, other);
   assign sync  = ~((ck_n | eol_n) & reset_n & other_in);
   assign other = ~((ck_n | eight_n) & sync_in);
@@ -40,7 +41,7 @@ module gime_syncout(input hs, vs, output hsync_n, vsync_n, csync);
 endmodule
 
 // The colour burst window, column 14 16583 (type 209, the sync latch's cell upside down) and 16804 (type 265). win = V 9929 = V 9933,
-// to gime_composite.v's burst_win. Same ck_n (V 8612) and reset (V 8515) as the sync latch.
+// to gime_composite.v's burst_win. Same ck_n and reset (V 8515) as the sync latch.
 // open_n = V 7896, the count-10 gate that also opens the outer window (gime_hcount.v; b_idle = that window is still shut).
 // close_n = column 15 NAND4 17607, V 8333. It looks only at the low four bits.
 module gime_burst_gates(input [6:0] h, input b_idle, output open_n, close_n);

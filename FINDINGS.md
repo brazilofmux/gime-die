@@ -197,7 +197,7 @@ Detailed working notes (every method, number and dead end) are in `NOTES.md`.
 4. **Connect wires to pins,** starting with where counter bit 3 goes, the unknown inputs of the column 16 gates, and where the row latch goes. Then:
    - (done: the fourth bit clears the pixels on rows 8 and up; `hwtest/` can confirm it on hardware)
    - name latches and flip-flops from their wiring;
-   - find the source of V 8612 (horizontal sync latch); explain how the CVIDEO pad cell weighs its three inputs; find the driver of the old red border wire (column 12 13483 and 13727); measure the sync width on a 1986 chip (predicted 10 counts, 5.59 us; 1987 measured 5.04); follow the FF93 read gate to the FIRQ flags;
+   - explain how the CVIDEO pad cell weighs its three inputs; find the driver of the old red border wire (column 12 13483 and 13727); measure the sync width on a 1986 chip (predicted 10 counts, 5.59 us; 1987 measured 5.04); follow the FF93 read gate to the FIRQ flags;
    - build a netlist, then Verilog.
 5. **Smaller items:**
    - map the 1987 pinout;
