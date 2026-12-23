@@ -1,5 +1,7 @@
 # Hardware test: GIME text rows 8 and up (LPRTEST.BAS)
 
+**Done on both chips.** 1986: run by Craig. 1987: run on 23 December 2026. Underline on line 7, 8, 8, 9, 9 for LPR 3 to 7 on both, nothing below the letters.
+
 ## Why
 - The die shows that the font ROM stores only rows 0–7 of each glyph. Its column select is the 3-bit glyph row plus bit 0 of the character code.
 - When lines per row is set above 8 ($FF98 bits 2–0), logic outside the ROM decides what scan lines 8 and up show. Two possibilities:
