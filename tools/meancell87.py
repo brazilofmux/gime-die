@@ -6,11 +6,15 @@ A={n:np.load(f'{S}/{n}.npy',mmap_mode='r') for n in ('a2','a3','a5','avg87')}; X
 def nz(g): g=g-nd.gaussian_filter(g,10); return g/np.sqrt(nd.gaussian_filter(g*g,20)+6)
 cut=lambda n,x,a,b,w=185: nz(np.array(A[n][a:b,x-w:x+w],dtype='f4')); raw=lambda n,x,a,b,w=185: np.array(A[n][a:b,x-w:x+w],dtype='f4')
 seed=cut('a3',X[c0],y0,y1); h=y1-y0; t=seed[5:-5,20:-20]; t=t-t.mean(); t/=np.linalg.norm(t); H=[]
-for c in range(38):
+def scan(c):
+    H=[]
     a,b=(2950,11800) if c<14 else (13150,21150); g=cut('a3',X[c],a,b); sh=(sf.next_fast_len(len(g)+h),540); F=sf.rfft2(g,sh); I=np.pad(np.cumsum(np.cumsum(g*g,0),1),((1,0),(1,0))); th,tw=t.shape; v=np.sqrt(I[th:,tw:]-I[:-th,tw:]-I[th:,:-tw]+I[:-th,:-tw])
     for u in (0,1):
         m=sf.irfft2(F*np.conj(sf.rfft2(t[::-1] if u else t,sh)),sh)[:len(g)-th+1,:371-tw]/v; bx=m.max(1)
         for y in np.flatnonzero((bx==nd.maximum_filter1d(bx,h//2))&(bx>T0)): H.append((float(bx[y]),c,int(a+y-5),u,int(m[y].argmax())-20))
+    return H
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(6) as ex: H=[h for q in ex.map(scan,range(38)) for h in q]
 H.sort(reverse=True); print('copies',[(round(s,2),c,y,u,x) for s,c,y,u,x in H])
 def line(ref,g,r=12):
     # shift that lines g up with ref (both same size)

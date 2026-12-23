@@ -1,0 +1,42 @@
+# Two joints nets87.py misses: a wire that shifts to the next track (jog), and a wire that passes over a bare supply strip (tap) of a cell column.
+# usage: jogs87.py dir -> dir/nets87j.npz (same fields as nets87.npz, new roots; plus jog and tap lists)
+import numpy as np,sys
+S=sys.argv[1]; z=dict(np.load(S+'/nets87.npz')); seg,root=z['seg'],z['root']; M=np.load(S+'/avg87.npy',mmap_mode='r')
+V=np.loadtxt('maps/vias87.csv',delimiter=',',skiprows=1); V=V[V[:,2]>=1.0]
+up={int(r):int(r) for r in set(root)}
+def fnd(a):
+    while up[a]!=a: up[a]=up[up[a]]; a=up[a]
+    return a
+via=lambda x,y,r=20: len(V) and (np.hypot(V[:,0]-x,V[:,1]-y).min()<r)
+lum=lambda x,y,w=4: float(M[int(y)-w:int(y)+w+1,int(x)-w:int(x)+w+1].mean())
+XC=[int(np.load(f'{S}/c87_{c:02d}.npz')['x']) for c in range(38)]; XT,XB=XC[:14],XC[14:]
+jog=[]; tap=[]
+for l,step in ((1,(24,46)),(0,(18,38))):        # H tracks 35 apart, V tracks 27
+    I=np.flatnonzero((seg[:,0]==l)&(seg[:,2]-seg[:,1]>40)); a,b=seg[I,1],seg[I,2]; ca,cb=seg[I,3],seg[I,4]
+    for n,i in enumerate(I):
+        d=np.abs(ca-cb[n]); g=a-b[n]; J=np.flatnonzero((d>step[0])&(d<step[1])&(g>-45)&(g<45))
+        for m in J:
+            if m==n: continue
+            xe,xs,ye,ys=b[n],a[m],cb[n],ca[m]; xx,yy=((xe+xs)/2,(ye+ys)/2)[::1 if l==1 else -1]
+            if any(abs(xx-q)<172 for q in (XT if yy<12400 else XB)): continue        # channels only
+            P=lambda u,v: (u,v) if l==1 else (v,u)
+            if via(*P(xe,ye)) or via(*P(xs,ys)): continue
+            best=0
+            for xm in np.arange(min(xe,xs)-14,max(xe,xs)+15,3):      # bright all the way across the step?
+                t=min(lum(*P(xm,v),3) for v in np.linspace(ye,ys,9)); best=max(best,t)
+            if best>150: jog.append((l,(xe+xs)/2,(ye+ys)/2,best,seg[I[n]][0],root[I[n]],root[I[m]])); up[fnd(int(root[I[n]]))]=fnd(int(root[I[m]]))
+# taps: every row that has an end on both sides, bright over at least most of the cell on its centre line, with clean dark edges
+src=open(__file__.replace('jogs87','at87')).read().replace('nets87j','nets87'); exec(src[:src.index("a=sys.argv[2:]")])
+fr=[]
+for c in X:
+    for e in E:
+        if e[0]!=c or e[2]!='L': continue
+        for r in E:
+            if r[0]==c and r[2]=='R' and abs(r[1]-e[1])<8:
+                x0,x1=e[3]+4,r[3]-4; ys=np.interp(np.arange(x0,x1),[x0,x1],[e[1],r[1]]).astype(int); xs=np.arange(x0,x1)
+                q=np.max([np.mean([M[ys+k+j,xs] for j in range(-6,7)],0) for k in (-2,0,2)],0); s=float((q>135).mean()); fr.append((s,c,e[1],e[4],r[4]))
+                if s>.52: tap.append((c,e[1],s)); up[fnd(e[4])]=fnd(r[4])
+new=np.array([fnd(int(r)) for r in root]); z=dict(np.load(S+'/nets87.npz')); z['root']=new; z['jog']=np.array([j[1:4] for j in jog]); z['tap']=np.array(tap); np.savez(S+'/nets87j.npz',**z)
+print('jogs',len(jog),'taps',len(tap),'nets',len(set(root)),'->',len(set(new)))
+print(np.histogram([v[0] for v in fr],bins=np.arange(.1,1.02,.04)))
+for c,y in ((28,19603),(28,19638),(28,19673),(27,19290),(27,19323),(29,20650),(29,20825),(29,19671),(28,19184),(25,19605)): print(c,y,[round(v[0],2) for v in fr if v[1]==c and abs(v[2]-y)<8])

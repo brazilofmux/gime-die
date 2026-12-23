@@ -4,7 +4,8 @@
 // Read: the six NOR3 gates, the switch NOR2, the two blanking wires and their OR, the register latches,
 // the CoCo 3 / CoCo 1-2 selectors, and the gates behind the old blue and green colours.
 // NOT read, so not claimed:
-//  - what drives the old red wire (it is an input here, old_red_n),
+//  - what drives the old red wire (it is an input here, old_red_n). Luc Dion's photos of a 1986 and a 1987 show the
+//    text border green or orange by CSS when GM2 = 1 and GM1 = 0, and black when both are 1, which fits red by use,
 //  - the senses of the selectors, and so whether a wire carries a bit or its inverse. The old-colour gates
 //    are written with the active-low outputs they have; the rest is written so that the register bits come out true.
 
