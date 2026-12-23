@@ -2,8 +2,7 @@
 // Outside the chip S0, S1, S2 go to A, B, C of a 74LS138: Y0 = ROM, Y1 = CTS, Y2 = PIAs, Y6 = SCS.
 // Not from the die: the level of the pin drivers. It is set so that the codes fit that wiring.
 // d2 = FF90 bit 2, the SCS bit (latch 32 17840, data and write strobe followed).
-// rom_en, rom_int, rom_ext: inputs of the two ROM gates. rom_int comes from NAND5 29 18596 and rom_ext from
-// NAND4 29 17700; the address gates behind those are not read yet.
+// rom_en = the E pin. rom_int and rom_ext come from gime87_romsel.v.
 module gime87_devsel (input [15:0] a, input d2, rom_en, rom_int, rom_ext, output [2:0] s);
     wire ff   = &a[15:8];                    // 28 16338
     wire nfe  = ~(&a[15:9] & ~a[8]);         // 28 16000
