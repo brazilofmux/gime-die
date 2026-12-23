@@ -1237,11 +1237,21 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 ## MEASURED ON A 1986 CHIP: sync width and composite levels (Luc Dion, 2026-12-22, by Discord)
 Luc's own 1986 CoCo 3, at the composite jack, so after the motherboard's video amplifier, not at the CVIDEO pin.
 - **HSYNC 5.6 us +-0.1 = 10 counts, as read (5.59).** 9 counts would be 5.03. Daniel Spears' 1987 chips measure 5.04, so the two chips differ.
-- **Levels, PROVISIONAL (Luc asked on 2026-12-22 to treat the grey levels as provisional; a new capture is coming), so the conclusions in this item are provisional too:** sync to black 257 mV; palette 0 -> 16 about 105 mV; 16 -> 32 175 mV; 32 -> 48 230 mV. With 0 -> 48 = 510 mV = 5 steps: sync -2.5, then 0, 1.0, 2.7, 5.0. Predicted -2, then 0, 1, 3, 5. Equal weights would give 0, 1, 1, 2, so they are ruled out; 4 : 2 : 1 fits, not exactly (the 32 level is 8% low, sync 26% deep). The amplifier may be why; NOT checked. How the pad makes the weights is still not understood.
+- **LEVELS, REMEASURED BY LUC (reported 2026-12-22): new cable, both machines, no monitor connected, at the composite jack after the amplifier.** These replace the earlier provisional levels, which came from a bad cable (sync 257 mV, steps 105, 175, 230).
+  | | 1986 | 1987 |
+  |---|---|---|
+  | sync below black | 339 mV | 408 mV |
+  | palette 0 -> 16 | 151 mV | 177 mV |
+  | 16 -> 32 | 243 mV | 203 mV |
+  | 32 -> 48 | 326 mV | 389 mV |
+  | HSYNC width | 5.59 us (10.0 counts) | 5.03 us (9.0 counts) |
+  - By the three-wire reading the steps are a, b, c - a, a. So **c : a : b = 3.9 : 2.2 : 1 (1986) and 3.5 : 2.3 : 1 (1987)**, Luc's figures, checked here (3.85 : 2.25 and 3.45 : 2.31 with a from the sync).
+  - **Settled:** three unequal weights in the order c > a > b, near 4 : 2 : 1. Equal weights would make 16 -> 32 zero. Sync depth and 32 -> 48 should both be a: they agree within 5% on both chips (0.96, 0.95).
+  - **Not exact:** 16 -> 32 should equal the sync depth with 4 : 2 : 1, and is 0.72 of it on the 1986, 0.50 on the 1987. The amplifier squeezing one end of the range does not explain this easily, since the bottom step (sync) and the top step (32 -> 48) agree. Luc cannot tell whether it is the GIME or the board; open.
+  - The code for each level is read on the 1986 die only; using it for the 1987 is an assumption that the 0.95 supports. How the pad makes the weights is still not understood.
 - **1987, same scope and settings (Luc, 2026-12-22):** HSYNC 5.03 us = 9 counts. The difference is at the start: from the end of the picture, sync starts at 6.15 us on the 1986 and 6.71 us on the 1987, and ends at about 11.7 us on both.
   - Against the die: a count is 0.5587 us and the 320-pixel window ends at 101. 6.15 us = 11.0 counts = 112, the set decode read on the 1986. 6.71 us = 12.0 counts = 113. 11.7 us = 20.9 counts = 8 of the next line (count 0 comes twice), the clear decode. All three fit.
   - **PREDICTION for the 1987 die (Luc's and ours): the sync latch is set at 113, not 112, and cleared at 8.** Since found on the die: the end-of-line gate is at 113 (1987 section). The latch itself and the 8 are not read there.
-- The 1987 grey levels are to follow.
 
 ## READING FF93 CLEARS THE FIRQ FLAGS: the wire is followed all the way (2026-12-22, latest)
 - V 6130 -> 13575 across column 16 -> V 7258 -> 18077 across column 15 -> V 8744 -> 18150 across column 14 -> V 9769 -> 18118 across column 13 -> V 11249 -> 18373 across column 12 -> V 12405 -> 18726 across column 11 -> V 13519, the clear of the FIRQ flags.
@@ -1294,7 +1304,7 @@ Each of the three level wires goes through one large inverter (input on the firs
 - **c -> bottom input.** V 10908 -> 8806 over column 12 -> V 12545 -> 9890 over 11 -> V 13432 -> 10033 over 10 -> V 14616 -> 10697 over 9 -> V 15462 -> 11680 over 8 -> V 16987 -> 11753 over 7 -> V 18496 -> 11930 over 6 -> V 19845 -> **driver column 5 13925 (type 120)**, out 14026 -> jog -> 14064 over 4 -> 14102 over 3 -> 14207 over 2 -> 14248 over 1 -> V 24545 -> 14633 over 0 -> V 25077 -> V 25150 -> pad.
 - **Correction:** the bottom input does NOT come from V 17506 / column 8 15350, as written further down.
 - **Weakest link:** b crosses flip-flop column 12 9696 (type 71), the only copy on the chip, so no bare copy could be compared; an unbroken strip shows across it. The two type 54 crossings match a bare copy (column 11 6763).
-- **Weights 4 : 2 : 1 for c : a : b, INFERRED, provisional measurements fit fairly well (see the top).** Then sync = 0, black = blank = 2, greys 2, 3, 5, 7, burst 1 to 3. Sync is 2 steps below black, white 5 above, the burst +-1. At 20 IRE a step that is -40, +100 and +-20, the NTSC standard.
+- **Weights 4 : 2 : 1 for c : a : b, INFERRED from the die, then measured by Luc as 3.9 : 2.2 : 1 (1986) and 3.5 : 2.3 : 1 (1987), see the top.** Then sync = 0, black = blank = 2, greys 2, 3, 5, 7, burst 1 to 3. Sync is 2 steps below black, white 5 above, the burst +-1. At 20 IRE a step that is -40, +100 and +-20, the NTSC standard.
 - **Not explained:** the pad's three inputs drive four gate stripes each (top: upper array; bottom: lower array; centre: two in each), apparently the same length. Three equal weights would make greys 1 and 2 the same, and colour intensities 0 and 1 the same.
 - **A scope can settle it:** CVIDEO with palette 0, 16, 32, 48 in turn. Predicted steps above black 0 : 1 : 3 : 5, sync 2 below. Equal weights would give 0 : 1 : 1 : 2, sync 1 below.
 - **Traps:** stacked vias at (25077, 14598 / 14633) and at x 25150 (15399, 15434, 15469, 15504) are different wires, and at (25180, 15470-15640) one wire lies over another. (17503, 15207 / 15243) is another false join.
