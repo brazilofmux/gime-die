@@ -80,16 +80,5 @@ VCC, for comparison: it returns without drawing anything when both bits are on (
 - Predicted from the dies: **1986 D, 1987 G.** **Confirmed by Luc Dion on real 1986 and 1987 machines.** First letter of each row, 1986: `AABBBCCDDDEEFFFGGHHHIIJJ`; 1987: `AABBBCCGGHHHIIJMNNNOOPPT` (it jumps at rows 8, 16 and 24). With the screen start at 0 both are normal.
 - Every second character is an attribute byte shown as a character. That is normal.
 
-# OLDROWS.BAS: how tall are CoCo 1/2 graphics rows with SAM V = 0?
-- The 1987 die gives graphics with V = 0 the same row code as V = 1 and 2, which is 3 lines. The original SAM chip counts 12 lines there, and so does VCC (read from its source). NOTES.md, "THE OLD-MODE LINES PER ROW ARE READ". The same logic hasn't been traced on the 1986.
-- One PMODE 4 picture, three screens, any key for the next, beeps = screen number. Only V1 and V2 change. V0 stays off throughout, because it also sets the row length.
-- The picture has two bars: rows 1-2 and rows 20-31.
-
-| Screen | V | Expected |
-|---|---|---|
-| 1 | 6 | a thin line at the top, a bar just below it |
-| 2 | 2 | 3 lines per row: a thicker line at the top, a tall bar ending at mid-screen |
-| 3 | 0 | **3 lines per row (the die): the same as screen 2.** 12 lines per row: one thick bar near the top and nothing below it |
-
-- Record: is screen 3 the same as screen 2, or one thick bar, or something else (photo)? And the GIME's year. If screen 2 doesn't look as listed, screen 3 proves nothing.
-- Not run yet, on hardware or in an emulator.
+# OLDROWS.BAS: withdrawn, already measured
+- It asked how tall graphics rows are with SAM V = 0. Luc Dion had measured that on both chips: 3 lines, 32 bytes (gime-measurements 1.2, section 9). Same as the 1987 gates.

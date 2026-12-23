@@ -2,8 +2,9 @@
 // Read from the die (NOTES: "THE OLD-MODE LINES PER ROW ARE READ"). v = SAM V2-V0, ag and gm = the copy of FF22.
 // lpr = FF98 D2-D0, named by use here (their latches are not matched to data bits on this chip).
 // code is the FF98 lines-per-row code. CoCo 3 mode, as documented: 0, 1 = 1 line, 2 = 2, 3 = 8, 4 = 9, 5 = 10, 6 = 11.
-// In CoCo 1/2 mode the codes 1, 2, 6 must give 2, 3, 12 lines to match the old SAM, one more than above. INFERRED: the row
-// counter then starts one line early. That part is not read on this chip.
+// In CoCo 1/2 mode the codes 1, 2, 6 must give 2, 3, 12 lines to match the old SAM, one more than above. MEASURED by Luc Dion on
+// both chips (gime-measurements 1.2, section 9): old-mode rows start at FF9C + 1, and BASIC sets FF9C = $0F, so at 0; the row
+// ends after the line on which its end condition is met. How the chip does this is not read here.
 module gime87_lines (input coco, ag, input [2:0] v, gm, lpr, output [2:0] code, output old1_n, old2_n);
     wire coco3 = ~coco;                                    // 27 13686, inverse output; at the L1 and L0 gates by use
     wire nv0 = ~v[0], nv1 = ~v[1], nv2 = ~v[2];            // 21 15290, 21 15150, 21 15220
