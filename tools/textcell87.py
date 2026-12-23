@@ -1,7 +1,8 @@
 # average the six copies of the 1987 text shift register cell, metal and acid; drawing of the driver end. usage: textcell87.py dir
 import numpy as np,sys
 from PIL import Image,ImageDraw
-S=sys.argv[1]  # working directory (big average cell written there)
+S=sys.argv[1]  # working directory
+M=np.load(S+'/avg87.npy',mmap_mode='r'); A=np.load(S+'/a3.npy',mmap_mode='r')
 print(A.shape,M.shape)
 def n(a): a=a-a.mean(); return a/(a.std()+1e-6)
 def cut(P,x,y,h,f):
