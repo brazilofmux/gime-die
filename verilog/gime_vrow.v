@@ -2,7 +2,7 @@
 // This is an adder, not a ripple counter: one row pulse clocks all of A3-A8 together, and t[i] says whether bit i turns over.
 // So t = a XOR (a + bytes per row), worked out by hand-made carry terms.
 // Row length = base (16, 32, 64, 128: m16..m128, one at a time) times 5/4 when x5 = 1.
-// m16..m128 come from gime_vsel.v, traced to the FF99 bits. x5 = HRES0 by its use here and in gime_hcount.v; its driver is not found.
+// m16..m128 come from gime_vsel.v, traced to the FF99 bits. x5 = HRES0 in CoCo 3 mode, traced to the latch (gime_mode.v).
 // Read as drawn, two row lengths do not come out right (checked in check_vrow.v):
 //   base 16 with x5 (20 bytes): x5 has no effect, the step is 16.
 //   base 32 with x5 (40 bytes): there is no gate for the carry x5 & a3 & a4 & a6 & a7 into A8, so from a[7:3] = 11011 the step is 40 - 256.

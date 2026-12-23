@@ -4,7 +4,7 @@
 module gime_mode (
     input  wire coco,        // latch 112: D7 of an 8-bit register, taken as FF90 bit 7 (1 = CoCo 1/2 mode)
     input  wire bp,          // latch 91: FF98 bit 7 (1 = graphics)
-    input  wire [4:0] ff99,  // latches 49, 68, 52, 58, 67 = D4-D0: HRES2-0, CRES1-0. Bit 2 (HRES0) is not used here
+    input  wire [4:0] ff99,  // latches 49, 68, 52, 58, 67 = D4-D0: HRES2-0, CRES1-0. Bit 2 (HRES0) makes x5
     input  wire ag,          // latch 99: D7 of the chip's copy of FF22 (1 = graphics)
     input  wire [2:0] gm,    // latches 111, 100, 103 = D6-D4 of the same register, GM2-0
     input  wire v0,          // cross-coupled pair, column 15 rows 10231-10617: set and cleared like the old SAM's V0
@@ -15,7 +15,8 @@ module gime_mode (
     output wire graphics,    // V 23494 / V 24391, "M" in the notes: gfx of gime_dotrate. Its txt is a second inverse of this
                              // (column 4 inverter 16401 -> 16435, V 21662, V 22635, V 23623)
     output wire [2:1] hres,  // to gime_dotrate
-    output wire cres1        // to gime_dotrate
+    output wire cres1,       // to gime_dotrate
+    output wire x5           // V 4286 / V 5239 / V 6821: the wide picture (320 pixels, 40 columns), row length times 5/4
 );
     assign coco3 = ~coco;                    // the latch's own inverse output
 
@@ -40,4 +41,9 @@ module gime_mode (
 
     assign hres[2] = ff99[4];                                        // latch 49's true output, row 14860; no CoCo 3 gate
     assign cres1   = coco3 & ff99[1];                                // column 11 NAND2 13838 and the inverter 13766 -> 13695
+
+    // HRES0: latch 52 inverse, two column 9 NAND2s (outputs 16531, 18693), column 14 triple inverter 17365-17483 (17454 -> 17347)
+    wire h0_a = ~(~ff99[2] & coco3);
+    wire h0_n = ~(h0_a & coco3);
+    assign x5 = ~h0_n;
 endmodule

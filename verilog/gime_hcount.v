@@ -1,6 +1,6 @@
 // Position along the scan line (1986 GIME), columns 13-19. NOTES.md has the coordinates of every gate.
 // h = seven divide-by-two stages, each clocked by the inverse output of the one before (so it counts up). One count = 4 pixels of a 320-pixel line.
-// x5 = 1 for the wide picture (320 pixels, 40 columns). Its driver has not been found: the name comes from this file and from gime_vrow.v.
+// x5 = 1 for the wide picture (320 pixels, 40 columns). Traced to FF99 D2 (HRES0), gated by CoCo 3 mode: gime_mode.v.
 // Clock = NOT CK/16, the same wire that switches the RAM address selectors. So one count = 16 crystal clocks.
 // What clears it, and the length of a line (114 counts), is in gime_hline.v.
 // p_idle, b_idle: outputs of two set/reset latches, 1 = that window is not open.
