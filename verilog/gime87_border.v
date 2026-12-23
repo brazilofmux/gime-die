@@ -21,9 +21,27 @@ endmodule
 // border = OR2 column 8 11396, high outside the picture in any direction.
 // coco = FF90 D7, followed from its latch 27 13686 to the select pins (NOTES: "S1 IS THE COCO MODE BIT").
 // blank = OR2 column 7 10420 (gime87_blank.v), a third wire shared by the six cells. (First taken for a clock: wrong.)
-// That it forces black is BY USE: the upper half of the cell, and whether the output is inverted, are not simulated.
+// rgb = the inputs of the R, G and B pads. High bits go to the pads' double wire, low bits to the single one.
+//
+// End of one border cell, read from the mean transistor picture of the six copies: an AND-OR-INVERT gate, then an inverter.
+// a_n, b_n = the two halves of the selector. Their sense (active low) is INFERRED from the colours; the joints in metal 1 are too.
+module gime87_rgbcell (input a_n, b_n, blank, output pad);
+    wire z   = ~((a_n & b_n) | blank);               // local 405-515
+    wire out = ~z;                                   // local 525-585, leaves on row +575
+    assign pad = ~out;                               // the strong driver near the top edge (types 156 and 154)
+endmodule
+
 module gime87_border (input border, coco, blank, input [5:0] palette, ff9a, input ag, gm2, gm1, css, output [5:0] rgb);
     wire r, gh, gl, b;
     gime87_oldborder o (ag, gm2, gm1, css, r, gh, gl, b);
-    assign rgb = blank ? 6'h00 : !border ? palette : coco ? {r, gh, b, r, gl, b} : ff9a;
+    wire [5:0] old = {r, gh, b, r, gl, b};
+    wire [5:0] a_n = ~({6{border}} & (coco ? old : ff9a));   // border half
+    wire [5:0] b_n = ~({6{~border}} & palette);              // palette half
+    // cell, its output wire's first piece, driver:
+    gime87_rgbcell c5 (a_n[5], b_n[5], blank, rgb[5]);   // R high: 5 9237,  V 13552, driver 5 5858
+    gime87_rgbcell c4 (a_n[4], b_n[4], blank, rgb[4]);   // G high: 5 10004, V 13504, driver 8 3124
+    gime87_rgbcell c3 (a_n[3], b_n[3], blank, rgb[3]);   // B high: 7 9406,  V 15342, driver 8 3346
+    gime87_rgbcell c2 (a_n[2], b_n[2], blank, rgb[2]);   // R low:  6 10772, V 14776, driver 8 4474
+    gime87_rgbcell c1 (a_n[1], b_n[1], blank, rgb[1]);   // G low:  5 8224,  V 13582, driver 7 3100
+    gime87_rgbcell c0 (a_n[0], b_n[0], blank, rgb[0]);   // B low:  6 8114,  V 14551, driver 9 7640
 endmodule
