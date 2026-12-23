@@ -9,7 +9,7 @@ module gime87_adder(input a, b, c, output sum, carry);
   wire o  = ~k;                    // 19060 (i)
   wire q  = ~(o & n1);             // 19128-19146 (i): XNOR of a and b
   wire g  = ~n1;                   // 19176
-  wire p  = ~q;                    // 19410 (i)
+  wire p  = ~q;                    // 19410 (link from q READ: metal 1 strap at the left, 19097 to 19410)
   wire r  = ~(p & c);              // 19359-19388 (i)
   wire x  = ~(r & (p | c));        // 19270-19301, OAI21: XNOR
   assign sum = ~x;                 // 19239 (i), out on row +308
