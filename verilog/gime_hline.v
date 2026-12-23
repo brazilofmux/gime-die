@@ -24,5 +24,17 @@ module gime_hsync(input ck_n, eol_n, eight_n, reset_n, input sync_in, other_in, 
   assign sync  = ~((ck_n | eol_n) & reset_n & other_in);
   assign other = ~((ck_n | eight_n) & sync_in);
 endmodule
-// From here sync goes through two flip-flops (column 13 11685 and 13999) to V 7823, the timer's slow clock.
-// Only their clock pins and outputs are read. NOT READ: the way to the HSYNC pin (56), and the polarity there.
+// From here sync goes through two flip-flops (column 13 11685 and 13999) to one wire, hs (V 9883 = V 7823 = V 12676 = V 17284).
+// hs is the timer's slow clock AND the source of the HSYNC pin. Only the flip-flops' clock pins and outputs are read; they are taken as delays.
+
+// The sync outputs. hs = the wire above, vs = the field sync latch V 17633 (gime_vcount.v), both high during sync.
+// csync = column 8 14978-15198 (type 132, the only copy on the chip), read transistor by transistor.
+module gime_syncout(input hs, vs, output hsync_n, vsync_n, csync);
+  wire both_n = ~(hs & vs);
+  wire same   = ~((hs | vs) & both_n);
+  assign csync = ~same;                              // = hs XOR vs. V 16064, goes to a flip-flop, column 9 8058
+  wire hs_drv = ~~hs;                                // column 7 20809 (type 167): two inverting stages
+  wire vs_drv = ~~vs;                                // column 5 16451, the same type
+  assign hsync_n = ~hs_drv;                          // pad 38, pin 56. The inversion in the pad cell is INFERRED: the pins are low during sync
+  assign vsync_n = ~vs_drv;                          // pad 39, pin 55. Same pad cell
+endmodule

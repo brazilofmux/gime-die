@@ -26,3 +26,9 @@ module check_hreset(input [6:0] h, input q, output ok);
   gime_hstep u(h, q, 1'b0, hn, qn);
   assign ok = hn == 0 && qn == 0;
 endmodule
+
+// The gates between the sync wires and the outputs: pins low during sync, composite sync = exactly one of the two.
+module check_syncout(input hs, vs, output ok);
+  wire h, v, c; gime_syncout u(hs, vs, h, v, c);
+  assign ok = h == ~hs && v == ~vs && c == (hs != vs);
+endmodule

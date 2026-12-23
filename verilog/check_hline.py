@@ -1,7 +1,7 @@
 # Proves with yosys that a line is 114 counts (0 twice, 1 to 112) and that sync is set at 112 and cleared at 8 (YOSYS=path to override).
 import os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
-for top in ('check_hline', 'check_hreset'):
+for top in ('check_hline', 'check_hreset', 'check_syncout'):
     cmd = (f'read_verilog gime_hline.v check_hline.v; hierarchy -check -top {top}; proc; flatten; opt; check -assert; '
            f'sat -verify -prove ok 1 {top}')
     out = subprocess.run([os.environ.get('YOSYS', 'yosys'), '-p', cmd], cwd=here, capture_output=True, text=True)
