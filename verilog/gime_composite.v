@@ -7,7 +7,7 @@
 //    (-40, +100, +-20). But the pad's three inputs drive equal numbers of gate stripes, and
 //    how that could give 4 : 2 : 1 is not understood. Not measured,
 //  - whether the burst cell inverts (written here as XOR),
-//  - where the burst window and the two blanking wires come from.
+//  - where the two blanking wires come from. The burst window is in gime_hline.v (gime_burst).
 
 // The colour clock runs down eight latches, open on alternate halves of the crystal clock.
 // "half" stands for one half of a crystal period (1/16 of a colour cycle, 22.5 degrees).
@@ -26,7 +26,7 @@ module gime_composite(
   input  [5:0] pal,       // final colour after the palette/border selector, D5..D0
   input        mono,      // FF98 D4 (MOCH), latch 90
   input        bpi,       // FF98 D5 (burst phase invert), latch 89
-  input        burst_win, // V 9933
+  input        burst_win, // V 9933, from gime_burst
   input        blank,     // V 12754
   input        csync,     // V 13214
   output       a, b, c

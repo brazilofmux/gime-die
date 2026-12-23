@@ -1126,6 +1126,15 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## COLOUR BURST WINDOW READ: counts 10 to 15, ten colour cycles (2026-12-22, latest)
+`gime_burst` in `verilog/gime_hline.v`, `check_burst` (proved; two broken copies fail).
+- **The latch:** column 14 16583 (type 209 = the sync latch's cell upside down; output 16647 = V 9652) and 16804 (type 265, output 16823 = V 9929 = V 9933). V 9933 runs up x 9930 to column 13 11041, the burst gate. Same gating wire V 8612 and reset V 8515 as the sync latch.
+- **Opens at 10:** row 16893 <- jog x 8740 <- via (8643, 16932) <- V 8643 <- 17308 over column 15 <- V 7896 = the count-10 gate (column 16 16729) that also opens the outer window.
+- **Closes at 15:** row 16717 <- V 8333 <- column 15 NAND4 17607 (output 17623; inputs 17658 = h1, 17693 = h0, 17730 = h2, 17763 = h3). It fires at every count ending in 15, only the first one matters.
+- **So the burst is 5 counts = 80 crystal clocks = 10 cycles of 3.58 MHz (2.79 us), starting 2 counts (1.12 us) after sync ends at 8.** NTSC asks for about 9 cycles, so this checks the count numbering. If sync really ends at 7 on some chip, the gap would grow to 3 counts.
+- **No gate seen that stops the burst during field sync:** the burst gate takes only this window and the mono bit.
+- V 8451, on the row below the NAND4, passes over.
+
 ## COMPOSITE VIDEO JOINED TO THE PIN; the voltages are inferred, not read (2026-12-22, later)
 Each of the three level wires goes through one large inverter (input on the first row, output on the middle row) to one input of the CVIDEO pad. Followed by eye wherever wires jog, stack or cross a cell.
 - **a -> top input.** V 12073 -> 11146 over column 11 -> V 13180 -> 11392 over column 10 -> jog to 11430 over column 9 -> V 15750 -> **driver column 8 19186 (type 156)**, out 19289 -> V 17093 -> 19254 over column 7 -> 19192 over 6, 5 -> V 20359 -> 19090 over 4 -> 19581 over 2 -> pad.

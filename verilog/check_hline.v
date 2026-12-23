@@ -32,3 +32,18 @@ module check_syncout(input hs, vs, output ok);
   wire h, v, c; gime_syncout u(hs, vs, h, v, c);
   assign ok = h == ~hs && v == ~vs && c == (hs != vs);
 endmodule
+
+// The burst window: open for counts 10 to 14 and no others, at every place in the line. Reset shuts it.
+module check_burst(input [6:0] p, output ok);
+  wire [6:0] h  = p < 2 ? 7'd0 : p - 7'd1;
+  wire [6:0] hb = p == 0 ? 7'd112 : p < 3 ? 7'd0 : p - 7'd2;   // the count before
+  wire idle = h <= 10 || h >= 110;                             // the outer window opens at 10 and shuts at 109
+  wire want = h >= 10 && h < 15, was = hb >= 10 && hb < 15;
+  wire o, c; gime_burst_gates g(h, idle, o, c);
+  wire s1, w1; gime_burst a(1'b0, o, c, 1'b1, ~want, want, s1, w1);   // the wanted state holds
+  wire s2, w2; gime_burst b(1'b0, o, c, 1'b1, ~was, was, s2, w2);     // the state before holds only if it is the wanted one
+  wire s3, w3; gime_burst d(1'b1, o, c, 1'b1, ~was, was, s3, w3);     // closed: keeps
+  wire s4, w4; gime_burst r(1'b1, o, c, 1'b0, 1'b1, 1'b0, s4, w4);    // reset: shut
+  assign ok = p > 113 || (w1 == want && s1 == ~want && ((w2 == was && s2 == ~was) == (was == want))
+              && w3 == was && s3 == ~was && s4 && !w4);
+endmodule

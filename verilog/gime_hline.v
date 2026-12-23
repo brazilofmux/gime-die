@@ -38,3 +38,16 @@ module gime_syncout(input hs, vs, output hsync_n, vsync_n, csync);
   assign hsync_n = ~hs_drv;                          // pad 38, pin 56. The inversion in the pad cell is INFERRED: the pins are low during sync
   assign vsync_n = ~vs_drv;                          // pad 39, pin 55. Same pad cell
 endmodule
+
+// The colour burst window, column 14 16583 (type 209, the sync latch's cell upside down) and 16804 (type 265). win = V 9929 = V 9933,
+// to gime_composite.v's burst_win. Same ck_n (V 8612) and reset (V 8515) as the sync latch.
+// open_n = V 7896, the count-10 gate that also opens the outer window (gime_hcount.v; b_idle = that window is still shut).
+// close_n = column 15 NAND4 17607, V 8333. It looks only at the low four bits.
+module gime_burst_gates(input [6:0] h, input b_idle, output open_n, close_n);
+  assign open_n  = ~&{~h[6], ~h[2], h[3], ~h[0], h[1], b_idle};
+  assign close_n = ~&h[3:0];                         // low at every count that ends in 15
+endmodule
+module gime_burst(input ck_n, open_n, close_n, reset_n, input shut_in, win_in, output shut, win);
+  assign shut = ~((ck_n | close_n) & reset_n & win_in);
+  assign win  = ~((ck_n | open_n) & shut_in);
+endmodule
