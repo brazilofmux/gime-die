@@ -19,11 +19,11 @@ endmodule
 // One four-way selector per colour bit; two of its four inputs are tied together and carry the palette.
 // Bit order is FF9A's: [5:0] = R1 G1 B1 R0 G0 B0.
 // border = OR2 column 8 11396, high outside the picture in any direction.
-// By use, not proved from the gates: which way round `old` works, and that it means CoCo 1/2 mode.
-// Its driver is inverter 6 11188; where that inverter's input comes from is not settled.
-// Blanking is not read and not included.
-module gime87_border (input border, old, input [5:0] palette, ff9a, input ag, gm2, gm1, css, output [5:0] rgb);
+// coco = FF90 D7, followed from its latch 27 13686 to the select pins (NOTES: "S1 IS THE COCO MODE BIT").
+// The selector cell also holds its result, clocked by OR2 column 7 10420. That part is not read, so this
+// module gives the colour that is chosen, not the dot at which it appears. Blanking is not read either.
+module gime87_border (input border, coco, input [5:0] palette, ff9a, input ag, gm2, gm1, css, output [5:0] rgb);
     wire r, gh, gl, b;
     gime87_oldborder o (ag, gm2, gm1, css, r, gh, gl, b);
-    assign rgb = !border ? palette : old ? {r, gh, b, r, gl, b} : ff9a;
+    assign rgb = !border ? palette : coco ? {r, gh, b, r, gl, b} : ff9a;
 endmodule
