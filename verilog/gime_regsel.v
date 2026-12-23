@@ -16,7 +16,8 @@ module gime_regsel (
     input  ph, q, wr_n,
     output [15:0] wr9x,     // write clock for FF90 + n; bits not read are 0
     output wr22, wr23,      // write clocks for FF22 / FF23 (A4 is not looked at)
-    output mmu_sel          // V 10729: the mapper takes its register number from A0-A3
+    output mmu_sel,         // V 10729: the mapper takes its register number from A0-A3
+    output pal_sel          // V 17313: the palette takes its register number from A0-A3 (address only, no timing input)
 );
     wire ff = &a[15:8];                                          // V 6797
     wire page9x_n = ~(ff & a[7] & ~a[6] & ~a[5] & a[4] & ph);    // V 7416, column 16 13261, NAND6
@@ -48,6 +49,8 @@ module gime_regsel (
     assign wr23 = ~(n23 | page2x_n | wr_n);             // column 15 12196
 
     assign mmu_sel = ~pageax_n;                        // column 13 13285, FFA0-FFBF
+    wire pagebx_n = ~(ff & a[7] & ~a[6] & a[5] & a[4] & a[4]);   // V 7625, column 16 12080, NAND6 with A4 on two inputs
+    assign pal_sel = ~pagebx_n;                        // column 12 11222, FFB0-FFBF
 endmodule
 
 // The chip's own copy of FF22 (CoCo 1/2 video mode). Like the PIA, FF22 is stored only while FF23 bit 2 is 1.
