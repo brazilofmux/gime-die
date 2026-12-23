@@ -1126,14 +1126,38 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
+## PALETTE TO THE RGB PINS, all six bits; composite sync goes on to column 11 (2026-12-22)
+Followed with the tracer and checked by eye on the metal photo wherever wires jog or stack. In the staircase near (16000, 8700), D3 and D4 are matched by the order of the parallel tracks, not each followed alone.
+- **Pads.** R, G, B and CVIDEO have the same circuit with three inputs: a top bar, a centre block, a bottom bar. On R, G and B the centre and bottom are one wire, so 2 bits per colour, the high bit driving two of three inputs. On CVIDEO all three are separate wires.
+- **Drivers:** the same large inverter (types 120, 156, 171): input on the first row, output on the middle row.
+
+| Colour bit | Palette bit | Flip-flop | Inverter above it | Selector | Driver |
+|---|---|---|---|---|---|
+| B low | D0 | c9 6734, D row 7102 | c9 6637 | c10 6508 | c3 12141 |
+| G low | D1 | c9 5932, D row 6301 | c9, output 5881 | c10 6311 | c5 15544 |
+| R low | D2 | c9 7293, D row 7663 | c9 7197 | c10 7221 | c5 14169 |
+| B high | D3 | c9 8650, D row 9023 | c9 8557 | c10 6975 | c5 15298 |
+| G high | D4 | c9 8058, D row 8465 | c9, output 8047 | c10 6764 | c10 7952 (type 118) |
+| R high | D5 | c11 6763, D row 7134 | c11 6654 | c12 9030 | c4 14452 |
+
+- This is the documented order R1 G1 B1 R0 G0 B0, for all six. The two ends were traced separately, so it also checks the palette memory's bit order.
+- Flip-flop to inverter is taken from position (each inverter sits just above its flip-flop); the short wires between them were not each followed.
+- **Selector (type 162):** output +0, one input +34 (left side), one +141 (right side, the palette flip-flop), select +175 = V 13434, shared. The left inputs come from the FF9A side of the chip, so palette or border colour is the likely choice. NOT FOLLOWED. Types 190 (G low, R high) are the same job with a different layout, not read.
+- Flip-flop clocks V 13180 and V 13341, from column 10 7434 (type 138).
+- **All six bits meet at one gate:** column 10 7697 (type 121), a six-input NAND, output V 13741 -> column 11 7552. It sees one extreme, all ones or all zeros. The six wires also run up to many gates in columns 9 and 10, rows 3500-6000, and R high and G high to columns 11-14. Probably the composite colour circuit. NOT READ.
+- **Composite sync, corrected:** 8430 passes over column 9, jogs to 8393 over column 10, V 13214 -> column 11 8146 (NOR2 8124-8205) and 8253 (inverter 8229-8276). R high and G high reach the same cluster.
+- **CVIDEO's three inputs** followed part way: top to column 2 19581; centre to buffer column 0 15208, then V 19552, column 8 11227 (a pass), V 16398; bottom to V 17506, column 8 15350.
+- **Traps:** stacked vias at (15460, 10664 / 10697) and (15516, 10073 / 10140) are different wires; the staircase at x 15680-16100, y 8660-9060 shifts every vertical track one or more places right; row 6824 of column 9 and rows 6579, 6614, 6824 of column 10 are passes.
+- Verilog: `verilog/gime_rgbout.v`. It only records the mapping. There is no proof, because there is no logic in it to prove.
+
 ## HSYNC AND VSYNC FOLLOWED TO THEIR PINS; the chip also makes a composite sync (2026-12-22)
 `gime_syncout` in `verilog/gime_hline.v`, `check_syncout` (proved).
 - **HSYNC = the timer's slow clock, one wire.** Output of flip-flop column 13 13999 (inverter 14315, row 14314): left to V 9883 and the timer (already known), right -> jog x 10700 -> 14358 over the latch column 12 -> V 12676 -> 14464 over columns 11, 10 -> V 14725 -> 14959 over column 9 -> via (16607, 14968) -> V 16607 -> 15172 across column 8 -> via (17284, 15172) -> V 17284 -> 20788, input of the strong driver column 7 20809 (type 167) -> out 20893 -> V 18504 -> 19639 over column 6 -> V 19223 -> 20518 over column 5 -> via (20236, 20518) -> V 20236 straight down to **pad 38 = pin 56 HSYNC**.
 - **VSYNC, the same construction:** V 17633 -> 10568 -> V 19346 -> strong driver column 5 16451 (type 167), out 16535 -> V 19743 -> 19989 over column 6 -> V 18784 straight down to **pad 39 = pin 55 VSYNC**.
 - **Polarity:** the driver is two inverting stages (acid photo), so it does not invert. V 17633 is high during field sync and the VSYNC pin is low then, so the pad cell must invert; HSYNC has the same driver type and a pad cell that looks the same. So hs is high during sync, like the latch V 9596, and the two flip-flops together do not invert. INFERRED from the measured pins, pad cell not read.
-- **Composite sync:** column 8 14978-15198 (type 132, only copy). Inputs 15172 = hs, 15071 = V 17633 = vs. Transistors: NAND(hs, vs); OAI (hs OR vs) AND that NAND; inverter. So **hs XOR vs**. Output 14998 -> V 16064 -> corner (16064, 8791) -> V 15901 -> via (15901, 8430) -> 8430 into the flip-flop column 9 8058-8490 (type 47). NOT FOLLOWED further; the CVIDEO pin is the obvious place.
+- **Composite sync:** column 8 14978-15198 (type 132, only copy). Inputs 15172 = hs, 15071 = V 17633 = vs. Transistors: NAND(hs, vs); OAI (hs OR vs) AND that NAND; inverter. So **hs XOR vs**. Output 14998 -> V 16064 -> corner (16064, 8791) -> V 15901 -> via (15901, 8430) -> 8430 (CORRECTED: this row only passes over flip-flop column 9 8058-8490; see the next section above for where it goes).
 - **Traps, twice the same:** two wires on one track, their vias 35 px apart, joined by the tracer. x 17284: one wire ends at the via 15137, another starts at the via 15172 (the upper one belongs to the inverter column 8 13848). x 16607: 14930 and 14968. x 20236: 20482 and 20518. Two vias one above the other on one track = look at the photo.
-- **Still open:** the 10 counts against the 9 measured on 1987 chips (the way to the pin adds no gate that could shorten the pulse, unless the two flip-flops do); the flip-flops' data pins; the source of V 8612; where the composite sync goes after column 9.
+- **Still open:** the 10 counts against the 9 measured on 1987 chips (the way to the pin adds no gate that could shorten the pulse, unless the two flip-flops do); the flip-flops' data pins; the source of V 8612.
 
 ## THE SCAN LINE ENDS ITSELF: 114 counts, count 0 twice; the horizontal sync latch is found (2026-12-22)
 `verilog/gime_hline.v`, `check_hline.py` (proved; four broken copies fail).
@@ -1605,7 +1629,7 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
 | A8 | x5 m64 a4 a5 a7; x5 m128 a5 a6; x5 m128 a7; nx m128 a7; m64 a6 a7; m32 a5 a6 a7; m16 a4 a5 a6 a7; HVEN | 11444; 12415; column 18 11588; column 18 12487; 11829; 12002; 12177; V 4554; sum 11519-11820 |
 
 - **Result:** 16, 32, 64, 80, 128, 160 and HVEN (256) add exactly, from every state.
-- **40 bytes: one carry is missing.** A7 has the term x5 m32 a3 a4 a6; A8 has no matching x5 m32 a3 a4 a6 a7. The 8-input NAND has exactly eight gates and all eight are accounted for (photo). From a[7:3] = 11011 the next row is 256 bytes too low. Starting at 0 that is after row 31 (counting from 0), so a 24-row text screen never meets it, and a 40-byte graphics screen would. PREDICTION, not tried on hardware: `hwtest/ROW40.BAS`.
+- **40 bytes: one carry is missing.** A7 has the term x5 m32 a3 a4 a6; A8 has no matching x5 m32 a3 a4 a6 a7. The 8-input NAND has exactly eight gates and all eight are accounted for (photo). From a[7:3] = 11011 the next row is 256 bytes too low. Starting at 0 that is after row 31 (counting from 0), so a 24-row text screen never meets it, and a 40-byte graphics screen would. CONFIRMED: seen by Luc Dion, and by Craig running `hwtest/ROW40.BAS` on a 1986 GIME (2026-12-22): the 6th row begins with A, not D.
 - **20 bytes: the step is 16.** No gate takes x5 with m16. The register stops at A3, so it cannot hold a step of 4 anyway. Whether something else supplies the 4 is not read.
 - A web search found no report of either.
 - **Next:** x5's driver, then what fires the two loads, then the address pins.
