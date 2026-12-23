@@ -1126,7 +1126,19 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
-## COMPOSITE VIDEO READ: hue, burst, mono and the level gates; the pad's side is still open (2026-12-22)
+## COMPOSITE VIDEO JOINED TO THE PIN; the voltages are inferred, not read (2026-12-22, later)
+Each of the three level wires goes through one large inverter (input on the first row, output on the middle row) to one input of the CVIDEO pad. Followed by eye wherever wires jog, stack or cross a cell.
+- **a -> top input.** V 12073 -> 11146 over column 11 -> V 13180 -> 11392 over column 10 -> jog to 11430 over column 9 -> V 15750 -> **driver column 8 19186 (type 156)**, out 19289 -> V 17093 -> 19254 over column 7 -> 19192 over 6, 5 -> V 20359 -> 19090 over 4 -> 19581 over 2 -> pad.
+- **b -> centre input.** V 7305 -> 9357 -> 9501 -> V 9827 -> 9468 over column 13 -> V 10996 -> 9747 over 12 -> jog x 12215 -> 9857 over 11 -> V 13862 -> 9998 over 10 -> V 15003 -> 10489 over 9 -> V 16398 -> 11227 over 8 -> V 19552 -> **driver column 0 15208 (type 158)**, out 15300 -> V 25180 -> pad.
+- **c -> bottom input.** V 10908 -> 8806 over column 12 -> V 12545 -> 9890 over 11 -> V 13432 -> 10033 over 10 -> V 14616 -> 10697 over 9 -> V 15462 -> 11680 over 8 -> V 16987 -> 11753 over 7 -> V 18496 -> 11930 over 6 -> V 19845 -> **driver column 5 13925 (type 120)**, out 14026 -> jog -> 14064 over 4 -> 14102 over 3 -> 14207 over 2 -> 14248 over 1 -> V 24545 -> 14633 over 0 -> V 25077 -> V 25150 -> pad.
+- **Correction:** the bottom input does NOT come from V 17506 / column 8 15350, as written further down.
+- **Weakest link:** b crosses flip-flop column 12 9696 (type 71), the only copy on the chip, so no bare copy could be compared; an unbroken strip shows across it. The two type 54 crossings match a bare copy (column 11 6763).
+- **Weights 4 : 2 : 1 for c : a : b, INFERRED.** Then sync = 0, black = blank = 2, greys 2, 3, 5, 7, burst 1 to 3. Sync is 2 steps below black, white 5 above, the burst +-1. At 20 IRE a step that is -40, +100 and +-20, the NTSC standard.
+- **Not explained:** the pad's three inputs drive four gate stripes each (top: upper array; bottom: lower array; centre: two in each), apparently the same length. Three equal weights would make greys 1 and 2 the same, and colour intensities 0 and 1 the same.
+- **A scope can settle it:** CVIDEO with palette 0, 16, 32, 48 in turn. Predicted steps above black 0 : 1 : 3 : 5, sync 2 below. Equal weights would give 0 : 1 : 1 : 2, sync 1 below.
+- **Traps:** stacked vias at (25077, 14598 / 14633) and at x 25150 (15399, 15434, 15469, 15504) are different wires, and at (25180, 15470-15640) one wire lies over another. (17503, 15207 / 15243) is another false join.
+
+## COMPOSITE VIDEO READ: hue, burst, mono and the level gates (2026-12-22; joined to the pin, see above)
 Read with the tracer, checked on the metal and transistor photos. `verilog/gime_composite.v`, `check_composite.py` (proves the two tables below from the gates; it fails if one hue wire is swapped).
 - **The colour clock is a delay line.** The clock divider's 3.58 MHz output (T, V 12662) enters a chain of eight latches and moves one latch per HALF crystal clock, because the clock pair V 13510 / V 13375 is swapped at every other latch. Eight latches with true and inverse outputs give 16 phases, 22.5 degrees apart. Order: c11 6025 -> c11 4350 -> c11 3831 -> c10 5265 -> c10 5582 -> c10 3235 -> c9 3161 -> c9 3558. V 13135 clears them. (Latch outputs: D-210 inverse, D-280 true, as before.)
 - **Hue = colour bits D3-D0.** Fifteen five-input NANDs, each with four colour bits and one phase wire. Hues 1-11 are 11-21 half steps late (h + 10), hues 12-15 are 23-26 (h + 11). **One step of the 16 is skipped, between hues 11 and 12.** Two wide NANDs collect them, then a cell at c11 5191; its output is V 12254.
@@ -1144,7 +1156,7 @@ Read with the tracer, checked on the metal and transistor photos. `verilog/gime_
 | colour, intensity 0-3 | 5/1, 6/2, 7/3, 7/5 |
 
   So the brightest colours swing less, which fits their pale look, and black equals blank.
-- **OPEN, and it matters:** the voltages. In the pad (RGB pads are the same cell) the three inputs drive equal amounts of transistor: 4 gates x one half, 4 x the other half, 2 x both. Three equal units give only 4 levels, so either there is another block between a, b, c and the pad, or the units differ in a way not seen. a, b and c are each followed to column 9-16 cells but not joined to the pad's three wires. Do not read the code as a voltage.
+- **OPEN, and it matters (partly answered above):** the voltages. In the pad (RGB pads are the same cell) the three inputs drive equal amounts of transistor: 4 gates x one half, 4 x the other half, 2 x both. Three equal units give only 4 levels, so either there is another block between a, b, c and the pad, or the units differ in a way not seen. a, b and c are each followed to column 9-16 cells but not joined to the pad's three wires. Do not read the code as a voltage.
 - **Joined by elimination, not seen:** the vias at (12106, 8146) and (12106, 8180) must be one wire (all other ends are inputs).
 - **Traps found:** V 12755 joins c12 5911 to c11 5774 only, not to c11 5911 (that error first put the burst on hue 7). V 9677 at c12 11003 is a separate wire from V 9794 at c13 11006.
 - **Craig, CRESTEST.BAS, 1986 GIME:** screen 4 (CRES = 3) is one solid colour; screens 2, 3 and 5 show white, green and blue. Fits CRES = 3 = palette 0.
@@ -1170,7 +1182,7 @@ Followed with the tracer and checked by eye on the metal photo wherever wires jo
 - Flip-flop clocks V 13180 and V 13341, from column 10 7434 (type 138).
 - **All six bits meet at one gate:** column 10 7697 (type 121), a six-input NAND, output V 13741 -> column 11 7552. It sees one extreme, all ones or all zeros. The six wires also run up to many gates in columns 9 and 10, rows 3500-6000, and R high and G high to columns 11-14. Probably the composite colour circuit. NOT READ.
 - **Composite sync, corrected:** 8430 passes over column 9, jogs to 8393 over column 10, V 13214 -> column 11 8146 (NOR2 8124-8205) and 8253 (inverter 8229-8276). R high and G high reach the same cluster.
-- **CVIDEO's three inputs** followed part way: top to column 2 19581; centre to buffer column 0 15208, then V 19552, column 8 11227 (a pass), V 16398; bottom to V 17506, column 8 15350.
+- **CVIDEO's three inputs** followed part way: top to column 2 19581; centre to buffer column 0 15208, then V 19552, column 8 11227 (a pass), V 16398; bottom to V 17506, column 8 15350 (WRONG for the bottom one, see the section on joining the pin).
 - **Traps:** stacked vias at (15460, 10664 / 10697) and (15516, 10073 / 10140) are different wires; the staircase at x 15680-16100, y 8660-9060 shifts every vertical track one or more places right; row 6824 of column 9 and rows 6579, 6614, 6824 of column 10 are passes.
 - Verilog: `verilog/gime_rgbout.v`. It only records the mapping. There is no proof, because there is no logic in it to prove.
 

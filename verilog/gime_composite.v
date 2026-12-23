@@ -2,9 +2,10 @@
 // Traced on the die photos; see NOTES.md "COMPOSITE VIDEO READ".
 //
 // NOT read, so not claimed here:
-//  - the blocks between a, b, c and the three inputs of the CVIDEO pad,
-//  - the voltages. The pad's three inputs drive equal amounts of transistor, so they do not
-//    simply weigh 4, 2 and 1. The code {c,a,b} below is a label, not a measured level,
+//  - the voltages. Weights c : a : b = 4 : 2 : 1 are INFERRED: they give sync 2 steps below
+//    black, white 5 above and a burst of +-1, which at 20 IRE a step is the NTSC standard
+//    (-40, +100, +-20). But the pad's three inputs drive equal numbers of gate stripes, and
+//    how that could give 4 : 2 : 1 is not understood. Not measured,
 //  - whether the burst cell inverts (written here as XOR),
 //  - where the burst window and the two blanking wires come from.
 
@@ -78,4 +79,15 @@ module gime_composite(
   assign c = (active & grey & i1)              // c13 8360
            | (active & i1 & i0)                // c13 8118
            | (active & ~grey & chroma);        // c13 8852. All three meet at c13 8490
+endmodule
+
+// The last step to the pin: one large inverter each, then the pad cell's three inputs.
+// Followed on the photos; there is nothing here to prove.
+module gime_composite_drv(
+  input  a, b, c,
+  output pad_top, pad_centre, pad_bottom
+);
+  assign pad_top    = ~a;   // c8 19186 (type 156)
+  assign pad_centre = ~b;   // c0 15208 (type 158)
+  assign pad_bottom = ~c;   // c5 13925 (type 120)
 endmodule
