@@ -5,7 +5,7 @@
 //  - the voltages. Weights c : a : b = 4 : 2 : 1 are INFERRED: they give sync 2 steps below
 //    black, white 5 above and a burst of +-1, which at 20 IRE a step is the NTSC standard
 //    (-40, +100, +-20). But the pad's three inputs drive equal numbers of gate stripes, and
-//    how that could give 4 : 2 : 1 is not understood. Luc Dion measured 0, 1.0, 2.7, 5.0 for
+//    how that could give 4 : 2 : 1 is not understood. Provisional measurement by Luc Dion: 0, 1.0, 2.7, 5.0 for
 //    palette 0, 16, 32, 48 and sync at -2.5 (1986, after the board's amplifier): a fair fit,
 //  - whether the burst cell inverts (written here as XOR),
 //  - where the two blanking wires come from. The burst window is in gime_hline.v (gime_burst).
