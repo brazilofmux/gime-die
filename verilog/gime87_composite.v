@@ -3,7 +3,7 @@
 // 2-way switch where the 1986 has fifteen 5-input NANDs.
 //
 // NOT read, so inputs here or taken from the 1986:
-//  - the register behind mono and the latch behind burst_win; bpi's latch is column 37 14664, whose data
+//  - the latch behind burst_win; mono's latch is column 37 14114, data D4, same strobe as bpi's; bpi's latch is column 37 14664, whose data
 //    wire is followed to D5; that its register is FF98 is by use (Luc Dion's test of FF98 bit 5 on both chips),
 //  - whether the burst takes T5 or its inverse, relative to the hues (the wire at the XOR is NOT T5),
 //    (the phase line's clock IS read: V 17230 <- driver 10 9650 <- the crystal/8 stage 13 6291, 3.58 MHz)
