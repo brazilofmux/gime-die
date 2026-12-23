@@ -31,19 +31,21 @@ module gime_textcolor (
     wire plain = ~(pix & coco3 & text & ~attr_en);               // column 4 NAND4, output 17657: palette 1 on palette 0
     assign color[0] = ~(b0 & f0 & plain & other0_n);             // column 4 NAND4, output 17690
 
+    // unused_*: read from the die, but no register setting can switch them on. Best guess: attribute colours for CoCo 1/2 text.
+
     // bit 1
     wire b1 = ~(coco3 & text & attr_en & pix_n & attr[1]);       // column 2 NAND5, output 21079
     wire f1 = ~(coco3 & text & attr_en & pix   & attr[4]);       // column 2 NAND5, output 21289
-    wire b1x = ~(k & m & n & attr_en & pix_n & attr[1]);         // column 2 NAND6, output 20802
-    wire f1x = ~(k & m & n & attr_en & pix   & attr[4]);         // column 2 NAND6, output 20835
-    assign color[1] = ~(b1 & f1 & b1x & f1x & other1_n[0] & other1_n[1]); // column 2 NAND6, output 20033
+    wire unused_b1x = ~(k & m & n & attr_en & pix_n & attr[1]);         // column 2 NAND6, output 20802
+    wire unused_f1x = ~(k & m & n & attr_en & pix   & attr[4]);         // column 2 NAND6, output 20835
+    assign color[1] = ~(b1 & f1 & unused_b1x & unused_f1x & other1_n[0] & other1_n[1]); // column 2 NAND6, output 20033
 
     // bit 2
     wire b2 = ~(coco3 & text & attr_en & pix_n & attr[2]);       // column 3 NAND5, output 19683
     wire f2 = ~(coco3 & text & attr_en & pix   & attr[5]);       // column 3 NAND5, output 20101
-    wire b2x = ~(k & m & n & attr_en & pix_n & attr[2]);         // column 4 NAND6, output 20870
-    wire f2x = ~(k & m & n & attr_en & pix   & attr[5]);         // column 3 NAND6, output 20660
-    assign color[2] = ~(b2 & f2 & b2x & f2x & other2_n);         // column 4 NAND5, output 20311
+    wire unused_b2x = ~(k & m & n & attr_en & pix_n & attr[2]);         // column 4 NAND6, output 20870
+    wire unused_f2x = ~(k & m & n & attr_en & pix   & attr[5]);         // column 3 NAND6, output 20660
+    assign color[2] = ~(b2 & f2 & unused_b2x & unused_f2x & other2_n);         // column 4 NAND5, output 20311
 
     // bit 3 has no attribute latch: any foreground pixel sets it, which is why attribute foregrounds use palettes 8-15
     wire f3 = ~(coco3 & text & attr_en & pix);                   // column 8 NAND4, output 15940

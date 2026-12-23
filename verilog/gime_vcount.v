@@ -15,6 +15,8 @@ module gime_vcount(input [8:0] line, input h50, input [1:0] lpf,   // lpf = FF99
   assign sel_n[5] = ~&{ h50, ~lpf[1],  lpf[0]};
   assign sel_n[6] = ~&{ h50,  lpf[1], ~lpf[0]};   // row 13856: capped at both ends, NOT CONNECTED
   assign sel_n[7] = ~&{ h50,  lpf[1],  lpf[0]};
+  // decoded, but the two outputs end at the cell edge. Meant for a fourth picture height (FF99 bits 6-5 = 10, often called "210 lines"): a guess
+  wire unused_lpf10_60hz_n = sel_n[2], unused_lpf10_50hz_n = sel_n[6];
   // shared decodes, active low
   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
