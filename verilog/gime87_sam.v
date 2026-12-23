@@ -20,7 +20,7 @@ module gime87_numdec (input a0, a1, en_n, output [3:0] n);
 endmodule
 
 // c_n / d_n: strobes of FFC0-FFCF / FFD0-FFDF, low when selected.
-// e = the CPU clock pin E, followed to the pad. rw = R/W (high = read), named by use only, its wire is not joined to the pin.
+// e = the CPU clock pin E, followed to the pad. rw = the R/W pin (high = read), followed to the pad too.
 // A bit changes as soon as E goes high in a write cycle.
 // Q has no part in it, unlike the palette and the mapper registers (gime87_palctl.v: E and Q both high).
 // Order as in gime_sam: V0 V1 V2 F0 F1 F2 F3 F4 F5 F6 R1. ty = all-RAM (FFDE/FFDF).

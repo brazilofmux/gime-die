@@ -1,7 +1,7 @@
 // Palette control of the 1987 GIME: address select, read control and write strobe, read from the die
 // (NOTES: "THE PALETTE'S WRITE SIGNAL"). E and Q are the CPU clock pins, rw the R/W pin (high = read).
 // t  = address FFB0-FFBF (its gates are read elsewhere in NOTES).
-// e2 = outside the picture AND FF91 bit 2 (undocumented).
+// e2 = CPU read AND FF91 bit 2 (undocumented). Until 23 December 2026 this said "outside the picture": a false join.
 module gime87_palctl (input e, q, rw, t, e2, output cpu_addr, rd, wr);
     assign cpu_addr = t & (e | q);           // the CPU's A0-A3 address the palette: the mark on the screen
     wire m  = ~(e & q & t);                  // 24 17210
