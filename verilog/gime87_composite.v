@@ -3,9 +3,9 @@
 // 2-way switch where the 1986 has fifteen 5-input NANDs.
 //
 // NOT read, so inputs here or taken from the 1986:
-//  - burst polarity: the cell at column 10 8995-9195 has the size and place of an XOR; written as on the 1986,
-//    (measured by Luc Dion on both chips: FF98 bit 5 turns every hue by half a circle, as an XOR here would)
-//  - the registers behind mono and bpi, and the latch behind burst_win,
+//  - the register behind mono and the latch behind burst_win; bpi's latch is column 37 14664, FF98 D5 by use
+//    (Luc Dion's test: FF98 bit 5 turns every hue by half a circle on both chips); its data bit is not traced,
+//  - whether the burst takes T5 or its inverse, relative to the hues (the wire at the XOR is NOT T5),
 //    (the phase line's clock IS read: V 17230 <- driver 10 9650 <- the crystal/8 stage 13 6291, 3.58 MHz)
 //  - inversions through the selectors and the switch (the same for all hues, so they cannot mix hues up).
 
@@ -35,7 +35,7 @@ module gime87_composite (
     wire active = ~(csync | blank);                       // NOR2 10 10386, output 10438 = V 17478
     wire burst_on_n = ~(burst_win & mono_n);              // NAND2 11 8222
     wire burst_on   = ~burst_on_n;                        // inverter 11 6508
-    wire burst      = line[4] ^ bpi;                      // as on the 1986, see above
+    wire burst      = line[4] ^ bpi;                      // XOR column 10 8995 (9076, 9181), out 9006; NOTES "THE 1987 BURST GATE"
     wire i1 = pal[5], i0 = pal[4], i1_n = ~i1, i0_n = ~i0; // inverters 11 5498, 11 5114
 
     // a: seven-input NAND 11 6230-6500 -> V 18364 -> 12486 -> V 20208
