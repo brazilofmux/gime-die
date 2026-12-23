@@ -1205,6 +1205,8 @@ Sources: **Luc Dion** (Frozenbeefpie), https://github.com/Frozenbeefpie/gime-mea
 
 **Open for Luc's machines:** 1986, line clock: writing FF94 to a RUNNING timer, no event pending, should give the first event after N + 1, then N + 2 (stopped start: N + 2). Also 1986: with the timer stopped at 0, writing FF95 alone should start it, because the load is held open (Luc's V0.6 report has an FF95-alone test, but its codes are not explained, so not compared). The FF9E POKE test in CoCo 1/2 mode.
 
+**ANSWERED by Luc Dion, 2026-12-22, all three as predicted:** (1) FF94 alone on a running timer with no reload pending: first interrupt after N + 1 on the 1986 (M5_V0.6_1986 Z067-Z068, M5_V0.8_1986 Z034, Z036), then N + 2 (M5_V0.7_1986 Z053, Z055). (2) FF95 alone with the timer stopped at 0 starts it, first interrupt after N + 2, on the 1986 AND the 1987 (M5_V0.6 Z037-Z048, Z061, Z063). (3) FF9E in 32-column text, 1986 and 1987, with photos: 64 and 128 change nothing, 32 moves the screen by 8 rows, 1 moves it by 8 characters. He notes that the N + 2 in his table for FF95 then FF94 is for a stopped timer.
+
 ## THE TIMER IS READ: ALL 12 BITS, RELOAD, INTERRUPT. PREDICTED PERIOD N + 2 (2026-12-22)
 `verilog/gime_timer.v`, `check_timer.py` (proved: gates; +1 through the ripple from every state; period for every N; seven broken copies fail).
 
@@ -1657,7 +1659,7 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
 - **The switches:** select = NOT COCO (V 13135 / V 9683), +34 the register latch's inverse output, +141 the SAM pair, +175 out. A16-A18 and A3-A8 have no switch.
 - **The SAM pairs:** cross-coupled OAI21 and OAI211, the same circuit as V0-V2. Seven pairs on exactly A9-A15 = the documented F0-F6. INFERRED: the names (from position; their address decode is not read) and the direction of the select.
 - **So in CoCo 1/2 mode** the start address is SAM F0-F6 for A9-A15, FF9D D5-D7 for A16-A18, FF9E D0-D5 for A3-A8. FF9D D0-D4 and **FF9E D6-D7 are ignored**.
-- **VCC differs (read only, tcc1014graphics.cpp:10650):** 512 * SAM offset + (register & E0FF) * 8. It keeps FF9E D6-D7 and adds them. The die says the mask should be E03F. PREDICTION, not tested on hardware: in 32-column text POKE &HFF9E,64 changes nothing (VCC moves the screen start by 512 bytes); POKE &HFF9E,32 moves it by 256 bytes in both.
+- **VCC differs (read only, tcc1014graphics.cpp:10650):** 512 * SAM offset + (register & E0FF) * 8. It keeps FF9E D6-D7 and adds them. The die says the mask should be E03F. CONFIRMED on a 1986 and a 1987 by Luc Dion, 2026-12-22 (128 too): in 32-column text POKE &HFF9E,64 changes nothing (VCC moves the screen start by 512 bytes); POKE &HFF9E,32 moves it by 256 bytes in both.
 - **Next:** the mode logic between stages A3-A8 (column 19 9400-12800), then what fires the two loads, then the path to the address pins.
 
 ## CORRECTION: that counter is FF9F, the horizontal offset; the byte beside it is FF9E; HVEN is read (2026-12-22)
