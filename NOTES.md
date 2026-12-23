@@ -586,6 +586,34 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **Order of these switches (type 186):** output, its inverse, input a, ..., input b on the row before the end, select on the end row. A data row can run straight through the cell and leave on the other side.
             - **Column 8 18625 and 18838 are NAND4s with the output on the row away from the three oval contacts:** inputs 18660 = A0, 18695 = A1, 18728, 18763; the lower one 18868 = NOT A0 (inverter 19009/19044), 18903 = A1, 18937, 18973. Address decoders, not followed.
             - **Tool notes:** column 16 has no index in `cells86/metal/index.json` (it sits on a seam), so `look86.py 16 ...` crashes and leaves an old output picture in place. Faint rings at plain crossings are not vias: compare with a known one next to it.
+          - **1987: WHAT THE DEVICE SELECT GATES DECODE (2026-12-23).** Every pin listed was followed in the photos; "low" outputs, one gate per page group.
+            - **Wires named:** 20264 (V 18824, V 17901, V 19338) = **NOT FExx**: up V 17230, one track right at y 18728 to V 17255 -> 17473 -> 17229 -> V 14846 -> 16286 = output of decoder 28 16000. 20159 (V 18737) = NOT A7. 20229 = 19880 (left) = 19741 = **NOT A4**. 19811 = **A4**. 19706 / 19950 / 19426 / V 18018 = A5. 19671 (34) = 19391 = 19775 (33) = A6. 19810 (right) / 20089 = FFxx (as noted before).
+            - **FALSE JOINS found:** row 19496 between x 18128 and 18155 (bare chip: left piece = A7, right piece = A4); V 17230 at y 18705 (upper piece = A4 turns left, lower piece comes from V 17255); 19216 at x 18655 (steps down to 19250 = A5; it does not join the via (18687,19217)); V 18079 at y 18270 (comes from V 18055); 20404 and 20438 at column 33; 20055 left and right of column 33.
+            - **Gates:**
+              - NAND5 33 20144 = FFxx, NOT FExx, NOT A7, NOT A6, NOT A4 = **FF00-FF0F and FF20-FF2F, the two PIAs.**
+              - NAND5 34 20308 = the same with A4 = FF10-FF1F, FF30-FF3F. NAND5 34 19934 = NOT A7, A6, A5 = FF60-FF7F. NAND2 34 20144 joins these two, inverter 34 20518 turns it: one line, low for the **unused I/O areas**.
+              - NAND6 34 19316 = FFxx, NOT FExx, A6, A5, A4 and 19356. FFF0-FFFF if 19356 is A7: LIKELY, not followed (19356 -> V 18798 -> 19286).
+              - NAND8 34 19582 = FFxx, NOT FExx, NOT A7 (on two pins), A6, A5, A4, M = **FF70-FF7F AND M**.
+              - NAND8 32 19562 / 32 20098 = FFxx, NOT FExx, NOT A7, A6, A5, NOT A4, M and Z / NOT Z. Z = 19672 -> V 17204 -> 19113 over 31 -> V 16716 -> 19252 = A3 by the selector slot rule. So **FF68-FF6F AND M, FF60-FF67 AND M**. LIKELY (A3 not followed from its pad).
+            - **M = V 18079 -> V 18055 -> 18066 = NOT Q (pin +226) of latch 32 17840, whose data is D2.** Its enable (17891 / 17926, shared with latches 31 17746 and 31 18200) is not followed. LIKELY FF90 D2, the documented SCS bit; if so FF60-FF7F gets its own select codes when that bit is 0. INFERRED.
+            - **Two more selects share one enable E (V 16579):** NAND2 31 18608 (18624, E) -> W2 = V 17174 = 20020; NAND2 31 17596 (17647, E) -> 17682 -> V 17451 -> jog at y 18518 -> V 17424 -> 19986. By their place LIKELY the internal and the cartridge ROM; not proved. The older note that 18608 takes A4 on pin 18694 is WRONG: the row ends over A4's jog without a via, and its other end is V 16579.
+            - **The three encoder gates (a 1 in the column = that decode sets the bit):**
+
+              | decode | X = 33 20492 | 33 19936 | 32 19900 |
+              |---|---|---|---|
+              | FF0x, FF2x (PIAs) | 1 | 1 | 0 |
+              | FF1x, FF3x, FF60-FF7F | 0 | 1 | 0 |
+              | FF60-FF67 AND M | 1 | 0 | 1 |
+              | FF68-FF6F AND M | 0 | 0 | 1 |
+              | FF70-FF7F AND M, and FFFx (likely) | 1 | 0 | 0 |
+              | 18608 (ROM select, likely) | 1 | 1 | 1 |
+              | 17596 (ROM select, likely) | 0 | 1 | 1 |
+
+              FF60-FF7F AND M also sets the FF60-FF7F row, so its codes add up: 1 1 1, 0 1 1, 1 1 0.
+            - Pins (corrected): 32 19900 has inputs 19917, 19952, 19986, 20021 and output 20055 -> V 18113 -> V 18088 -> 20649.
+            - **S1 is not simply X:** the switch 32 20598 picks between X (20753) and the third gate (20649). So the table is not yet the pin code. The switch selects are not read.
+            - **OPEN: no gate here decodes FF40-FF5F (the disk controller).** All zeros in this table is also every address none of them knows. Either it comes in through the switches or from a gate not found. Do not publish a code table before that is settled.
+            - **Doubt on an older entry:** "A3 = ... 19357 -> V 16476 -> V 17338" joins 19706, which is A5 here. One of the crossings at columns 31 to 33 is false.
           - **Delay line, where it stands:** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
