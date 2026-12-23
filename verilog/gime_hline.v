@@ -42,7 +42,7 @@ endmodule
 
 // The colour burst window, column 14 16583 (type 209, the sync latch's cell upside down) and 16804 (type 265). win = V 9929 = V 9933,
 // to gime_composite.v's burst_win. Same ck_n and reset (V 8515) as the sync latch.
-// open_n = V 7896, the count-10 gate that also opens the outer window (gime_hcount.v; b_idle = that window is still shut).
+// open_n = V 7896, the count-10 gate. b_idle = V 6186 = horizontal blanking, 1 until count 16 (gime_hcount.v).
 // close_n = column 15 NAND4 17607, V 8333. It looks only at the low four bits.
 module gime_burst_gates(input [6:0] h, input b_idle, output open_n, close_n);
   assign open_n  = ~&{~h[6], ~h[2], h[3], ~h[0], h[1], b_idle};

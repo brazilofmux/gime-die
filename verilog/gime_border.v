@@ -23,7 +23,7 @@ module gime_border(
   input  [5:0] ff9a,                                      // latches column 12: D0 6510, D1 7076, D2 14018, D3 6162, D4 6824, D5 14255
   input        coco,                                      // FF90 D7, by V 9683 (one select for all six)
   input        ag, gm2, gm1, css, old_red_n,
-  input        hblank,                                    // V 6186: outside counts 10-109 of the line
+  input        hblank,                                    // V 6186: on from count 109 to 16
   input        vblank,                                    // V 16316 = V 12695: the 7 lines around field sync
   input        hborder, vborder,                          // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
   output [5:0] colour,                                    // to the RGB selectors

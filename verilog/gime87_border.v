@@ -20,10 +20,10 @@ endmodule
 // Bit order is FF9A's: [5:0] = R1 G1 B1 R0 G0 B0.
 // border = OR2 column 8 11396, high outside the picture in any direction.
 // coco = FF90 D7, followed from its latch 27 13686 to the select pins (NOTES: "S1 IS THE COCO MODE BIT").
-// The selector cell also holds its result, clocked by OR2 column 7 10420. That part is not read, so this
-// module gives the colour that is chosen, not the dot at which it appears. Blanking is not read either.
-module gime87_border (input border, coco, input [5:0] palette, ff9a, input ag, gm2, gm1, css, output [5:0] rgb);
+// blank = OR2 column 7 10420 (gime87_blank.v), a third wire shared by the six cells. (First taken for a clock: wrong.)
+// That it forces black is BY USE: the upper half of the cell, and whether the output is inverted, are not simulated.
+module gime87_border (input border, coco, blank, input [5:0] palette, ff9a, input ag, gm2, gm1, css, output [5:0] rgb);
     wire r, gh, gl, b;
     gime87_oldborder o (ag, gm2, gm1, css, r, gh, gl, b);
-    assign rgb = !border ? palette : coco ? {r, gh, b, r, gl, b} : ff9a;
+    assign rgb = blank ? 6'h00 : !border ? palette : coco ? {r, gh, b, r, gl, b} : ff9a;
 endmodule
