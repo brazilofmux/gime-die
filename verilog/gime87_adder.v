@@ -1,5 +1,6 @@
 // 1987 GIME: the full adder cell, columns 28 and 29 of the lower field (one single bit, 28 18912; two double cells, 28 19681 and 29 19401).
 // READ on the averaged acid photo: every transistor (19 N, 19 P), how they group into gates, and which gates share a poly wire.
+// Read on the single cell. The double cells have the same gates except for the carry stage in the middle, which is laid out differently and not read.
 // INFERRED: the short metal links between the gates, marked (i). check_adder87.py shows that they can be completed to a full adder,
 // and that every completion makes the first XOR this way. Carry between cells is not traced.
 module gime87_adder(input a, b, c, output sum, carry);
