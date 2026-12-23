@@ -1126,7 +1126,11 @@ S = foreground pixel (20835), NOT S = 20066, C = attributes on, J = text, G = Co
 **Correction:** the four inputs called "kill" (column 5 17654, 20764, 18597; column 8 17752) turn a colour bit ON: the register D is NOT(input OR colour). They come from wide gates in columns 6, 7, 6 and 9. Probably the CoCo 1/2 colours; not read. Renamed `old` in the Verilog.
 **Check:** `verilog/gime_gfx.v`, `check_gfx.py`: every byte, every pixel, 2/4/16 colours, plus palette 0 for CRES = 3. Holds K, M', N and the unread terms inactive. Three broken copies fail.
 
-## THE SYNC AND BURST LATCHES ARE GATED BY THE LINE COUNTER'S OWN CLOCK (2026-12-22, latest)
+## READING FF93 CLEARS THE FIRQ FLAGS: the wire is followed all the way (2026-12-22, latest)
+- V 6130 -> 13575 across column 16 -> V 7258 -> 18077 across column 15 -> V 8744 -> 18150 across column 14 -> V 9769 -> 18118 across column 13 -> V 11249 -> 18373 across column 12 -> V 12405 -> 18726 across column 11 -> V 13519, the clear of the FIRQ flags.
+- Trap: at x 7258 two vias are stacked. 18083 is this wire; 18117 is NOT h4 (V 7252), a different wire.
+
+## THE SYNC AND BURST LATCHES ARE GATED BY THE LINE COUNTER'S OWN CLOCK (2026-12-22)
 - **"V 8612" was three wires** that meet at pairs of vias side by side near (9825 / 9860, 16693) and (10821 / 10856, 16694-16800). The one at the latches is x 9825: rows 16683 (left part), 16858, 16926, 17172 -> down to 19793 -> via (8325, 19793) -> up to (8325, 19310) -> 19304 / 19300 across the line counter's flip-flop in column 15 -> V 7507 = V 5537, NOT CK/16.
 - The same wire goes right over 19793 / 19797 across column 13 -> V 11584 -> columns 11 (21064) and 12 (21482), beside the address counters. Not followed further.
 - The part on x 9860 (columns 15 16958, 13 16683 and 18046, 12 15684) is the shared input of the interrupt flags, a different wire.
@@ -1361,7 +1365,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 
 **Reading a register clears its flags:**
 - V 5201 = V 8899 = clear of all six IRQ flags = NOR3 column 17 11478 of number 2 (V 5492) and V 5493.
-- The NOR3 next to it, column 17 11350, has number 3 (V 5705) and V 5467 -> V 6130 -> column 16 13575. The FIRQ clear is V 13519. The link between V 6130 and V 13519 is NOT followed.
+- The NOR3 next to it, column 17 11350, has number 3 (V 5705) and V 5467 -> V 6130 -> column 16 13575. The FIRQ clear is V 13519. (The link is followed now, see the top.)
 - Numbers 2 and 3 come from a second decoder, NAND5s in column 17 11792 and 12037. V 5493 / V 5467 are page strobes (NAND5 column 17 11106 / 10896).
 
 **Not settled:** which edge at the pin counts (the inversions in the input cells are not read); the flags' other shared input (V 5688 = V 7973, V 8612; V 13611); the event sources themselves; the second users of IL0-IL2 (column 15 4195, column 13 4027, column 16 13517), probably for reading.
