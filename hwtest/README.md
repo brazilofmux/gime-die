@@ -73,3 +73,9 @@ VCC takes rows above 7 from its own 12-row font table (`cc3Fontdata8x12`), not f
 - The GIME's year, 1986 or 1987.
 
 VCC, for comparison: it returns without drawing anything when both bits are on (`tcc1014graphics.cpp`, the `Bpp=3` cases). Read from its source, not run.
+
+# ROW32.BAS: does the 1987 GIME carry too often in 32-byte rows?
+- The 1986 GIME loses a carry in 40-byte rows (ROW40.BAS). The 1987 die has one extra gate that supplies it, but the gate also works in 32-byte rows, where it should not.
+- The program shows 32-byte text rows starting 24 bytes into the screen. **Look at the 8th row from the top.** D = the address is fine. G = one carry too many.
+- Expected from the dies: **1986 D, 1987 G.** Not run yet. Please note which GIME it is.
+- Every second character is an attribute byte shown as a character. That is normal.
