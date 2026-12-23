@@ -631,6 +631,32 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - No mark over the border. Fits the border switch, which comes after the palette.
             - On a write the old colour shows first, then the new, about 2.4 dots into the mark at 1.79 MHz and about 6 at 0.89 MHz. **The gates do not explain this yet:** the palette array's write strobe is not read.
             - From the gates (not measured): the mark should start where Q rises and end where E falls, plus a delay equal at both ends.
+          - **1987: THE ROM SELECT CASES: HOW FF90 D0, D1 AND D3 CHOOSE THE ROM (2026-12-23). Mode bits read, address terms partly OPEN.**
+            - **Names:** latch 31 17746 = FF90 D1 (MC1): Q -> V 16728 -> 17613 -> V 15713; inverse 17822 -> (15875,17892) -> V 15873 -> 18380 / 18904. Latch 31 18200 = MC0 by use: Q 18206 -> V 16467 -> 17333 -> V 15682 -> 17403 / 17543; inverse -> via (16430,18241) -> 17578 -> V 15914. Latch 31 17270 = MC3 by use: Q 17578 -> V 16728 (another piece) -> 17438 -> V 15646 -> 17333 of 29 17104 -> V 14753 -> 17928; inverse 17508 -> via (16310,17508) -> 17648 -> V 15769. NOT FExx = V 14846. 18939 = FExx page, high (V 14959). NOT FFxx = 18381 (V 13989), also V 15128.
+            - **Internal ROM (inputs of NAND5 29 18596):**
+
+              | gate | mode term | FExx term | other terms |
+              |---|---|---|---|
+              | NAND4 30 17560 | MC1, NOT MC0 | NOT MC3 | e |
+              | NAND5 30 17362 (out 17543 -> V 15943 -> 18694) | MC1, NOT MC0 | MC3, NOT FExx | e |
+              | NAND5 29 18816 | NOT MC1 | NOT MC3, FExx | e, y |
+              | NAND4 29 18398 | NOT MC1 | NOT FExx | e, y |
+              | NAND5 29 19200 | any | | FFE0-FFFF |
+
+            - **Cartridge ROM (inputs of NAND4 29 17700):**
+
+              | gate | mode term | FExx term | other terms |
+              |---|---|---|---|
+              | NAND6 29 17444 | MC1, MC0 | NOT MC3 | NOT FFxx, b, h |
+              | NAND8 29 17104 (out 17124 -> V 15513 -> 17752) | MC1, MC0 | MC3, NOT FExx | NOT FFxx, b, h (h on two pins) |
+              | NAND5 29 18188 (out 18206 -> V 15513 -> 17787) | NOT MC1 | NOT MC3 | NOT FFxx, b, n |
+              | NAND6 29 17866 | NOT MC1 | MC3, NOT FExx | NOT FFxx, b, n |
+
+            - **This is the documented table:** MC1 = 0: 16K internal and 16K external; 10: 32K internal; 11: 32K external. With MC3 = 1 no ROM answers at FExx, because constant RAM is there; with MC3 = 0 it does. The cartridge never gets FFxx, the internal ROM always has FFE0-FFFF. That MC0 and MC3 are latches 31 18200 and 31 17270 rests on this fit; their data lines are not named.
+            - **Address terms:** e = NOT(output of NAND8 28 17138). h = inverter 28 16800 of NAND5 28 16896. n = inverter 28 17724 of NAND6 28 17480. The three gates share four wires: V 14198, V 14169 (= V 14168), V 14018, and w = V 14652. n has two more (17544 -> V 14627, 17579 -> V 14165); both traces lead towards the two-way switch 27 19060 and row 20197 of the RAM selector 27 20146. So the ROM LIKELY answers to the address AFTER the MMU. INFERRED.
+            - **OPEN:** y (27 18720) and w (28 18686) both read as the inverse of the same row 18694 / 18730 (step at x 14195), which would leave the 16K split unexplained. One of the two inverters is probably read the wrong way round, or the step is not a joint. Also open: names of the four shared wires, 17195, 17265.
+            - **The shared input of the two ROM NAND2s = b:** V 14757 -> steps at y 18660 -> V 14787 -> (14782,18346) = V 14786 -> bend -> row 17229 -> 28 17138 -> via (13805,17230) -> V 13807. It is NOT the wire C west of column 27: the row starts at the via, so the join over 27 17038 is false. Source open.
+            - **Bend that hid an input:** row 18380 steps down in upper metal at x 15680 to row 18415. So 18415 / 18276 (29 18398, 29 18188) = NOT MC1.
           - **Delay line, where it stands:** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
