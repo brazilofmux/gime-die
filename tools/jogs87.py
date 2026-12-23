@@ -26,6 +26,19 @@ for l,step in ((1,(5,150)),(0,(5,115))):        # H tracks 35 apart, V tracks 27
             for xm in np.arange(min(xe,xs)-14,max(xe,xs)+15,3):      # bright all the way across the step?
                 t=min(lum(*P(xm,v),3) for v in np.linspace(ye,ys,9+int(d[m]/8))); best=max(best,t)
             if best>150: used|={(l,int(i),1),(l,int(I[m]),0)}; jog.append((l,(xe+xs)/2,(ye+ys)/2,best,seg[I[n]][0],root[I[n]],root[I[m]],d[m])); up[fnd(int(root[I[n]]))]=fnd(int(root[I[m]]))
+thru=[]                                                             # a wire that goes straight on through a via: two collinear pieces, one via shared by both ends
+for l in (0,1):
+    I=np.flatnonzero((seg[:,0]==l)&(seg[:,2]-seg[:,1]>12)); tr={}
+    for i in I: tr.setdefault(round(seg[i,5]/12),[]).append(i)
+    for i in I:
+        for k in (-1,0,1):
+            for m in tr.get(round(seg[i,5]/12)+k,[]):
+                g=seg[m,1]-seg[i,2]
+                if m==i or not 0<g<46 or abs(seg[m,3]-seg[i,4])>7 or root[m]==root[i]: continue
+                mid,cr=(seg[m,1]+seg[i,2])/2,(seg[m,3]+seg[i,4])/2; x,y=(mid,cr) if l==1 else (cr,mid)
+                if any(abs(x-q)<172 for q in (XT if y<12400 else XB)): continue
+                if len(KT.query_ball_point((x,y),30))==1 and KT.query((x,y))[0]<13: thru.append((x,y)); up[fnd(int(root[i]))]=fnd(int(root[m]))
+print('straight through a via',len(thru))
 # taps: every row that has an end on both sides, bright over at least most of the cell on its centre line, with clean dark edges
 src=open(__file__.replace('jogs87','at87')).read().replace('nets87j','nets87'); exec(src[:src.index("a=sys.argv[2:]")])
 fr=[]
