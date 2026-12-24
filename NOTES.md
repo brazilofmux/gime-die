@@ -3858,7 +3858,18 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **The leftover byte at 0.89 MHz never matters:** the latches take it at 21 or 23, after E has fallen at 10. This was predicted in the section before.
 - **Changing speed is safe:** proved for any sequence of speed changes at the rise of E: every other cycle still ends with its own RAM byte in the latches, and no E level is shorter than 8 clocks. A change gives one E level of 24 clocks (0.84 us) in the cases simulated.
 - Not explained by it: Daniel Spears' 0.89 MHz palette mark, about 2 dots longer than expected; the quarter there is 8 clocks = 4 dots, as assumed before.
-- **OPEN:** the same circuit on the 1986.
+- The same circuit on the 1986: READ, next section.
+
+## E AND Q ON THE 1986: THE SAME CIRCUIT (2026-12-24)
+- `verilog/gime_eq.v`, `check_eq86.py`: equal to the 1987 for any speed bit at any time (proved; three broken copies fail). So the table and the proofs of the section before hold for both chips: E falls at clock 10 at both speeds.
+- **From the pads inwards:** E driver input 10403 <- V 24685 <- 11138 = two-stage buffer in column 0, input 11279 -> V 25095. Q driver input 10648 <- V 25066 <- 10961 = the same buffer, input 11102 <- V 24590. The buffer does not invert, driver and pad invert once each: pin = flip-flop.
+- **E = flip-flop 0 12012:** output 12082 (V 25095), data 12502 = V 24590 = Q, clear 12292, clock 12537 = bend x 25100 = 12641 = NOR2 of 12714 (NOT F1, V 24347, 14392) and 12676 = V 24379 -> 14636 over column 1 -> V 23719 -> 14731 = NOR2 of 14765 (fast) and 14802 (NOT T).
+- **Q = flip-flop 2 11728:** output 11799 (V 24590), data 12220 = V 22807 = 12358, clear 12005, clock 12252 = V 23210 = 12602 = NOR2 of 12675 (NOT F1, V 23427) and 12638 = V 23700 = 12079 = NOR2 of 12114 (NOT fast, V 23387) and 12150 (T, V 24621).
+- **Switch 2 12358** (type 150 upside down): select 12533 = fast; 12499 = N1 = crystal/16; 12392 = V 24562 = h0 = crystal/32.
+- **fast = flip-flop 3 13125:** output 13196, inverse 13125, clear 13401, data 13614 <- V 21886 <- 14386 = the speed wire (SAM R1), clock 13651 = h0. Its clock end looks like the 1987's in the acid photo (strip from contact 13680 up to the gate contact 13558): rising edge.
+- **NOT T on 14802:** 14803 -> V 23606 -> via (23600,14037) -> 14037 = pin of NOR4 1 13907 -> V 24250. The via beside it, (23565,14037), belongs to the A0 wire V 23576; two wires end to end (photo).
+- **Also there:** NOR2 0 12817 of 12747 (Q) and 12782 (E): NOT(E OR Q), the start of the palette select, as on the 1987.
+- **OPEN:** the E wire goes on west from 10750 (over column 1 -> 10746 -> V 21890 -> 10849 -> V 20915 -> 11687 -> 11756 -> V 18838 -> 11860). It may lead to the unnamed timing wires V 6523 and V 5220 of the register decoders. Not followed.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
