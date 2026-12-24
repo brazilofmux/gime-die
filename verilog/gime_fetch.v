@@ -45,3 +45,18 @@ module gime_fetch2 (
     wire t64b  = ~(txt &  hres[2] & ~attr & ~c32);                  // column 2 NAND4, output 16090 -> V 23264 -> 16195
     assign slot3b = ~(t32b & t64b);                                 // column 1 NAND2, output 16230 -> V 24405 -> 15790
 endmodule
+
+// Which register feeds the graphics pixel register: eight buffered two-way switches with one shared select.
+module gime_bytesel (
+    input  wire       n1,       // crystal / 16; the gate sees it inverted (V 23560)
+    input  wire [2:1] hres,
+    input  wire       gfx,
+    input  wire [7:0] first,    // latches 10 11 12 4 2 19 20 3 (bit 7 .. bit 0)
+    input  wire [7:0] third,    // latches 25 21 34 28 26 29 33 30
+    output wire       sel,      // 1 = first register, 0 = third
+    output wire [7:0] d         // to gime_gfxnext
+);
+    assign sel = ~(gfx & hres[2] & hres[1] & ~n1);  // column 3 NAND4, output 17203 -> V 21873 -> 18216 -> V 20481 -> 17550 -> V 19524 -> V 18577
+    // outputs, bit 0 .. bit 7: column 5 17375, 4 18040, 7 17825, 6 16188, 7 17093, 7 18033, 6 16676, 6 16431
+    assign d = sel ? first : third;
+endmodule

@@ -26,8 +26,7 @@ module gime87_composite (
     gime87_mux8 m1 (pal[2:0], {n[1], n[0], t[7], t[6], t[4], t[3], t[2], t[1]}, hi);
     wire chroma = pal[3] ? hi : lo;                       // switch 9 7848, select V 16174 = D3
 
-    wire hue0   = ~(pal[0] | pal[1] | pal[2]);            // NOR3 12 8068
-    wire hue0_n = ~(hue0 & ~pal[3]);                      // NAND3 11 8432 (third input 8482 not named)
+    wire hue0_n = |pal[3:0];                              // OR4 with its own inverter 12 8068 (8133 D0, 8168 D2, 8203 D1, 8237 D3), output 8272 -> V 20045 -> 8586
     wire all1_n = ~&pal;                                  // NAND6 12 8278
     wire mono_n = ~mono;                                  // V 20022
     wire grey   = ~(hue0_n & all1_n & mono_n);            // NAND3 12 8536, output 8656
