@@ -1,4 +1,5 @@
 # Proves with yosys that every byte the GIME takes from RAM is the right one, through the board's 74LS244 and 74LS374 (YOSYS=path to override).
+# The row half of the address is on the pins when RAS falls, the column half when CAS falls.
 # All bytes are right when the RAM data pins follow CAS by 0, 1 or 2 half crystal clocks (0, 17, 35 ns); a latch closing after 3 (52 ns) must miss.
 import os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor

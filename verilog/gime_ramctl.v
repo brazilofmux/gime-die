@@ -26,3 +26,12 @@ module gime_ramctl (
     assign web_n = ~(w & ~sel);                 // NAND2 1 11836 (11836, 11904), output 11870 -> 11415; 11904 = inverter 11974 <- 12011
     // Pads: RAS 22, CAS 21, wea_n = WE1 15 (A0 = 1), web_n = WE0 16 (A0 = 0). Routes in NOTES.md.
 endmodule
+
+// Which half of the address stands on the RAM address pins: s1 of gime_zmux.v. 0 = row (A1-A8), 1 = column (A9-A16).
+module gime_colsel (
+    input  wire c16, u,      // need = OR2 3 12810, as above: 12917 -> V 22702 -> via (22705,14385) -> 14417. It crosses OVER V 22770, another wire
+    input  wire l2,          // second ring latch, 2 13370, true output -> V 23321 -> 14487
+    output wire s1           // NAND2 2 14451 (14417, 14487) -> 14557 -> three-finger inverter 14660 -> V 22696
+);
+    assign s1 = (c16 | u) & l2;
+endmodule

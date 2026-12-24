@@ -5,7 +5,7 @@
 //           video A3 -> Z2, A4 -> Z3 (low); A9, A10, A11, A13, A14 -> Z0, Z1, Z2, Z4, Z5 (high); A17 on Z8.
 // INFERRED: the other bits, from the pattern. s2 = 1 for the processor: the sense is NOT read.
 module gime_zmux(
-    input  wire        s1,       // column 2 14660: picks the half of the address, tapped from the start-up ring
+    input  wire        s1,       // column 2 14660, gime_colsel in gime_ramctl.v: 0 = row, first; 1 = column, 1 clock after RAS falls
     input  wire        s2,       // column 3 15355: NOT CK/16
     input  wire [18:1] cpu,      // A1-A12 from the pins, A13-A18 from gime_mmu.v; A0 picks the byte
     input  wire [18:1] vid,      // gime_vsum.v
