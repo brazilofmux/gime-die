@@ -3723,10 +3723,33 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
   - 6248 = t <- V 19424 <- 7226 = output of NAND3 12 7210. Inputs not followed.
 - **The split:** 6283 -> V 19605 -> 5934 -> metal 2 bend x 20330 -> 5899 feeds two NAND2:
   - 12 5814 with NOT select (inverter 12 5744, 5794 -> bend -> 5829): output 5864 -> V 19605 (another piece) -> 4293 = driver 11 4114 -> 4189 -> V 18573 -> 2950 -> V 2424 -> 2815 -> V 2255 -> **pad WE0**.
-  - 12 5916 with the select (6003): output 5968 -> V 19368 -> 4014 -> V 18237 -> 3910 = driver 10 3880 -> 4015 -> V 17398 -> 2920 -> 2923 -> 2888 -> 2892 -> 2904 -> V 2323 -> 3793 -> V 2232 -> **pad WE1**. Rows 2920 to 2892 are one wire drawn at slightly different heights: straight in the photo at x 15200-15500, 11500-11750 and 17300.
+  - 12 5916 with the select (6003): output 5968 -> V 19368 -> 4014 -> V 18237 -> 3910 = driver 10 3880 -> 4015 -> V 17398 -> via (17392,2883) -> 2887 -> 2892 -> 2904 -> V 2323 -> 3793 -> V 2232 -> **pad WE1**. (Corrected: row 2918 beside it is CAS, see the next section.)
 - **So select 0 = bank 0, select 1 = bank 1.** The same select moves the read slot from clock 5 to clock 7. A signal that picks the byte of a 16-bit word is the processor's lowest address bit: **the select is LIKELY A0** (even byte = bank 0 = clock 5, odd byte = bank 1 = clock 7). By use, not by wire: the route to the A0 pad is not closed.
 - It fits the video side, whose two bytes also come one after the other (clocks 12 and 1).
-- **OPEN:** the exact clocks of the write pulse (needs t, u and the second input of s); the wire from the select to A0.
+- **OPEN:** the wire from the select to A0. (The clocks of the write pulse are read in the next section.)
+
+## RAS, CAS AND THE WHOLE RAM CYCLE (1987, 2026-12-24)
+- `verilog/gime87_ramctl.v`, `check_ramctl87.py` (proved over 32 crystal clocks, together with `gime87_we.v`).
+- **RAS pad (7462,1190):** both output gates on one wire: V 7500 / V 7699 -> 2339 -> bend x 8743 -> V 8743 -> 2833 -> V 17362 -> 3456 = driver 10 3336 (type 154), input 3351 <- V 18269 <- 3909 = two-stage buffer 11 3760 <- 3770 = **wire s** (the write gate's input 6213).
+- **CAS pad (6538,1190):** V 6596 -> 2225 -> V 6795 -> via (6793,2259) -> 2263 -> V 11410 -> 2753 -> V 11603 -> via (11597,2920) -> **2918 to the right** -> V 17433 -> 4224 = driver 10 4100 (type 154), input 4119 <- V 18269 (lower piece, 3955-4108) <- 3945 = two-stage buffer 11 3938 <- 4084 = **wire t** (6248). Types 154 / 156 invert once; the pad inverts once more (one wire on both output gates), so pin = s and pin = t.
+  - **Trap:** V 18269 is two wires, vias at 3898 and 3955.
+- **CORRECTION to the WE1 route in the section before:** rows 2887 and 2918 between x 11610 and 17430 are TWO wires. WE1 = V 17398 -> via (17392,2883) -> 2887 -> 2892. Row 2918 / 2920 / 2923 is CAS. The result for WE1 stands.
+- **u = the processor gets this slot.** V 18163 (one wire through the via at 10890, photo) <- 11344 = output of the two-way switch 10 11328. Select 11519 <- 12456 <- V 20391 = SAM speed bit R1 (known, 36 14314). At 1: 11484 = V 17478 = the address is RAM. At 0: 11380 <- 10926 = AND2 10 10910 of RAM (11031) and **NOT h0** (10960 <- V 17933 <- 9565). So at 1.79 MHz every slot of 16 clocks, at 0.89 MHz every second one. This is where the second inverter 8 11536 goes.
+- **s = NAND2 12 11364** of 11379 = OR2(crystal/16, u) and 11449 <- V 20475 = first ring tap 13 11572. RAS low: clocks 1 to 4 of each 8.
+- **t = two gates feeding each other:** NAND3 12 7210 (output 7226; 7261 <- via (20000,7155) <- 7156 = the other gate; 7296 <- V 19971 -> 8733 -> V 19997 -> 9251 -> V 19970 -> 10193 = latch 13 10222, the first tap again; 7331 <- V 20396 / 20397) and NAND2 13 7070 (output 7156; 7121 = t; 7191 <- V 20140 <- 7051 <- V 19367 / 19371 <- 9774).
+  - 9774 = OAI21 11 9720 = NOT(9739 AND (9808 OR 9843)): 9739 -> via (19480,9735) -> V 19489 = ring tap 13 9380, one clock after the first; 9808 crystal/16; 9843 u. So CAS falls one clock after RAS and rises with it. CAS low: clocks 2 to 4.
+  - V 20396 / 20397 = the divider stages' own reset, by its loads (4922, 5864, 6562 at column 13). Its source is not followed.
+  - Row 7156 right of column 12 (gate) and left of it (crystal/4) are two wires.
+- **The cycle** (n = crystal clocks 0 to 15, crystal/16 = 0 first):
+
+| Half | Who | RAS low | CAS low | Write enable low | GIME takes data |
+|---|---|---|---|---|---|
+| 0-7 | processor, only if the address is RAM and the slot is its own | 1-4 | 2-4 | 1-4 on a write, WE0 or WE1 | 5 or 7 |
+| 8-15 | picture, always | 9-12 | 10-12 | never | 12 and 17 (= 1 of the next) |
+
+- The write enable falls with RAS, one clock before CAS. The term s AND t in the write gate adds nothing at whole clocks: CAS is only low while RAS is.
+- Clock numbers are whole crystal clocks from the ring's taps; gate, driver and pad delays are not in them. L1 is taken as open in the first half of the clock, the only sense that leaves the four taps one clock apart.
+- **OPEN:** the picture's half runs RAS even where no byte is fetched (no fetch term in the gate): LIKELY this is the refresh. How data taken at 5, 7 and 17, after CAS has gone high, is held on the pins (the board has parts between RAM and GIME). The wire from the bank select to A0. The 1986's RAS and CAS.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
