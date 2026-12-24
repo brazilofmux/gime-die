@@ -3905,9 +3905,9 @@ Verilog `gime_cpuport.v`, proof `check_cpuport.py`. Read from the average of all
 - **THE COLLISION IS REAL.** On a write to RAM S is low, so the processor's byte drives D0-D7, and the RAM latches drive them too (their enable is "address is RAM", without R/W). Both drivers are on for as long as the address and R/W stay like that.
 - **It does no harm to the data (proved for this model):** it happens only for RAM addresses, never in FF00-FFFF, so no register is loaded then, and the processor's byte goes to RAM through the board's 74LS244s, not through the GIME. How much current it costs, or whether the latch happens to hold the same byte, is not read.
 - **EMPTY REGISTERS: WHERE LUC DION'S $1B COMES FROM (LIKELY).** On a read of an address the chip answers for but has nothing in, S is high, so the pin does not drive D, and nothing else does. The eight wires keep the byte of the cycle before. A 6809 read with an extended or direct address has a dead cycle just before the data, with FFFF on the address bus. FFFF is ROM, outside the chip, and its byte there is **$1B** (reset address 8C1B, checked in the ROM). Luc measured $1B on 1987 machines (gime-measurements, section 7; M26 log).
-- **PREDICTION, not tested:** with `LDB ,X` the cycle before the data reads the next byte of the program (from the 6809's documented cycles, from memory). BASIC's PEEK is `E6 84 7E B4 F3` in ROM at B752, so **`PRINT PEEK(&HFF80)` should give 126 ($7E) on a 1987.**
+- **PREDICTION, CONFIRMED by Luc Dion on a 1987 (126):** with `LDB ,X` the cycle before the data reads the next byte of the program (from the 6809's documented cycles, from memory). BASIC's PEEK is `E6 84 7E B4 F3` in ROM at B752, so **`PRINT PEEK(&HFF80)` should give 126 ($7E) on a 1987.**
 - **Bits 7-6 of FFA0-FFAF on a 1987:** Daniel Spears reads 00 on one machine and argues that floating bits would give 10 (from the operand $A8). With the dead cycle in between, the leftover is $1B, whose top bits are also 00. So that test does not tell a zero from a leftover. `LDB ,X` followed by an instruction whose first byte has its top two bits set (for example `STB >addr`, $F7) would.
-- **OPEN: the 1986 reads $00 there** (Luc), with the same pin circuit. Something on that chip must pull the wires low. Not found. (Searched in the next section: the palette and the MMU registers are not the cause, and D0, D1, D3 have no unknown driver.)
+- **(Closed, see "HARDWARE: LEFTOVER.BAS ON BOTH CHIPS": nothing has to pull them low.)** Was open: the 1986 reads $00 there (Luc), with the same pin circuit. Something on that chip must pull the wires low. Not found. (Searched in the next section: the palette and the MMU registers are not the cause, and D0, D1, D3 have no unknown driver.)
 
 ## READ AND WRITE GATES OF THE PALETTE AND THE MMU REGISTERS (1986, 2026-12-24); WHAT PULLS THE EMPTY REGISTERS TO 0: NOT FOUND
 **(A 1986 has since given 126, not 0: see "HARDWARE: `PRINT PEEK(&HFF80)` GIVES 126 ON A 1986". There may be nothing to find.)**
@@ -3938,7 +3938,24 @@ Verilog `gime_arrayrw.v`, proof `check_arrayrw.py`.
 - **Why Luc's 1986 gave $00 is open.** One difference: before PEEK's read the last byte came from RAM, through the chip's own latches. With an extended address (LDA $FF80) the last byte comes from the ROM through the data pins (the dead cycle at FFFF, $1B). Which instruction Luc's program uses is not known here.
 - **CoCoSDC:** nothing on it should answer at FF80, and it would not explain a $7E. **Repeated on the same machine without the CoCoSDC: 126 again.**
 - **Next test:** `hwtest/LEFTOVER.BAS` does both kinds of read. Predicted from the gates, both chips: PEEK 126, LDA 27 ($1B). A 0 for LDA on a 1986 would repeat Luc's result and point at the way in from the pins.
-- One machine, with and without the CoCoSDC. No 1987 result yet.
+- One machine, with and without the CoCoSDC. (Luc Dion has since run LEFTOVER.BAS on both chips: next section. The 0 is the LDA kind of read.)
+
+## HARDWARE: LEFTOVER.BAS ON BOTH CHIPS (Luc Dion, reported 2026-12-24)
+| Chip | In the slot | PEEK | LDA |
+|---|---|---|---|
+| 1986 | nothing | 126 | 0 |
+| 1986 | CoCoSDC in a Multi-Pak | 126 | 0 |
+| 1986 | CoCoSDC straight in the slot | 126 | 8 |
+| 1987 | each of the three | 126 | 27 |
+
+- **1987: both predictions confirmed** (126 and 27). **1986: PEEK confirmed, LDA was predicted 27 and gives 0. WRONG for the 1986.**
+- **Luc's old $00 is explained:** it was the LDA kind of read. Luc withdraws it as a rule. So a 0 is not a value the chip supplies, and no pull-down needs to be found.
+- **Why the two reads differ, LIKELY, from the pin circuit** (`gime_cpuport.v`): it depends on who supplied the byte before.
+  - PEEK: that byte comes from RAM through the chip. S is high in both cycles, so the inner wires are never connected to the pins and hold $7E by themselves.
+  - LDA: that byte comes from the ROM, outside the chip, in the cycle at FFFF. S is low, so the inner wires follow the pins until the new address turns S high. The ROM lets go of the board's data wires at about the same time. If those wires fade before S turns, the faded levels are what stays inside.
+  - The cartridge fits this: plugged in straight it hangs on the same data wires and changes what survives ($08 = one bit of $1B). Behind a Multi-Pak it does not.
+  - NOT KNOWN: why the 1987 keeps all of $1B. Its S may turn sooner, or its board may hold the wires longer. The pin cell is the same on both; the delays are not read. One machine of each.
+- **For an emulator:** the byte of the cycle before, on both chips. On a 1986, if that byte came from outside the GIME (ROM, cartridge, PIA), 0 is closer to this machine, but not dependable.
 
 ## 1986: A5-A8 OF THE VIDEO ADDRESS ARE READ, AND THEY SHOW THE MEMORY REFRESH (2026-12-24)
 `verilog/gime_refresh.v`, `check_refresh.v/.py` (proved; four broken copies fail). Closes "NOT READ: A5-A8" and the question whether the 1986 does what the 1987 does: it does.
