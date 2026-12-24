@@ -1,6 +1,7 @@
 // 1986 GIME, the modules joined: the picture half. Crystal and register bits in, RAM pins, R G B and sync out.
+// The processor half (registers, SAM bits, mapper, palette, timer, interrupts, E and Q, data pins) is around it in gime86_chip.v.
 // The logic is in the modules, each read from the die on its own. This file holds only the wires and the storage between them.
-// Not here yet: the processor side (registers as ports, no RAM slots for the processor), composite video, interrupts.
+// Not joined yet: composite video. With all cpu_ inputs at 0 the processor asks for nothing and the picture runs alone.
 // check_frame86.py runs whole frames with a model of the RAM chips and compares every dot with the documented picture.
 //
 // NOT READ ON THE 1986, taken over so that it can run (each is marked "TAKEN" below):
@@ -13,10 +14,12 @@ endmodule
 
 module gime86_top #(parameter HB = 2, parameter LATE = 1) (
     input ck, rst, blink_on,
-    input coco, mmuen_unused, bp, h50, input [2:0] lpr, input [7:0] ff99, input [5:0] ff9a, input [3:0] ff9c, input [7:0] ff9d, ff9e, ff9f,
+    input coco, bp, h50, input [2:0] lpr, input [7:0] ff99, input [5:0] ff9a, input [3:0] ff9c, input [7:0] ff9d, ff9e, ff9f,
     input [7:3] ff22, input [2:0] v, input [6:0] f,                    // the chip's copy of FF22; SAM V2-V0, F6-F0
     input [95:0] palette, input [7:0] ramd, input [1279*4-1:0] font,   // font: 128 characters x 8 rows x 5 dots, bit 4 of 5 = leftmost
-    output [8:0] z, output ras_n, cas_n,
+    input cpu_ram, cpu_fast, cpu_rw, cpu_a0, input [18:1] cpu_a,          // the processor's RAM access: gime86_chip.v
+    input pal_cpu, input [3:0] pal_a,                                  // 1 = the palette is addressed by the processor (FFB0-FFBF)
+    output [8:0] z, output ras_n, cas_n, wea_n, web_n, output [4:0] div_o, output [3:0] pal_row,
     output [1:0] r, g, b, output dot, hs, vs, border, hborder, inside,
     output [6:0] h_o, output [8:0] line_o, output [3:0] row_o, output [18:3] start_o, output [18:1] vid_o
 );
@@ -109,10 +112,10 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
     // ---- RAM
     reg hold; wire hold_next, u, s1;
     always @(posedge ck) if (rst) hold <= 0; else hold <= hold_next;   // the loop's memory; its set and clear last several clocks
-    gime_ramctl ram (.c16(n1), .t1(t1), .l1(l1), .t2(t2), .ram(1'b0), .h0(h0), .fast(1'b0), .rst_n(~rst), .hold(hold), .rw(1'b1), .sel(1'b0),
-                     .u(u), .hold_next(hold_next), .ras_n(ras_n), .cas_n(cas_n), .wea_n(), .web_n());
+    gime_ramctl ram (.c16(n1), .t1(t1), .l1(l1), .t2(t2), .ram(cpu_ram), .h0(h0), .fast(cpu_fast), .rst_n(~rst), .hold(hold), .rw(cpu_rw), .sel(cpu_a0),
+                     .u(u), .hold_next(hold_next), .ras_n(ras_n), .cas_n(cas_n), .wea_n(wea_n), .web_n(web_n));
     gime_colsel cs (.c16(n1), .u(u), .l2(l2), .s1(s1));
-    gime_zmux zm (.s1(s1), .s2(ck_n), .cpu(18'd0), .vid(vid), .z(z));
+    gime_zmux zm (.s1(s1), .s2(ck_n), .cpu(cpu_a), .vid(vid), .z(z));
 
     // ---- the bytes: first and third register, then the second stage
     wire strobe = n1 & t1 & t2 & t3 & t4, p1 = t1 & ~l2 & ~n1;
@@ -151,9 +154,10 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
     gime_textcolor tc (.fg(fg), .invert(invert), .coco3(coco3), .text(text), .attr_en(attr_en), .attr(at[5:0]), .k(rb[7]), .m(~ag), .n(~coco3),
                        .other0_n(g0), .other1_n(g1), .other2_n(g2), .other3_n({3'b111, g3}), .old(let | blk | {og, 1'b0}), .color(color), .color_d(color_d));
     reg [3:0] cr; always @(posedge dot) cr <= color_d;
-    wire [5:0] pal = palette[{2'b0, ~cr} * 6 +: 6], bcol;
+    assign pal_row = pal_cpu ? pal_a : ~cr;
+    wire [5:0] pal = palette[{2'b0, pal_row} * 6 +: 6], bcol;
     gime_border bd (.ff9a(ff9a), .coco(coco), .ag(ag), .gm2(gm[2]), .gm1(gm[1]), .css(css), .old_red_n(~(css & (ag | gm[2] & ~gm[1]))),
                     .hblank(hblank), .vblank(vblank), .hborder(hborder), .vborder(border), .colour(bcol), .inside(inside), .blank());
     gime_rgbout ro (.clk(dot), .rst(rst), .inside(inside), .pal(pal), .border(bcol), .r(r), .g(g), .b(b), .all_same());
-    assign h_o = h, line_o = line, row_o = row, start_o = a, vid_o = vid;
+    assign div_o = dlow, h_o = h, line_o = line, row_o = row, start_o = a, vid_o = vid;
 endmodule

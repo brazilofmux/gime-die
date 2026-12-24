@@ -4347,7 +4347,7 @@ Row step, column 19 (terms as in "The bytes-per-row adder"):
 - **What is still unknown on the 1986.** The cells `tools/coverage.py` calls unnamed are mostly read, but only by function or by wire, without a position. Of the 37,000 px of larger unnamed cells, about 3,700 px (22 cells) have at least half of their traced pins on wires these notes never mention, and those looked at (column 0, column 3 20668) turned out to be known as well. So the named share is a lower limit; no unexplored block of logic is left on this chip.
 
 ## 1986: THE MODULES ARE JOINED, AND THE CHIP DRAWS CORRECT PICTURES (2026-12-24)
-`verilog/gime86_top.v` (wires and storage only, the logic is in the modules), `sim86_top.cc` (RAM chips and the board's latch), `check_frame86.py`, `tools/cxxfix.py`, `tools/demo86.py`. The video half: crystal and register bits in, RAM pins, R G B and sync out. The processor side, composite video and interrupts are not joined yet.
+`verilog/gime86_top.v` (wires and storage only, the logic is in the modules), `sim86_top.cc` (RAM chips and the board's latch), `check_frame86.py`, `tools/cxxfix.py`, `tools/demo86.py`. The video half: crystal and register bits in, RAM pins, R G B and sync out. The processor side is in the next section.
 - **Result: 63 of 63 settings right in every dot.** All CoCo 3 graphics widths and depths, text at 32/40/64/80 columns with and without attributes, all lines-per-row and lines-per-field settings at 60 and 50 Hz, FF9C, FF9D/FF9E, FF9F, HVEN, eight CoCo 1/2 graphics modes, and text with semigraphics. The picture is drawn a second time from the documentation and compared. Eight broken copies fail.
 - **Three things differ from the documentation and equal what Luc Dion measured on real chips** (gime-measurements, CC BY 4.0): the lost carry in 40-byte rows, the step of 16 in 20-byte rows, and 16 colours in 16- and 20-byte rows filling only the left half of each byte's space. The last one had not been checked against the gates before.
 - **WHAT ONLY THE JOIN COULD SHOW. Each was first a wrong picture, then a wire:**
@@ -4359,3 +4359,18 @@ Row step, column 19 (terms as in "The bytes-per-row adder"):
 - **The side border needs exactly two stages on the dot clock** between the picture latch and the RGB switch to fit the pixels in every mode. One is read (column 12 10232); the second is by this fit.
 - **Still taken from the 1987:** the seven cells of the text shift register, the lines-per-row code of the old modes. From use: the old red border wire. The ring is its table (`ring_taps.v`, proved against the gates), not the gates.
 - **Tool trap:** the C++ that yosys writes misses the edges of clocks made inside the design and drops the clocked value of flip-flops with set and clear. `tools/cxxfix.py` repairs both; without it the model stands still.
+
+## 1986: THE PROCESSOR HALF IS JOINED; THE CHIP RUNS FROM ITS PINS (2026-12-24)
+`verilog/gime86_chip.v` around `gime86_top.v`, `sim86_chip.cc` (a small CoCo 3 board: RAM, the second-byte latch, two ROMs behind S0-S2, data wires that keep their level, and a 6809's bus cycles), `check_chip86.py`. Joined: register writes, SAM bits, E and Q, mapper, palette, RAM and ROM selects, S0-S2, data pins, timer, blink, interrupts. Not joined: composite video, the TEST pin.
+- **No new wire was needed and none of the modules had to be changed.** All of it worked together at the first run.
+- **Memory:** four runs of 6000 random cycles with the mapper, task bit, ROM map, all-RAM, constant RAM and speed changing on the way. Every byte, every S0-S2 code and the whole RAM at the end are as documented; empty registers and bits 7-6 of FFA0-FFBF give the leftover of the cycle before.
+- **Pictures:** 16 settings made only by processor writes, with 62,000 bus cycles and speed changes going on during the frame. Every dot right, and no RAM byte disturbed. So the two halves share the RAM without wait states.
+- **Interrupts:** timer N + 2 on both clocks, borders once per line and once per frame, the three inputs on their falling edge, flags cleared by the read, FF95 alone starting a stopped timer: as Luc Dion measured on 1986 chips.
+- **Palette mark:** 8 dots at 1.79 MHz, 16 at 0.89 = one processor cycle, as measured. A READ of the palette makes the same mark (that part is a prediction).
+- **What the join showed, not measured on a real chip:**
+  - The clear pulse after a read of FF92 or FF93 lasts up to 70 ns after E falls. An event edge inside it is lost.
+  - The timer is not at rest after a reset. The reset puts its counter to 0, not to "reached zero", so it runs once through 4096 counts and then stops with one event.
+  - Setting an enable bit while its event wire is high gives a flag at once (predicted before from the gate, now seen in the whole chip).
+- **Taken, not read:** that reset clears the register latches; that an undriven data wire keeps its level; that the pins win over the RAM latches when the processor writes to RAM; four of the eight clock gates of FF95.
+- **Not shown by this test:** that registers open only while E is high (all address lines change at once here), and anything about gate delays.
+- **For tool users:** `cxxfix.py` left out clocks whose net has no name in the Verilog, and the line counter stood still. Repaired, and it now stops with an error if one is left. The yosys C++ backend also needs `proc; flatten; opt_clean` first.

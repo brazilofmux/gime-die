@@ -10,24 +10,25 @@ import numpy as np
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 yosys = os.environ.get('YOSYS', 'yosys'); cxx = os.environ.get('CXX', 'clang++')
 keep = next((a[5:] for a in sys.argv[1:] if a.startswith('keep=')), None)
-FILES = ['gime86_top.v'] + sorted(f for f in os.listdir(here) if f.startswith('gime_') and f.endswith('.v')) + ['gime87_lines.v', 'ring_taps.v']
+FILES = ['gime86_top.v'] + sorted(f for f in os.listdir(here) if f.startswith('gime_') and f.endswith('.v')) + ['gime87_lines.v', 'ring_taps.v']   # check_chip86.py uses build() too
 
 def include():
     for base in (os.environ.get('CXXRTL_INCLUDE'), os.path.join(os.path.dirname(os.path.dirname(yosys)), 'lib'), os.path.join(os.path.dirname(os.path.dirname(yosys)), 'share')):
         for d, _, f in os.walk(base) if base and os.path.isdir(base) else ():
             if 'cxxrtl.h' in f: return os.path.dirname(d)
     sys.exit('cxxrtl.h not found, set CXXRTL_INCLUDE')
-def build(tmp, tag, params='', change=None):
+def build(tmp, tag, params='', change=None, top='gime86_top', files=None, bench='sim86_top.cc'):
+    files = files or FILES
     d = os.path.join(tmp, tag); os.mkdir(d)
-    for f in FILES:
+    for f in files:
         s = open(os.path.join(here, f)).read()
         if change and f == change[0]:
             assert s.count(change[1]) == 1, change; s = s.replace(change[1], change[2])
         open(os.path.join(d, f), 'w').write(s)
-    r = subprocess.run([yosys, '-q', '-p', 'read_verilog %s; hierarchy -check -top gime86_top %s; write_cxxrtl top.cc' % (' '.join(FILES), params)], cwd=d, capture_output=True, text=True)
+    r = subprocess.run([yosys, '-q', '-p', 'read_verilog %s; hierarchy -check -top %s %s; proc; flatten; opt_clean; write_cxxrtl top.cc' % (' '.join(files), top, params)], cwd=d, capture_output=True, text=True)
     if r.returncode: sys.exit(r.stdout[-2000:] + r.stderr[-2000:])
     subprocess.run([sys.executable, os.path.join(root, 'tools', 'cxxfix.py'), 'top.cc'], cwd=d, check=True, capture_output=True)
-    subprocess.run([cxx, '-std=c++14', '-O2', '-w', '-I' + include(), '-I' + d, os.path.join(here, 'sim86_top.cc'), '-o', os.path.join(d, 'sim')], check=True)
+    subprocess.run([cxx, '-std=c++14', '-O2', '-w', '-I' + include(), '-I' + d, os.path.join(here, bench), '-o', os.path.join(d, 'sim')], check=True)
     return d
 def run(d, jobs, side=4):
     parts = [jobs[i::side] for i in range(side)]; ps = []
