@@ -34,8 +34,8 @@ def cites(s):
             y = [int(v) for v in re.findall(r'\d{4,5}', n)]
             if len(y) == 1 or 0 < y[1] - y[0] < 900: yield int(m[1]), y[0], y[-1]
 # Which chip?  The layouts decide where they can: only the 1987 has columns above 19, its columns 0-13 lie in the upper half
-# and 14-37 in the lower half. Rows that fit both go with the votes of their line, else of their section, else the years named there,
-# else the heading.
+# and 14-37 in the lower half. Rows that fit both go with the votes of their line, else of their section, else the one chip its
+# title names, else the years named in it, else the heading.
 def sure(c, y):
     if c > 19: return '1987'
     return '1986' if (y > 12000 if c < 14 else y < 13000) else None
@@ -49,10 +49,11 @@ for sec in secs:
     L = [list(cites(l)) for l in sec]; V = [collections.Counter(filter(None, (sure(c, a) for c, a, b in x))) for x in L]
     S = vote(sum(V, collections.Counter()))
     old = '1986' if sec and sec[0].startswith('##') and '1987' not in sec[0] else None    # the notes' plain sections are 1986 work
+    hy = set(re.findall(r'\b(198[67])\b', sec[0])) if sec else set(); one = hy.pop() if len(hy) == 1 else None    # heading names one chip
     yr = vote(collections.Counter(re.findall(r'\b(198[67])\b', ' '.join(sec))))
     for x, v in zip(L, V):
         for c, a, b in x:
-            for k, chip in (('place', sure(c, a)), ('line', vote(v)), ('section', S), ('year', yr), ('heading', old), ('dropped', None)):
+            for k, chip in (('place', sure(c, a)), ('line', vote(v)), ('section', S), ('title', one), ('year', yr), ('heading', old), ('dropped', None)):
                 if chip or k == 'dropped': break
             how[k] += 1
             if chip: out[chip].add((c, a, b))
