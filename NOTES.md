@@ -3324,7 +3324,7 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
 
 | Bit | Latch | Flip-flop | Clear gate (AOI21) out | Set gate (NAND2) out | Clocked from |
 |---|---|---|---|---|---|
-| 0 | 125 | column 18 17358-17918 | column 17 15736 -> V 5689 -> 17515 | V 4165 (17550, column 19 16536) | V 5210 (17307), source not read |
+| 0 | 125 | column 18 17358-17918 | column 17 15736 -> V 5689 -> 17515 | V 4165 (17550, column 19 16536) | V 5210 (17307) <- a four-way selector, column 2 16614 (2026-12-24) |
 | 1 | 126 | column 18 18148-18708 | column 18 19260 -> V 4679 -> 18530 | 18912 -> V 4708 -> 18492 | bit 0 inverse, V 4777 |
 | 2 | 124 | column 19 17238-17885 | column 19 18071 -> V 3754 -> 17619 | 17933 -> V 3787 -> 17582 | bit 1 inverse, V 4744 |
 | 3 | 114 | column 19 6823-7386 | column 19 6660 -> V 3746 -> 6975 | 6488 -> V 3779 -> 7011 | bit 2 inverse, 17233 -> far-left vertical x about 3625-3650, unbroken on the photo -> 6766 |
@@ -3955,9 +3955,18 @@ Verilog `gime_arrayrw.v`, proof `check_arrayrw.py`.
 - **A3's row start is held at 0 in blanking:** AND2 column 17 15597 (V 6517), 15667 (<- V 5423 <- 13432 <- V 4753, the A3 flip-flop) -> 15702 = V 5297. For A4 the same is likely, not followed (V 10757 north of 14594). The refresh works without it too; proved both ways.
 - **Adder operands:** counter bits: A5 V 5504 (column 18 3241, 3417, 3697); A6 Q 7745 -> corner x 5340 -> 7886 -> V 10904; A7 Q 7988 -> 8482 -> V 7400 -> 9811 -> V 9980. Row starts: A5 V 4335 -> 3834; A6 V 4494 -> 9945 -> V 7689 -> 11348 -> V 11139; A7 V 4787 -> 13084 -> 12940 -> V 9904 / 9916; A8 12320 -> 12591 -> V 9160 -> V 10239.
 - **A7's full adder:** NAND3 column 13 11530 (11425, 11460, 11496), NOT carry V 10950, NANDs 11563, 12264, 12404 -> NAND4. **A8 is a half adder:** AND2 column 13 15288, NOR2 15322; its carry V 11437 -> 17254 is A9's operand, so the chain joins the part read before. Carry into A6 = V 11412 / 11425, from A5's place at the top of columns 18 and 19.
-- **Not read:** A5's gates pin by pin; carry A7 -> A8 between NOT carry V 10950 and the inverter column 12 14566 -> 14602 -> V 10693 (V 11047, 13782); the counter's clock during blanking (V 5210), so that it really makes 16 steps there is expected, not proved.
+- **Not read:** A5's gates pin by pin; carry A7 -> A8 between NOT carry V 10950 and the inverter column 12 14566 -> 14602 -> V 10693 (V 11047, 13782) . The counter's clock during blanking: READ since, next section.
 - **False joins found:** V 8903 (a CPU data wire) and the A5 switch at (7220, 13638); reset row 14417 and V 11137 (which starts at 14670); V 11595 joins A8's output 15788 to the stub 15858; V 10758 and row 14590. The timer flag's gate column 12 15486 looks like part of A8's adder and is not.
 - **Q of upside-down counter flip-flops:** counted from the other end: A6 7745, A7 7988.
+
+## 1986: THE CLOCK OF THE FF9F COUNTER IS READ, AND IN BLANKING IT ALWAYS TAKES THE FASTEST RATE (2026-12-24)
+`gime_xclk` in `verilog/gime_refresh.v`, `check_xclk.v/.py` (proved; four broken copies fail). This closes the refresh: the 16 steps in blanking are now read, not expected.
+- **Route back from the counter** (all crossings and bends seen on the photo): column 18 17307 -> x 5210 -> 17063 -> x 6213 -> 16961 -> V 7837 -> 16854 over column 15 (the horizontal border flag's flip-flop 16680-17204, no pin there) -> V 8451 -> 17240 over column 14 -> V 10231 -> 16823 over column 13 -> V 11624 -> 16695 over column 12 -> bend x 12757 -> 16666 over column 11 -> V 13194 -> 16735 over column 10 -> V 14598 -> 16808 over column 9 -> V 16266 -> 16358 over column 8 -> V 17010 -> 16464 -> bend x 17180 -> 16499 -> V 17748 -> 16221 over column 7 -> bend x 18858 -> 16258 over column 6 -> V 19526 -> 16396 over column 5 -> V 20268 -> 16714 over column 4 -> V 21435 -> 16644 = output of a three-finger inverter, column 3 (input 16543, right side) -> bend x 22375 -> 16614 = **output of a four-way selector (type 56), column 2 16297-16681.**
+- **Selector pins:** S1 16297, S2 16681. Data: +35 16332 = V 23228 = NOT CK/128; +105 16403 = V 22612 = CK/64; +140 16437 = V 22643 = CK/32; +175 16473 = V 23257 <- buffer 16158-16228 <- N1 = CK/16.
+- **Selects:** two AND2 (type 260) in column 3. 21219 (-> V 22426 -> 16298) = 21254 AND 21324; 21358 (-> V 22397 -> 16681) = 21394 AND 21464. 21324 = Q and 21464 = P, the row length code of `gime_vsel.v`. **21254 = 21394 = one wire, V 21812 -> 15492 over columns 5 and 6 -> 15489 -> V 17632 -> 15105 -> 15059 -> 14671 = V 6517, visible.**
+- **Check that was not put in:** with these pins each row length gets exactly its fetch rate: 16, 32, 64, 128 clocks per step for 128, 64, 32, 16 bytes. One step = one fetch slot = two bytes.
+- **In blanking both selects are 0, so the counter runs at CK/16 in every mode:** 20 steps in the 20 blank counts, and 16 are needed. Without the two AND gates only 128-byte rows would get enough steps, so the gates have no other use than the refresh.
+- **Traps:** V 8451 / 8442 is broken between 17247 and 17283 (lower part = x5). V 13194 broken between 16735 and 16771, V 14598 between 16703 and 16737.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

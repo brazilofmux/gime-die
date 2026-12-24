@@ -15,3 +15,13 @@ module gime_vlow #(parameter GATE_A4 = 1)
     assign a[7] = vis ? sum[7] : line[3];
     assign a[8] = vis ? sum[8] : line[0];
 endmodule
+
+// The clock of the FF9F counter: a four-way selector (type 56, column 2 16297-16681, output 16614) picks one divider stage, then an inverter (column 3 16543 -> 16644).
+// Its two selects are the row length code of gime_vsel.v, each ANDed with vis (type 260, column 3: Q 21324 -> 21219, P 21464 -> 21358; shared input 21254 = 21394 = V 6517).
+// So in blanking both selects are 0 and the counter takes CK/16, the fastest rate, in every mode.
+module gime_xclk(input wire vis, p, q, input wire [6:0] div, output wire step_clk);   // div[3] = CK/16 ... div[6] = CK/128
+    wire s1 = q & vis, s2 = p & vis;
+    wire a = s1 ? ~div[6] : div[5];                             // pins +35 (V 23228), +105 (V 22612)
+    wire b = s1 ?  div[4] : div[3];                             // pins +140 (V 22643), +175 (V 23257 = N1 through a buffer)
+    assign step_clk = ~(s2 ? a : b);
+endmodule
