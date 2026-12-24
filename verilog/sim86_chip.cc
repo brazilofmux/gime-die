@@ -19,6 +19,7 @@ template <size_t N> static void set(cxxrtl::value<N> &v, uint32_t x) { v.data[0]
 struct Board {
     Chip m; std::vector<uint8_t> ram, rom, cart, pic; std::string out, cap; FILE *log = stdout;
     long half = 0; uint32_t row = 0, col = 0, ras = 1, cas = 1, hs = 0, vs = 0, e = 0, q = 0, pins = 3; uint8_t held = 0, wires = 0;
+    uint8_t (*io)(uint32_t) = 0;                               // the PIAs, if there are any (sim86_coco.cc)
     int state = 0; bool logging = false, writing = false, qseen = false; uint8_t wdata = 0;
     void step() {
         set(m.p_ck, half & 1); while (m.eval(), m.commit()) {}
@@ -30,7 +31,7 @@ struct Board {
         // the board's data wires: the processor, the chip, a ROM, or whatever was there
         if (writing && qseen) wires = wdata;
         else if (m.p_d__oe.data[0]) wires = m.p_d__out.data[0];
-        else if (m.p_rw.data[0]) { uint32_t s = m.p_s.data[0], ad = m.p_a.data[0] & 0x7fff; if (s == 0) wires = rom[ad]; else if (s == 1) wires = cart[ad]; }
+        else if (m.p_rw.data[0]) { uint32_t s = m.p_s.data[0], ad = m.p_a.data[0] & 0x7fff; if (s == 0) wires = rom[ad]; else if (s == 1) wires = cart[ad]; else if (s == 2 && io) wires = io(m.p_a.data[0]); }
         set(m.p_d__in, wires);
         if (!c && !m.p_web__n.data[0]) ram[a] = wires;
         if (!c && !m.p_wea__n.data[0]) ram[a + 1] = wires;
@@ -67,6 +68,7 @@ struct Board {
         return last;
     }
 };
+#ifndef BOARD_ONLY
 int main(int argc, char **argv) {
     static Board b; std::string text; b.ram = load(argv[1]); b.rom = load(argv[3]); b.cart = load(argv[4]); b.out = argv[5]; auto font = load(argv[2]);
     for (int c = 0; c < 1024; c++) for (int k = 0; k < 5; k++) if (font[c] >> k & 1) b.m.p_font.data[(c * 5 + k) / 32] |= 1u << ((c * 5 + k) % 32);
@@ -87,3 +89,4 @@ int main(int argc, char **argv) {
         else if (!w.empty()) { fprintf(b.log, "UNKNOWN %s\n", w.c_str()); return 1; }
     }
 }
+#endif

@@ -4374,3 +4374,10 @@ Row step, column 19 (terms as in "The bytes-per-row adder"):
 - **Taken, not read:** that reset clears the register latches; that an undriven data wire keeps its level; that the pins win over the RAM latches when the processor writes to RAM; four of the eight clock gates of FF95.
 - **Not shown by this test:** that registers open only while E is high (all address lines change at once here), and anything about gate delays.
 - **For tool users:** `cxxfix.py` left out clocks whose net has no name in the Verilog, and the line counter stood still. Repaired, and it now stops with an error if one is left. The yosys C++ backend also needs `proc; flatten; opt_clean` first.
+
+## 1986: BASIC BOOTS ON THE JOINED CHIP (2026-12-24)
+`verilog/sim86_coco.cc` (a 6809 written for this, one bus cycle at a time, the two PIAs as far as BASIC needs them, a keyboard) and `verilog/boot86.py`. The ROM image is Tandy's and is not in this repository; the run used the owner's own copy (SHA-1 e0d82953fb6fd03768604933df1ce8bc51fc427d, Extended Color BASIC 2.0).
+- **First run:** banner, OK and a blinking cursor, ready after about 0.7 s of machine time. No change to the chip was needed. An emulator (VCC) shows the same text.
+- **Typed:** `PRINT PEEK(&HFF80)` -> **126**, as Leep and Luc Dion measured on real chips. Nothing in the simulator knows this number: it is the leftover byte in the chip's inner data wires. `WIDTH80`, and at 1.79 MHz `HSCREEN2` with `HCIRCLE`, work as well.
+- **This exercises together:** reset values, ROM select, the copy of the ROM to RAM and the switch to all-RAM, the mapper, the FF22 copy, the SAM bits, both text systems, graphics, the palette, both speeds, and the field sync the PIA sees.
+- **Not proved by it:** the 6809 model's cycle counts were written from the documented ones and not compared with a real 6809; BASIC does not use the GIME's own interrupts or its timer (`check_chip86.py` does).
