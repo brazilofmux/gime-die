@@ -1177,6 +1177,23 @@ Not settled for the rest: whether differences are transcription errors in gimera
               - D7: 14091 -> V 6238 -> 13916 -> V 6940 -> 13706 = D7. 31 15790: 16076 = D7's known row.
             - Not every joint of every wire was seen in the photo; the wires that join an already known data wire were.
             - Tracer traps met: row 15873 does not reach the cap at (4860,15873), it bends to 15908; row 18944 at column 19 is two wires.
+          - **FF99 IS COMPLETE, 1987: ALL EIGHT LATCHES, BIT 7 GOES NOWHERE (2026-12-23).**
+
+            | Bit | Latch | Buffer (input row) | Data wire |
+            |---|---|---|---|
+            | D0 (colours) | 20 13826 | 20 14154 (14194) | 14124 = V 7757 |
+            | D1 (colours) | 37 15536 | 37 15430 (15485) | 15551 = V 21200 |
+            | D2 (width) | 36 14988 | 36 15306 (15342) | V 20048 |
+            | D3 (width) | 29 13790 | 29 14118 (14156) | 14086 = V 14926 |
+            | D4 (width) | 36 13556 | 36 13874 (13911) | 13841 |
+            | D5 (lines) | 20 14452 | 20 14346 (14404) | 14475 = V 6829 |
+            | D6 (lines) | 20 14872 | 20 14766 (14824) | see "THE THREE UNNAMED D6 LATCHES" |
+            | D7 (no documented use) | 20 13416 | 20 13734 (13776) | 13706 |
+
+            - One strobe, low when written (its gate: "THE THREE UNNAMED D6 LATCHES"). New pieces: 13981 -> via (21145,13981) -> metal 2 bend x 21158 -> 13911; via (21150,15342) -> metal 2 bend -> 15485; 14404 -> via (7665,14404) on V 7672, seen in metal and acid. (CORRECTED: buffer 20 14346 was noted as being on another strobe.)
+            - The bit names use the documented meaning; each bit number is from the data wire.
+            - **D7 is stored and goes nowhere:** both output rows of 20 13416 (13427, 13497) are capped at both ends. Same as latch 36 on the 1986.
+            - This also settles two old open points: D4 latch 36 13556 is FF99 D4, and 37 15536 (D1) is FF99 D1.
           - **Delay line, where it stood (SOLVED above):** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
