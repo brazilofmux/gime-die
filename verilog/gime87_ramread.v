@@ -1,7 +1,8 @@
 // 1987 GIME: RAM data on its way to the processor. Eight latches, each with a driver onto one CPU data wire.
 // Read from the die; see NOTES.md "THE EIGHT LATCHES BETWEEN RAM AND PROCESSOR".
-// Cells (type 149 + driver): D0 9 4276, D1 7 10664 (by elimination, OPEN), D2 7 11222, D3 7 6474, D4 9 3194, D5 9 3752, D6 7 7034, D7 8 10980.
-// Not read: what opens the latches, and the driver's polarity here (taken as true, as RAM data must arrive upright).
+// Cells (type 149 + driver): D0 9 4276, D1 7 10664, D2 7 11222, D3 7 6474, D4 9 3194, D5 9 3752, D6 7 7034, D7 8 10980.
+// Driver: same end as in the text dot cells, enable high = bus carries the bit. That the latch keeps the bit upright is taken from use.
+// Not read: what opens the latches; how the data port keeps the CPU's data apart from these drivers on a write to RAM.
 module gime87_ramread(
     input  wire [7:0] ramd,     // only bit 2 is followed to its pad (V 14666)
     input  wire open,           // latch control, source not read

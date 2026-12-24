@@ -201,7 +201,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - The net data missed several branches off the middle channel. Seen on photos: D1 (9268, 12063) up to row 10755; D3 (9299, 12159) up to 11627; D4 (10086, 12225) up to 11627; D5 (10818, 12291) up to 11627; D6 (11508, 12683) up to 10475; D2 (14656, 12451) up to 11580; D7 (15706, 12484) up to 11340, its row 12487 runs on under the bends at x 9200-9490; D0 (15492, 12712) up to 11381, over columns 7 and 6, then up at V 13817, row 11235.
             - **(WRONG, corrected in "ALL SEVEN F BITS": row 12162 IS D3, the via at x 9296 is a branch in the middle of the row.)** Row 12162 from x 9312 on is NOT D3 (D3 ends at 9296). **D5 going down:** V 12156 / 12167 ends at the via (12163, 16742) and goes left on row 16742. The via (12133, 16703) and V 12141, row 17126 (an OR2 output, column 25 17104) are another wire.
             - **New cell, 680 px, exactly six copies** (`tools/bigcell87.py`; next best match on the whole die 0.50 against 0.67-0.95): column 0 10090 and 10960, column 1 9910 and 10960, column 2 10960, column 3 10468 flipped. The flip-flop piece at the top is the one the counters use; the end with the data wire (+665) has the widest transistors. By form a register bit with a bus driver: LIKELY, not proved from transistors.
-            - **Data bits of the six:** column 0 10090 = D1, column 0 10960 = D3, column 1 10960 = D4, column 2 10960 = D5, column 3 10468 = D6. **Column 1 9910 is OPEN:** row 10580 over column 2 -> V 11470 -> 10685 over column 3 -> V 12325 -> 11272 over column 4 -> V 13005 -> 11417 over 5 and 6 -> V 14596 -> 11025, ending on the column 7 cell below. Not joined to D0, D2 or D7 anywhere seen.
+            - **Data bits of the six:** column 0 10090 = D1, column 0 10960 = D3, column 1 10960 = D4, column 2 10960 = D5, column 3 10468 = D6. **Column 1 9910 is OPEN (SOLVED: D2, see "D1 AND D2 SORTED OUT"):** row 10580 over column 2 -> V 11470 -> 10685 over column 3 -> V 12325 -> 11272 over column 4 -> V 13005 -> 11417 over 5 and 6 -> V 14596 -> 11025, ending on the column 7 cell below. Not joined to D0, D2 or D7 anywhere seen.
             - Because of D6 these are not simply the six interrupt bits of FF92/FF93. **SOLVED in the next entry: the text dot shift register.**
             - **Cells of about 180-200 px not in the map** look like the driver end alone, wire at about +150: column 7 11432 (D2) and 10874 (the open bit), column 8 11190 (D7). More gaps of that size in columns 7 and 9.
             - Most latches of columns 27-37 and 2-4 are NOT yet tied to a data bit. A least-cost search over the wire graph (`tools/graph87.py`) gives no clear winner for them, so nothing is claimed.
@@ -210,8 +210,8 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - Shared by all six (wires followed): select, both clock phases, +387, enable.
             - **Chain:** column 0 10090 -> column 1 9910 -> column 0 10960 -> column 1 10960 -> column 2 10960 -> column 3 10468 -> NAND column 4 10350.
             - **The block x 3200-8000, y 3000-8300 is the font ROM. Exactly five wires leave its left side** (rows 3872, 4151, 5017, 7017, 7923; the sixth candidate, 6391, stays inside). Followed round the ROM's lower edge, through column 0 to the load inputs: 7923 -> column 0 10090 (D1), 7017 -> column 1 9910, 5017 -> column 0 10960 (D3), 4151 -> column 1 10960 (D4), 3872 -> column 2 10960 (D5). Five dots, five cells in chain order: PROVED as the text dot register.
-            - Column 3 10468 (D6) loads from column 2 10862, not from the ROM; meaning not read. The flip-flop column 2 10266 is on the same clocks and clear; use not read.
-            - Column 1 9910 must be bit 2 by its place, but its bus wire has not been seen to join D2: OPEN.
+            - Column 3 10468 (D6) loads from column 2 10862, not from the ROM; meaning not read. The flip-flop column 2 10266 is on the same clocks and clear; use not read. **(It is the D0 cell, first in the chain.)**
+            - Column 1 9910 must be bit 2 by its place, but its bus wire has not been seen to join D2: OPEN. **(SOLVED: it is D2, see "D1 AND D2 SORTED OUT".)**
             - **What it means:** the 1987 can put the text dots on the CPU data bus. The 1986 notes on this register have no such drivers (not searched for there). A factory test of the font ROM would be a natural use: GUESS.
             - **Enable wire:** V 11421 -> row 12255 -> V 20321 -> row 15761 over column 35, then an INPUT of the NOR3 column 34 15712 (WRONG: 15830 is an input, the output is 15726; see the twin enable entry below). Its driver: next entry.
           - **WHAT SWITCHES THE TEXT DOT DRIVERS ON (2026-12-23).**
@@ -3676,12 +3676,28 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 
   - Vias looked at in the photo at the doubtful spots; the plain runs are the tracer's.
 - **Check from the other side:** the data pin of 7 11222 (11241 = V 14666, upper piece) is the wire called RAMD2 by its pad. RAM bit 2 in, CPU bit 2 out. The other seven data pins are not followed.
-- **D1 IS OPEN.** By elimination 7 10664, whose bus wire is 11032 -> V 14596 -> 11417 over 6 and 5 -> V 13023 -> 11277 -> V 12324 -> 10685 -> V 11480 -> 10580 = the open bus pin of text cell 1 9910. But text cell 0 10090 sits on D1's own branch V 9268, and no joint between the two wires is found.
+- **D1 IS OPEN (SOLVED in the next section; the "broken row" below is wrong).** By elimination 7 10664, whose bus wire is 11032 -> V 14596 -> 11417 over 6 and 5 -> V 13023 -> 11277 -> V 12324 -> 10685 -> V 11480 -> 10580 = the open bus pin of text cell 1 9910. But text cell 0 10090 sits on D1's own branch V 9268, and no joint between the two wires is found.
   - D1's branch goes 10755 over 0 and 1 -> bend x 10823 -> 10823 at the left of cell 2 10266. **Row 10824 at the right of that cell is D2** (-> bend x 11557 -> 10859 over 3 -> V 11990 -> 11313 over 4 -> V 12852 -> 11382 over 5 -> bend x 13791 -> 11556 over 6 -> 11590). As D1 and D2 cannot be one wire, the row must be broken inside 2 10266 (taken from this logic, the photo there is unclear).
   - The piece of row 10754 east of x 11213 is another wire (V 11213).
 - **Not settled:** what opens the latches. And the enable has no read/write term: on a write to RAM these drivers and the pins' input side would meet on the inner bus, unless the data port slices are built for that (their transistors are not read).
 - **Fits Luc Dion's leftovers:** a latch keeps the last RAM byte. For FF80-FF9F these drivers are off, so what a read there returns is the charge or value left on the inner bus, not a latch: LIKELY, not proved.
 - The second inverter, 8 11536 (output 11554 -> V 17478 -> 11484 of 10 11328 and 11031 of the AND2 10 10910), is not followed further. Row 11554 east of x 17560 is another wire.
+
+## D1 AND D2 SORTED OUT; A SEVENTH TEXT CELL, D0 (1987, 2026-12-24)
+- **D1 and D2 change places between columns 5 and 6** (x 13740-13800, seen in metal and acid photos):
+  - Row 11382 over 5 bends down in metal 2 at x 13790 and goes on as **11417** over 6.
+  - Row 11417 over 5 ends in a via at (13748, 11417). Metal 1 runs under the bend to x 13791 and down to the via (13791, 11556), so it goes on as **11556** over 6.
+  - The tracer had joined each pair of rows straight across. That false join made the whole conflict.
+- **D1** = V 9268 -> 10755 over 0 and 1 -> V 10823 -> 10824 over 2 -> 10859 over 3 -> V 11990 -> 11313 over 4 -> V 12852 -> 11382 -> 11417 -> V 14596 -> 11032 = **RAM latch 7 10664**. On the way: text cell 0 10090, data pin of latch 4 11282.
+- **D2** = 12453 -> V 14656 -> 11590 (RAM latch 7 11222) -> 11556 over 6 (data pin of latch 6 11268) -> V 13791 -> 11417 over 5 -> V 13023 -> 11277 over 4 -> V 12324 -> 10685 over 3 -> V 11480 -> 10580 over 2 -> **text cell 1 9910**.
+- So all eight RAM latches have their bit by wire, and the row over cell 2 10266 is not broken: D1 runs straight across it.
+- **Cell 2 10266 is the seventh text cell, D0.** Sliding the mean driver end of the RAM latches over columns 0-4 (`tools/findtail87.py`) finds the six known cells, and one more, upside down, bus row about 10307 (score 0.67; the six score 0.71-0.89).
+  - Bus pin 10301 -> V 11393 -> 10650 over 3 -> V 11962 -> 11173 over 4 -> bend at x 13040 -> 11242 over 5 -> V 13817 = D0. Its enable is on the text dot enable row 10370.
+  - Clocks 10719 and 10789 are 418 and 488 from the bus row, exactly as in the other six cells. It has no load switch.
+  - Output 10439 -> V 10822 -> 10196 over 1 -> bend at x 10020 -> 10161 = shift input of the D1 cell.
+  - **Chain: D0 -> D1 -> D2 -> D3 -> D4 -> D5 -> D6 -> NAND.** D0 is first and has no load input, so it can only supply a constant. Its data input is not read; by its place the empty dot column that follows the glyph.
+- **The driver end is the same in the RAM latches and the text cells** (means agree 0.93 metal, 0.92 acid). So the reading made for the text cells holds for both: enable high = the bus carries the stored bit.
+- **Data port slices, looked at, NOT read:** the average of all eight (`tools/port87.py`) shows the pad's wire at row 8688 on one inverter-like gate pair, the only control stub (V 3613) on gates in the right-hand block, and the inner bus on a via at (3465, 8845). The layers in the middle are too dense to join up. Whether the CPU's data and the RAM latches can meet on the inner bus during a write to RAM stays OPEN.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
