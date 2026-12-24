@@ -29,7 +29,7 @@ CELLS = {'1986': C86, '1987': C87}
 # --- cited rows
 PART = r'(?:X?N?AND\d*|X?N?OR\d*|AOI\d*|OAI\d*|INV|inverter|latch|flip-flop|buffer|switch|driver|selector|gate|cell|stage|adder|counter|decoder|comparator)s?'
 NUM = r'\d{4,5}(?:\s?(?:-|to)\s?\d{4,5})?'
-RX = re.compile(rf'(?:\b{PART}\b[^|;:.\d]{{0,18}}?(?:column |col )?|\bcolumns? )(\d{{1,2}}) (?:{PART},?(?: \(?(?:input|output|out|in|of|row|rows|at))? |(?:rows?|input|output|inputs) )?({NUM}(?:(?:,| and|/| \([^)]{{0,20}}\),) ?{NUM})*)')
+RX = re.compile(rf'(?:\b{PART}\b[^|;:.\d]{{0,18}}?(?:column |col )?|\bcolumns? |(?<![\w ])c(?=\d)|(?<= )c(?=\d))(\d{{1,2}}),? (?:{PART},?(?: \(?(?:input|output|out|in|of|row|rows|at))? |(?:rows?|input|output|inputs) )?({NUM}(?:(?:,| and|/| \([^)]{{0,20}}\),) ?{NUM})*)')
 BARE = re.compile(r'(?<![\d.,/(-])\b(\d{1,2}) (\d{4,5})(?![\d]| ?px)')
 EDGE = {(c, y0 + d) for c, y0, y1 in C87 for d in range(-2, 3)}; SKIP = re.compile(r'\bOPEN\b|\bNOT READ\b|[Nn]ot (?:read|named|checked|followed)|LEAD|[Ss]till open|gaps?\b')
 bare = collections.Counter()
@@ -39,7 +39,10 @@ def tops(s):
         c, y = int(m[1]), int(m[2])
         for d in (0, 40, 700, 1700): bare[d] += (c, y + d) in EDGE
         if (c, y) in EDGE: yield c, y + 15, y + 15
+LIST = re.compile(r'\b[Cc]olumns (\d{1,2} \d{4,5}(?:(?:, | and |, and )\d{1,2} \d{4,5})+)')
 def cites(s):
+    for m in LIST.finditer(s):                    # "columns 10 14064, 10 15935, 9 17224"
+        for c, y in re.findall(r'(\d{1,2}) (\d{4,5})', m[1]): yield int(c), int(y), int(y)
     for m in RX.finditer(s):
         for n in re.findall(NUM, m[2]):
             y = [int(v) for v in re.findall(r'\d{4,5}', n)]

@@ -4289,3 +4289,59 @@ Work directory W, not in git. Everything runs with `python -I` from the repo roo
 - **Three bends the tracer misses:** 16114 leaves 22 16024 to the right and turns down at x 9270; V 10111 turns west at y 14961 to V 10081; 15696 turns up at x 8340.
 - **False join:** row 14578 has one wire left of 23 14496 (NOT V2) and another right of it (the last-line gate for 50 / 199).
 - Coverage: `tools/coverage.py` now also counts the cells named in tables and in chains with arrows. It had missed them on the 1987, where most tables are; the whole interrupt block looked unread. The rise from that is bookkeeping, not new reading.
+
+## 1986: CELL INDEX of the vertical counter's gates and the row step, and the counter's decodes checked wire by wire (2026-12-24)
+
+Both blocks were read and proved before (`gime_vcount.v`, `gime_vrow.v`); this ties each gate to its cell. For the vertical counter the inputs were read again from the nets, by the names of the flip-flop outputs, so the line numbers no longer lean on "the only bit missing" for these decodes. The 1987 has the same gates, see "1987: FIRST AND LAST PICTURE LINE ARE READ".
+
+| Decode | Cell | Inputs seen | Output |
+|---|---|---|---|
+| 1 | column 3 9079 | NOT a3, NOT a2, NOT a1, a0 | V 22356 |
+| 2 | column 2 9151 | NOT a3, NOT a2, NOT a0; row 9218 (a1) not joined by the tracer | V 22382 |
+| 3 | column 1 9885 | NOT a2, a1; the rest not joined | V 22387 |
+| 4 | column 2 8942 | NOT a3, NOT a1, NOT a0; row 8975 (a2) not joined | V 21391 |
+| 14 | column 2 10582 | a3, a2, a1, NOT a0 | V 22804 |
+| 15 | column 2 10791 | a3, a2, a1, a0 | V 22381 |
+| 16 | column 3 8870 | a4, NOT a3, NOT a2, NOT a1, NOT a0 | V 21891 |
+| 17 | column 3 9288 | a4, NOT a3, NOT a2, NOT a1, a0 | V 21835 |
+| low 0 | column 5 10190 | all four | V 19274 |
+| low 3 | column 4 10438 | all four | V 21893 |
+| low 4 | column 5 9946 | all four | V 20723 |
+| low 7 | column 4 10683 | all four | V 21329 |
+| low 8 | column 5 9772 | all four | V 20351 |
+| low 9 | column 5 10400 | all four | V 20655 |
+| low 14 | column 5 11517 | all four | V 20487 |
+
+| Setting | First line: NOR2 | NAND2 | End line: NOR2 | NAND2 |
+|---|---|---|---|---|
+| 60 / 192 | column 3 9880 (2, 9) | column 3 10846 -> 11096 | column 3 11126 (14, 9) | column 3 11268, upper half -> 11621 |
+| 60 / 199 | column 3 9776 (2, 7) | column 3 9637 -> 11026 | column 3 11892 (14, 14) | column 3 12010 -> 11658 |
+| 60 / 225 | column 4 9601 (1, 8) | column 4 11904 -> 11060 | column 3 10755 (15, 9) | column 3 11521 -> 11691 |
+| 50 / 192 | column 4 9914 (4, 4) | column 4 12045 -> 10990 | column 4 10194 (16, 4) | column 4 12148 -> 11725 |
+| 50 / 201 | column 4 10054 (4, 0) | column 4 11172 -> 10954 | column 4 10334 (16, 9) | column 4 12429 -> 11761 |
+| 50 / 225 | column 3 10637 (3, 3) | column 3 10998 -> 10920 | column 3 9519 (17, 4) | column 3 11268, lower half -> 11799 |
+
+- The last number is the pin of the NAND6: first line column 4 10857, end line column 3 11613. Column 3 11268 (type 175) holds two NAND2s.
+- **Decoder of the settings:** column 4 12986-13880. The inverters around it are not sorted.
+
+Row step, column 19 (terms as in "The bytes-per-row adder"):
+
+| Bit | Terms | Sum |
+|---|---|---|
+| A4 | column 19 9933 (x5 m64) | column 19 10052 |
+| A6 | column 19 12795 (x5 m32 a3 a4), column 19 13330 (m32 a5), column 19 13471 (x5 m128 a5), column 19 13876 (m16 a4 a5), column 19 14030 (nx m64), column 19 14170 (x5 m64 NOT(a4 a5)) | column 19 13609 |
+| A7 | column 19 10224 (x5 m32 a3 a4 a6), column 19 10435 (m64 a6), column 19 10877 (m16 a4 a5 a6), column 19 11098 (x5 m64 a4 a5), column 19 14344 (x5 m128 NOT(a5 a6)) | column 19 10576 |
+| A8 | column 19 11273 (x5 m64 a4 a5 a7), column 19 11820 (m64 a6 a7), column 19 12004 (m32 a5 a6 a7), column 19 12178 (m16 a4 a5 a6 a7), column 19 12426 (x5 m128 a5 a6) | column 19 11516 |
+
+### 1986: the last unexplored corner is the RAM data pins' input buffers
+
+- **Column 0 y 20950-21700 holds three pin input buffers**, each four inverters in a row (types 220 and 364 or 321, seen in the transistor photo), output 177 px above the input, no inversion: the 1987's type 117 in two pieces.
+
+| Pin | Cells | Input | Output |
+|---|---|---|---|
+| R2 | column 0 20953, column 0 21125 | 21161 <- V 25042 | 20986 -> V 24201 |
+| R5 | column 0 21221, column 0 21373 | 21441 <- V 24538 | 21266 |
+| R4 | column 0 21463, column 0 21615 | 21685 <- V 24663 <- 22345 | 21510 -> V 24602 |
+
+- Same cell for processor pin A0: column 19 3371 with column 19 3546.
+- **What is still unknown on the 1986.** The cells `tools/coverage.py` calls unnamed are mostly read, but only by function or by wire, without a position. Of the 37,000 px of larger unnamed cells, about 3,700 px (22 cells) have at least half of their traced pins on wires these notes never mention, and those looked at (column 0, column 3 20668) turned out to be known as well. So the named share is a lower limit; no unexplored block of logic is left on this chip.
