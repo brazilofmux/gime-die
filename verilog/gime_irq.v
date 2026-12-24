@@ -9,6 +9,8 @@
 //
 // Read: all six IRQ sources; on the FIRQ side the enables, the write gate, and the event gates of bits 2 and 5.
 // By pattern: the other four FIRQ event gates.
+// 1987 chip: the same gates, found cell by cell (NOTES.md, THE INTERRUPT LOGIC OF THE 1987). There both sides group
+// the flags as 0-2 and 3-5. Its clear and read select drivers are not read yet.
 // Not settled: which edge of an event counts. `ev` is the wire at the AND2, not the pin. Each flag cell has one more
 // shared input (V 5688 and V 8612 for IRQ, V 13611 for FIRQ), not read and left out here.
 
