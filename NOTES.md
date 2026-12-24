@@ -2274,7 +2274,7 @@ The section "Wire 2 closed, and a candidate fourth counter bit" is wrong in two 
   - W2: 8167 -> V 5527 -> H 8795 (W3's k = 15; also H 7329, 7154).
   - W3: 9386 -> metal-2 jog (4700, 9405) -> H 9421 -> V 4633 -> H 9213 (X's k = 15).
   - All vias pass the side-by-side check. The four cells share no clock wire, so k = 15 is read as the clock of a ripple counter. The cell's transistors are not simulated.
-  - Bit 0's k = 15: H 10086 -> V 5345 -> H 11062, column 18. That is NOT horizontal sync (see "THE MODULES ARE JOINED").
+  - Bit 0's k = 15: H 10086 -> V 5345 -> H 11062, column 18. That is horizontal sync, inverted (see "THE MODULES ARE JOINED").
 - **Preload.** Rows k = 8 and 9 are separate wires per bit, each from its own gate in column 18 or 19. All eight gates share one input, V 4664 (ten vias checked): "load".
 - **The other gate inputs come from latches 129-132, column 19.** 130 -> bit 0 (V 4479), 132 -> bit 1 (V 4186), 129 -> bit 2 (V 4729), 131 -> bit 3 (V 3811). The four share CB (V 3749).
   - The complements come from small inverters, e.g. column 19 at 9454 (in, from 130) / 9490 (out) -> V 4729 -> 9806.
