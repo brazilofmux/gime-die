@@ -3931,7 +3931,7 @@ Verilog `gime_arrayrw.v`, proof `check_arrayrw.py`.
   - Luc's test value on the 1987 was $1B, so $00 on the 1986 proves a 0 on bits 0, 1, 3 and 4 only.
   - Not excluded either: a different cycle before the read in Luc's program.
 
-## HARDWARE: `PRINT PEEK(&HFF80)` GIVES 126 ON A 1986 (2026-12-24, by Discord; tester not named, CoCoSDC plugged in)
+## HARDWARE: `PRINT PEEK(&HFF80)` GIVES 126 ON A 1986 (2026-12-24, tested by Leep)
 - **The leftover-byte reading holds on this 1986:** 126 = $7E is the byte after `LDB ,X` in BASIC's PEEK, as predicted from the pin circuit. The prediction was made for the 1987; for the 1986 a 0 was expected from Luc Dion's list. **That expectation was wrong for this machine.** The die was right: no pull-down was found, because LIKELY there is none.
 - **So "empty registers read $00 on a 1986" is not general.** Do not use it as a rule in an emulator.
 - **Why Luc's 1986 gave $00 is open.** One difference: before PEEK's read the last byte came from RAM, through the chip's own latches. With an extended address (LDA $FF80) the last byte comes from the ROM through the data pins (the dead cycle at FFFF, $1B). Which instruction Luc's program uses is not known here.
