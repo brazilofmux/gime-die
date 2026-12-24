@@ -2,7 +2,8 @@
 //
 // The two sides are copies of each other. Each source has an AND2 (event, enable bit) that clocks a flip-flop
 // whose data input is tied high. Two NOR3s and a NAND2 collect six flags. A last NAND2 adds the master enable
-// from FF90. Reading FF92 clears the six IRQ flags, reading FF93 the six FIRQ flags.
+// from FF90. Reading FF92 clears the six IRQ flags, reading FF93 the six FIRQ flags. The clear is a short pulse just
+// after the read, not the read itself: see gime87_irqclr.v, which both chips share. clr92 and clr93 are that pulse.
 //
 // Bits, as documented: 0 = EI0 (cartridge), 1 = EI1 (keyboard), 2 = EI2 (serial), 3 = vertical border,
 // 4 = horizontal border, 5 = timer.
@@ -10,15 +11,15 @@
 // Read: all six IRQ sources; on the FIRQ side the enables, the write gate, and the event gates of bits 2 and 5.
 // By pattern: the other four FIRQ event gates.
 // 1987 chip: the same gates, found cell by cell (NOTES.md, THE INTERRUPT LOGIC OF THE 1987). There both sides group
-// the flags as 0-2 and 3-5. Its clear and read select drivers are not read yet.
-// Not settled: which edge of an event counts. `ev` is the wire at the AND2, not the pin. Each flag cell has one more
-// shared input (V 5688 and V 8612 for IRQ, V 13611 for FIRQ), not read and left out here.
+// the flags as 0-2 and 3-5. The clear circuit is the same too.
+// Not settled: which edge of an event counts. `ev` is the wire at the AND2, not the pin.
+// V 5201 and V 13519 (the read selects) only put the flags on the data bus; that bus driver is left out here.
 
 module gime_irq (
     input  [5:0] ev,                    // V 12175, V 11469, V 12408, V 4221, V 7287, V 7608 = bits 5..0
     input  [5:0] en_irq, en_firq,       // FF92 latches 83 93 84 128 (column 16 7685) 133; FF93 latches 60 72 61 54 53 70
     input  ien, fen,                    // FF90 bits 5 and 4: column 16 6108, latch 110
-    input  rd92, rd93,                  // V 5201, V 13519: high while FF92 / FF93 is read
+    input  clr92, clr93,                // high clears; on the chip active low: V 7973 / V 9867 (IRQ), V 13611 (FIRQ)
     output [5:0] irq_f, firq_f,         // the flags
     output irq_n, firq_n                // the pins, active low
 );
@@ -27,8 +28,8 @@ module gime_irq (
                       .clk_irq(ci), .clk_firq(cf), .irq_n(irq_n), .firq_n(firq_n));
     genvar i;
     generate for (i = 0; i < 6; i = i + 1) begin : src
-        gime_iflag a (.clk(ci[i]), .clr(rd92), .q(irq_f[i]));
-        gime_iflag b (.clk(cf[i]), .clr(rd93), .q(firq_f[i]));
+        gime_iflag a (.clk(ci[i]), .clr(clr92), .q(irq_f[i]));
+        gime_iflag b (.clk(cf[i]), .clr(clr93), .q(firq_f[i]));
     end endgenerate
 endmodule
 

@@ -8,7 +8,8 @@
 // Not found: FF95 bits 4-7. FF9B has no register: number B only serves the SAM.
 //
 // Inferred names: `ph` (V 6523) and `q` (V 5220) are timing or read/write signals of unknown source.
-// `wr_n` is the NOR3s' third input. Its source is not traced; the gates need it low, so probably R/W.
+// `wr_n` is the NOR3s' third input. Its source is not traced; the gates need it low. It also gates
+// the READ selects of FF92 / FF93, so it is not R/W. By use NOT E, as on the 1987.
 // Some inverted address wires are named by use.
 
 module gime_regsel (

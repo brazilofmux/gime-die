@@ -19,7 +19,7 @@ module sim_irq (input clk, output reg fail);
     reg [3:0] t = 0; reg [5:0] ev = 0, e92 = 6'b100100, e93 = 6'b000010; reg r92 = 0, r93 = 0, ien = 1, fen = 1;
     initial fail = 0;
     wire [5:0] fi, ff; wire irq_n, firq_n;
-    gime_irq u (.ev(ev), .en_irq(e92), .en_firq(e93), .ien(ien), .fen(fen), .rd92(r92), .rd93(r93),
+    gime_irq u (.ev(ev), .en_irq(e92), .en_firq(e93), .ien(ien), .fen(fen), .clr92(r92), .clr93(r93),
                 .irq_f(fi), .firq_f(ff), .irq_n(irq_n), .firq_n(firq_n));
     always @(posedge clk) begin
         t <= t + 1;
@@ -28,7 +28,7 @@ module sim_irq (input clk, output reg fail);
             1: begin r92 <= 0; r93 <= 0; end
             2: begin if (fi != 0 || ff != 0 || !irq_n || !firq_n) fail <= 1; ev <= 6'b100011; end   // timer, keyboard, cartridge
             3: begin if (fi != 6'b100000 || ff != 6'b000010 || irq_n || firq_n) fail <= 1; r92 <= 1; end
-            4: begin if (fi != 0 || !irq_n || firq_n) fail <= 1; r92 <= 0; end                      // FF92 read clears IRQ only
+            4: begin if (fi != 0 || !irq_n || firq_n) fail <= 1; r92 <= 0; end                      // the FF92 clear acts on IRQ only
             5: begin if (fi != 0) fail <= 1; ev <= 0; end                                           // still high: no new edge
             6: begin if (fi != 0) fail <= 1; ev <= 6'b100000; end
             7: begin if (fi != 6'b100000 || irq_n) fail <= 1; ien <= 0; end

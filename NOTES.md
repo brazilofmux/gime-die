@@ -1265,8 +1265,25 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **IRQ select, the hidden sideways steps:** 18419 -> V 8190 -> step left under row 17826 -> V 8165 -> 17791 -> V 7348 -> 17373 -> V 6720 -> step left under row 17198 -> V 6698 -> 16813 -> V 6179 -> 17653. 18419 -> V 9060 -> step right under row 18802 -> V 9130. (IRQ D5 through V 4514 -> step -> V 4559 was not joined on the photo to the rest.)
             - **Why the polarity is sure:** with the flip-flop's other output the clear would be on all the time between reads and no flag could ever be set; a select that is high during the read follows from the NOR3 and from NOT E at its input.
             - **What it means:** an event that comes during the read sets its flag at once, so the CPU normally still sees it (except in the last moments before E falls); one that comes in the 0.28 us after the read of its own register is lost, unless its line gives a new rising edge later. Not tested on a real chip.
-            - **1986:** its clear is one NOR3 with no flip-flop read there (V 5201 / V 13519, "clears while read"), so it looks different; how the 1986 keeps the bits steady for the CPU is not read. Do not publish a difference before that is.
+            - **1986:** its clear is one NOR3 with no flip-flop read there (V 5201 / V 13519, "clears while read"), so it looks different; how the 1986 keeps the bits steady for the CPU is not read. **(WRONG, there is no such difference: next entry.)**
             - **Not named:** shared term 1 = 17196 / 17615 = V 12115 = 16218 = V 13056 (lower run) = 19080, loop to 19187 at column 26; shared term 2 = 17894 = V 11480 = 17371 (NOR3 25 17268) = 20373 = 17685. Page FF90-FF9F and NOT R/W by use.
+          - **THE 1986 CLEARS ITS INTERRUPT FLAGS THE SAME WAY: AFTER THE READ (2026-12-23).** The flag cells' second shared input, unread until now, is the real clear. What was called the clear (V 5201, V 13519) is the read select. Coordinates of the 1986 metal photo.
+
+            | | FF92 (IRQ) | FF93 (FIRQ) |
+            |---|---|---|
+            | Read select | NOR3 column 17 11478 -> V 5201 | NOR3 column 17 11350 -> V 13519 |
+            | To the flip-flop's data | V 8899 -> 16370 over column 13 -> V 11596 -> 15963 over 12 -> V 12060 -> 16106 over 11 and 10 -> V 15017 -> 14434 | 18657 over column 10 -> V 14829 -> 15341 |
+            | Flip-flop | column 9 14048 | column 9 14954 |
+            | Inverse output | V 14965 (13944) -> 14574 | 14853 -> V 14605 -> 13419 |
+            | NOR2 "ended" | column 9 14553: 14538 = select, 14574 -> 14609 | column 10 13398: 13384 = select, 13419 -> 13455 |
+            | Bend | x 14955, 14609 to 14643 | x 13630, 13455 to 13489 |
+            | NOR2 clear | column 9 14658: 14643, 14679 -> 14714 -> V 14863 | column 10 13491: 13489, 13525 -> 13559 -> V 13629 = V 13611 |
+            | Clear, to the flags | 16316 over 10 -> V 13787 -> 17048 over 11 -> V 12002 -> 15684 over 12 and 11 -> V 10858 -> 16683 -> V 9867 -> 17730 -> V 8612 -> 16958 -> V 7958 = V 7973 -> 4674 -> V 5688 | V 13611 |
+
+            - V 14833 (14679 and 13525) = output 14748 of the inverter column 9 14763, input 14785 = V 15627 / 15637: the chip reset by its place, as on the 1987.
+            - **Clock of both flip-flops:** buffers column 9 14463 and 15370, V 15504 -> 15350 over 8 -> V 17506 -> 15244 -> V 18243 -> 14654 = F2 (2026-12-21 dot clock section) = crystal/2, 14.3 MHz. The 1987 uses 3.58 MHz. So the pulse is at most 0.07 us here, 0.28 us there; that is the only difference found.
+            - **The write gates' third input ("write wire", V 8492) is not R/W.** The NOR3s 17 11350 and 17 11478 share it as well: 11416 and 11555, joined by a bend at x 6525 -> V 6547 -> 11208 over 16 -> V 7616 -> 11138 over 15 -> V 8492 -> 11110. A wire that must be low for reads and for writes is NOT E by use; the 1987 has NOT E there, traced to the pin. R/W must then come in through the numbers (the second decoder for reads). Neither is traced on the 1986.
+            - **False join found:** "V 10858 -> 16800 -> V 13583" is two wires. The vias (10850,16694) and (10850,16730) have bare chip between them; the lower one is data bit 3 (V 13587). The clear goes up from there.
           - **Delay line, where it stood (SOLVED above):** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
@@ -2416,6 +2433,7 @@ Luc's own 1986 CoCo 3, at the composite jack, so after the motherboard's video a
   - **PREDICTION for the 1987 die (Luc's and ours): the sync latch is set at 113, not 112, and cleared at 8.** The numbers are in 1986 counting. On the 1987 die count 0 is not doubled, so the same moment would be count 114. **ANSWERED 2026-12-23: the latch is read; set at 113, cleared at 8, in the 1987's own counting (0 to 113).**
 
 ## READING FF93 CLEARS THE FIRQ FLAGS: the wire is followed all the way (2026-12-22, latest)
+**(The wire is right, its job is not: V 13519 is the read select. The clear is V 13611.)**
 - V 6130 -> 13575 across column 16 -> V 7258 -> 18077 across column 15 -> V 8744 -> 18150 across column 14 -> V 9769 -> 18118 across column 13 -> V 11249 -> 18373 across column 12 -> V 12405 -> 18726 across column 11 -> V 13519, the clear of the FIRQ flags.
 - Trap: at x 7258 two vias are stacked. 18083 is this wire; 18117 is NOT h4 (V 7252), a different wire.
 
@@ -2654,7 +2672,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - Event gates read: timer, column 11 17968 (V 13785, V 12175 -> V 12730); IL2, column 10 14794 (V 14598, V 4221 -> V 13790). The other four are by pattern.
 
 **Reading a register clears its flags:**
-- V 5201 = V 8899 = clear of all six IRQ flags = NOR3 column 17 11478 of number 2 (V 5492) and V 5493.
+- (V 5201 and V 13519 are the READ SELECTS, not the clears. See "THE 1986 CLEARS ITS INTERRUPT FLAGS THE SAME WAY".) V 5201 = V 8899 = clear of all six IRQ flags = NOR3 column 17 11478 of number 2 (V 5492) and V 5493.
 - The NOR3 next to it, column 17 11350, has number 3 (V 5705) and V 5467 -> V 6130 -> column 16 13575. The FIRQ clear is V 13519. (The link is followed now, see the top.)
 - Numbers 2 and 3 come from a second decoder, NAND5s in column 17 11792 and 12037. V 5493 / V 5467 are page strobes (NAND5 column 17 11106 / 10896).
 
@@ -2669,7 +2687,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 
 **CORRECTIONS to the section below:**
 - **There is no FF9B register.** The decoder for 1011 feeds only the set gate of a SAM bit at FFCB. The same A0-A3 decoders serve FF90-FF9F and FFC0-FFDF.
-- **The NOR3s' third input is NOT reset.** Reset is a different wire (low when active): it enters the latches and SAM bits of column 14 from V x 9030. The NOR3 wire comes from V x 8500 there, and is V 13344 in column 10. The tracer had joined the two. The gates need it low, so it is probably R/W (low = write). Its source is not traced.
+- **The NOR3s' third input is NOT reset.** Reset is a different wire (low when active): it enters the latches and SAM bits of column 14 from V x 9030. The NOR3 wire comes from V x 8500 there, and is V 13344 in column 10. The tracer had joined the two. The gates need it low, so it is probably R/W (low = write). **(Not R/W: it also gates read selects. By use NOT E, see "THE 1986 CLEARS ITS INTERRUPT FLAGS THE SAME WAY".)** Its source is not traced.
 
 **The rest of the registers:**
 
