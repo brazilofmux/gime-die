@@ -2,6 +2,8 @@
 # Text search over NOTES.md and verilog/: "<part word> [column] C Y", further rows after it, and "column C Y-Y" spans.
 # Counts logic cells (memories, font ROM, pads, taps left out) that hold such a row. Cells tile the columns, so any row
 # lands in some cell; the check that rows are read right and put on the right chip is that cited spans sit on cell edges.
+# Bare "C Y" pairs without a part word (tables, chains with arrows) count only if Y is the exact top edge of a 1987 cell (2 px), and
+# not on lines that call something open. Only the 1987 map gives its edges in these coordinates.
 # It measures what is written down, not what is proved. Same script on two revisions = a fair comparison.
 import sys, os, re, csv, json, subprocess, collections
 G = os.environ.get('GIME_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +30,15 @@ CELLS = {'1986': C86, '1987': C87}
 PART = r'(?:X?N?AND\d*|X?N?OR\d*|AOI\d*|OAI\d*|INV|inverter|latch|flip-flop|buffer|switch|driver|selector|gate|cell|stage|adder|counter|decoder|comparator)s?'
 NUM = r'\d{4,5}(?:\s?(?:-|to)\s?\d{4,5})?'
 RX = re.compile(rf'(?:\b{PART}\b[^|;:.\d]{{0,18}}?(?:column |col )?|\bcolumns? )(\d{{1,2}}) (?:{PART},?(?: \(?(?:input|output|out|in|of|row|rows|at))? |(?:rows?|input|output|inputs) )?({NUM}(?:(?:,| and|/| \([^)]{{0,20}}\),) ?{NUM})*)')
+BARE = re.compile(r'(?<![\d.,/(-])\b(\d{1,2}) (\d{4,5})(?![\d]| ?px)')
+EDGE = {(c, y0 + d) for c, y0, y1 in C87 for d in range(-2, 3)}; SKIP = re.compile(r'\bOPEN\b|\bNOT READ\b|[Nn]ot (?:read|named|checked|followed)|LEAD|[Ss]till open|gaps?\b')
+bare = collections.Counter()
+def tops(s):
+    if SKIP.search(s): return
+    for m in BARE.finditer(s):
+        c, y = int(m[1]), int(m[2])
+        for d in (0, 40, 700, 1700): bare[d] += (c, y + d) in EDGE
+        if (c, y) in EDGE: yield c, y + 15, y + 15
 def cites(s):
     for m in RX.finditer(s):
         for n in re.findall(NUM, m[2]):
@@ -57,6 +68,13 @@ for sec in secs:
                 if chip or k == 'dropped': break
             how[k] += 1
             if chip: out[chip].add((c, a, b))
+T87 = set()
+for l in text('NOTES.md').split('\n'): T87 |= set(tops(l)) if '1986' not in l or '1987' in l else set()
+for f in files:
+    if f.endswith('.v') and '87' in f:
+        for l in text(f).split('\n'): T87 |= set(tops(l))
+print('bare pairs on a 1987 cell top:', bare[0], '; the same pairs shifted by 40, 700, 1700 px:', bare[40], bare[700], bare[1700])
+out['1987'] |= T87
 for f in files:
     if f.endswith('.v'):
         for t in cites(text(f)): out[sure(t[0], t[1]) or ('1987' if '87' in f else '1986')].add(t)

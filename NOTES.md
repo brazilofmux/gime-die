@@ -4256,3 +4256,36 @@ Work directory W, not in git. Everything runs with `python -I` from the repo roo
 4. `W/c87_NN.npz` per column from `maps/cells87.csv`: `cells` = y0, y1, match, type, flipped; `x` = centre.
 5. `tools/nets87.py W`, `tools/jogs87.py W`, `tools/healjoin87.py W` -> `nets87k.npz`.
 6. `tools/follow87.py W H:row:x V:x:y ...` follows a wire outward and names the cells it meets. **"over" means the same row on the far side of a column. It may be another wire: look at the photo before using it.**
+
+## 1987: FIRST AND LAST PICTURE LINE ARE READ; line bit 7 found (2026-12-24)
+
+`verilog/gime87_vcount.v`, `check_vcount87.py` (proved over every line and setting; three broken copies fail). The 1987 has the 1986's circuit gate for gate, so the picture starts and ends on the same lines: 41/39/24 at 60 Hz, 68/64/51 at 50 Hz, heights 192, 199 (201), 225. This closes "the 1987 line numbers themselves are NOT checked against the 1986 table".
+
+- **The missing counter flip-flop: line bit 7 (a3) = 25 15220**, inverse on row 15799 / 15804, which clocks bit 8 (21 15744). It is clocked by row 15275 = NOT a2. It was listed as "not placed".
+- **Settings.** Outputs of the decoder 20 15676, 1986 rows turned round, each with its own inverter:
+
+| Setting | Decoder row | Inverter | Way to the gates |
+|---|---|---|---|
+| 60 Hz, 192 | 16638 | 19 15080 | 15139, V 6772, 15068, V 7592, 15731, V 8661, 15625, V 9161, 15346, V 10274, 15555, V 11477, 16323 |
+| 60 Hz, 199 | 16568 | 21 15454 | 15556, V 8342, jog under 16673, V 8370, 17127, V 9139, 16917, 16952, V 9922, 16253, bend at x 10140, 16218 |
+| 60 Hz, 225 | 16290 | 21 15640 | 15696, bend at x 8340, 15591, V 9193, 16078, V 10361, 15799 |
+| 50 Hz, 192 | 16115 | 21 15570 | 15626, V 8233, 16463; then 16707, V 9085 and V 10253 (the hop between is by use) |
+| 50 Hz, 199 | 16046 | 20 16964 | 17023, V 7406, V 7372, 16220, V 8425, V 9248, 16323 |
+| 50 Hz, 225 | 15836 | 20 15394 | 15452, V 7457, V 7428, 16848; 16149 |
+
+- **Gate pairs, NOR2 then NAND2.** The NOR2 joins one decode of the high part and one of the low part:
+
+| Setting | First line: decodes | NOR2 | NAND2 | Last: decodes | NOR2 | NAND2 |
+|---|---|---|---|---|---|---|
+| 60 / 192 | 2, 9 | 24 15990 | 24 15536 | 14, 9 | 25 16408 | 25 16268 |
+| 60 / 199 | 2, 7 | 22 17210 | 22 17070 | 14, 14 | 24 15884 | 24 16094 |
+| 60 / 225 | 1, 8 | 23 15536 | 23 15954 | 15, 9 | 24 15676 | 24 15780 |
+| 50 / 192 | 4, 4 | 22 16372 | 22 16478 | 16, 4 | 22 15082 | 24 16942 |
+| 50 / 199 | 4, 0 | 23 16094 | 23 16198 | 16, 9 | 23 16336 | 23 16476 |
+| 50 / 225 | 3, 3 | 20 16862 | 20 16758 | 17, 4 | 21 15362 | 22 16024 |
+
+- **Decodes, high part:** 1 = 22 14452, 2 = 24 15360, 3 = 22 16616, 4 = 22 14870, 14 = 23 15780, 15 = 23 15324, 16 = 22 16152, 17 = 22 15814. **Low part:** 0 = 24 16406, 3 = 20 17034, 4 = 21 16372, 7 = 22 17350, 8 = 24 16582, 9 = 24 17034, 14 = 24 16232.
+- **What is read and what is not.** The wires from NOR2 to NAND2 to the two NAND6s are followed, all twelve. Not followed: the output of 22 14452, and the second NOR2 of 16 (row 15103 of 22 15082). The bits a decode takes are read at some pins of 2, 3, 4, 14, 15, 16 and of 8, 9, 14; the other numbers come from the setting and partner the gate is wired to, as on the 1986. So the proof shows that the structure read here gives the 1986 lines, not that every input pin was looked at.
+- **Three bends the tracer misses:** 16114 leaves 22 16024 to the right and turns down at x 9270; V 10111 turns west at y 14961 to V 10081; 15696 turns up at x 8340.
+- **False join:** row 14578 has one wire left of 23 14496 (NOT V2) and another right of it (the last-line gate for 50 / 199).
+- Coverage: `tools/coverage.py` now also counts the cells named in tables and in chains with arrows. It had missed them on the 1987, where most tables are; the whole interrupt block looked unread. The rise from that is bookkeeping, not new reading.
