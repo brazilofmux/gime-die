@@ -1,5 +1,5 @@
 // 1987 GIME: RAS and CAS, read back from their pads. See NOTES.md "RAS, CAS AND THE WHOLE RAM CYCLE". With gime87_we.v (write enables).
-// t1, l1, t2 = taps of the start-up ring, crystal/8 inverted and 1, 1 and 2 clocks late: 13 11572, latch 13 10222, 13 9380.
+// t1, l1, t2 = taps of the start-up ring: 13 11572, latch 13 10222, 13 9380. High in 1.0-6.0, 1.5-6.5 and 3.0-8.0 of each 8 clocks (ring_taps.v).
 module gime87_ramctl (
     input  wire c16,         // crystal / 16 (V 19078): 1 = picture's half, 0 = processor's half
     input  wire t1, l1, t2,

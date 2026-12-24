@@ -1,7 +1,7 @@
 // 1986 GIME (TCC1014 / VC2645QC): when the graphics shift register loads a new byte, transcribed from the die photos. See NOTES.md.
 // Positions are metal-photo column and row. The start-up ring gives one short pulse every 8 crystal clocks; this picks which ones load.
 module gime_load (
-    input  wire pulse_n,        // column 2 NAND2, output 14904 (V 22583): low for one ring step in every 8 crystal clocks, the second clock after crystal / 8 goes high
+    input  wire pulse_n,        // column 2 NAND2, output 14904 (V 22583): low in counts 6 and 7 of every 8 crystal clocks (ring_taps.v); the dot clock edge in count 7 loads
     input  wire n1,             // crystal / 16; the gates see it inverted (V 23560)
     input  wire c32,            // crystal / 32, buffered (V 22643 -> row 16437 -> V 23446)
     input  wire c64,            // crystal / 64: column 3 15700-16280, buffered (V 23258). It is the INVERSE: the buffer

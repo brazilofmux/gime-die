@@ -1,11 +1,11 @@
 # Runs both chips' slot gates, RAM-data latches, byte switch and load signal clock by clock, with the gates taken from the Verilog by yosys
 # (YOSYS=path to override). In all four graphics widths the pixel register must get every byte once and in order.
-# Ring as read: t1..t4 = NOT crystal/8, 1 to 4 clocks late. Strobe = t1..t4 and crystal/16; p = first clock of t1 while crystal/16 is 0;
-# load pulse = the clock with t1 low and t2 still high.
+# Ring as in ring_taps.v (check_ring.py): strobe = t1..t4 and crystal/16 = clock 13 of 16; p = t1 and not l2 while crystal/16 is 0 = clock 1;
+# load pulse = t1 low and t2 still high = counts 6 and 7. The load itself is the dot clock edge in it, in count 7.
 # Text: at every load the third register must hold the next character and, with attributes on, the first register that character's
 # own attribute. The second-stage registers copy both on a pulse cut from the same load signal.
 # Semigraphics: for as long as a character stands in the second register, `left` must be 1 for the first half and 0 for the second
-# (32/40 columns). With HRES2 on it must stay 1. The ring's latch changes in the middle of the pulse clock, so z is taken there.
+# (32/40 columns). With HRES2 on it must stay 1. The ring's second latch goes low at the start of count 7, so z is taken there.
 # ASSUMED: the RAM bus shows the first byte of a fetched word at the strobe and the second at the p that follows.
 import json, os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
@@ -44,30 +44,33 @@ def chip86(n1, h0, h1, h2, hres, strobe, p, pulse, txt=0, attr=0):              
     load = evaluate('gime_load', pulse_n=1 - pulse, n1=n1, c32=h0, c64=1 - h1, hres=hres, gfx=1 - txt, txt=txt)['load']
     return strobe and a['slot1'] or p and b['slot1b'], strobe and a['slot3'] or p and b['slot3b'], s['sel'], load
 
+def ring(c):                                                                     # whole clocks; the first latch changes in mid clock and is not used
+    k = c & 7; t1, l2, t2, t3, t4 = 1 <= k <= 5, 2 <= k <= 6, k >= 3, k >= 4 or k == 0, k >= 5 or k <= 1
+    n1 = c >> 3 & 1
+    return int(n1 and t1 and t2 and t3 and t4), int(t1 and not l2 and not n1), int(t2 and not t1), int(l2)
+
 def run(chip, hres, clocks=1024, txt=0, attr=0):
-    word, x, w, got, t = 0, None, None, [], [0, 0, 0, 0]
+    word, x, w, got = 0, None, None, []
     for c in range(clocks):
         n1, h0, h1, h2 = (c >> 3) & 1, (c >> 4) & 1, (c >> 5) & 1, (c >> 6) & 1
-        strobe, p, pulse = int(n1 and all(t)), int(t[0] and not t[1] and not n1), int(t[1] and not t[0])
+        strobe, p, pulse, _ = ring(c)
         openx, openw, sel, load = chip(n1, h0, h1, h2, hres, strobe, p, pulse, txt, attr)
         if strobe and (openx or openw): word += 1
         bus = 2 * word + p
-        if load: got.append((w, x) if txt else x if sel else w)
+        if load and c & 1: got.append((w, x) if txt else x if sel else w)
         if openx: x = bus
         if openw: w = bus
-        t = [1 - (c >> 2 & 1)] + t[:3]
     return got
 def sides(chip, hres, clocks=1024):
-    z, t, seen, rows = 0, [0, 0, 0, 0], None, []
+    z, seen, rows = 0, None, []
     for c in range(clocks):
         n1, h0, h1, h2 = (c >> 3) & 1, (c >> 4) & 1, (c >> 5) & 1, (c >> 6) & 1
-        strobe, p, pulse = int(n1 and all(t)), int(t[0] and not t[1] and not n1), int(t[1] and not t[0])
+        strobe, p, pulse, l2 = ring(c)
         load = chip(n1, h0, h1, h2, hres, strobe, p, pulse, 1, 0)[3]
-        s = evaluate('gime_semiside', pulse_n=1 - pulse, ring=t[0], c32=h0, text=1, hres2=hres >> 1, z=z)   # ring: after the change
+        s = evaluate('gime_semiside', pulse_n=1 - pulse, ring=l2, c32=h0, text=1, hres2=hres >> 1, z=z)
         if seen is not None: seen.append(s['left'])
-        if load: rows.append(seen); seen = []
+        if load and c & 1: rows.append(seen); seen = []
         if s['z_clk']: z = s['z_next']
-        t = [1 - (c >> 2 & 1)] + t[:3]
     return rows[2:]
 bad = 0
 for name, chip, h in [(n, c, h) for n, c in (('1986', chip86), ('1987', chip87)) for h in range(4)]:

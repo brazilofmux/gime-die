@@ -1,7 +1,7 @@
 // 1986 GIME (TCC1014 / VC2645QC): which 16-clock slots fetch a new word of screen memory, transcribed from the die photos. See NOTES.md.
 // A strobe comes once per 16 crystal clocks (column 1 NAND5, output 15578: N1 and four taps of the start-up ring).
 // These gates pick the slots. Each slot brings two bytes: gime_fetch takes the first at the strobe, gime_fetch2 (below) the second
-// at pulse p, 5 crystal clocks later. check_fetch87.py proves both sets equal to the 1987's.
+// at pulse p, 4 crystal clocks later. check_fetch87.py proves both sets equal to the 1987's.
 module gime_fetch (
     input  wire c32, c64, c128, // crystal / 32, / 64, / 128. c64 is the INVERSE output (V 23258 from 16261), c128 the true one (15499)
     input  wire [2:1] hres,

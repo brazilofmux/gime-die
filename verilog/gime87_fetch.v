@@ -1,6 +1,6 @@
 // 1987 GIME: which slots open the two groups of RAM-data latches, when, and which group feeds the pixel register, transcribed from the die photos.
 // Names are 1987 metal-photo column and row. See NOTES.md, "1987 FETCH SLOTS". Every slot brings two bytes: the first at the strobe, the second
-// at pulse p, 5 crystal clocks later. The first set of terms equals the 1986's (gime_fetch.v), proved by check_fetch87.py. check_fetchseq.py runs
+// at pulse p, 4 crystal clocks later. The first set of terms equals the 1986's (gime_fetch.v), proved by check_fetch87.py. check_fetchseq.py runs
 // the graphics modes clock by clock.
 module gime87_fetch (
     input  wire n1,             // crystal / 16; the select sees it inverted (row 8203 -> V 17246 -> 7470)

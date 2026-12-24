@@ -1,7 +1,7 @@
 // 1987 GIME: when the graphics shift register loads a new byte, transcribed from the die photos. See NOTES.md.
 // Names are 1987 metal-photo column and row. The start-up ring gives one short pulse every 8 crystal clocks; this picks which ones load.
 module gime87_load (
-    input  wire pulse_n,        // NAND2 12 11048, output 11099 -> 10995: low for one ring step in every 8 crystal clocks, the second clock after crystal / 8 goes high
+    input  wire pulse_n,        // NAND2 12 11048, output 11099 -> 10995: low in counts 6 and 7 of every 8 crystal clocks (ring_taps.v); the dot clock edge in count 7 loads
     input  wire n1,             // crystal / 16; the gates see it inverted (V 19522 / V 20508)
     input  wire h0,             // crystal / 32, bit 0 of the count along the line (buffer 11 7766, output 7854, V 19221)
     input  wire h1,             // crystal / 64, bit 1 of that count; the gate sees it inverted (buffer 13 4346, V 20001 -> row 7016)
