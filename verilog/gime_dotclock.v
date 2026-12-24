@@ -30,7 +30,8 @@ module gime_dotrate (
 endmodule
 
 // The clock divider's outputs and the selected rate -> the dot clock.
-// The 1987 has the same gates in this module (columns 10 and 11, see NOTES.md); its gime_dotrate gates are not read.
+// The 1987 has the same gates in this module (columns 10 and 11, see NOTES.md); the ten gates of gime_dotrate are there too,
+// and HRES2 comes straight from FF99 bit 4 on both chips.
 module gime_dotclock (
     input  wire f2,             // crystal / 2, 14.3 MHz: toggle flip-flop, column 1 13122-13620
     input  wire f1,             // crystal / 4: toggles when f2 = 1; column 1 12222-12779

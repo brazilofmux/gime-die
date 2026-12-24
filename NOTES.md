@@ -1370,8 +1370,30 @@ Not settled for the rest: whether differences are transcription errors in gimera
               none = NOR3 10 8502 of sel14 (8552), sel7 (8587), sel3 (8622). **Gate for gate `gime_dotclock.v`.**
             - **Divider wires:** crystal/8 = V 17230 / 17238. NOT crystal/16 = 8203 -> V 18199 -> jog y 7960 -> V 18237 -> 7016 -> 6946, the clock wire of signal E. crystal/4 = buffer 10 9444 (input 9530) <- V 18277 <- 10123 <- V 19396 -> **shift of one place at y 7850 to 8050** -> V 19417 -> 7644 -> V 19418 -> jog y 7540 -> V 19395 -> 7156 = 12 7096, the crystal/4 stage.
             - **Trap:** at y 7850 to 8050 all wires between x 19360 and 19500 step left by one place. V 19396 below is V 19417 above, not V 19391.
-            - **Still by use, not traced:** which of sel14, sel7, sel3 is which. The names follow from their place in the four gates; sel14 = 11 7872, a NAND3, as on the 1986. Their gates back to FF99 are not read.
+            - **(READ since, see the next entry.)** **Still by use, not traced:** which of sel14, sel7, sel3 is which. The names follow from their place in the four gates; sel14 = 11 7872, a NAND3, as on the 1986. Their gates back to FF99 are not read.
             - Still by fit: the strobe's quarter of the count, and E at 17.
+          - **THE 1987 PICKS ITS DOT RATE WITH THE SAME GATES AS THE 1986, AND FF99 BIT 4 STILL REACHES THEM IN THE OLD MODES (2026-12-23).** The three select wires followed back; joints seen in the photo.
+            - **Selects:** sel14 = NAND3 11 7872 (7993). sel7 = NAND4 5 7592 (7612 -> V 13700 -> 6913 over 6 -> V 14658 -> 7087 over 7 -> bend x 15700 -> 7121 over 8 -> V 16425 -> 7750 over 9 -> V 17125 -> jog y 7890 -> V 17075). sel3 = NAND3 6 7908 (8030 -> bend x 14875 -> 8099 over 7 -> V 15388 -> 8518 over 8 -> V 16221 -> 8762 over 9 -> V 17182).
+            - **Their gates, inputs by wire** (names a1 to c3 as in `gime_dotclock.v`):
+
+              | 1986 | 1987 gate, output | gfx | HRES2 | HRES1 | CRES1 | CRES0 |
+              |---|---|---|---|---|---|---|
+              | a1 / a2 | NAND5 11 7290, 7471 | 7436 | 7401 | 7296 or 7366 | not: 7331 | the other |
+              | a2 / a1 | NAND5 11 8000, 8028 | 8063 | 8098 | 8133 or 8202 | not: 8168 | the other |
+              | a3 | NAND2 11 7628, 7714 | not: 7749 | 7679 | | | |
+              | b1 | NAND5 6 7534, 7714 | 7682 | not: 7647 | 7612 | not: 7577 | not: 7542 |
+              | b2 | NAND5 7 9198, 9217 | 9252 | 9286 | not: 9321 | not: 9356 | 9391 |
+              | b3 | NAND4 6 8918, 9078 | 9043 | 9007 | 8973 | 8937 | |
+              | b4 | NAND2 5 7244, 7333 | not: 7368 | not: 7298 | | | |
+              | c1 | NAND5 6 8698, 8728 | 8763 | not: 8798 | 8833 | not: 8867 | 8903 |
+              | c2 | NAND5 6 7290, 7472 | 7437 | not: 7403 | not: 7368 | not: 7333 | not: 7298 |
+              | c3 | NAND4 6 7732, 7891 | 7856 | 7821 | not: 7786 | 7751 | |
+
+            - The whole table hangs together by shared wires alone: HRES1 = V 13816 / 13822, NOT HRES1 = V 14050 / 14660, HRES2 = V 14638 / 18510 / 18522, NOT HRES2 = V 13987, CRES1 = V 14684, NOT CRES1 = V 14598 / 17903 (inverter 6 8048), CRES0 = V 13872 / 14499, NOT CRES0 = V 14571 (inverter 6 9862), gfx = V 13740 / 13731 and V 19107.
+            - **HRES2 = FF99 D4, NO GATE:** latch 36 13556, true output 13561 -> V 20286 -> 12873 (one row, x 16639 to 20293) -> jog x 16630 -> 12846 -> V 14622 -> V 14638. As on the 1986. So in CoCo 1/2 modes FF99 bit 4 changes the dot rate on the 1987 as well.
+            - **HRES1 = FF99 D3, gated:** latch 29 13790, 13807 -> V 15091 -> 13354 = NAND2 28 13300 (other input 13424 = V 14756 = CoCo 3 mode), 13389 -> V 13851 -> 13668 = NAND3 27 13546, output 13564 -> V 13907 -> jog y 13260 (at the edge of the supply bus) -> V 13817. Its other two inputs, 13633 (NAND2 28 13440) and 13598, are the old mode terms, as on the 1986.
+            - **Measured already, fits:** Luc Dion (gime-measurements) saw FF99 bit 4 act in CoCo 1/2 modes the same way on both chips: PMODE 4 shows only bit 7 of each byte, 32-column text shows 64 characters. Daniel Spears (gime-data) found sync 2 dots earlier in CoCo mode with that bit set, on a 1987.
+            - **By use, not followed to their latches:** CRES0, CRES1, gfx, txt. In a1 / a2 the pins 7296, 7366, 8133 and 8202 are not told apart; the names above come from what the other gates need.
           - **Delay line, where it stood (SOLVED above):** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
