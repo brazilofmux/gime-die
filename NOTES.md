@@ -466,7 +466,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
               - OR2 12130-12250: 12169 OR 12204 (V 17231, the load signal) -> 12134 = V 17108, the select of the text shift register. So the register keeps loading while E1 is on.
               - Drivers for the other font dots not looked for.
             - **What E2 does:** 10377 -> V 11270 -> 10341 over 12 -> V 12603 -> 9646 = input of OR2 column 11 9576 (other input 9610 = 9334 = output of the NOR2 beside it, inputs 9262 = V 12720 and 9298 = V 10743; CORRECTED, first written as "NOT 9368", which is the attributes wire C of another gate) -> 9576 -> V 14239 -> 9510 -> V 15796 -> 11123 over 8 -> V 16988 -> 8597 -> x 16710 -> 8440 -> x 16594, up the left side of the left array (the palette) -> row 4670, a control buffer, not one of the four address buffers. By use the palette's read control, as on the 1987.
-            - **Data pins:** NOR3 column 13 10413: inputs 10445 (E1), 10517 (E2), 10483 (V 10291 -> 17488 -> V 12202, not followed; by elimination normal register reads) -> 10376 over 12 -> V 12633 -> 7796 = input of NOR2 column 11 7726. Its other input 7762 = V 13185 = 8738 = NOT 8774, and 8774 is V 13304 = R/W. **Output 7726 = CPU read AND (E1 OR E2 OR V 10291)** -> V 13873 -> 3996 (column 10). The last stretch to row 3675, which has a stub into all eight data port slices, is not followed; same circuit as the 1987.
+            - **Data pins:** NOR3 column 13 10413: inputs 10445 (E1), 10517 (E2), 10483 (V 10291 <- 17488 = RAM or FF80-FFDF, READ 2026-12-24, see "THE 1986'S DATA PINS"; first taken for register reads by elimination) -> 10376 over 12 -> V 12633 -> 7796 = input of NOR2 column 11 7726. Its other input 7762 = V 13185 = 8738 = NOT 8774, and 8774 is V 13304 = R/W. **Output 7726 = CPU read AND (E1 OR E2 OR V 10291)** -> V 13873 -> 3996 (column 10). The last stretch to row 3675, which has a stub into all eight data port slices, is not followed; same circuit as the 1987.
             - **RESULT: with D1 or D2 set, a 1986 drives the data bus on every CPU read, at any address and at any time.** Worse than the 1987 (border only). From the gates, not tried. Keep both bits 0.
             - **False join on the way:** 10412 over column 10 does not cross column 9; the row 10423 west of it is another wire. Found because it led to a selector's output (column 6 16188).
           - **LUC DION'S VERSION 1.2 (2026-12-23) AGAINST THE GATES.** github.com/Frozenbeefpie/gime-measurements, doi 10.5281/zenodo.25545154, CC BY 4.0.
@@ -3026,7 +3026,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 
 **Next:** FF99 and FF9C to the end, FF92 / FF93; V 6523 and V 5220; the array write strobes; then the interrupt logic from IL2 (V 4221).
 
-## THE MAPPER ENABLE IS READ (FF90 D6, FF90 D3, addresses FE00-FFFF); A0/A1 CONFLICT SOLVED (2026-12-22)
+## THE MAPPER ENABLE IS READ (FF90 D6, FF90 D3, addresses FE00-FEFF); A0/A1 CONFLICT SOLVED (2026-12-22)
 `verilog/gime_mmu.v`, `check_mmu.py` (proved; six broken copies fail).
 
 **A0 / A1: the trace had started one pad too far right.** Checked on gime86metal.tif, top-left corner:
@@ -3047,11 +3047,11 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 | Signal | Route |
 |---|---|
 | FF90 D3 | latch at column 16 19265, output 19509 = V 6752 -> **row 20940**; also column 16 20242, column 17 20384. Same output pin as latch 113 (D6), so the same sense. |
-| NOT top | column 14 NAND, 16283-16562: A9 16297, A10 16333, A11 16367, A14 16404, A12 16437, A13 16475, A15 16508 -> out 16542 = V 8781 -> V 7225 / V 6849 -> column 17 20485 -> V 5413 |
+| NOT page FE (**CORRECTED 2026-12-24:** first read as seven inputs, NOT FE00-FFFF) | column 14 NAND8, 16250-16562: **NOT A8 16263 <- V 9653 <- 15842 = inverter of 15879 = A8**, A9 16297, A10 16333, A11 16367, A14 16404, A12 16437, A13 16475, A15 16508 -> out 16542 = V 8781 -> V 7225 / V 6849 -> column 17 20485 -> V 5413 |
 | top | column 18 inverter 21331-21413 (in 21393, out 21320) = V 5532 -> 19507 over column 17 -> V 6117 -> **21010** |
 
 - A14's wire V 10206 / 10212 is one wire from 12492 to 16404 (checked over the whole length).
-- **Meaning:** FF90 D3 = 1 forces the mapper off for FE00-FFFF, so those addresses always go to 7FE00-7FFFF. This is the documented "constant RAM at FExx" bit (MC3). It confirms FF90 D3 independently of the data bus.
+- **Meaning:** FF90 D3 = 1 forces the mapper off for FE00-FEFF (corrected 2026-12-24, was FE00-FFFF), so those addresses always go to 7FE00-7FEFF. This is the documented "constant RAM at FExx" bit (MC3). It confirms FF90 D3 independently of the data bus.
 - **The FFxx detector is next to it:** column 14 NAND8, 15934-16260, A8-A15 -> out 15947 = V 7279, low for FF00-FFFF.
 - **"Last 8K block":** column 17 21090-21311, a NAND of six mapped bits (A14 = V 6088, A15 = V 6203; the other four by use) -> V 5622 -> inverter column 18 20529 -> V 4771. Column 18 20074-20296 combines it with five more wires, V 5413 among them. Not read further; probably ROM and chip-select decoding.
 - **Type 315** (82 tall) is an inverter with two fingers: middle row passes over, one end row in, the other out. The output row has ONE contact on the left side, the input row two (3 copies agree).
@@ -3802,6 +3802,34 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **WE0:** gate 11870 -> driver 1 (in 11415, out 11310) -> 11272 over 2 -> 11237 -> V 21768 -> 11268 -> V 19758 -> 11162 -> V 18809 -> 10986 over 7 -> 10984 -> V 17051 -> 10496 over 8 -> V 16463 -> bend 8500 -> V 16236 -> 3090 -> x 15035 -> 2111 -> 2179 -> 2262 -> **pad 16**. Select 0, so A0 = 0.
 - The two were followed from both ends and meet. The WE1 / WE0 names no longer rest on the 1987.
 - The crossings over columns 6, 7 and 8 pair up row by row on both sides; not looked at inside the cells.
+
+## THE 1986'S DATA PINS: WHEN IT ANSWERS, AND WHEN IT TAKES A BYTE (2026-12-24)
+`verilog/gime_cpurd.v`, `check_cpurd86.py`: proved equal to the 1987 for every address, setting and clock; three broken copies fail.
+- **17488 = NAND3 13 17383** of 17454 = NOT RAM, 17421 <- V 9807 <- 15425, 17383 <- V 10074 <- 18186 <- V 7288 <- 15393.
+  - **15425 = NAND4 column 14 = NOT FF80-FFBF:** 15459 = V 8454 = 15596 = 15595 (row runs on through the cell) = FFxx; 15493 = V 8781 = NOT page FE; 15531 = V 8611 = 15039 = V 7445 = A7; 15564 = V 8901 = NOT A6. V 8901's driver is strong inverter 15 16330-16400 (input 16400 = V 7925 = A6): row 16260 bends down on metal 2 at x 8332 to 16330, missed by the tracer.
+  - **15393 = NAND5 column 16 = NOT FFC0-FFDF:** 15358 FFxx, 15320 NOT page FE, 15285 A7, 15252 = V 7925 = A6, 15216 = V 7546 = NOT A5 (strong inverter 16 13715 -> 13786, input V 6579 = A5).
+  - So the 1986 also drives the pins on every read of RAM and of FF80-FFDF, plus always with FF91 bits 1 and 2.
+- **The eight latches between RAM and processor** are the eight that had no ordinary output: D0-D7 = 31, 32, 27, 15, 40, 18, 17, 24. RAM bit and CPU wire agree in all eight:
+
+  | bit | bus row | way to the known CPU wire |
+  |---|---|---|
+  | D0 | 19745 | V 19315 -> 9905 -> bend at x 18628 -> V 18631 |
+  | D1 | 19853 | V 19435 -> 10775 -> V 18256 |
+  | D2 | 17794 | V 19466 -> 9656 -> V 18528 |
+  | D3 | 16503 | V 20613 -> 9553 -> V 19481 -> 9486 -> V 18561 |
+  | D4 | 18106 | V 18297 -> 12068 -> V 18311 |
+  | D5 | 18878 | V 20872 -> 15039 -> V 19531 -> 13712 |
+  | D6 | 18460 | V 20803 -> 14690 -> V 19783 -> 12873 -> V 18557 -> 10882 |
+  | D7 | 15808 | V 19843 -> 14584 |
+
+  - Enable (+333) of all eight = V 20738 = inverter 4 16050 of NOT RAM. No read/write term, as on the 1987.
+- **Their clock:** one buffer, column 5 16221-16361 (input 16257, C 16290 -> V 20451 / V 19840, inverse 16326 -> V 20901 / V 19806) <- V 20278 <- 15563 = two-stage buffer 4 (input 15427) <- 15428 over column 3 <- V 22770 <- 14347 = strong inverter 2 14246 <- V 23358 = NAND2 1 13824.
+  - 13793 <- V 23637 <- 13935 = **NOR4 1 13907**: 13969 = NOT F2 (V 23720 and V 24465, one wire), 14037 = NOT T (V 24250), 14004 and 14074 = N1 on both (metal 2 bend at x 24300). The 1987 has a NOR3 of the same three.
+  - 13856 = **switch 3**: 13997 = F1 at 1 (V 23692 <- 12709), 13891 = NOT F1 at 0, select 14031 = **V 23576 = processor A0**, the bank select.
+  - **So the byte is taken at crystal clock 5 for even addresses, 7 for odd,** the 1987's numbers. The 1987's unnamed select sits in the same place, more support for A0 there.
+- V 22770 above 14334 and V 22770 at 12675-13891 (NOT F1) are two wires on one track.
+- **CORRECTION, published before: "top page" is page FE alone.** The NAND beside the FFxx detector has eight inputs; NOT A8 had been missed. With seven, the two gates above could never fire (FFxx AND NOT FFxx). The mapper is therefore bypassed by FF90 D3 for FE00-FEFF only. Page FF is never RAM, so no program can tell from memory.
+- **OPEN:** the stretch from 3996 to the eight port slices; how the byte is still on the pins at clocks 5 and 7, after CAS has gone high (same question on the 1987); clear pins of these latches on the 1986.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

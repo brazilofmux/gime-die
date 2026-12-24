@@ -17,8 +17,8 @@ endmodule
 // READ:     the right-hand memory array's outputs, each to its own selector and on to its RAM address selector;
 //           the shared select wire (V 9123 / V 14950) and its gate, column 15 NAND2 20981. Its inputs:
 //           latch 113 = FF90 D6, the documented mapper enable, and column 16 NAND2 20975 of
-//           the column 16 latch at 19265 = FF90 D3 (documented: FExx is constant RAM) and "A9-A15 all 1"
-//           (column 14 NAND 16283-16562 -> V 5413 -> column 18 inverter 21331-21413 -> V 5532 = V 6117);
+//           the column 16 latch at 19265 = FF90 D3 (documented: FExx is constant RAM) and "page FE"
+//           (column 14 NAND8 16250-16562, A9-A15 and NOT A8 -> V 5413 -> column 18 inverter 21331-21413 -> V 5532 = V 6117);
 //           mapper off: A13-A15 = the processor's own pins, A16 and A17 = wires tied to the supply rail, a constant 1.
 // INFERRED: A18 = 1 as well (V 16111 reaches only inputs, no driver; the tie itself is not found);
 //           the sense of the select and of the array's outputs.
@@ -26,9 +26,9 @@ module gime_mmu(
     input  wire         mmuen,   // FF90 D6, latch 113
     input  wire         mc3,     // FF90 D3
     input  wire [5:0]   d,       // the array's outputs, D0-D5
-    input  wire [15:9]  cpu,     // from the pins
+    input  wire [15:8]  cpu,     // from the pins
     output wire [18:13] a);      // to gime_zmux.v
-    wire top_n = ~(&cpu[15:9]);          // V 5413, low for FE00-FFFF
+    wire top_n = ~(&cpu[15:9] & ~cpu[8]);   // V 5413, low for FE00-FEFF. Eight inputs: 16263 = NOT A8 (first read as seven, FE00-FFFF)
     wire ena2  = ~(mc3 & ~top_n);
     wire sel   = ~(mmuen & ena2);
     assign a = sel ? {3'b111, cpu[15:13]} : d;
