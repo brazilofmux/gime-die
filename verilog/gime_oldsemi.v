@@ -7,7 +7,7 @@ module gime_oldsemi (
     input  wire coco3,       // from gime_mode
     input  wire ag,          // latch 99, FF22 bit 7
     input  wire [7:0] r,     // screen byte: latches 43, 45, 41, 44, 37, 39, 46, 38 = bits 7-0
-    input  wire lower,       // V 17343, the c/d latch beside the row counter: 1 = lower half. Taken as an input
+    input  wire lower,       // V 17343, the c/d latch beside the row counter: 1 = lower half. See gime_semihalf.v
     input  wire right,       // V 17706 / V 15649: 1 = right half. = text AND NOT HRES2 AND the half-character clock
                              // (NOT crystal/32, delayed a few clocks). Column 3 NAND3, output 19927, gives the inverse, `left`
     output wire [3:0] block  // 1 = this term turns the colour bit on

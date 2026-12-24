@@ -22,8 +22,8 @@ module gime87_textdot (
     assign fg = ~(p1 & p2 & p3 & u1 & u2);                         // 3 10060 NAND5: 10266, 10230, 10161, 10196, 10126 -> 10091
 endmodule
 
-// The underline row. Followed by wire: lpr[1] both ways, row[0] true, row[3] both ways. The other inputs are taken from the 1986 by
-// elimination: the gates have the right number of inputs, four shared between the first two. A real 1987 underlines the same rows.
+// The underline row. Every input is named by wire but three: row[0] inverted (17999), and row[1], row[2] inverted (18034 and 18069,
+// in either order), which follow from the 1986 and the number of inputs. A real 1987 underlines the same rows.
 module gime87_underline (input wire [2:0] lpr, input wire [3:0] row, output wire underline);
     wire [2:0] l = lpr, ln = ~lpr;
     wire [3:0] b = row, bn = ~row;
