@@ -35,7 +35,8 @@ module gime_vcount(input [8:0] line, input h50, input [1:0] lpf,   // lpf = FF99
      ~(~(a16|b4) & ~sel_n[4]), ~(~(a16|b9)  & ~sel_n[5]), ~(~(a17|b4) & ~sel_n[7]) };
 endmodule
 
-// The three latches those decodes drive. Each is a cross-coupled pair of AND-OR-INVERT gates opened by one shared strobe g (V 17501):
+// The three latches those decodes drive. Each is a cross-coupled pair of AND-OR-INVERT gates opened by one shared strobe g (V 17501).
+// g = the picture start pulse of the line (p_start in gime_hcount.v, count 27 or 19), which also clocks the row step:
 //   q = NOT(rst | out | g & start)    out = NOT(q | g & stop)
 // Written here as one step: prev = the latch before this line, out = after it. Reset leaves all three high.
 module gime_vlatch(input prev, rst, g, start, stop, output out);
