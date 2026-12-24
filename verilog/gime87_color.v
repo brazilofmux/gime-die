@@ -8,7 +8,7 @@ module gime87_color (
     input  wire coco3, text, graphics,
     input  wire attr_en,         // V 10585 -> V 10488 -> V 10515 -> V 10482 -> 4750 -> V 9999
     input  wire ag, gm0, css,
-    input  wire hres2, z,        // V 13987 = NOT HRES2; V 13903 = half-character clock (by use)
+    input  wire hres2, z,        // V 13987 = NOT HRES2; V 13903 = half-character clock (gime_semiside.v)
     input  wire lower,           // the latch 21 17350 / 21 17490 beside the row counter, 1 = lower half of a block
     input  wire [5:0] attr,      // attribute byte: 5-3 ink (latches 1 3194, 0 3228, 0 4066), 2-0 paper (V 10516, V 10821, latch 1 4346)
     input  wire [7:0] r,         // screen byte, second register

@@ -170,7 +170,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - n75778 = **OR2 column 9 11258** (output 11275) of two wires:
               - row 11345 = n83419: goes to select pins of two-way switches in columns 34 and 35, one of them the composite sync switch 35 13756. LIKELY the test mode line.
               - row 11310 = V 16968 = **n77010**, the clear line of the line logic (second input of the h3-h6 clear gate column 10 5396, clear pins in columns 6 to 9).
-            - (CORRECTED: n77010 is TWO wires, see the false join below. The inverter column 9 6474 does not drive the clear line; what drives V 16968 is open again.)
+            - (CORRECTED: n77010 is TWO wires, see the false join below. The inverter column 9 6474 does not drive the clear line; what drives V 16968 is open again.) **(SOLVED: the chip's reset, see "FROM THE COLOUR BITS TO THE PALETTE".)**
           - So the line carries NOT(clear OR test), LIKELY a reset, active high.
           - **LATCH PINS PROVED (tools/latch85.py).** Types 85 and 90 are one latch, mirror images (mean pictures of 47 and 78 copies), and the circuit is the 1986 one. Simulated over all 16 cases: no shorts, Q = D while C = 0, holds while C = 1, clear is active LOW. Two joints through metal are inferred.
             - Rows in type 85: **D 14, clear 120, NOT Q 222, Q 292 (CORRECTED 2026-12-23: 292 was recorded as a second NOT Q)**, inner Q node 188. In type 90 the row is 298 - y.
@@ -479,7 +479,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **The upper array IS the palette, now from its outputs.** 9485 -> x 9085 -> 9533 over 0 -> V 10060 -> 9707 = data pin of flip-flop 2 9616; 9625 -> 9705 over 0 -> V 9764 -> 9323 = data pin of flip-flop 1 9232. Clock of 1 9232 = V 10027, the text register's clock. The other four outputs not followed to a pin.
             - **Address inputs = four two-way switches:** 0 9186, 0 9396, 0 9606 and, new, **4 9068** (out 9241 -> V 11535 -> 9148 -> V 10671 -> 9009 -> V 9169 -> 8640).
             - **Their register side:** 0 9396 takes 9463 <- V 9704 <- 8520 = inverter pair 0 8448, 0 9606 takes 9673 <- V 9937 <- 9148 = inverter pair 0 9076, whose gate is poly from flip-flop 0 8568 above it (acid photo). 0 7940 and 0 8568 are on V 10027 too. So pixel colour bits, by use; their data wires (8031, 7927) not followed.
-            - **Their CPU side:** 9568 = A1 (same net as 13704, checked again). 9359 (V 9189) and 9778 (V 9206) not named.
+            - **Their CPU side:** 9568 = A1 (same net as 13704, checked again). 9359 (V 9189) and 9778 (V 9206) not named. **(Named since: A3 and A2.)**
             - **(WRONG, see "PALETTE SELECT SOLVED" below: row 9392 only passes over the inverter.)** **SELECT, CORRECTED: it is d = NOT K, not K.** Row 9427 west of column 3 bends up at x 11557 to 9392 = an output of the big inverter 3 9244 (both photo layers; the inverter's own input row 9427 starts with a rounded end at x 11578). 4 9068 gets the same output on the other side: 9392 -> (12005, 9392) -> V 11993 -> 9078. So the tracer's "over" join of 9427 across column 3 is false.
             - **(SOLVED, see "PALETTE SELECT SOLVED" below.)** **STILL OPEN:** d is also what drives the E pad (row 9322, the inverter's other output). Taken at face value the palette would be addressed by the CPU in half of every cycle, and the picture does not show that. Tested and NOT the cause: the corner at x 9963, the crossings of columns 1 and 2, the array's name, A1 being a raw pin. Left to check: the E pad's route (9357 / 9393 over columns 1 and 2), the unnamed switch inputs 9359, 9778, 9110, 9215, and the reading of flip-flop 9 10630 as E.
             - So no explanation yet for Luc Dion's palette mark of about 3/4 cycle.
@@ -3627,11 +3627,30 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - `verilog/gime_semiside.v`; `check_fetchseq.py` now also runs it clock by clock (three broken copies fail).
 - **1987, z = Q (9602) of flip-flop 6 9092.** Data 9182 = V 14416 = NOT h0 = NOT crystal/32. Clock 9147 -> via (14804,9147) -> V 14804 -> 10264 over the OR2 7 10246 -> bend x 15585 -> 10404 over 8 -> V 16288 -> 10787 over 9 -> V 17059 -> 11240 over 10 -> V 18221 -> 10681 = output of NOR2 11 10600 (acid photo: two gates in parallel on the left, two in series on the right).
   - Its inputs: 10612 = V 19577 = the load pulse (10996); 10646 <- V 19050 <- 10751 <- V 20416 <- 9914 = true output of ring latch 13 9908. The 1986 has the same NOR2 with the same two signals.
-  - Clear 9392 = V 14014 / V 14015, shared with other cells; its source is not traced, nor is the 1986's.
+  - Clear 9392 = V 14014 / V 14015, shared with other cells; its source is not traced, nor is the 1986's. **(1987 SOLVED: the chip's reset, next section.)**
 - **Result, 32/40 columns:** from the clock a character lands in the second register, `left` is 1 for 16 crystal clocks and 0 for 16. Nothing is fitted: z is taken in the same pulse that loads the character. This closes "the half-select sense is not provable by the run" and "not checked: that Z's edges line up".
 - **64/80 columns (HRES2 on):** left stays 1. **CONFIRMED on both chips** by Luc Dion for FF99 bit 4 in CoCo 1/2 text: "A semigraphics block shows only its left half" (gime-measurements, section 9, CC BY 4.0). The gate was read and the prediction written down before this was noticed.
 - **With this the 1987's semigraphics are read from the screen byte to the colour bits.**
 - **False join:** row 9147 between columns 6 and 7 (via at x 14804; the stub at x 14910 belongs to column 7).
+
+## FROM THE COLOUR BITS TO THE PALETTE, AND THE CLEAR LINE IS THE CHIP'S RESET (1987, 2026-12-24)
+- `verilog/gime87_paladr.v` (parses; no proof, its limits are in the file).
+- **Each colour bit shares a switch with the CPU address bit of the same number.** Colour side and CPU side were followed separately, and all four pairs match:
+
+| Bit | Flip-flop | Colour side of the switch | Switch | CPU side |
+|---|---|---|---|---|
+| 0 | 5 5218 | buffer 5 5726, 5797 -> V 12986 -> 9218 | 4 9068 | A0: 9113 -> V 12267 -> hidden step -> V 12246 -> 12228 -> V 11197 -> 14403 |
+| 1 | 0 7940 | 8520 -> V 9704 -> 9463 | 0 9396 | A1 (9568, read before) |
+| 2 | 0 8568 | 9148 -> V 9937 -> 9673 | 0 9606 | A2: 9778 -> V 9206 -> bend y 12490 -> V 9462 -> 12782 -> V 11490 -> 14018 |
+| 3 | 2 6718 | 7299 -> V 10698 -> 9078 over 1 -> V 9998 -> 9253 | 0 9186 | A3: 9359 -> V 9189 -> jog y 9473 -> V 9144 -> 12097 -> V 12373 -> bend y 13270 -> V 12459 |
+
+- **At x 9200-9490, y 12470-12490 two metal 2 bends lie on top of data bit D7's row 12487:** V 9206 -> V 9462 (A2) and V 9329 -> V 9490 (reset). The tracer joins both with D7.
+- **The clears of all four, of the half-character flip-flop 6 9092 and of the line logic are ONE WIRE: THE CHIP'S RESET.** This answers "what drives V 16968 is open again".
+  - Reset tree A -> 3354 -> 3320 -> V 10625 -> hidden step at y 6420 -> V 10612 (bit 3: 7019) -> V 10614 -> 8659 over 2 -> V 11409 -> 8554 over 3 -> V 12103 -> V 12100 -> hidden step under row 10196 -> V 12126 -> 11417 over 4 -> V 12993 -> 11452 over 5 -> V 14015 / V 14014 (6 9092: 9392; bit 0: 5517) -> 11451 over 6 -> V 14805 -> 11346 over 7 -> V 15554 -> V 15546 -> V 15531 / V 15530 -> 3876 over 8 -> 3875 over 9 -> V 16969 -> V 16968.
+  - It passes over cells only on their clear or reset pins, and no driver sits on it. Bits 1 and 2: V 9327, tree A as listed before.
+  - So OR2 9 11258 = reset or test, as it was called by use.
+- **FALSE JOIN that hid this: row 11310 between x 16510 and 16620.** The west wire ends at its via (16505,11310); the pin of 9 11258 begins with its own cap. West wire = output of inverter 8 11616 (gate contact on 11660, output 11625) of 27 18294's output (18382 -> V 13848 -> hidden step y 17580 -> V 13860 -> 13774 -> V 13942 -> 12125 -> V 15636) = **high when the CPU address is RAM**. A second inverter, 8 11536, sends the same signal out on 11554. Its loads in columns 10 and 11 are not read; by place the RAM strobes.
+- **Open:** whether the four clock pins (V 10027 for bits 1 and 2, V 11243 for bit 3, V 12759 for bit 0) are one wire; the clear of the 1986's half-character flip-flop.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
