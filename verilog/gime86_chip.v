@@ -8,16 +8,16 @@
 //  - a data wire that nothing drives keeps its level. That is a property of the wires, not a gate (NOTES: "EMPTY REGISTERS"). See `bus`;
 //  - who wins on D0-D7 when the processor writes to RAM and the RAM latches drive too: here the pins. It changes nothing outside;
 //  - what is marked TAKEN in gime86_top.v.
-// Not joined: composite video, and what the TEST pin switches to (it is held high here, as on the CoCo 3 board).
+// test_pin is high on the CoCo 3 board. Low: S0-S2 carry the composite level, and FF91 bits 1 and 2 can be set.
 module gime86_hold #(parameter W = 6) (input en, input [W-1:0] d, output reg [W-1:0] q);   // open while en is high
     initial q = 0; always @* if (en) q = d;
 endmodule
 
 module gime86_chip (
-    input ck, rst, input [15:0] a, input rw, input [7:0] d_in, input [2:0] il,     // il: the pins, high at rest
+    input ck, rst, test_pin, input [15:0] a, input rw, input [7:0] d_in, input [2:0] il,     // il: the pins, high at rest
     output [7:0] d_out, output d_oe, output e, q, irq_n, firq_n, output [2:0] s,
     input [7:0] ramd, output [8:0] z, output ras_n, cas_n, wea_n, web_n, input [1279*4-1:0] font,
-    output [1:0] r, g, b, output hsync_n, vsync_n, inside, hs, vs, output [8:0] line_o
+    output [2:0] video, output [1:0] r, g, b, output hsync_n, vsync_n, inside, hs, vs, output [8:0] line_o
 );
     wire n_rst = ~rst;
     wire [4:0] div; wire f2 = div[0], f1 = div[1], t = div[2], n1 = div[3], h0 = div[4];
@@ -44,7 +44,7 @@ module gime86_chip (
     reg ddr; always @* if (rst) ddr = 0; else if (wr23) ddr = bus[2];   // gime_ff22 with the reset added
     reg [7:2] vdg; always @* if (rst) vdg = 0; else if (wr22 & ddr) vdg = bus[7:2];
     wire coco = ff90[7], mc3 = ff90[3];
-    wire e1, e2; gime_ff91test tt (.test_pin(1'b1), .d1(ff91[1]), .d2(ff91[2]), .q1(e1), .q2(e2));
+    wire e1, e2; gime_ff91test tt (.test_pin(test_pin), .d1(ff91[1]), .d2(ff91[2]), .q1(e1), .q2(e2));
 
     // ---- SAM bits: set and cleared by the address alone. The all-RAM bit (column 15 19383 / 19688) is written out here
     wire [10:0] sam; gime_sam sb (.a(a), .e(e), .rw(rw), .reset_n(n_rst), .was(sam), .now(sam), .now_n());
@@ -69,8 +69,8 @@ module gime86_chip (
     wire [18:13] m; gime_mmu mm (.mmuen(ff90[6]), .mc3(mc3), .d(mout), .cpu(a[15:8]), .a(m));
     wire ram; gime_ramsel rsl (.nff(~&a[15:8]), .fe(&a[15:9] & ~a[8]), .m(m[18:15]), .ty(ty), .mc3(mc3), .ram(ram));
     wire rom_int, rom_ext; gime_romsel ro (.a(a), .m(m[18:14]), .rw(rw), .ty(ty), .mc3(mc3), .mc1(ff90[1]), .mc0(ff90[0]), .rom_int(rom_int), .rom_ext(rom_ext));
-    wire [2:0] code; gime_devsel ds (.a(a), .d2(ff90[2]), .rom_en(e), .rom_int(rom_int), .rom_ext(rom_ext), .s(code));
-    gime_spins sp (.test_pin(1'b1), .code(code), .a(1'b0), .b(1'b0), .c(1'b0), .s(s));
+    wire [2:0] code, level; gime_devsel ds (.a(a), .d2(ff90[2]), .rom_en(e), .rom_int(rom_int), .rom_ext(rom_ext), .s(code));
+    gime_spins sp (.test_pin(test_pin), .code(code), .a(level[1]), .b(level[0]), .c(level[2]), .s(s));
 
     // ---- the inner data bus and the pins
     wire drive; gime_cpurd cr (.a(a), .ram(ram), .rw(rw), .e1(e1), .e2(e2), .drive(drive));
@@ -99,11 +99,12 @@ module gime86_chip (
                   .clr92(~c92_n), .clr93(~c93_n), .irq_f(fi), .firq_f(ff), .irq_n(irq_n), .firq_n(firq_n));
 
     // ---- the picture half
-    gime86_top top (.ck(ck), .rst(rst), .blink_on(blink), .coco(coco), .bp(ff98[7]), .h50(ff98[3]), .lpr(ff98[2:0]), .ff99(ff99), .ff9a(ff9a), .ff9c(ff9c),
+    gime86_top top (.ck(ck), .rst(rst), .blink_on(blink), .mono(ff98[4]), .bpi(ff98[5]), .level(level), .coco(coco), .bp(ff98[7]), .h50(ff98[3]), .lpr(ff98[2:0]), .ff99(ff99), .ff9a(ff9a), .ff9c(ff9c),
         .ff9d(ff9d), .ff9e(ff9e), .ff9f(ff9f), .ff22(vdg[7:3]), .v(sam[2:0]), .f(sam[9:3]), .palette(palette), .ramd(ramd), .font(font),
         .cpu_ram(ram), .cpu_fast(fast), .cpu_rw(rw), .cpu_a0(a[0]), .cpu_a({m, a[12:1]}), .pal_cpu(pal_sel), .pal_a(a[3:0]),
         .z(z), .ras_n(ras_n), .cas_n(cas_n), .wea_n(wea_n), .web_n(web_n), .div_o(div), .pal_row(prow),
         .r(r), .g(g), .b(b), .dot(), .hs(hs), .vs(vs), .border(border), .hborder(hborder), .inside(inside),
         .h_o(), .line_o(line_o), .row_o(), .start_o(), .vid_o());
+    assign video = level;
     gime_syncout so (.hs(hs), .vs(vs), .hsync_n(hsync_n), .vsync_n(vsync_n), .csync());
 endmodule

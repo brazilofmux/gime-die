@@ -1,6 +1,6 @@
 // Two claims, for every colour:
 // 1. after the line has filled, hue h is the colour clock delayed by h + 10 half steps (h = 1..11)
-//    or h + 11 (h = 12..15), and the burst sits on hue 11 / hue 3;
+//    or h + 11 (h = 12..15), and the burst sits on hue 3 / hue 11 (FF98 D5 = 0 / 1);
 // 2. the level code {c,a,b}: sync 0, blank 2, burst 3/1, greys 2 3 5 7,
 //    colours 5/1, 6/2, 7/3 and, for the brightest row, 7/5.
 module check_composite(input half, input [5:0] pal, input mono, bpi, bw, blank, csync, output ok);
@@ -14,7 +14,7 @@ module check_composite(input half, input [5:0] pal, input mono, bpi, bw, blank, 
   wire [4:0] delay = (h <= 11) ? h + 5'd10 : h + 5'd11;
   wire w = wave(n, delay);
   wire grey = h == 0 || pal == 63 || mono;
-  wire bu = wave(n, bpi ? 5'd13 : 5'd21);
+  wire bu = wave(n, bpi ? 5'd21 : 5'd13);
   reg [2:0] want;
   always @* begin
     if (csync) want = 0;

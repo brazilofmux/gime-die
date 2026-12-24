@@ -1,7 +1,7 @@
 // 1986 GIME, the modules joined: the picture half. Crystal and register bits in, RAM pins, R G B and sync out.
 // The processor half (registers, SAM bits, mapper, palette, timer, interrupts, E and Q, data pins) is around it in gime86_chip.v.
 // The logic is in the modules, each read from the die on its own. This file holds only the wires and the storage between them.
-// Not joined yet: composite video. With all cpu_ inputs at 0 the processor asks for nothing and the picture runs alone.
+// With all cpu_ inputs at 0 the processor asks for nothing and the picture runs alone.
 // check_frame86.py runs whole frames with a model of the RAM chips and compares every dot with the documented picture.
 //
 // NOT READ ON THE 1986, taken over so that it can run (each is marked "TAKEN" below):
@@ -12,15 +12,19 @@ module gime86_cell (input ck, set_n, clr_n, d, output reg q);          // flip-f
     always @(posedge ck or negedge clr_n or negedge set_n) if (!clr_n) q <= 1'b0; else if (!set_n) q <= 1'b1; else q <= d;
 endmodule
 
+module gime86_phase (input open, rst, d, output reg q);                // one latch of the colour phase line
+    always @* if (rst) q = 0; else if (open) q = d;
+endmodule
+
 module gime86_top #(parameter HB = 2, parameter LATE = 1) (
-    input ck, rst, blink_on,
+    input ck, rst, blink_on, mono, bpi,                                // FF98 D4, D5
     input coco, bp, h50, input [2:0] lpr, input [7:0] ff99, input [5:0] ff9a, input [3:0] ff9c, input [7:0] ff9d, ff9e, ff9f,
     input [7:3] ff22, input [2:0] v, input [6:0] f,                    // the chip's copy of FF22; SAM V2-V0, F6-F0
     input [95:0] palette, input [7:0] ramd, input [1279*4-1:0] font,   // font: 128 characters x 8 rows x 5 dots, bit 4 of 5 = leftmost
     input cpu_ram, cpu_fast, cpu_rw, cpu_a0, input [18:1] cpu_a,          // the processor's RAM access: gime86_chip.v
     input pal_cpu, input [3:0] pal_a,                                  // 1 = the palette is addressed by the processor (FFB0-FFBF)
     output [8:0] z, output ras_n, cas_n, wea_n, web_n, output [4:0] div_o, output [3:0] pal_row,
-    output [1:0] r, g, b, output dot, hs, vs, border, hborder, inside,
+    output [2:0] level, output [1:0] r, g, b, output dot, hs, vs, border, hborder, inside,
     output [6:0] h_o, output [8:0] line_o, output [3:0] row_o, output [18:3] start_o, output [18:1] vid_o
 );
     reg hq;                                                            // the end-of-line flip-flop, column 3 14725
@@ -155,9 +159,19 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
                        .other0_n(g0), .other1_n(g1), .other2_n(g2), .other3_n({3'b111, g3}), .old(let | blk | {og, 1'b0}), .color(color), .color_d(color_d));
     reg [3:0] cr; always @(posedge dot) cr <= color_d;
     assign pal_row = pal_cpu ? pal_a : ~cr;
-    wire [5:0] pal = palette[{2'b0, pal_row} * 6 +: 6], bcol;
+    wire blank; wire [5:0] pal = palette[{2'b0, pal_row} * 6 +: 6], bcol;
     gime_border bd (.ff9a(ff9a), .coco(coco), .ag(ag), .gm2(gm[2]), .gm1(gm[1]), .css(css), .old_red_n(~(css & (ag | gm[2] & ~gm[1]))),
-                    .hblank(hblank), .vblank(vblank), .hborder(hborder), .vborder(border), .colour(bcol), .inside(inside), .blank());
+                    .hblank(hblank), .vblank(vblank), .hborder(hborder), .vborder(border), .colour(bcol), .inside(inside), .blank(blank));
     gime_rgbout ro (.clk(dot), .rst(rst), .inside(inside), .pal(pal), .border(bcol), .r(r), .g(g), .b(b), .all_same());
+
+    // ---- composite video. The eight latches of the phase line are open on alternate halves of the crystal; which half comes first is not read
+    // (it would move burst and picture together). level = {c, a, b}, weights 4 2 1; the drivers and the pad are left out.
+    wire open_n, close_n, shut, win, csync; wire [7:0] line8; wire [8:0] tap = {line8, t};
+    gime_burst_gates bg (.h(h), .b_idle(hblank), .open_n(open_n), .close_n(close_n));
+    gime_burst bu (.ck_n(ck_n), .open_n(open_n), .close_n(close_n), .reset_n(~rst), .shut_in(shut), .win_in(win), .shut(shut), .win(win));
+    gime_syncout so (.hs(hs), .vs(vs), .hsync_n(), .vsync_n(), .csync(csync));
+    generate for (i = 0; i < 8; i = i + 1) begin : ph gime86_phase p (.open(ck ^ i[0]), .rst(rst), .d(tap[i]), .q(line8[i])); end endgenerate
+    gime_composite_gates cg (.line(line8), .pal({r[1], g[1], b[1], r[0], g[0], b[0]}), .mono(mono), .bpi(bpi), .burst_win(win), .blank(blank), .csync(csync),
+                             .a(level[1]), .b(level[0]), .c(level[2]));
     assign div_o = dlow, h_o = h, line_o = line, row_o = row, start_o = a, vid_o = vid;
 endmodule

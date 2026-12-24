@@ -226,7 +226,7 @@ int main(int argc, char **argv) {
     b.cart.assign(32768, 0xff); b.ram.assign(1 << 19, 0); b.io = piaread;
     for (size_t i = 0; i < b.ram.size(); i++) b.ram[i] = i >> 7 & 1 ? 0xff : 0;      // what DRAM often shows at power-on; BASIC must not depend on it
     for (int c = 0; c < 1024; c++) for (int k = 0; k < 5; k++) if (font[c] >> k & 1) b.m.p_font.data[(c * 5 + k) / 32] |= 1u << ((c * 5 + k) % 32);
-    set(b.m.p_il, 7); set(b.m.p_a, 0xffff); set(b.m.p_rw, 1); set(b.m.p_rst, 1); for (int i = 0; i < 400; i++) b.step(); set(b.m.p_rst, 0);
+    b.tv = getenv("TV"); set(b.m.p_test__pin, 1); set(b.m.p_il, 7); set(b.m.p_a, 0xffff); set(b.m.p_rw, 1); set(b.m.p_rst, 1); for (int i = 0; i < 400; i++) b.step(); set(b.m.p_rst, 0);
     while (!b.m.p_e.data[0]) b.step(); while (b.m.p_e.data[0]) b.step();
     if (getenv("TRACE")) trace = fopen(getenv("TRACE"), "w");
     CC = I | F; DP = 0; idle(2); PC = rd16(0xfffe); idle(); printf("reset vector %04x\n", PC); fflush(stdout);

@@ -34,7 +34,7 @@ module gime87_composite (
     wire active = ~(csync | blank);                       // NOR2 10 10386, output 10438 = V 17478
     wire burst_on_n = ~(burst_win & mono_n);              // NAND2 11 8222
     wire burst_on   = ~burst_on_n;                        // inverter 11 6508
-    wire burst      = line[4] ^ bpi;                      // XOR column 10 8995 (9076, 9181), out 9006; NOTES "THE 1987 BURST GATE"
+    wire burst      = ~line[4] ^ bpi;                     // XOR column 10 8995 (9076, 9181), out 9006; NOTES "THE 1987 BURST GATE"
     wire i1 = pal[5], i0 = pal[4], i1_n = ~i1, i0_n = ~i0; // inverters 11 5498, 11 5114
 
     // a: seven-input NAND 11 6230-6500 -> V 18364 -> 12486 -> V 20208

@@ -7,7 +7,8 @@
 //    (-40, +100, +-20). But the pad's three inputs drive equal numbers of gate stripes, and
 //    how that could give 4 : 2 : 1 is not understood. Provisional measurement by Luc Dion: 0, 1.0, 2.7, 5.0 for
 //    palette 0, 16, 32, 48 and sync at -2.5 (1986, after the board's amplifier): a fair fit,
-//  - whether the burst cell inverts (written here as XOR),
+//  - whether the burst cell inverts. It is written so that FF98 D5 = 0 puts the burst on hue 3. A 1986 on a TV shows this (photo by Luc Dion,
+//    gime-measurements section 11, CC BY 4.0; check_video86.py), and BASIC leaves the bit at 0. On the 1987 the gates themselves say so,
 //  - where the two blanking wires come from. The burst window is in gime_hline.v (gime_burst).
 
 // The colour clock runs down eight latches, open on alternate halves of the crystal clock.
@@ -22,7 +23,7 @@ module gime_phases(
     if (rst) line <= 8'd0; else line <= {line[6:0], t};
 endmodule
 
-module gime_composite(
+module gime_composite(                          // with the phase line; the gates alone are gime_composite_gates below
   input        half, rst, t,
   input  [5:0] pal,       // final colour after the palette/border selector, D5..D0
   input        mono,      // FF98 D4 (MOCH), latch 90
@@ -34,6 +35,10 @@ module gime_composite(
 );
   wire [7:0] line;
   gime_phases ph(.half(half), .rst(rst), .t(t), .line(line));
+  gime_composite_gates g(.line(line), .pal(pal), .mono(mono), .bpi(bpi), .burst_win(burst_win), .blank(blank), .csync(csync), .a(a), .b(b), .c(c));
+endmodule
+
+module gime_composite_gates(input [7:0] line, input [5:0] pal, input mono, bpi, burst_win, blank, csync, output a, b, c);
 
   wire [3:0] hue = pal[3:0];
   wire i1 = pal[5], i0 = pal[4];
@@ -63,7 +68,7 @@ module gime_composite(
   wire grey   = (hue == 4'd0) | (&pal) | mono;
   wire active = ~(csync | blank);              // column 11 8124, V 12100
   wire burst_on = burst_win & ~mono;           // column 13 10980, inverse on V 9794
-  wire burst  = line[4] ^ bpi;                 // column 12 5783, V 11648
+  wire burst  = ~(line[4] ^ bpi);                 // column 12 5783, V 11648
 
   assign a = (active & grey & i1 & i0)         // c12 7842
            | (burst & burst_on)                // c13 7383

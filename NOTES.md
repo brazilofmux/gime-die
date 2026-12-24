@@ -2752,7 +2752,7 @@ Read with the tracer, checked on the metal and transistor photos. `verilog/gime_
 - **Hue = colour bits D3-D0.** Fifteen five-input NANDs, each with four colour bits and one phase wire. Hues 1-11 are 11-21 half steps late (h + 10), hues 12-15 are 23-26 (h + 11). **One step of the 16 is skipped, between hues 11 and 12.** Two wide NANDs collect them, then a cell at c11 5191; its output is V 12254.
 - **No colour** (c11 7563, V 12281): hue 0, colour 63 (six-input NAND c10 7697, so it detects all ones), or FF98 D4.
 - **FF98 D4 = monochrome, confirmed by use.** Latch 90 -> inverter c13 6616 -> V 11154 -> V 12191. It stops both the colour and the burst.
-- **Burst:** c12 5783 takes the phase wire V 13276 (hue 11's; the inverse is hue 3's) and FF98 D5 (latch 89), so D5 = burst phase invert as documented. Whether D5 = 0 gives hue 3 or hue 11 is not read (inversions of that cell). Hue 3 fits a CoCo 3: yellow, which is close to the burst phase, is hue 4. The window comes on V 9933 from low in the chip, not followed.
+- **Burst:** c12 5783 takes the phase wire V 13276 (hue 11's; the inverse is hue 3's) and FF98 D5 (latch 89), so D5 = burst phase invert as documented. Whether D5 = 0 gives hue 3 or hue 11 is not read (inversions of that cell); by use it is hue 3, see "COMPOSITE VIDEO IS JOINED". Hue 3 fits a CoCo 3: yellow, which is close to the burst phase, is hue 4. The window comes on V 9933 from low in the chip, not followed.
 - **Three outputs** a (c12 7563, V 12073), b (c14 8708, V 7305), c (c13 8490 / 8594, V 10908), each an OR of products. As a code {c,a,b}:
 
 | | code |
@@ -4361,7 +4361,7 @@ Row step, column 19 (terms as in "The bytes-per-row adder"):
 - **Tool trap:** the C++ that yosys writes misses the edges of clocks made inside the design and drops the clocked value of flip-flops with set and clear. `tools/cxxfix.py` repairs both; without it the model stands still.
 
 ## 1986: THE PROCESSOR HALF IS JOINED; THE CHIP RUNS FROM ITS PINS (2026-12-24)
-`verilog/gime86_chip.v` around `gime86_top.v`, `sim86_chip.cc` (a small CoCo 3 board: RAM, the second-byte latch, two ROMs behind S0-S2, data wires that keep their level, and a 6809's bus cycles), `check_chip86.py`. Joined: register writes, SAM bits, E and Q, mapper, palette, RAM and ROM selects, S0-S2, data pins, timer, blink, interrupts. Not joined: composite video, the TEST pin.
+`verilog/gime86_chip.v` around `gime86_top.v`, `sim86_chip.cc` (a small CoCo 3 board: RAM, the second-byte latch, two ROMs behind S0-S2, data wires that keep their level, and a 6809's bus cycles), `check_chip86.py`. Joined: register writes, SAM bits, E and Q, mapper, palette, RAM and ROM selects, S0-S2, data pins, timer, blink, interrupts. Composite video and the TEST pin: see "COMPOSITE VIDEO IS JOINED".
 - **No new wire was needed and none of the modules had to be changed.** All of it worked together at the first run.
 - **Memory:** four runs of 6000 random cycles with the mapper, task bit, ROM map, all-RAM, constant RAM and speed changing on the way. Every byte, every S0-S2 code and the whole RAM at the end are as documented; empty registers and bits 7-6 of FFA0-FFBF give the leftover of the cycle before.
 - **Pictures:** 16 settings made only by processor writes, with 62,000 bus cycles and speed changes going on during the frame. Every dot right, and no RAM byte disturbed. So the two halves share the RAM without wait states.
@@ -4381,3 +4381,12 @@ Row step, column 19 (terms as in "The bytes-per-row adder"):
 - **Typed:** `PRINT PEEK(&HFF80)` -> **126**, as Leep and Luc Dion measured on real chips. Nothing in the simulator knows this number: it is the leftover byte in the chip's inner data wires. `WIDTH80`, and at 1.79 MHz `HSCREEN2` with `HCIRCLE`, work as well.
 - **This exercises together:** reset values, ROM select, the copy of the ROM to RAM and the switch to all-RAM, the mapper, the FF22 copy, the SAM bits, both text systems, graphics, the palette, both speeds, and the field sync the PIA sees.
 - **Not proved by it:** the 6809 model's cycle counts were written from the documented ones and not compared with a real 6809; BASIC does not use the GIME's own interrupts or its timer (`check_chip86.py` does).
+
+## 1986: COMPOSITE VIDEO IS JOINED, AND ITS COLOURS ARE THOSE OF A REAL MACHINE (2026-12-24)
+In `gime86_top.v`: burst window, composite sync, the phase line as eight latches on alternate halves of the crystal, the composite gates. `tools/tv86.py` decodes the level {c, a, b} like a TV, `check_video86.py` compares, six broken copies fail. TEST pin joined as well: low, S0-S2 carry NOT {c, a, b}.
+- **Against Luc Dion's photo of a real 1986 on a TV** (gime-measurements section 11, CC BY 4.0; colour angles taken here from `photos/composite_bits_1986_1987.jpg`): all 15 hues, FF98 D5 = 0 and 1, within 29 degrees (one hue step is 22.5). A TV, a camera and clipped colours are in between.
+- **The skipped step between hues 11 and 12 is real:** the photos show 63 degrees there (average of two), and 10 to 31 between all other neighbours. The gates give 45 and 22.5.
+- **SENSE OF THE BURST SETTLED BY USE, both chips: FF98 D5 = 0 puts the burst on hue 3.** The other sense turns every colour by half a circle against the photo. BASIC leaves the bit at 0 and sets it when F1 is held at power-up (ROM C193). On the 1987 the gates say the same by themselves: its XOR takes NOT T5. `gime_composite.v`, `gime87_composite.v` corrected; until now both had it the other way, marked as not read.
+- **Artifact colours:** white 640-dot patterns CC 66 33 99 give orange, magenta, blue, green, the four colours of the photo from top to bottom (which byte Luc used for which bar is by this fit). AA, 55 and FF give no colour. A line has 228 colour cycles and the divider is never restarted, so the phase is the same on every line, frame and start of the machine.
+- **Times:** end of the 640-dot picture to sync 6.15 us, sync 5.59 us, as on Luc's scope. Burst 10 cycles. 4 lines of field sync.
+- **Not read:** which half of the crystal opens the first latch (moves burst and picture together, so it cannot be seen); the pad's weights stay by measurement.
