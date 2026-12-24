@@ -3676,7 +3676,7 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 | D7 | 8 10980 | 11346 -> V 15706 |
 
   - Vias looked at in the photo at the doubtful spots; the plain runs are the tracer's.
-- **Check from the other side:** the data pin of 7 11222 (11241 = V 14666, upper piece) is the wire called RAMD2 by its pad. RAM bit 2 in, CPU bit 2 out. The other seven data pins are not followed.
+- **Check from the other side:** the data pin of 7 11222 (11241 = V 14666, upper piece) is the wire called RAMD2 by its pad. RAM bit 2 in, CPU bit 2 out. The other seven data pins are not followed. (RAMD1 since followed from its pad to 7 10664, see "THE 1987 FF9F COUNTER IS COMPLETE".)
 - **D1 IS OPEN (SOLVED in the next section; the "broken row" below is wrong).** By elimination 7 10664, whose bus wire is 11032 -> V 14596 -> 11417 over 6 and 5 -> V 13023 -> 11277 -> V 12324 -> 10685 -> V 11480 -> 10580 = the open bus pin of text cell 1 9910. But text cell 0 10090 sits on D1's own branch V 9268, and no joint between the two wires is found.
   - D1's branch goes 10755 over 0 and 1 -> bend x 10823 -> 10823 at the left of cell 2 10266. **Row 10824 at the right of that cell is D2** (-> bend x 11557 -> 10859 over 3 -> V 11990 -> 11313 over 4 -> V 12852 -> 11382 over 5 -> bend x 13791 -> 11556 over 6 -> 11590). As D1 and D2 cannot be one wire, the row must be broken inside 2 10266 (taken from this logic, the photo there is unclear).
   - The piece of row 10754 east of x 11213 is another wire (V 11213).
@@ -4003,7 +4003,7 @@ Same circuit as `gime_xclk` in `verilog/gime_refresh.v`, pin for pin. With the e
 - **Output:** 11449 -> V 19157 -> 11554 -> three-finger inverter 11 11536 -> 11658 -> V 18571 -> through the supply bus -> 12776 -> V 12030 -> hidden step under row 17196 -> V 12048 -> hidden step left under row 17475 -> V 12018 -> 18732 -> **two-phase clock driver column 25 18606 (type 105, the type that drives the crystal divider, 13 3128)** -> 18661 and 18870.
 - **ALL STAGES SHARE THE CLOCK: the 1987's FF9F counter is synchronous.** The two phases go to +384 and +454 of the counter cell. Looked up at six of the seven stages (25 18941, 25 20095, 24 20199, 23 18452, 23 20164, 24 18802): the same two wires (V 11261 / 10383 and V 11141 / 10035). The pins are 70 apart, like the clock pins of the divider stages. So the link from the -2 end of one stage to +104 of the next, called ripple before, is a carry. (The inside of the cell is read since: they are the clock pins, see the next section.) The 1986 counter ripples.
 - **Switch polarity:** E = 1 in the visible line, the sum enters at +35, and select 1 picks +35 on type 150. So E = 0 passes the line counter.
-- **Not read:** the load wire of the counter, and the seventh stage's clock pins.
+- Load wire: READ since, see "THE 1987 FF9F COUNTER IS COMPLETE". The seventh stage (23 19292)'s clock pins are not followed.
 
 ## THE 1987 COUNTER CELL AND TIMER ARE READ (2026-12-24)
 `verilog/gime87_timer.v`, `check_timer87.py` (proved, three broken copies fail, ten cases measured by Luc Dion on a 1987 agree).
@@ -4041,6 +4041,28 @@ Same circuit as `gime_xclk` in `verilog/gime_refresh.v`, pin for pin. With the e
 - "1.79 MHz: at once if written 0 to 8 cycles after HS, otherwise at the next HS". The write lasts only one fast clock. When it ends the clock goes back to HSYNC, and if that is high there is one more rising edge. The sync of the 1987 is 9 cycles wide.
 - "Pending reload is cancelled": there is none, a write loads directly.
 - With N > 0 that extra edge must not count, or a restart during sync would run out one line early. Measured, M5_V0.6_1987 Z001-Z012 (+0 to +11 cycles): no shift. So the edge still finds the load on. This order of two falling signals can't be read from the photos.
+
+## THE 1987 FF9F COUNTER IS COMPLETE: LOADED AT THE PICTURE START (2026-12-24)
+`verilog/gime87_xcount.v`, `check_xcount87.py` (proved, four broken copies fail). Seven copies of the counter cell above.
+
+| Bit | Latch (true output) | Way | Cell (data pin) |
+|---|---|---|---|
+| 0 | 21 20692 (21002) | V 9328 -> 20652 over 23 -> V 10009 -> 20478 | 24 20199 |
+| 1 | 25 17596 | V 11933 | 25 20095 (20374) |
+| 2 | 25 18294 (18592) | V 11991 | 25 18941 (19220) |
+| 3 | 21 19656 (19676) | V 8519 -> 19431 over 22 -> V 9242 | 23 18452 (18731) |
+| 4 | 24 19700 (19705) | row bends at x 10413 -> 19744 -> V 9983 -> 19814 | 23 19292 flipped (19808) |
+| 5 | 21 20180 (20479) | V 8436 -> 20094 -> V 9130 | 23 20164 (20443) |
+| 6 | 23 18084 (18382) | V 10126 | 24 18802 (19081) |
+
+- **Carry** in the same order. 4 -> 5 is a short vertical at x 9475 (20093 -> 20268, photo). Carry in of bit 0: 24 20303 -> V 11117 -> row 20129 = tie cell 24 20096 (type 313). The same row runs on over 23 and 22 and serves other cells. That it is tied to 1 is by use.
+- **Load = all seven select pins (+174) on one net:** 18626, 19115, 19913, 20269, 20338, 20373 and 18975, by V 9892/9894/9923 and V 11480. Hidden metal 1 jog under row 19115.
+- **Its way back:** V 9892 -> 17617 -> V 9915 -> under 16987 -> V 9890 -> under 15342 -> V 9917 -> 15100 -> V 9890 -> under 14647 -> V 9905 through the supply bus -> 12520 -> V 12822 -> 10480 -> V 12840 -> 8938 = **two-stage buffer 5 8918-9052** (input 9043) -> V 13495 -> 6985 -> V 13525 -> 6564 over 6 -> V 14658 -> 6459 over 7 -> V 15445 -> **4818 = output of flip-flop 8 4818** = picture start (gates 9 6546 at 27, 9 6856 at 19, NAND2 8 6824), one stage late. The next stage 8 3664 takes the same wire.
+- **When.** Step clock: 18732 is the input of driver 25 18606; its inverted output 18661 -> V 11261 / 10383 (+384), its true output 18870 -> 18836 / V 11368 -> V 11141 / 10035 (+454); the 18871 row also runs on to V 10033. PARTLY BY THE TRACER: the ends 18661 -> V 11261 and 18871 -> V 11141 are not seen joint by joint; the pairing follows the driver's two outputs. So the counter steps when row 18732 rises, i.e. when a count begins.
+- The start flip-flop's clock: 5167 or 5028; the tracer gives candidates, and the inverter 10 5114 on the strobe (5165) makes the clock of the neighbour 9 4696 (4748, 5272, 4120 of 8 3664 are one net). Which edge is not read. The strobe is low for the second or third quarter of a count, so the flip-flop changes at the end of the 1st, 2nd or 3rd quarter. **The proof holds for all three.**
+- **Result:** the load is on for one count's time, across the beginning of count 20 (wide) or 28 (narrow). In every mode, also with the slowest clock of 8 counts, exactly one step falls in it, because both numbers leave 4 when divided by 8 and CK/128 changes there. So FF9F is taken once per line, at the picture start, as on the 1986.
+- **Traps:** cells87.csv has 5 8918 and 5 8986 as two cells; they are one buffer. Row 8973 only passes over it (RAMD1). The ring at (13528,6950) is a surface mark, smaller than a via.
+- **RAMD1 from its pad:** (19040,1190) -> V 20592 -> pin buffer 13 3728 -> 3909 -> V 20026 -> under 7330 -> V 19996 -> 8691 -> V 19344 -> 9285 -> V 18394 -> 9984 -> V 17424 -> 10264 -> V 16453 -> 10612 -> 10683 = data of RAM read latch 7 10664 (D1, as named) -> V 14525 -> 8658 -> V 13676 -> 8973 -> 9007 -> V 12916 -> V 12904 = d1 screen byte latches 4 8606, 4 8188 (as named).
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
