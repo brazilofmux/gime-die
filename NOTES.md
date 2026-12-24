@@ -1420,6 +1420,37 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - So a byte is loaded in the same crystal clock of the count on both chips, in every mode. That closes the open item of the next entry.
             - **Not settled:** the sense of 10576 (flip-flop 11 10072 to the pair 12 11166 / 12 11258). It matters only for starting up, not for the running pulse.
           - **COVERAGE RECOUNTED, BOTH CHIPS (2026-12-24).** The old measure (two or more rows of a cell cited) is weak: shifting every cited row by 1700 to 2900 px still gives 28 to 33% on the 1986 against 36% unshifted, and later versions of the count also took in 1987 citations. So the 25% and 39% figures should not be used as a trend. New count, cells named as a definite part (gate, latch, flip-flop ...) in these notes or the Verilog, memories, font ROM, pads and taps left out: **1986 503 of 1630 cells (31%, 41% by area), 1987 666 of 1410 (47%, 49% by area).** With the two-row cells added, an upper bound: 50% and 66%. It is a text search, so tables are partly missed. The 1987 cell map is automatic.
+          - **1987 SCREEN BYTE WIRES FOLLOWED BACK TO THE RAM DATA LATCHES (2026-12-24). Structure read; the timing is NOT settled, see the two conflicts at the end.**
+            - **Each bit of the pixel register's byte comes from a two-way switch (type 162) with two latches behind it.** Both latches of a bit share one data wire. d0-d7 are therefore one byte with one select and two clocks, no longer named by the pattern alone. Bit 2 is followed to the pad (RAMD2 -> V 20074 -> ... -> 10056 -> V 12757 -> 9567 and 9986); the other seven data wires are not followed to their pads.
+
+              | Bit | Switch | Latch on clock X (pin +45) | Latch on clock W (pin +150) | Shared data wire |
+              |---|---|---|---|---|
+              | d0 | 3 4880 | 2 4556u | 2 5080 | V 11270 (4855, 5100) |
+              | d1 | 3 6938 | 4 8606u | 4 8188u | V 12903 (8484, 8902) |
+              | d2 | 5 7372u | 4 9278 | 4 9698 | V 12757 (9567, 9986) |
+              | d3 | 3 6102 | 4 6058u | 4 7350u | V 12815 (6354, 7647) |
+              | d4 | 2 3936 | 2 3100 | 2 4240 | V 11529 (3388, 4261) |
+              | d5 | 3 3098 | 2 3508u | 3 3728 | V 11412 (3807, 4017) |
+              | d6 | 3 4648u | 4 6476u | 4 6940 | V 12733 (6773, 7228) |
+              | d7 | 4 5438 | 4 7770u | 4 5638u | V 12929 (5936, 8065) |
+
+              Pin 6147 of d3's switch: its row bends up at x 12350 to 6077 = Q of 4 6058u (photo). The tracer had missed the bend.
+            - **Select = HRES2 (FF99 D4):** V 11497 / 11498 / 12901 -> 7612 -> bend at x 13070 -> 7577 = switch 5 7372u -> via (14040,7570) -> V 14048 -> bend -> 7507 over 6 and 7 -> V 16566 -> 9111 -> V 15711 -> 9286 -> V 14638 = HRES2. **False join:** row 6981 over column 11. The left part ends at via (18515,6981) = V 18522 = HRES2, the right part is V 19221 = h0.
+            - **Clock X** = V 12960 / V 12982 / V 11299 = output 6949 of the double inverter 5 6934-7100, input 7087 -> V 13607 -> V 13617 -> 9287 -> V 14446 -> 8204 -> V 15572 -> 8448 -> bend -> 8482 -> V 17046 -> 9600 -> V 17918 -> 10054 -> V 19278 -> 9145 = inverter 12 9128 <- 9216 = **NAND3 12 9198**. So X = NOT(9252 AND 9287 AND 9322) = OR of three terms:
+              - 9287 = NAND5 12 9942: three pins read as start-up ring taps (9984, 10019, 10088), 9948 = V 19078 = crystal/16 by its older name; 10055 not followed. By its shape the strobe that comes once per 16 crystal clocks, like the 1986's NAND5 15578.
+              - 9252 = NAND5 11 8570: graphics (8726), NOT HRES2 (8690, by use), HRES1 (8655 = V 18998), NOT h1 (8586), NOT h0 (8620).
+              - 9322 = NAND6 11 8770: graphics (8795), NOT HRES1 (8831), NOT HRES2 (8865, by use), NOT h0 (8901), NOT h1 (8936), h2 (8970 = V 17506).
+            - **Clock W** = V 12187 / V 12203 / V 11412 = output 7785 of the double inverter 5 7780-7940, input 7926 -> V 13664 -> 8484 -> V 14887 -> 8867 -> V 15389 -> 9496 -> V 16142 -> 9950 -> V 17260 -> 9774 -> V 18508 -> 9983 = inverter 11 9976 <- 10018 -> V 18308 -> 11309 -> V 17173 -> 10193 -> bend x 15680 -> 10230 = **NAND5 7 10048**. (Row 7717 of clock W bends down to 7785; it is not the pin 7717 of 5 7592.) Its inputs:
+              - 10057 <- V 15373 <- 9635 -> bend x 17365 -> 9704 -> V 18137 -> 7784 = **h0** (V 19338). The same wire is an input of the CPU speed switch 9 9572.
+              - 10090 = NAND4 6 9966: text, CRES0, NOT HRES2, NOT h0.
+              - 10125 = NAND4 6 10142: text, NOT CRES0, HRES2, NOT h0.
+              - 10195 = NAND3 6 10318: text, CRES0, HRES2. 10160 = NAND3 6 10458: graphics, HRES2, HRES1.
+            - **Wire NOT h0** (V 14416, V 18194): 9250 / 8274 / 8099 / V 17273 <- 9635 (right of column 10) = buffer 10 9548 (two inverters, seen in the acid photo) <- 9565 <- V 17944 -> jog y 7850 -> V 17932 -> step LEFT hidden under row 6806 (acid photo) -> V 17957 -> 5201 -> bend x 19605 -> 5653 = one output of the pair 12 5630 beside the h0 stage; the other output, 5690, is V 19338 = h0.
+            - **Same as the 1986:** a strobe from the ring, window gates per mode out of HRES, CRES0 and the divider, two registers.
+            - **CONFLICT 1, OPEN:** as read, W = NOT h0 OR terms, and two of the terms contain NOT h0 themselves, so they add nothing. Either one sense is wrong or the terms are really idle. Both outputs of 12 5630 and the buffer 10 9548 were looked at; the pins of 7 10048 too.
+            - **Sense of type 162, read from the transistors of 3 6102 (acid photo):** one series pair has the select and pin +45 as gates, the other NOT select and pin +150; an inverter follows. So **pin +45 passes at select 1, pin +150 at 0**, the 1986 rule. The byte is latch X at HRES2 = 1 and latch W at HRES2 = 0.
+            - **CONFLICT 2, OPEN:** two of X's three terms hold NOT HRES2 (named by use), so they act only while X is not selected; W's two always-on terms hold HRES2, the same way round. Possible ways out, none checked: a clock line at 1 HOLDS its latch instead of opening it, or V 19050 is not NOT HRES2.
+            - **So not yet answered:** whether the 1987 takes its video data in the same clock as the 1986. Next: which level opens a latch (type 85, with the two-stage buffer 340 before it), then V 19050 to its source.
           - **1987 LOAD SIGNAL READ: SAME GATES AS THE 1986, AND THE SAME PLACE IN THE COUNT (2026-12-24).** `verilog/gime87_load.v`, proved equal to `gime_load.v` by `check_load87.py`.
             - **Route, back from the pixel register:** shift = V 12816 -> hidden step under row 6845 -> V 12844 -> step at y 7680 -> V 12821 -> 8101 over 4 -> V 12160 -> 8275 = output of inverter 3 8256; input 8310 = **LOAD** -> V 12128 -> 9917 over 4 -> V 12985 -> 9811 over 5 -> bend x 14040 -> 9776 over 6 -> V 14595 -> 9985 -> bend x 14870 -> 9950 over 7 -> bend x 15515 -> 10090 over 8 -> bend x 16505 -> 10160 over 9 -> V 17088 -> 11135 over 10 -> bend x 18570 -> **11099** over the tap 11 11082 -> V 19432 -> 10788 = output of the large inverter 12 10780. Its input 10926 <- 11031 = NOR2 12 10944 = NOR(10995 = pulse, 10961 = NOT enable).
             - **NOT enable:** 10961 -> V 20157 -> jogs at y 8840 and 8620 -> 7889 -> bend x 20580 -> 7924 = NOR2 13 7838. Behind it two NAND3 (12 7350, 13 7524) and six gates:
