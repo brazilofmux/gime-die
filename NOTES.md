@@ -3576,6 +3576,20 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **Second-stage registers** (screen byte R0-R7, attribute): one clock wire, NAND3 column 6 output 14061 = NOT (dot clock 13957 AND LOAD 14027 AND 13992) -> buffers column 6 17585-17720 and column 4 17865-18010. 13992 <- V 19876 <- 13925 <- V 22290 <- 13963 = inverter column 2, input 13997 = V 23692 <- column 1 12709: not named. Which level opens the latches is not read either.
 - **Clock by clock, both chips:** at every text load the third register holds the next character, and with attributes on the first register holds that character's own attribute, at 32/40 and 64/80 columns. Same bus assumption as for graphics. The second-stage clock itself is not in the run.
 
+## THE 1987 TEXT PATH: the same font and inverse gates as the 1986 (2026-12-24)
+- `verilog/gime87_oldfont.v`, proved equal to `gime_oldfont.v` by `check_oldfont87.py`; four broken copies fail. Pins of every gate are in the Verilog comments.
+- **Seven wires enter the right side of the font ROM.** 3669 = bit 4, 5310 = bit 6, 5903 = bit 5, 6357 = bit 3, 7894 = bit 2, 8103 = bit 1, and 4264 = clock W, the clock of the screen byte latches, which runs along the ROM. Bit 0 comes in at the lower edge: V 9991 -> 8417 -> 8335.
+- Bits 0-4 come straight from the W latches: bit 0 5378 -> V 10787 -> 8101 -> V 9991; bit 1 8205 -> V 12013 -> 7089 -> V 11557 -> 7822 -> V 10762 -> 7717 -> V 9941 -> 8101; bit 2 9707 -> V 12212 -> 7647 -> V 10823 -> 7892; bit 3 7368 -> V 12017 -> step under row 6775 -> V 12040 -> 6251 -> V 11560 -> 6984 -> V 10642 -> 7054 -> V 9940; bit 4 4540 -> V 10701 -> 3528 -> V 9904 -> 3668. S6 = 6949 -> V 12153 -> V 12176 -> 4716 -> V 11331 -> 5937 -> V 10822 -> 5239. S5 = 3737 -> V 11560 -> 5518 -> bend -> 5587.
+- **Mode wires.** CoCo 3 = row 5413, as known. Text = NOT A/G = V 11240 -> step under row 7647 -> V 11217 -> 6634 -> bend -> 6669 -> V 9778 (one wire up to 4995). Old mode = V 11297 -> step under row 7575 -> V 11269 -> 6669 (column 2) -> bend -> 6704 -> V 9969. NOT GM0 = latch 25 13336 row 13425 -> step at y 13395 -> V 11043 -> 12127 -> V 9009 ... V 9010 -> 6927 -> metal 2 up at x 9100 -> 6704 over column 0 -> via (9718, 6597) -> V 9717 -> V 9749 -> 5308. GM0 = inverter 1 5288 -> V 10542, and inverter 0 6648 -> V 9242. NOT GM1 = V 12238 -> 6879 -> V 11381 -> 6599 -> V 10698 -> 6529 -> steps left to right -> V 10712; GM1 = inverter 1 6474 -> V 10571. The west end of V 12238 is named by use; the others are followed to the latch.
+- **Invert goes to the library XOR 3 6310** (output 6320, inputs 6390 and 6495, not in cells87.csv). 6495 <- V 11962 -> V 11992 going down, by use the text dot, not followed. Output -> V 11525 -> 5483 over column 2 -> V 10572, not followed further.
+- **Flip-flop 1 8018-8600** (gap in the cell map) is on the text clock V 10027; output 8030 -> V 9738 -> V 9752 -> 6111, 5797, 5657 (column 1). Rows 8415, 8450, 8485 on it come from second-stage screen byte latches. By use the semigraphics dot. Not read.
+- **False joins removed** (each looked at):
+  - Column 0 pin stubs end at x 9665-9670: 5239, 5273, 5308, 5484, 5657, 5692, 6320, 8030 do not reach the wires that start at x 9700-9760 on the same rows.
+  - 5555 (x 9762-9811) is a step of V 9802 to V 9773, not a row. 5487 is the step V 9749 to V 9717. The step V 9774 to V 9745 at y 5505 is hidden under row 5518.
+  - Rows 6564, 6669, 6704 and 6774 of column 1 all bend up one row before column 2 (to 6530, 6634, 6669, 6704). The tracer ran them straight across, which made "text" and "old mode" one wire.
+  - 6984 over column 3: two rows, the left one ends in the via (11545, 6980).
+- Tool: `tools/colpins87.py col y0 y1` lists every row that touches a column with its nearest wires.
+
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
 1. `W/m1.npy`, `m8.npy`, `m9.npy`: grey uint8 arrays of gime87metal.jpg, the second metal picture, and gime87-9metal2a.tif (cut short; load with truncated images allowed). Acid pictures 2, 3, 5 as `a2.npy`, `a3.npy`, `a5.npy`.
