@@ -2175,7 +2175,7 @@ Supersedes "terminal identification is the bottleneck", "plain caps have no via"
 - `latches86.py` → `cells86/latches.json` (24 s): fit histogram is empty between 0.60 and 0.80. `latchnets86.py` → `cells86/latchnets.json` (4 s). Pin row = template row − 5 px; a row inside the cell counts as one wire.
 - Internal check: pairs sharing C 111, CB 124, both 100, chance 1.5. D shared: 26 pairs, 0 in the same register (shuffle mean 4.1, P(0) 0.006).
 - 11 latch pairs have one's C on the other's CB, and 4 latches have C = CB on one net: opposite-phase clocks for some, tracer shorts for others (the 4 are certainly shorts).
-- **Green** = Q of latch 20 (register R1: 3, 4, 10, 11, 19, 20; latch 2 joins by C only), and D of latch 14. **Red** = Q of latch 26 (8-latch register R0), and D of latch 37. Red's via at (20425, 17027) checked by eye.
+- **(CORRECTED: green is latch 28, bit 4; see "THE 1986 TEXT PATH".)** **Green** = Q of latch 20 (register R1: 3, 4, 10, 11, 19, 20; latch 2 joins by C only), and D of latch 14. **Red** = Q of latch 26 (8-latch register R0), and D of latch 37. Red's via at (20425, 17027) checked by eye.
 - **Prediction that failed:** R1 as the 7-bit character register. Of its outputs only green reaches the ROM; the others stop locally or have no traced wire. Not disproved, just unsupported.
 - Blue and yellow: no latch pin on their nets.
 - Next: follow the shared D wires to their source (CPUD or RAMD pads), and trace the six word-line drivers' inputs down from the ROM.
@@ -2427,7 +2427,7 @@ T = the column 0 flip-flop (13573-14231) whose output is NC. F1 = column 1 flip-
   - Those latches have no CPU data bit. Latch 66 stores NC. So B clocks a group that stores state of this logic, and it also gates T's clock. B's driver is not found (column 4 row 15634 is an unread end).
 - **NC's corner is right** (V 16080 -> H 8635 -> V 16284). Every vertical on the path C ... T was drawn as a strip and checked for two wires on one track: none found.
 - **False join on P's track, x 20363 at 17098/17131.** The glyph pixel P ends at 17098. The lower wire starts at 17131 (column 5) and is a different net: **J**, joined through NAND rows 17587 and 18320 to V 21875 and V 22366. Also V 20481 at 17517/17550.
-- **fg (17062) is not sampled at the gate.** V 20421 -> H 20799 -> column 4 row 20659, a cell read as an exclusive-OR (20649-20850): inputs 20659 and 20765, output 20835 = **S**. Read from gate counts (2, 2, 1, output inverter) and VTI's XOR02; only 2 copies, transistors not simulated, XOR or XNOR not decided. Row 20730 passes through. The other input = V 20264 -> column 5 row 21392: probably an invert control, not traced.
+- **fg (17062) is not sampled at the gate.** V 20421 -> H 20799 -> column 4 row 20659, a cell read as an exclusive-OR (20649-20850): inputs 20659 and 20765, output 20835 = **S**. Read from gate counts (2, 2, 1, output inverter) and VTI's XOR02; only 2 copies, transistors not simulated, XOR or XNOR not decided (XOR, see "THE 1986 TEXT PATH"). Row 20730 passes through. The other input = V 20264 -> column 5 row 21392: the invert control, traced since.
 - **Colour gates taking S:**
   - column 4 NAND4 -> 18250: C, J, NOT S, latch 9 (attribute bit 0 = background bit 0)
   - column 3 NAND4 -> 19752: C, J, S, latch 8 (attribute bit 3 = foreground bit 0)
@@ -3489,7 +3489,7 @@ Letters, semigraphics and graphics are read and proved.
 | 3 | column 11 NAND3 out 12088: 12124 = NOT G, 12160 = J, 12196 = U -> V 13421 -> column 9 row 18798 | column 8 NAND3 out 16218: 16254 = NOT G, 16289 = J, 16324 = NOT P -> row 16150 | on |
 
   - So letters use palettes 12/13, or 14/15 with CSS on: VCC's numbers. **Proved with yosys** (`check_oldtext.py`), with the unread graphics terms held off. It also proves these gates never change CoCo 3 text.
-  - S = 1 gives the odd palette. Which of the two is ink depends on the sense of S here and is not settled.
+  - S = 1 gives the odd palette. Which of the two is ink depends on the sense of S here: settled since, see "THE 1986 TEXT PATH".
   - NOT G also runs on V 15872 (one wire, 15555 to 20855) and V 14471. J reaches column 11 by H 18380 -> V 14694 -> H 14329 over column 10 -> V 13169.
 - **Two wires on one track, how to tell:** where an upper wire ends one row above where a lower one starts, a real gap shows the background as a slit running past the ends of both wires (x 19655 at y 16031, C above and J below; x 20365 at y 17115). A bar no wider than the wire is the wire itself (x 17055 at y 16650). Brightness alone does not separate them.
 - **What the other named terms say.** With M = graphics mode:
@@ -3538,11 +3538,11 @@ Letters, semigraphics and graphics are read and proved.
   - Routes: C = V 14988 -> 18483 -> V 15498 -> 18798 -> V 17034 -> 18906 -> V 18568; NOT C = column 6 inverter 21627 (in) -> 21592 (out), V 19366; q1 = column 11 9788 -> V 13701 -> 11777 -> V 14939 -> 12094 over column 9 -> V 15889 -> 12273 -> V 17228 -> 12978 -> V 18337 / 18324 -> 20478.
   - Two wires on one track, x 14983, split between 19079 and 19111: above = 18623's output, below = 20299's.
   - Every input of the four `old` collectors now has a named gate behind it.
-  - **What the depth hangs on:** C depends on SAM V0 as well as GM. Only GM = 0 gives four colours with V0 = 1, and every GM but 7 gives four colours with V0 = 0. So a wrongly paired mode (GM = 1 with V0 = 0) should show four colours here, where a 6847 shows two. A prediction, not tested.
+  - **WITHDRAWN, C here is NOT GM0, see "THE 1986 TEXT PATH":** **What the depth hangs on:** C depends on SAM V0 as well as GM. Only GM = 0 gives four colours with V0 = 1, and every GM but 7 gives four colours with V0 = 0. So a wrongly paired mode (GM = 1 with V0 = 0) should show four colours here, where a 6847 shows two. A prediction, not tested.
 - **The second attribute pair (K, M', N): SOLVED, it can never act.**
   - N = NOT G (net of V 18235): CoCo 1/2 mode.
   - M' = P = NOT A/G: column 7 row 21380 -> H 21381 -> jog at x 18315 (one unbroken wire on the photo) -> H 21348 over column 6 -> V 19701 -> H 21218 over column 5 -> V 20890 -> H 21011 over column 4 -> V 21508 -> 20801 -> V 22338.
-  - K = NOT R5: the inverse output (row 20904) of latch 34, D = 21114, shared with latch 18. **Correction:** row 20974 is a pass-over row of that latch, not its output.
+  - **(WRONG: K = R7, see "THE 1986 TEXT PATH".)** K = NOT R5: the inverse output (row 20904) of latch 34, D = 21114, shared with latch 18. **Correction:** row 20974 is a pass-over row of that latch, not its output.
   - So the pair needs CoCo 1/2 mode, A/G off and C on. In CoCo 1/2 mode C needs A/G on (9955 and 9918 both take A/G). Proved in `check_oldgfx.v` for every register setting.
   - It looks like colour attributes for CoCo 1/2 text, wired but never switched on. That is a guess about intent. It would need C with A/G off, and no gate gives that.
 - **Next (done, see "The load timing is read"):** the load timing.
@@ -3550,6 +3550,31 @@ Letters, semigraphics and graphics are read and proved.
 
 ## Question from Discord: FF99 bits 6-5 = 10
 brizalevivacoco asks what the "210" lines-per-field setting does and where it latches. **ANSWERED: latches 23 (D5) and 22 (D6) feed a 3-to-8 decoder whose two "10" outputs are not connected, so (see also "The three frame latches": the picture/border switch freezes) that setting has no first or end line (see "THE VERTICAL COUNTER IS READ")**; not a priority by itself.
+
+## THE 1986 TEXT PATH: screen byte to font ROM, inverse letters, and a false join corrected (2026-12-24)
+`verilog/gime_oldfont.v`, proved by `check_oldfont.py`; `check_fetchseq.py` now runs text on both chips.
+- **The font ROM takes its character straight from the third RAM-data register,** all of it. Bit 0 = latch 30. Bit 1 = latch 33: 18074 -> V 21616. Bit 2 = latch 29: 18770 -> V 20301 -> 18110 -> V 21645. Bit 3 = latch 26 (red). Bit 4 = latch 28: 18214 -> V 20641 -> 18148 -> V 21463 -> V 22314 (green). Bits 5 and 6 go through gates (blue, yellow).
+  - **CORRECTION: green is bit 4, not bit 1.** V 21463 is two wires end to end, with vias at 18148 and 18180. Only the lower one is latch 20 (bit 1, to the byte switch). So "red and green come from two different registers" is gone: both are the third register.
+  - The tracer also joins 18110 to latch 34 (bit 5) through the track x 19861-19866. By use that is a false join (bit 5 goes to blue); the spot was not looked at.
+- **Yellow = font bit 6 = NAND3 column 6, output 14793** (-> V 19783 -> 14724 -> V 20748 -> 14660 -> 14589 -> V 22591), inputs:
+  - 14899 <- V 18765 <- 15419 = NAND2 column 7: 15385 = G (V 17749), 15455 = latch 21 (V 18701);
+  - 14864 <- V 18798 <- 15594 = NAND3 column 7: 15629 = NOT G, 15664 = NOT P (V 18413), 15700 = latch 21;
+  - 14829 <- V 18390 <- 17927 = NAND3 column 8: 17961 = NOT G, 17999 = P (V 17057), 18035 = NOT S5 (V 17094).
+- **Blue = font bit 5 = NAND2 column 7, output 17686** (-> V 18850 -> 17582 -> V 20310 -> 15842 -> V 22606 -> V 22237), inputs 17721 = NOT S5 (inverse of latch 34, 20904 -> 20895 -> V 19252 -> 20720 -> V 18477) and 17652 <- V 18445 <- jog <- **20893 = NAND5 column 6:** 20720 = NOT S5, 20755 = NOT S6 (V 19223 <- 20545 <- V 20533 <- 20415, inverse of latch 21), 20790 = V 19366 = GM0, 20824 = P, 20859 = NOT G.
+- **So (S = screen byte, old = CoCo 1/2 text):** bit 6 = old ? NOT S5 : S6. Bit 5 = S5 OR (old AND GM0 AND codes 0-31).
+- **Inverse letters = NAND4 column 5, output 21392** -> V 20264 -> XOR input 20765. Inputs:
+  - 21427 <- V 20296 <- 21356 = NAND6 column 5: 21148 = NOT G, 21183 = GM1, 21217 = P, 21251 = GM0, 21287 = NOT R6, 21323 = R5;
+  - 21462 <- V 19861 <- 20928 = NAND5 column 6: 20963 = NOT G, 20998 = P, 21035 = GM1, 21069 = NOT GM0, 21104 = NOT R6;
+  - 21498 <- V 19482 <- 21208 = NAND6 column 6: 21243 = NOT R5 (inverter 21139 -> 21174), 21279 = NOT R6, 21314 = GM0, 21349 = P, 21383 = NOT GM1, 21418 = NOT G;
+  - 21532 <- hook at x 20260 <- 21568 = NAND4 column 5: 21602 = NOT G, 21637 = P, 21672 = NOT GM1, 21706 = R6 (V 18754).
+  - NOT R6 = inverter column 6 21697 -> 21660. GM1 = inverter 21487 -> 21452. R5, R6 = second stage (latches 41, 45).
+- **NOT GM1:** latch 100 inverse 8417 -> V 9706 -> 8630 -> V 10969 -> 8667 -> jogs -> 8778 over columns 10 and 9 -> 8812 -> V 15958 -> 19531 -> bend -> 19638 -> V 18285. The spot at (15800, 8812) is crowded; the function it gives is the documented one.
+- **FALSE JOIN: V 13180 is two wires,** vias at 10905 and 10940, bare chip between them (whole-chip photo at 5x). Upper = attributes wire C. **Lower = NOT GM0:** latch 103 inverse 10372 -> V 9703 -> 10551 -> V 10742 -> 10830 -> V 12102 -> 10937 -> V 13180 -> 11113 -> V 14988 -> 18485 -> V 15498 -> 18798 -> V 17034 -> 18906 -> V 18568. So "C" on V 14988 / V 18568 is NOT GM0, and V 19366 is GM0, not NOT C.
+  - **Old graphics depth hangs on GM0 alone,** as on a 6847. `gime_oldgfx.v` corrected, proof still holds. The prediction "GM = 1 with V0 = 0 shows four colours" is WITHDRAWN. (The shift step still comes from the real C, so mismatched modes stay odd.)
+- **K of the dead attribute pair is R7, not NOT R5:** row 5:20974 is a wire that only passes over latch 34, from V 19830 <- 21558 (R7). So the pair is attribute colours for SEMIGRAPHICS. It takes the real C (V 20511), so it still can never act.
+- **SENSE OF S SETTLED.** Proved: with GM0 = GM1 = 0, codes 64-127 are inverted, so ink is S = 0 = palette 12 (black in BASIC's palette) on 13 (green), and codes 0-63 are the other way round. GM0 = 1 makes 0-31 small letters, not inverse. GM1 = 1 swaps everything. This is the 6847T1. The cell is an XOR, not an XNOR: the other one would swap CoCo 3 text colours (check_text fails).
+- **Second-stage registers** (screen byte R0-R7, attribute): one clock wire, NAND3 column 6 output 14061 = NOT (dot clock 13957 AND LOAD 14027 AND 13992) -> buffers column 6 17585-17720 and column 4 17865-18010. 13992 <- V 19876 <- 13925 <- V 22290 <- 13963 = inverter column 2, input 13997 = V 23692 <- column 1 12709: not named. Which level opens the latches is not read either.
+- **Clock by clock, both chips:** at every text load the third register holds the next character, and with attributes on the first register holds that character's own attribute, at 32/40 and 64/80 columns. Same bus assumption as for graphics. The second-stage clock itself is not in the run.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

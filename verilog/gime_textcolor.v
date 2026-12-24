@@ -3,12 +3,12 @@
 // in gime_gfx.v, the CoCo 1/2 terms in gime_oldtext.v, gime_oldsemi.v and gime_oldgfx.v.
 module gime_textcolor (
     input  wire fg,          // from gime_textpixel
-    input  wire invert,      // column 5 row 21392 side of the XOR; its source is not traced (screen invert is a guess)
+    input  wire invert,      // column 5 row 21392, from gime_oldfont: inverse letters in CoCo 1/2 text, 0 in CoCo 3 mode
     input  wire coco3,
     input  wire text,
     input  wire attr_en,
     input  wire [5:0] attr,  // attribute byte: 2-0 background (latches 5, 14, 9), 5-3 foreground (latches 13, 6, 8)
-    input  wire k, m, n,     // enables of a second, identical pair of terms on bits 1 and 2: k = NOT screen byte bit 5 (latch 34, inverse output),
+    input  wire k, m, n,     // enables of a second, identical pair of terms on bits 1 and 2: k = screen byte bit 7 (V 19830, column 6 row 21558),
                              // m = NOT A/G (V 17057 -> column 7 row 21380 -> V 19701), n = NOT coco3 (V 18235). They also need attr_en, which
                              // in CoCo 1/2 mode needs A/G on, so the pair can never act (proved in check_oldgfx.v)
     input  wire       other0_n, // column 4 row 17830: gfx0_n
@@ -20,8 +20,8 @@ module gime_textcolor (
     output wire [3:0] color, // palette number: 0-7 background, 8-15 foreground with attributes; 1 on 0 without
     output wire [3:0] color_d // D of the output register (column 6), inverted colour
 );
-    // column 4, output 20835. The cell is an exclusive-OR by its gate counts; XOR or XNOR is NOT settled, so the
-    // sense of `invert` is a guess.
+    // column 4, output 20835. The cell is an exclusive-OR by its gate counts. XOR, not XNOR, by use: with the other one CoCo 3
+    // text would have its attribute colours swapped, and BASIC's 32-column text would be green on black.
     wire pix   = fg ^ invert;
     wire pix_n = ~pix;                                           // column 4 inverter, output 20066
 
@@ -31,7 +31,7 @@ module gime_textcolor (
     wire plain = ~(pix & coco3 & text & ~attr_en);               // column 4 NAND4, output 17657: palette 1 on palette 0
     assign color[0] = ~(b0 & f0 & plain & other0_n);             // column 4 NAND4, output 17690
 
-    // unused_*: read from the die, but no register setting can switch them on. Best guess: attribute colours for CoCo 1/2 text.
+    // unused_*: read from the die, but no register setting can switch them on. Best guess: attribute colours for semigraphics.
 
     // bit 1
     wire b1 = ~(coco3 & text & attr_en & pix_n & attr[1]);       // column 2 NAND5, output 21079
