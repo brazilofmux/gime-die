@@ -4,7 +4,7 @@ module gime_cpurd (
     input  wire [15:0] a,
     input  wire ram,            // gime_ramsel.v
     input  wire rw, e1, e2,     // R/W pin (high = read); FF91 bits 1 and 2 (undocumented)
-    output wire drive           // 11 7726 -> V 13873 -> 3996; the last stretch to the eight port slices is not followed
+    output wire drive           // 11 7726 -> V 13873 -> 3996; buffer 10 3996 -> 3852 -> 3820 -> 3675: all eight port slices, high = drive
 );
     wire ff  = &a[15:8];                          // V 6797 = V 8454
     wire nfe = ~(&a[15:9] & ~a[8]);               // NAND8 14 16250, A9-A15 and NOT A8 (V 8781 = V 7225 = V 6849)
