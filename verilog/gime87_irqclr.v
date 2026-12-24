@@ -1,0 +1,22 @@
+// How the 1987 GIME clears its interrupt flags. Read from the die (NOTES: "WHEN THE 1987 CLEARS AN INTERRUPT FLAG").
+// One copy for FF92 (IRQ), one for FF93 (FIRQ). sel puts the six flags on the CPU data bus while E is high. The flags
+// are cleared by a short pulse after sel has fallen, so after the read, until the next rising edge of ck.
+// num_n = low for this register's number. s1_n, s2_n = the two terms both copies share; not named yet (page and R/W by use).
+module gime87_irqclr (
+    input  ck,                  // crystal/8 = 3.58 MHz, driver 10 9650, V 2804
+    input  rst_n, e, num_n, s1_n, s2_n,
+    output sel,                 // NOR3 24 17808 (FF92), 24 18610 (FF93)
+    output clr_n                // low clears the six flags: NOR2 16 19688, 15 19060
+);
+    reg sd;                     // flip-flop 16 20142, 14 20282 (type 40); its inverse output is the one used
+    always @(posedge ck or negedge rst_n) if (!rst_n) sd <= 1'b0; else sd <= sel;
+    assign sel = ~((num_n | s1_n) | ~e | s2_n);     // OR2 24 17524, 25 17104
+    wire ended = ~(sel | ~sd);                      // NOR2 16 20806, 15 19862
+    assign clr_n = ~(ended | ~rst_n);               // inverter 15 20794 for the reset
+endmodule
+
+// One flag with its enable gate, type 19. The bus driver is left out.
+module gime87_iflag (input ev, en, clr_n, output reg q);
+    wire c = ev & en;
+    always @(posedge c or negedge clr_n) if (!clr_n) q <= 1'b0; else q <= 1'b1;
+endmodule
