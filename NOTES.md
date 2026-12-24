@@ -472,7 +472,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
           - **LUC DION'S VERSION 1.2 (2026-12-23) AGAINST THE GATES.** github.com/Frozenbeefpie/gime-measurements, doi 10.5281/zenodo.25545154, CC BY 4.0.
             - **Lines per field changed inside the frame: all eight cases of his section 13 come out of `gime_vcount.v` line for line** (`verilog/check_lpfmix.py`, 1986 gates; he measured the same on both chips). Includes the odd ones: picture everywhere, border everywhere, and a first line of 70 borrowed from the 50 Hz setting.
             - FF9C in CoCo 1/2 graphics: his table is the end-of-row rule (3-line row ends when bit 1 is set, 2-line row when bit 0 is set) starting from FF9C + 1; checked by hand for all 16 values.
-            - **Palette mark: 1 CPU cycle on the 1986, about 3/4 on the 1987. EXPLAINED SINCE, both chips: see "THE 1986 PALETTE SELECT" and "THE 1987 PALETTE SELECT" below.** Known: the 1987's palette page gate M (24 17210) contains pin E, but its other two inputs are not named. E alone would give 1/2, E OR Q would give 3/4. The 1986 page gates share timing inputs V 5220 / V 6523, not named; row 9298 (palette read NOR2, column 11 9334) leads back to column 16 about 13219.
+            - **Palette mark: 1 CPU cycle on the 1986, about 3/4 on the 1987. EXPLAINED SINCE, both chips: see "THE 1986 PALETTE SELECT" and "THE 1987 PALETTE SELECT" below.** Known: the 1987's palette page gate M (24 17210) contains pin E, but its other two inputs are not named. E alone would give 1/2, E OR Q would give 3/4. (V 5220 = NOT A4 and V 6523 = NOT R/W, named since.) The 1986 page gates share timing inputs V 5220 / V 6523, not named; row 9298 (palette read NOR2, column 11 9334) leads back to column 16 about 13219.
             - **A CONTRADICTION IN THE 1987 NOTES:** the select of the switches 0 9186, 9396, 9606 (address inputs of the upper array) is joined to K = pin E. The corner at (9955-9963, 9393-9427) was looked at on both layers and the join is real; so is the crossing of column 1. But if the upper array is the palette and its address followed E alone, the picture would be disturbed on every CPU cycle. So one of these is wrong or incomplete: the name "palette" for the upper array, what the switches' other inputs are, or K = E. OPEN, decides the mark question too.
             - **(WRONG WIRE: V 17123 is processor A0, not the select. See "THE 1986 PALETTE SELECT".)** 1986 palette select, part of the way: V 17123 -> 14271 -> V 19841 -> 14131 over column 5 -> 14168 over 4 -> V 21851 -> 14031 -> x 23008. Source not reached.
           - **1987 PALETTE ADDRESS SWITCHES: WHAT IS SETTLED, AND WHAT STILL DOES NOT FIT (2026-12-23).**
@@ -580,7 +580,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - Five-input gate 33 20144 = 20159, NOT A6, 20229 (= NOT 19811), 20264, FFxx. Open: 19811, 20159 (V 18737), 20264 (V 18824). Then the S0-S2 codes can be written down.
           - **THE 1986 PALETTE SELECT IS FFB0-FFBF, ADDRESS ONLY: NO E, NO Q, NO R/W (2026-12-23).** `pal_sel` in `gime_regsel.v`.
             - **Select wire V 17313:** end row (15418, 17337 in column 8; 18802, 18837 in column 7) of all four palette address switches. Back from there: 15418 -> V 15448 -> V 15460 (12494-11717) -> 11709 -> V 14614 -> 11671 -> V 13179 -> 11462 over column 11 -> 11458 -> V 12073 -> 11352 = output of the buffer column 12 11222-11326 (inverting; input 11247) -> step x 11640 -> 11283 over columns 13 and 14 -> V 8440 -> 11910 over column 15 -> V 7625 -> 12080 = output of **NAND6 column 16 12080-12290**.
-            - **Its inputs:** 12117 and 12150 = A4 (one wire on both, V 6657 = V 5183), 12187 = A5 (V 6580 = V 4157), 12222 = A7 (V 6373 = V 5148), 12257 = NOT A6 (V 6773 = V 6765), 12290 = FFxx (V 7690 = V 6797). A5, A7, NOT A6 and FFxx are the same wires as in the FFA0-FFBF gate column 16 14565. That gate has V 5220 as well; this one has no timing input. The spare sixth input is tied to A4.
+            - **Its inputs:** 12117 and 12150 = A4 (one wire on both, V 6657 = V 5183), 12187 = A5 (V 6580 = V 4157), 12222 = A7 (V 6373 = V 5148), 12257 = NOT A6 (V 6773 = V 6765), 12290 = FFxx (V 7690 = V 6797). A5, A7, NOT A6 and FFxx are the same wires as in the FFA0-FFBF gate column 16 14565. That gate has V 5220 = NOT A4 where this one has A4; neither has a timing input. The spare sixth input is tied to A4.
             - **So both of Luc Dion's palette marks follow from the gates.** 1986: the palette address switches to A0-A3 for as long as the address is there = 1 cycle. 1987: the same address AND (E OR Q) = 3/4 cycle. No R/W in either, so a read should make the same mark. Whether FFxx itself is gated by a clock on the 1986 is not read; the measured full cycle says no.
             - **WITHDRAWN: V 17123 as the select.** It is processor **A0**: V 13196 -> 14744 -> V 14640 -> 12934 through the mapper's bit 0 switch in column 9 (in on the left, out on the right) -> 12936 -> V 16333 -> 15383 through the bit 0 palette switch -> V 17123. The long walk east over columns 7-1 was A0 going to its other loads. Agrees with the bit 1 switch 17162, whose same row 17300 is on V 16206 = V 8872 = A1.
             - **Order of these switches (type 186):** output, its inverse, input a, ..., input b on the row before the end, select on the end row. A data row can run straight through the cell and leave on the other side.
@@ -709,7 +709,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
           - **1987: FF23 BIT 2 GATES THE FF22 COPY, CONFIRMED BY THE DATA BITS (2026-12-23).**
             - **The gating latch (25 14786) takes D2:** 14822 -> V 11193 -> step right at y 14470 -> V 11222 -> 14053 -> step up at x 13255 -> 14018 over 27 -> via (13908,14017) -> V 13914 -> 14226 -> V 15561 -> 13877 -> data pin of 30 13590 -> V 16391 = D2. (The long run south and west in the entry above is the same D2 wire feeding other latches.)
             - **The gated strobe:** 15206 -> V 11424 -> 15101 -> inverter 24 15010 -> 15031 -> V 11424 (upper) -> step left at y 14290 -> V 11405 -> 13704 (middle rows of the inverters 25 13664 and 26 13664) -> bends down at x 12942 -> 13808 -> V 12940 -> 14472 -> V 13830 -> step right at y 13740 -> V 13917 -> 13668 over 28 -> step at x 14815 -> 13738 -> V 15589 -> 13458 over 30 -> V 16726 -> 13701 (31 13664).
-            - **It serves six latches:** 31 13346 = D2, 25 13336 = D4, 26 13860 = D5, 26 13336 = D6, 27 14104 = D7, and 29 13372, D3 by elimination. The 1986 FF22 copy also has exactly D2-D7. With the page FF20-FF2F and the D2 gate this fits FF22 / FF23 and nothing else on the chip. The 1987 decodes A4 here, the 1986 does not (there FF32 / FF33 work too).
+            - **It serves six latches:** 31 13346 = D2, 25 13336 = D4, 26 13860 = D5, 26 13336 = D6, 27 14104 = D7, and 29 13372, D3 by elimination. The 1986 FF22 copy also has exactly D2-D7. With the page FF20-FF2F and the D2 gate this fits FF22 / FF23 and nothing else on the chip. The 1986 decodes A4 as well (corrected 2026-12-24).
             - **Solved since:** the select wires 16846 and 17020 are numbers 3 and 2 of the decoder column 27.
             - **29 13372 = D3 (first written here as open, solved the same day):** data wire V 14925 -> via (14853,12159) -> row 12162 = D3. The "gap" at x 9300-9312 is not one: a real row end has a thick rounded cap (compare x 14870), the D3 via has none, and D4's branch at (10086,12225) looks the same. Row 12155 (x > 14870) is another wire, bare chip between; the strong buffer 9 11442 hangs on that one and has nothing to do with D3.
             - **Latch 31 13346 (D2) has no wire on either output** (rows 13353 and 13423 end in caps on both sides). The D2 latch of the 1986 FF22 copy (97) is unconnected too.
@@ -2928,7 +2928,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 
 **Prediction, untested:** the enable bit sits in front of the clock. So setting an enable bit while its event wire is already high should set the flag at once.
 
-**Next (timer done, see above):** the write wire, V 6523 and V 5220.
+**(Done, see "WHEN THE 1986 TAKES A REGISTER WRITE".)** Next was: the write wire, V 6523 and V 5220.
 
 ## REGISTER DECODERS FINISHED EXCEPT FF93; THE SAM BITS ARE CONFIRMED BY ADDRESS; "FF9B" WAS WRONG (2026-12-22)
 `verilog/gime_regsel.v` (`gime_regsel`, new `gime_sam`), `check_regsel.py` (proved; six new broken copies fail).
@@ -2968,7 +2968,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 | TY | FFDE/F | ? / F | V 8204 | column 15 19383 / 19688. Set side read only. |
 
 - **V 8204 = low for FFD0-FFDF:** column 15 14987, NAND8 with A4. That F5 and F6 hang on it while F0-F4 and V0-V2 do not is the documented split.
-- **The FFC0-FFCF strobe** is on three wires: "right-hand", V 10083 and V 13387. By use. Column 15 13823 (NAND8, NOT A5, A6, V 6523) is probably its gate. Not followed to all three.
+- **The FFC0-FFCF strobe** is on three wires: "right-hand", V 10083 and V 13387. By use. Column 15 13823 (NAND8, NOT A5, A6, V 6523) is probably its gate (it also takes NOT A4 twice, R/W and E, read since). Not followed to all three.
 - **Trap:** the right-hand strobe is called V 5667 by the tracer (rows 9778, 9988, 10617, 13849, 17448, 18568 of column 15). That is a false join with FF9E's clock.
 - V 10329 / V 9151, V 13649 and the wire at x 9030 all sit on the reset input of these cells: all reset, low when active.
 
@@ -2999,17 +2999,17 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 | Wire | Gate | Range |
 |---|---|---|
 | V 7416 (= V 8798 = V 10054) | column 16 13261, NAND6: A4, NOT A5, NOT A6, A7, FFxx, V 6523 | FF90-FF9F |
-| V 7873 | column 16 12716, NAND5: NOT A7, NOT A6, A5, FFxx, V 5220 | FF20-FF3F |
-| V 7481 (= V 9057 = V 10146) | column 16 14565, NAND5: A7, NOT A6, A5, FFxx, V 5220 | FFA0-FFBF |
+| V 7873 | column 16 12716, NAND5: NOT A7, NOT A6, A5, FFxx, V 5220 = NOT A4 | FF20-FF2F (first written FF20-FF3F) |
+| V 7481 (= V 9057 = V 10146) | column 16 14565, NAND5: A7, NOT A6, A5, FFxx, V 5220 = NOT A4 | FFA0-FFAF (first written FFA0-FFBF) |
 
-- **What selects the MMU registers:** V 7481 -> inverter column 13 13285 -> V 10729, the select of the mapper's four address switches. High for FFA0-FFBF. A4 is not in the gate, so the palette page FFB0-FFBF switches it too. That does no harm: page FF is never mapped memory. Which of the two arrays is written is decided elsewhere, not read (strobe V 19552).
-- V 6523 (inverter column 17 12783) and V 5220 come from timing or read/write logic. Not traced. V 5220 is part of a merged net in the tracer.
+- **What selects the MMU registers:** V 7481 -> inverter column 13 13285 -> V 10729, the select of the mapper's four address switches. High for FFA0-FFAF. **(CORRECTED 2026-12-24: V 5220 is NOT A4, so the palette page does not switch it.)** Which of the two arrays is written is decided elsewhere, not read (strobe V 19552).
+- V 6523 (inverter column 17 12783) = NOT R/W; V 5220 = NOT A4 (see "WHEN THE 1986 TAKES A REGISTER WRITE").
 - The NOR3s' common input is the "BIG" net that also reaches the latches' clear pins, so probably reset, high when active. By use.
 
-**The chip's FF22 copy is confirmed, and it obeys FF23 like the PIA.** Two more decoders use the FF20-FF3F strobe:
+**The chip's FF22 copy is confirmed, and it obeys FF23 like the PIA.** Two more decoders use the FF20-FF2F strobe:
 - 0010, column 15 12370 -> V 7935 -> NOR3 column 15 12810 -> V 8754 -> AND2 column 14 12502 -> V 9998 -> column 14 10758 -> V 9146 / V 8894 = latches 97, 98, 103, 100, 111, 99 (D2-D7).
 - 0011, column 15 11985 -> V 7882 -> NOR3 column 15 12196 -> row 12294 -> V 9070 -> column 14 12981 -> storage cell column 14 12795, whose data is V 8903 = **data bit 2** -> V 9781 -> the AND2's other input.
-- So FF22 is copied only while FF23 bit 2 is 1. In the PIA that bit picks the data register over the direction register, so this is the right thing to do. A4 is not decoded: FF32 and FF33 work as well.
+- So FF22 is copied only while FF23 bit 2 is 1. In the PIA that bit picks the data register over the direction register, so this is the right thing to do. **(CORRECTED 2026-12-24: A4 IS decoded, through V 5220 = NOT A4. FF32 and FF33 do not reach the copy.)**
 
 **Still open:**
 - **FF99:** decoder 1001 at column 13 14819 -> V 11441 -> row 14392 over column 12 -> column 11 14324, an OAI21 with V 12265 and V 12676; its output V 13559 goes on to column 11 14163 and column 10. NOT a NOR3 like the rest. V 13559 goes on to the RAM cycle: this pair is the SPEED bit, not FF99's write gate. FF99's clock V 13452 comes from NOR3 column 10 13642 (section "THE 1986'S SPEED WIRE"); V 10213 is not followed.
@@ -3869,7 +3869,28 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **fast = flip-flop 3 13125:** output 13196, inverse 13125, clear 13401, data 13614 <- V 21886 <- 14386 = the speed wire (SAM R1), clock 13651 = h0. Its clock end looks like the 1987's in the acid photo (strip from contact 13680 up to the gate contact 13558): rising edge.
 - **NOT T on 14802:** 14803 -> V 23606 -> via (23600,14037) -> 14037 = pin of NOR4 1 13907 -> V 24250. The via beside it, (23565,14037), belongs to the A0 wire V 23576; two wires end to end (photo).
 - **Also there:** NOR2 0 12817 of 12747 (Q) and 12782 (E): NOT(E OR Q), the start of the palette select, as on the 1987.
-- **OPEN:** the E wire goes on west from 10750 (over column 1 -> 10746 -> V 21890 -> 10849 -> V 20915 -> 11687 -> 11756 -> V 18838 -> 11860). It may lead to the unnamed timing wires V 6523 and V 5220 of the register decoders. Not followed.
+- The E wire goes on west from 10750: next section.
+
+## WHEN THE 1986 TAKES A REGISTER WRITE: WHILE E IS HIGH AND R/W IS LOW (2026-12-24)
+`verilog/gime_regsel.v` (now with inputs E and R/W instead of three unnamed wires, new `gime_irqsel`), `check_regsel.py`. Four new broken copies fail (each page without NOT A4, clocks without NOT E, SAM without E).
+
+- **The three unnamed wires:**
+
+  | Wire | Is | Driver |
+  |---|---|---|
+  | V 8492, third input of every write clock's NOR3 | **NOT E** | strong inverter column 12, output 11631, input 11737 |
+  | V 6523 | **NOT R/W** (high = write) | inverter column 17, input 12805, output 12769 |
+  | V 5220 = V 6102 = V 7382 | **NOT A4**, not timing | inverter column 17 12340-12400, input 12356 = A4 (V 5195 / V 6656), output 12392, bends down at x 6104 |
+
+- **So** a register latch is open while E is high (clock 2 to 10 at 1.79 MHz, 26 to 10 at 0.89) and closes when E falls at clock 10. The SAM bits also change only while E is high. The 1987 does the same.
+- **CORRECTIONS:** the page gates at FF20 and FFA0 cover 16 addresses each, not 32. FF32 / FF33 do not reach the FF22 copy, and the palette page does not switch the mapper to its register side. Both chips are alike here.
+- **How the mistake nearly got worse:** the tracer has E and NOT A4 as ONE net. They meet only in "V 8206", x 8206 inside the NAND8 column 15 13823: that is the gate's own output strap (its contacts alternate with the supply contacts in the acid photo), not a wire. The twin NAND8 15 14987 settles it: A4 on two inputs (15106, 15177) where this one has V 7382 on two (13883, 13990).
+- **E's route west:** 10750 over column 1 -> 10746 -> V 21890 -> 10849 -> V 20915 -> 11687 -> 11756 -> V 18838 -> 11860 over column 7 -> V 16992 -> 12483 -> V 16492 -> 12657 over column 9 -> V 14454 -> 12896 over column 10 -> 12894 -> V 13458 -> 11881 over column 11 -> V 12685 -> **11737** -> V 11239 -> V 11226 / 11224 -> 17142 (column 13 17140, an input) -> V 9900 -> 17381 -> V 8746 -> **14131 and 15212 = inputs of the two SAM NAND8s**. The crossings of columns 10 and 11 pair up row by row, dark inside the cells.
+- **NOT E's route:** 11631 -> via (11052,11633) -> V 11047, tapped by the NOR3s in column 13 (13235, 13797, 15602); 13235 -> V 9820 -> 11110 over 14 -> V 8492 -> 11138 over 15 -> V 7616 -> 11208 over 16 -> 11416 / 11555. East: V 12710 -> 12999 over 11 -> V 13356 -> 13698, 13838 (column 10).
+- **R/W's route:** row 10340 / 10342 at column 13 (= V 11065, the R/W wire already named at latch 102) -> V 9640 -> V 9621 -> 20807 over 14 -> 20805 -> 20802 over 15 -> V 7308 -> 21150 over 16 -> 21149 -> V 6242 -> V 6256. The crossings of 14 and 15 are dark inside.
+- **Loads of R/W on V 6256:** 12805 (the inverter above) and **the two read numbers: NAND5 column 17 11797 (number 2) and 12041 (number 3), inputs 11974 and 12218.** So FF92 / FF93 are read when R/W is high; nothing else is needed to tell reads from writes. Also 21288 and 21357 in column 17, not read.
+- **Trap:** row 13698 ends at a rounded cap (x 14205); the tracer's "V 14230 -> 12827" beside it is another wire (input of the inverter column 9 12795).
+- **Not read:** the page gates of the read selects (column 17 10896, 11106).
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

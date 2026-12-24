@@ -7,23 +7,26 @@
 // Read, decoder to latch clock: FF90-FF94, FF95 (its low four bits), FF98-FF9A, FF9C-FF9F, FF22, FF23.
 // Not found: FF95 bits 4-7. FF9B has no register: number B only serves the SAM.
 //
-// Inferred names: `ph` (V 6523) and `q` (V 5220) are timing or read/write signals of unknown source.
-// `wr_n` is the NOR3s' third input. Its source is not traced; the gates need it low. It also gates
-// the READ selects of FF92 / FF93, so it is not R/W. By use NOT E, as on the 1987.
+// The timing is read to the pins (NOTES: "WHEN THE 1986 TAKES A REGISTER WRITE"):
+// - every write clock's NOR3 takes NOT E (column 12 11631, a strong inverter of the E wire), so a clock is high only while E is high;
+// - R/W (high = read) enters the page and number gates, inverted by column 17 12783 (V 6523);
+// - V 5220 / V 6102, once thought a timing signal, is NOT A4 (inverter column 17 12340).
 // Some inverted address wires are named by use.
 
 module gime_regsel (
     input  [15:0] a,
-    input  ph, q, wr_n,
+    input  e, rw,           // pin E, and the R/W pin (high = read)
     output [15:0] wr9x,     // write clock for FF90 + n; bits not read are 0
-    output wr22, wr23,      // write clocks for FF22 / FF23 (A4 is not looked at)
-    output mmu_sel,         // V 10729: the mapper takes its register number from A0-A3
+    output wr22, wr23,      // write clocks for FF22 / FF23
+    output mmu_sel,         // V 10729: the mapper takes its register number from A0-A3 (FFA0-FFAF, address only)
     output pal_sel          // V 17313: the palette takes its register number from A0-A3 (address only, no timing input)
 );
     wire ff = &a[15:8];                                          // V 6797
+    wire ph = ~rw;                                               // V 6523, column 17 12783
+    wire wr_n = ~e;                                              // V 8492 / V 11047, column 12 11631
     wire page9x_n = ~(ff & a[7] & ~a[6] & ~a[5] & a[4] & ph);    // V 7416, column 16 13261, NAND6
-    wire page2x_n = ~(ff & ~a[7] & ~a[6] & a[5] & q);            // V 7873, column 16 12716, NAND5
-    wire pageax_n = ~(ff & a[7] & ~a[6] & a[5] & q);             // V 7481, column 16 14565, NAND5
+    wire page2x_n = ~(ff & ~a[7] & ~a[6] & a[5] & ~a[4]);            // V 7873, column 16 12716, NAND5
+    wire pageax_n = ~(ff & a[7] & ~a[6] & a[5] & ~a[4]);             // V 7481, column 16 14565, NAND5
 
     wire n0 = ~(~a[3] & ~a[2] & ~a[1] & ~a[0]);   // column 16 11528
     wire n1 = ~(~a[3] & ~a[2] & ~a[1] &  a[0]);   // column 16 11311
@@ -49,9 +52,19 @@ module gime_regsel (
     assign wr22 = ~(n22 | page2x_n | wr_n);             // column 15 12810
     assign wr23 = ~(n23 | page2x_n | wr_n);             // column 15 12196
 
-    assign mmu_sel = ~pageax_n;                        // column 13 13285, FFA0-FFBF
+    assign mmu_sel = ~pageax_n;                        // column 13 13285, FFA0-FFAF
     wire pagebx_n = ~(ff & a[7] & ~a[6] & a[5] & a[4] & a[4]);   // V 7625, column 16 12080, NAND6 with A4 on two inputs
     assign pal_sel = ~pagebx_n;                        // column 12 11222, FFB0-FFBF
+endmodule
+
+// Read selects of the interrupt registers: numbers from NAND5s column 17 11797 and 12041 (R/W on one input each),
+// then NOR3s column 17 11478 and 11350 with the page and NOT E. The page gates (column 17 10896 / 11106) are by use.
+module gime_irqsel (input [15:0] a, input e, rw, output rd92, rd93);
+    wire page_n = ~(a[15:4] == 12'hFF9);
+    wire n2 = ~(~a[3] & ~a[2] & a[1] & ~a[0] & rw);
+    wire n3 = ~(~a[3] & ~a[2] & a[1] &  a[0] & rw);
+    assign rd92 = ~(n2 | page_n | ~e);
+    assign rd93 = ~(n3 | page_n | ~e);
 endmodule
 
 // The chip's own copy of FF22 (CoCo 1/2 video mode). Like the PIA, FF22 is stored only while FF23 bit 2 is 1.
@@ -72,10 +85,10 @@ module gime_sambit (input n_even, n_odd, page_n, reset_n, input was, output bit_
 endmodule
 
 // The SAM bits found so far. c_n / d_n: page strobes, low for FFC0-FFCF / FFD0-FFDF.
-module gime_sam (input [15:0] a, input ph, reset_n, input [10:0] was, output [10:0] now, output [10:0] now_n);
-    wire pg = &a[15:8] & a[7] & a[6] & ~a[5] & ph;
-    wire c_n = ~(pg & ~a[4]);                       // by use; column 15 13823 is probably its gate
-    wire d_n = ~(pg &  a[4]);                       // V 8204, column 15 14987, NAND8
+module gime_sam (input [15:0] a, input e, rw, reset_n, input [10:0] was, output [10:0] now, output [10:0] now_n);
+    wire pg = &a[15:8] & a[7] & a[6] & ~a[5] & ~rw & e;          // both gates take R/W and E
+    wire c_n = ~(pg & ~a[4]);                       // column 15 13823, NAND8 (NOT A4 on two inputs)
+    wire d_n = ~(pg &  a[4]);                       // V 8204, column 15 14987, NAND8 (A4 on two inputs)
     wire [15:0] n = ~(16'd1 << a[3:0]);             // the decoders of gime_regsel (6 and 7 not found)
     gime_sambit v0 (n[0],  n[1],  c_n, reset_n, was[0],  now[0],  now_n[0]);    // column 15 10228, 10484
     gime_sambit v1 (n[2],  n[3],  c_n, reset_n, was[1],  now[1],  now_n[1]);    // column 13 13493, column 14 13057
