@@ -7,6 +7,7 @@ Reverse-engineering the CoCo 3 GIME chip, 1986 (VLSI VC2645QC) and 1987, from di
 - **Write-up page:** https://claude.ai/artifact/FWXp99JqrxmxNtzGMLoWLP (`share/` is a snapshot of the first-pass version)
 - **Verilog of the logic read so far:** `verilog/` (row decoders, mode and attribute wires, text pixel path, the 4-bit text colour, the dot clock)
 - **Hardware test for text rows 8–11:** `hwtest/`
+- **The joined chip:** `verilog/gime86_top.v` puts the separately read modules of the 1986 together (video half). `verilog/check_frame86.py` runs whole frames and compares every dot; `tools/demo86.py` makes `share/gime86_draws.png`
 
 **Credits.** The die scans are the work of **Sean Riddle, Erik Gavriluk and Roger Taylor**, and any distribution must credit them. The 1987 ROM transcription (`rom/gimeraw.bin`, `rom/gimecharset.*`) is Sean Riddle's. The pinout comes from Ty Sopko's revised CoCo 3 schematic.
 

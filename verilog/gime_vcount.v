@@ -58,7 +58,8 @@ endmodule
 
 // One line forward. The last line sets the flip-flop column 6 10471 (end_q), which clears the counter through the AND2
 // column 6 11980. It stays set for one whole line, so the counter starts late and LINE 0 COMES TWICE: 263 or 314 lines.
-// Not traced: that the flip-flop and the counter step together, once per line.
+// READ since (2026-12-24): both are clocked by NOT the picture start strobe V 17501 (column 6, 11093 -> 11127 and 11233 -> 11196), so they step
+// together when the strobe ends, after the three latches have used the old line number.
 module gime_vstep(input [8:0] line, input end_q, h50, input [1:0] lpf, output [8:0] line_next, output end_next);
   wire last_n, first, final_; wire [7:0] sel_n;
   gime_vcount u(line, h50, lpf, last_n, first, final_, sel_n);

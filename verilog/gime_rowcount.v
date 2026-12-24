@@ -13,7 +13,8 @@ module gime_rowload (input coco, step, vborder, reset_n, output load, clear);
     assign clear = ~(c & reset_n);        // column 15 NAND2, output 10057 -> V 7886 -> 10160 -> V 6776 -> 9985 -> V 5232 -> 9877 -> V 4796
 endmodule
 // One line forward. INFERRED from the measured heights and Luc Dion's photos: the counter steps first, then the flip-flop takes
-// row_end, and the load or clear acts before the new line shows. So the end count itself never shows. The two clocks are not traced.
+// row_end, and the load or clear acts before the new line shows. So the end count itself never shows. READ since (2026-12-24): bit 0 counts when
+// horizontal sync ENDS (clock 10086 = V 5345 = inverter column 18 11050 on V 5497), the flip-flop takes row_end at the picture start, sync clears it.
 module gime_rowstep (input coco, vborder, input [2:0] code, input [3:0] ff9c, row, output [3:0] row_next, output step);
     wire [3:0] up = row + 4'd1;
     gime_rowdecode d (.lpr(code), .row(up), .row_end(step), .count11_n(), .underline());
