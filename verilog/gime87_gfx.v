@@ -1,7 +1,7 @@
 // 1987 GIME: the graphics pixel register's next state and its colour terms, transcribed from the die photos. See NOTES.md.
 // Same function as the 1986's gime_gfx.v (proved by check_gfx87.py), built mostly from 4-to-1 selectors instead of NAND gates.
 // Positions are 1987 metal-photo column and first row; "u" = cell upside down. Data bit names come from the pattern of the load
-// connections, as on the 1986. Each wire comes from a two-way switch (select = HRES2) with two RAM data latches behind it; bit 2 is followed to the
+// connections, as on the 1986. Each wire comes from a two-way switch (select = NAND4 9 7454, see gime87_fetch.v) with two RAM data latches behind it; bit 2 is followed to the
 // pad RAMD2, the other seven not yet. See NOTES.md, "1987 SCREEN BYTE WIRES".
 
 module gime87_sel4 (input wire s1, s2, a00, a10, a01, a11, output wire y);   // cell type 56; aXY = input used at s1=X, s2=Y

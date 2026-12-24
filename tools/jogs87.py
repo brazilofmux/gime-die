@@ -40,7 +40,7 @@ for l in (0,1):
                 if len(KT.query_ball_point((x,y),30))==1 and KT.query((x,y))[0]<13: thru.append((x,y)); up[fnd(int(root[i]))]=fnd(int(root[m]))
 print('straight through a via',len(thru))
 # taps: every row that has an end on both sides, bright over at least most of the cell on its centre line, with clean dark edges
-src=open(__file__.replace('jogs87','at87')).read().replace('nets87j','nets87'); exec(src[:src.index("a=sys.argv[2:]")])
+src=open(__file__.replace('jogs87','at87')).read().replace('nets87k','nets87'); exec(src[:src.index("a=sys.argv[2:]")])
 fr=[]
 for c in X:
     for e in E:
