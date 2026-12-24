@@ -3649,8 +3649,39 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
   - Reset tree A -> 3354 -> 3320 -> V 10625 -> hidden step at y 6420 -> V 10612 (bit 3: 7019) -> V 10614 -> 8659 over 2 -> V 11409 -> 8554 over 3 -> V 12103 -> V 12100 -> hidden step under row 10196 -> V 12126 -> 11417 over 4 -> V 12993 -> 11452 over 5 -> V 14015 / V 14014 (6 9092: 9392; bit 0: 5517) -> 11451 over 6 -> V 14805 -> 11346 over 7 -> V 15554 -> V 15546 -> V 15531 / V 15530 -> 3876 over 8 -> 3875 over 9 -> V 16969 -> V 16968.
   - It passes over cells only on their clear or reset pins, and no driver sits on it. Bits 1 and 2: V 9327, tree A as listed before.
   - So OR2 9 11258 = reset or test, as it was called by use.
-- **FALSE JOIN that hid this: row 11310 between x 16510 and 16620.** The west wire ends at its via (16505,11310); the pin of 9 11258 begins with its own cap. West wire = output of inverter 8 11616 (gate contact on 11660, output 11625) of 27 18294's output (18382 -> V 13848 -> hidden step y 17580 -> V 13860 -> 13774 -> V 13942 -> 12125 -> V 15636) = **high when the CPU address is RAM**. A second inverter, 8 11536, sends the same signal out on 11554. Its loads in columns 10 and 11 are not read; by place the RAM strobes.
-- **Open:** whether the four clock pins (V 10027 for bits 1 and 2, V 11243 for bit 3, V 12759 for bit 0) are one wire; the clear of the 1986's half-character flip-flop.
+- **FALSE JOIN that hid this: row 11310 between x 16510 and 16620.** The west wire ends at its via (16505,11310); the pin of 9 11258 begins with its own cap. West wire = output of inverter 8 11616 (gate contact on 11660, output 11625) of 27 18294's output (18382 -> V 13848 -> hidden step y 17580 -> V 13860 -> 13774 -> V 13942 -> 12125 -> V 15636) = **high when the CPU address is RAM**. A second inverter, 8 11536, sends the same signal out on 11554. Its loads in columns 10 and 11 are not read; by place the RAM strobes. **(The west wire's loads are read since: "THE EIGHT LATCHES BETWEEN RAM AND PROCESSOR".)**
+- **Open:** whether the four clock pins (V 10027 for bits 1 and 2, V 11243 for bit 3, V 12759 for bit 0) are one wire **(SOLVED: yes, the dot clock, next section)**; the clear of the 1986's half-character flip-flop.
+
+## THE COLOUR REGISTERS RUN ON THE DOT CLOCK (1987, 2026-12-24)
+- **One wire for all four clock pins** (closes the open point of the section before):
+  - V 10027 (bits 1, 2; also the text register) -> 9288 -> V 10760 -> 9567 over 2 -> **one piece of metal 2** at x 11268 with rows 9672 and 9497 and the via of V 11267 -> V 11243 (bit 3).
+  - 9497 over 3 and 4 -> V 12749 -> 6739 = V 12759 (bit 0) -> over 5 -> via (13765,6737) -> V 13765 -> V 13761 -> 9846 over 6 -> V 14856 -> hidden step right at y 9461, back left at y 9285 -> **V 14852 = output of driver 11 4798, the dot clock** ("One clock wire", the sync and side border flip-flops).
+- So colour, text dots, sync and side border all move on the same edge of the same clock.
+
+## THE EIGHT LATCHES BETWEEN RAM AND PROCESSOR (1987, 2026-12-24)
+- `verilog/gime87_ramread.v` (parses; no proof).
+- **There are exactly eight type 149 cells, one per bit,** each followed by about 190 px that are not in the cell map: the same driver end as in the text dot cells (enable, then bus 35 px on). Offsets from the 149's start: data +19, clear +123 (chip reset), **enable +333, bus +368**.
+- **All eight enables are one wire: "the address is RAM"** = output 11625 of inverter 8 11616 -> V 15404 / V 15400 (7 11222, 8 10980, 7 10664) -> V 15399 -> step at y 9531 -> V 15414 (7 7034) -> V 15410 (7 6474); and 11310 -> V 16510 -> V 16488 / V 16489 (9 4276, 9 3752, 9 3194).
+- **Bus side, followed to the known branches of the CPU data wires:**
+
+| Bit | Cell | Route |
+|---|---|---|
+| D0 | 9 4276 | 4644 -> V 16140 -> V 16167 -> 10578 over 8 -> V 15492 |
+| D2 | 7 11222 | 11590 -> V 14656 -> 12453 |
+| D3 | 7 6474 | 6843 -> V 14472 -> 9567 over 6 -> V 13676 -> 9917 over 5 -> bend x 13085 -> 10021 over 4 -> V 12213 -> V 12183 -> 11103 over 3 -> V 11395 -> 11277 over 2 -> V 10824 -> 11452 over 1 -> V 9916 -> 11627 -> V 9299 |
+| D4 | 9 3194 | 3561 -> V 16374 -> V 16396 -> 11171 over 8 -> V 15372 -> 11416 -> bend x 14888 -> 11487 over 6, 5, 4 -> V 12160 -> 11557 over 3 -> V 11395 -> 11312 -> V 10761 -> 11627 -> V 10086 |
+| D5 | 9 3752 | 4120 -> V 16350 -> V 16342 -> V 16370 -> 11136 over 8 -> V 15286 -> 11311 over 7 -> V 14666 (lower piece) -> 11521 over 6 -> bend x 13761 -> 11556 over 5 -> V 12796 -> 11452 over 4 -> V 12326 -> 11522 over 3 -> V 11480 -> 11626 -> V 10818 |
+| D6 | 7 7034 | 7402 -> V 14712 -> 9532 over 6 -> V 13534 -> 9881 over 5 -> V 12789 -> 9951 over 4 -> V 12021 -> 10475 -> V 11506 |
+| D7 | 8 10980 | 11346 -> V 15706 |
+
+  - Vias looked at in the photo at the doubtful spots; the plain runs are the tracer's.
+- **Check from the other side:** the data pin of 7 11222 (11241 = V 14666, upper piece) is the wire called RAMD2 by its pad. RAM bit 2 in, CPU bit 2 out. The other seven data pins are not followed.
+- **D1 IS OPEN.** By elimination 7 10664, whose bus wire is 11032 -> V 14596 -> 11417 over 6 and 5 -> V 13023 -> 11277 -> V 12324 -> 10685 -> V 11480 -> 10580 = the open bus pin of text cell 1 9910. But text cell 0 10090 sits on D1's own branch V 9268, and no joint between the two wires is found.
+  - D1's branch goes 10755 over 0 and 1 -> bend x 10823 -> 10823 at the left of cell 2 10266. **Row 10824 at the right of that cell is D2** (-> bend x 11557 -> 10859 over 3 -> V 11990 -> 11313 over 4 -> V 12852 -> 11382 over 5 -> bend x 13791 -> 11556 over 6 -> 11590). As D1 and D2 cannot be one wire, the row must be broken inside 2 10266 (taken from this logic, the photo there is unclear).
+  - The piece of row 10754 east of x 11213 is another wire (V 11213).
+- **Not settled:** what opens the latches. And the enable has no read/write term: on a write to RAM these drivers and the pins' input side would meet on the inner bus, unless the data port slices are built for that (their transistors are not read).
+- **Fits Luc Dion's leftovers:** a latch keeps the last RAM byte. For FF80-FF9F these drivers are off, so what a read there returns is the charge or value left on the inner bus, not a latch: LIKELY, not proved.
+- The second inverter, 8 11536 (output 11554 -> V 17478 -> 11484 of 10 11328 and 11031 of the AND2 10 10910), is not followed further. Row 11554 east of x 17560 is another wire.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

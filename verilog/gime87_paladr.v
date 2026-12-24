@@ -1,8 +1,8 @@
 // 1987 GIME: the four colour registers and the palette's address. Read from the die; see NOTES.md "FROM THE COLOUR BITS TO THE PALETTE".
-// The clock pins of the four registers sit on three wires (V 10027, V 11243, V 12759); that they carry one clock is ASSUMED here.
+// All four registers are on one wire, the dot clock V 14852 (driver 11 4798).
 // Not read: which level of cpu_addr picks the processor at the switches (by use, as in gime87_palctl.v).
 module gime87_paladr(
-    input  wire clk,
+    input  wire clk,            // dot clock
     input  wire reset_n,        // the chip's reset wire, low = clear (all four clear pins followed to it)
     input  wire [3:0] color_d,  // inverted colour bits from gime87_color.v
     input  wire [3:0] a,        // CPU A0-A3
