@@ -1085,9 +1085,26 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **The 795 px address flip-flop has a switch at its data input.** Read on the copy that stands free, A6 = 37 17931: select 18100 (+170), data 18030 (+104, from the row step logic, AND2 37 17734) and 18205 (+275), both clock phases 18380 and 18308. 18380 = the step, buffered (V 21007 -> 18658 -> V 20215 -> 17227 -> V 19594 -> 18239 -> V 18680 -> 34 18762). 18308 = the step inverted (V 21138 -> 16529 -> V 20460 -> 16424 = inverter 36 16362 <- 16389 <- V 20341 <- 16110). 18516 (V 21112) not followed, clear or set. That 18205 is the FF9E bit is by use.
             - **Selects = the border signal.** A6 18100 <- V 21191 <- 16075 = output of 36 15578; A4 (35 16009) 16179, the same wire. A3 (33 17721) 17891, A7 (33 18593) 18762, A8 (34 17791) 17960: one wire, V 17939 -> x 17955 -> 15831 -> V 17184 -> 16529 -> V 16453, which is also the input wire of the inverter 30 14602 = PH. All sit at +170 of their stage.
             - **FALSE JOIN split:** row 16669 at column 30. The via (15872,16668) ends in its own cap; the row inside the cell starts at x 15955. West = A8, east = PH.
-            - **The upper stages take the same clock, LIKELY:** 15620 of column 29 (buffered step, 15727 / 15450) is +450 of 29 15172. The other stages were not looked at.
+            - **The upper stages take the same clock, LIKELY:** 15620 of column 29 (buffered step, 15727 / 15450) is +450 of 29 15172. **(SETTLED for all 16, next entry.)**
             - **So a load needs a clock, and the clock is the step.** In the border there is no row end, so the switch 34 16660 puts vertical sync there: the last step of vertical sync takes FF9D / FF9E for the next picture. The 1986 loads without a clock for the whole border.
             - **MEASURED, gime-measurements section 4 (Luc Dion, CC BY 4.0), before this was read:** last FF9D write still taken, in cycles after waking on FS: 452 on the 1987, 2960 (first active line) on the 1986. FS is 4 lines = 456 cycles. FF9C is taken at the first active line on both (2960 / 2961), which fits too: the row counter's load has no clock.
+          - **ALL 16 ADDRESS STAGES OF THE 1987 TAKE THE SAME CLOCK AND THE SAME LOAD SELECT (2026-12-23).** Rows +170 (select) and +449 (clock) of each copy traced; doubtful joints looked at in the metal photo.
+            - | stage | select | clock (true step) |
+              |---|---|---|
+              | A3 33 17721 | 17891 | 18170 -> via (18700,18170) -> jog under row 18200 -> via (18675,18240) = V 18680 |
+              | A4 35 16009 | 16179 | 16458 -> via (20165,16458) -> V 20180 -> step at y 16525 -> V 20211 |
+              | A5 35 16883 (flipped) | 17508 -> step at x 19440 -> 17473 -> via (19325,17473) -> V 19333 | 17227 |
+              | A6 37 17931 | 18100 -> V 21191 -> 16075 | 18380 |
+              | A7 33 18593 | 18762 | 19042 -> V 18680 |
+              | A8 34 17791 | 17960 | 18239 |
+              | 35 15137 | 15307 -> via (19365,15307) -> V 19338 -> 16179 | 15586 -> V 19683 -> 15063 -> V 17849 |
+              | 32 15660, 32 14824 (flipped) | 15831, 15447 | 16110, 15169, both on V 17849 |
+              | 31 16358, 30 16498, 30 15660 | 16529, 16669, 15832 | 16808 -> V 16480, 16948 -> V 16467 -> 16808, 16111 -> V 16480 -> 15727 |
+              | 29 15172, 28 15102 | 15343, 15274 | 15623 -> V 15624 -> 16111, 15554 -> V 14844 -> 15623 |
+              | 26 15242 (flipped), 26 16078 | 15868, 16253, both <- V 12835 <- bend (12830,15798) <- 15798 <- V 14113 = PH | 15589 -> V 13269 -> 15275 -> V 13750 -> 15554, 16531 -> V 13271 (the same wire) |
+            - **The map's inverter 27 15758 does not exist:** two supply taps (acid photo). Row 15798 = PH passes over them, so column 26 gets the same polarity as the rest.
+            - So V 12835 is not joined to V 11508 across column 25 / 26: the "over" join on row 15869 is false there (V 11508 is the picture/border latch's strobe).
+            - A9 to A18 are not told apart here. The inverted clock (+377) was seen at most stages, but A3's (18100 -> V 18598 -> 18240 -> V 17970 -> 18310 -> V 17367) was not followed to its source.
           - **Delay line, where it stood (SOLVED above):** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.

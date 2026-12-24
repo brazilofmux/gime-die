@@ -7,6 +7,7 @@ module gime87_step (input border, vsync, row_end, output step);
 endmodule
 // The address flip-flop has a switch at its data input and is clocked by step. So a load needs a step, unlike the 1986,
 // where the load acts by itself for as long as the border lasts (gime_vstart.v).
+// Clock and select are followed to these two wires at all 16 stages.
 module gime87_start (input border, step, input [18:3] start, moved, q, output [18:3] q_next);
     assign q_next = ~step ? q : border ? start : moved;     // select 18100 (A6), 16179 (A4), 17891 (A3), 18762 (A7), 17960 (A8)
 endmodule
