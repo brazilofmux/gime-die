@@ -6,7 +6,8 @@
 // after the read, not the read itself: see gime87_irqclr.v, which both chips share. clr92 and clr93 are that pulse.
 //
 // Bits, as documented: 0 = EI0 (cartridge), 1 = EI1 (keyboard), 2 = EI2 (serial), 3 = vertical border,
-// 4 = horizontal border, 5 = timer.
+// 4 = horizontal border, 5 = timer. Both borders are the levels that switch the border colour: 3 = the picture/border
+// latch, 4 = the picture window latch. The flag takes their rising edge, so the end of the picture.
 //
 // Read: all six IRQ sources; on the FIRQ side the enables, the write gate, and the event gates of bits 2 and 5.
 // By pattern: the other four FIRQ event gates.
