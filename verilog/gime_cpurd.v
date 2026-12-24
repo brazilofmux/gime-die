@@ -3,7 +3,7 @@
 module gime_cpurd (
     input  wire [15:0] a,
     input  wire ram,            // gime_ramsel.v
-    input  wire rw, e1, e2,     // R/W pin (high = read); FF91 bits 1 and 2 (undocumented)
+    input  wire rw, e1, e2,     // R/W pin (high = read); FF91 bits 1 and 2 (undocumented; always 0 unless the TEST pin is low)
     output wire drive           // 11 7726 -> V 13873 -> 3996; buffer 10 3996 -> 3852 -> 3820 -> 3675: all eight port slices, high = drive
 );
     wire ff  = &a[15:8];                          // V 6797 = V 8454

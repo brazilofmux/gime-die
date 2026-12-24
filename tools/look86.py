@@ -12,7 +12,9 @@ def look(ci, y0, y1, S=3.2, stitch=None):
         if int(c) != ci or (stitch and n != stitch): continue
         cm = V.base(ci, yc) + a + b * (yc - 12000); m = min(cm - HW - e[0], e[2] - cm - HW, y0 - e[1], e[3] - y1)
         if best is None or m > best[0]: best = (m, n, e, cm)
-    _, n, e, cm = best; da, db = ix['dy'].get(f'{n}:{ci}', (-20., 0.)); dy = da + db * (yc - 12000)
+    if best is None and ci == 16:                    # lies on the seam of w2 and w3: offsets are the mean of columns 15 and 17
+        n = stitch or ('w3n' if yc < 12400 else 'w3s'); e = V.EXT[V.ST.index(n)]; best = (0, n, e, V.base(ci, yc) + (-2.2 if yc < 12400 else -8.4) - .0024 * (yc - 12000))
+    _, n, e, cm = best; da, db = ix['dy'].get(f'{n}:{ci}', (-20., 0.) if ci != 16 else (-7.4, .0009) if yc < 12400 else (-19.3, .0009)); dy = da + db * (yc - 12000)
     im = Image.open(f'{G}/tiles86/{n}.png').convert('L'); w, h = int(2 * HW * S), int((y1 - y0) * S)
     m = np.asarray(im.crop([int(q * K) for q in (cm - HW - e[0], y0 - e[1], cm + HW - e[0], y1 - e[1])]).resize((w, h), Image.LANCZOS), np.float32)
     # metal (x, y) -> acid: y_acid_metal = y - dy ; acid row = H-1-(y_acid_metal - fit) ; x about the column centre, 22/1.26 px apart

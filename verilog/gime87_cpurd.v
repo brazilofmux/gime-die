@@ -1,6 +1,6 @@
 // When the 1987 GIME drives the processor's data pins. Read from the die (NOTES: "THE RAM DECODER IS READ, 1987").
 // a = processor address. m = address after the MMU, bits 18 to 15. rw = R/W pin, high for a read.
-// ty = all-RAM bit (FFDF sets it), mc3 = FF90 bit 3. e1, e2 = FF91 bits 1 and 2 ANDed with a read (undocumented).
+// ty = all-RAM bit (FFDF sets it), mc3 = FF90 bit 3. e1, e2 = FF91 bits 1 and 2 ANDed with a read (undocumented; always 0 unless the TEST pin is low).
 // rst_n = the wire 18068, LIKELY the chip's reset (high in normal use): it also runs to clear pins.
 module gime87_cpurd (input [15:0] a, input [18:15] m, input rw, ty, mc3, rst_n, e1, e2, output ram, drive);
     wire nff = ~(&a[15:8]);                          // 28 16338

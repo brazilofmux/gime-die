@@ -248,8 +248,8 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **+666 rechecked on the photo for D3 and D4:** pad-side row 12159 / 12224 -> vias (9285, 12155) / (10070, 12220) -> straight up over the supply bus -> row 11627 -> the cell. Clean joints, no misjoin. Both wires pass through the cells and go on. D4 -> V 10761 -> 11312 -> V 11395 -> row 11557 = data pin (+287) of latch column 3 11270; D5 -> V 11480 -> 11522 -> V 12326 -> 11452 -> V 12796 -> row 11556 = data pin of latch column 5 11260. So this is the bus registers are written from. That suspect is cleared.
             - **TEST pad (17388, 22820) -> V 17090 -> row 21745 -> V 18890 -> via (18890, 20885) -> row 20889 = input of a buffer, column 34 20656 (type 117). Its row 20718 -> via (19490, 20707) -> V 19490 -> jog at y 20045 -> V 19478 / 19473 / 19477.** All seen on photos except the inside of the buffer. This is the wire called n83419, "LIKELY the test mode line", above: CONFIRMED.
               - Known loads: select pins of the output switches in columns 34 and 35, the composite sync switch 35 13756, the OR2 column 9 11258 ahead of the delay line.
-              - Sense: high = test. INFERRED from that OR2 (if it rested high, the flip-flops cleared by it could never run), not from the buffer's transistors.
-            - **L = NOT(test)** = inverter column 35 15046 (input row 15098 <- via (19470, 15092) on the test line; output row 15063; read from the photo). L is the wide level on V 20989.
+              - (**CORRECTED 2026-12-24: the line rests HIGH in normal use, test = low; see "THE TEST PIN RESTS HIGH".**) Sense: high = test. INFERRED from that OR2 (if it rested high, the flip-flops cleared by it could never run), not from the buffer's transistors.
+            - (**CORRECTED 2026-12-24: the line rests HIGH in normal use, test = low; see "THE TEST PIN RESTS HIGH".**) **L = NOT(test)** = inverter column 35 15046 (input row 15098 <- via (19470, 15092) on the test line; output row 15063; read from the photo). L is the wide level on V 20989.
             - **So the latch column 37 16026 stores (data wire 14993 AND NOT test).** AND2 column 36 15430 does the same for latch column 37 16536 with another data wire (V 20958; CORRECTED: it is D2, row 15514). Latch column 37 15536 takes 14993 without the gate. In test mode both gated bits are forced to 0. (WITHDRAWN: that this turns the text dot drivers on and fits a factory test. The enable uses Q, so test mode turns them OFF.)
             - **STILL OPEN:** in normal use the bit is whatever is written, and 0 would also turn the drivers on. Then they would fight the CPU in the border. So either the bit's meaning or strobe is not what it seems, or the enable pin / the AND2's inputs are misread. Next: strobes of latches 37 15536, 16026 and 16536 (type 340 pairs 37 15430, 16352, 16442) -> register number; then the +631 pin again on one single cell instead of the average.
           - **THE DATA WIRE OF THE TEXT DOT ENABLE'S LATCH, FOLLOWED WEST: IT MAY NOT BE A CPU DATA BIT (2026-12-23).** Unfinished.
@@ -446,7 +446,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
               - FALSE JOINS avoided: via (9063, 14543) is a line counter bit; (13395, 17405) is a stub of 27 17366, not this wire. **Line above that calls 15587 -> 15378 -> 15343 -> 17300 "A14" is WRONG: that stretch is Z.** A14 goes by V 18713 (entry "V 14197 = A14").
             - **RESULT: data pins driven = R/W high AND (E1 OR E2 OR V 20357)**, with E1 = outside the picture AND FF91 D1, E2 = outside the picture AND FF91 D2.
             - **So either bit turns the data pins on for EVERY read cycle outside the picture, whatever the address.** No address and no E in that path. Together with E1 on the text dot drivers and E2 on the palette's read control: D1 = font dots to the CPU data pins, D2 = palette contents to the CPU data pins. Read from the gates, not tried.
-            - **Consequence:** in a running machine every instruction fetch and data read during the border would meet RAM or ROM driving the same wires. Expect a crash; two outputs fight each other. FF91 D1 and D2 must stay 0. It makes sense only as a chip test feature, with no CPU system around it (purpose INFERRED).
+            - **Consequence:** in a running machine every instruction fetch and data read during the border would meet RAM or ROM driving the same wires. (**Only with the TEST pin low; on a CoCo 3 the bits cannot be set, see "THE TEST PIN RESTS HIGH".**) Expect a crash; two outputs fight each other. FF91 D1 and D2 must stay 0. It makes sense only as a chip test feature, with no CPU system around it (purpose INFERRED).
             - **(CORRECTED: the third input is V 19533, and it is read, see "THE PICTURE/BORDER WIRE AND THE DATA PIN CONDITION, 1987".)** V 20357 = by elimination the normal case, "the CPU reads one of the chip's own registers". Not read.
             - Polarity of V 3613 (high = drive) is taken from the logic; the slice's transistors were not read.
             - **M and its twin contain E:** their shared input V 10927 is K = pin E. M's other two inputs are not named; this does not touch the result above.
@@ -458,7 +458,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
               - 10866 AND 10935 -> 10830 -> V 9825 -> 9500 = D of latch 102. 10866 = V 10093 / 10716 -> 14183 -> V 12733 = CPU data bit 2.
               - latch 92 Q (9782 -> V 10250 -> 9678) AND 9607 -> 9712 -> V 10742 -> 10445 going right.
               - latch 102's second output (9780 -> V 9945 -> 10271) AND 10342 -> 10377 -> V 11270 -> 10515, and 10341 going right.
-            - **Shared input 10202 = 10935 = V 10250 = NOT test:** output 11110 of the inverter column 13 11100-11150 <- 11146 <- V 9607 <- 10268 over column 14 -> 10232 -> 10196 over column 15 -> V 7246 -> 10089 over column 16 -> V 6496 <- 10646 = output of the buffer column 17 10620-10830, input 10820 = the TEST pad (pad y 17238).
+            - (**The inverse of the TEST pin, so LOW in normal use; see "THE TEST PIN RESTS HIGH".**) **Shared input 10202 = 10935 = V 10250 = NOT test:** output 11110 of the inverter column 13 11100-11150 <- 11146 <- V 9607 <- 10268 over column 14 -> 10232 -> 10196 over column 15 -> V 7246 -> 10089 over column 16 -> V 6496 <- 10646 = output of the buffer column 17 10620-10830, input 10820 = the TEST pad (pad y 17238).
             - **Shared input 9607 = 10342 = V 11065 = THE R/W PIN (high = read), NOT "outside the picture" as on the 1987.** 8634 over column 12 -> V 13304 -> 9334 over 10 -> V 14357 -> 10210 over 9 -> V 15919 -> 14127 over 8 and 7 -> V 18583 -> 13922 -> V 19717 -> 13712 over 5 and 4 -> V 21851 -> 12707 over 3 and 2 -> V 24166 -> 9040 = output of the pad input buffer column 0 8878-9080. Its input 8878 -> x 25060 -> 8977 -> V 25230 -> 5205 -> the second pad down the right edge (pad 18 of maps/pads86.txt, R/W). The first pad (RESET, 4375 -> V 25200) is the row 8940 beside it and only passes column 0. Buffer sense taken from use.
             - **(The 1987 is the same after all.)** So on the 1986: **E1 = CPU read AND D1, E2 = CPU read AND D2, at any time, picture or border.** On the 1987 the same place takes the picture/border latch (PH), which was read from its own gates.
             - **What E1 does:** 9712 -> V 10742 -> 10445 over 12, 11 -> bend x 13870 -> 10416 over 10 -> via (14943, 10421) -> 10244 over 9 -> V 16040 / 16046 -> four gates in column 8:
@@ -1419,10 +1419,12 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **1986 ring:** same rule. NAND2 column 2 14904: 14871 = V 23721 = row 14772, the inverse-output end of FF3 (first tap); 14940 = V 23750 = FF0's true output (second tap). All its flip-flops change on the falling edge of CK, the divider's too (`tools/clkring86.py`).
             - So a byte is loaded in the same crystal clock of the count on both chips, in every mode. That closes the open item of the next entry.
             - **Not settled:** the sense of 10576 (flip-flop 11 10072 to the pair 12 11166 / 12 11258). It matters only for starting up, not for the running pulse.
-          - **COVERAGE, NOW WITH A KEPT SCRIPT (2026-12-24): `tools/coverage.py [revision]`.** Cells named as a definite part or cited as a span in NOTES.md and verilog/; one cell per row; memories, font ROM, pads and taps left out. **1986: 616 of 1631 cells (38%, 46% by area). 1987: 609 of 1410 (43%, 47% by area).** The same script on commit 85ec440 (the morning's count) gives 32% and 38%, so the growth since then is 6 and 5 points.
+          - **COVERAGE, NOW WITH A KEPT SCRIPT (2026-12-24, corrected the same day): `tools/coverage.py [revision]`.** Cells named as a definite part or cited as a span in NOTES.md and verilog/; one cell per row; memories, font ROM, pads and taps left out. **1986: 57% of 1631 cells, 70% by area. 1987: 45% of 1410, 49% by area.** The same script on commit 85ec440 (the morning's count) gives 49% (64%) and 38% (41%).
+            - The first version said 38% and 43%. It missed cells written as "column C, part, Y", latches cited by number, and most of the plain 1986 sections.
+            - Cells described only as a group ("eight latches") are still not counted, so the figures are more likely low than high.
             - It replaces the 31% and 47% below, whose script was not kept. Do not compare across the two methods.
             - Which chip a row belongs to is decided by the layouts where they allow it (1165 rows of 2072), else by the line or section; 334 rows could not be decided and are left out, so both figures are more likely low than high.
-            - Check: 67% of the 1986 spans sit on cell edges of the 1986 map and 2% on the 1987's (shifted copies: 4%). For the 1987 only 20% (shifted: 3%), as its cell map is automatic and its spans in these notes are often rounded; the 1987 figure is the weaker one.
+            - Check: 69% of the 1986 spans sit on cell edges of the 1986 map and 2% on the 1987's (shifted copies: 4%). For the 1987 only 20% (shifted: 3%), as its cell map is automatic and its spans in these notes are often rounded; the 1987 figure is the weaker one.
             - It counts what is written down, not what is proved.
           - **COVERAGE RECOUNTED, BOTH CHIPS (2026-12-24).** The old measure (two or more rows of a cell cited) is weak: shifting every cited row by 1700 to 2900 px still gives 28 to 33% on the 1986 against 36% unshifted, and later versions of the count also took in 1987 citations. So the 25% and 39% figures should not be used as a trend. New count, cells named as a definite part (gate, latch, flip-flop ...) in these notes or the Verilog, memories, font ROM, pads and taps left out: **1986 503 of 1630 cells (31%, 41% by area), 1987 666 of 1410 (47%, 49% by area).** With the two-row cells added, an upper bound: 50% and 66%. It is a text search, so tables are partly missed. The 1987 cell map is automatic.
           - **THE 1986'S SECOND SET IS READ: ALL SLOT GATES ARE THE SAME ON BOTH CHIPS (2026-12-24).** `gime_fetch2` in `verilog/gime_fetch.v`; `check_fetch87.py` now proves both sets equal between the chips, in every mode and at every count (a broken copy fails). Photos: `tools/look86.py` and `tools/metalcrop86.py`, plain metal crops of every wire end.
@@ -4127,6 +4129,73 @@ Closes the "not read" of `verilog/gime_vsum.v`; the equations were right. Each b
 - **What it changed:** 11 contacts inside the bands now join another vertical wire. The tracer follows the carry A7 -> A8 by itself now. The routes in these notes that cross a band were checked again: FF9D's clock, F1 (V 10083 -> V 10859), b3, FF99's row 14392. No conclusion changes.
 - **FF9D's clock, wire names corrected:** NOR3 column 10 13783, output 13767 -> V 14314 -> 13942 = input of the **two-stage buffer** (type 314, not an inverter) -> 14009 -> V 14348 -> 15514 -> clock buffer column 10 15422 -> V 13481 / V 13449 = all eight latches.
 - **Traps there:** V 14314 is two wires (rings at 13942 and 13976, bare chip between); 13976 only passes over the buffer (it belongs to column 8 19426 -> V 16300 -> 14083). Row 14009 is two wires: b3 ends at its via at x 13854, the buffer's output starts inside column 10.
+
+## 1986: ROM SELECT AND DEVICE SELECT READ TO THE PINS S0-S2, EQUAL TO THE 1987; TEST RESTS HIGH, SO FF91 BITS 1 AND 2 ARE ALWAYS 0 (2026-12-24)
+`verilog/gime_romsel.v`, `verilog/gime_devsel.v`; `check_romsel.py`, `check_devsel.py` prove them equal to the 1987's (broken copies fail).
+
+**How it was found.** Listing the largest patches with no name on the chip instead of following known wires. Columns 15 to 18, y 14300 to 21400, was the largest real one. Patches that only looked blank: columns 0-5 y 8000-12000 (vertical counter), columns 9/10 y 3000-5000 (hue gates), column 3 y 17200-21900 (latches, colour gates). `tools/look86.py` now also works for column 16, on the seam of two stitches.
+
+**ROM select.** Inputs matched to the 1987's terms one by one.
+
+| gate | output | inputs |
+|---|---|---|
+| e: NAND8 column 16 21158 + inverter column 16 21054 | 21430 -> V 7214; V 6695 | 21150 R/W, 21184 V 6540, 21219 V 6140, 21255 V 6351, 21291 NOT FFxx, 21325 A15, 21360 V 7950 = NOT all-RAM, 21395 NOT FFxx |
+| h: NAND5 column 17 21330 + inverter column 17 20738 | 21321 -> V 6057 | R/W, A15 to A18 |
+| n: NAND6 column 17 21086 + inverter column 18 20525 | 21077 -> V 5622; V 4771 | R/W, A14 to A18 |
+| i0: NAND4 column 16 20005 | 20137 -> V 7308 | 19998 NOT mc0, 20033 mc1, 20067 NOT mc3, 20102 e |
+| i1: NAND5 column 16 20145 | 20346 -> V 7250 | 20173 NOT mc0, 20207 mc1, 20242 mc3, 20278 NOT FExx, 20312 e |
+| i2: NAND5 column 16 20740 | 20906 -> V 7217 | 20733 NOT mc3, 20766 NOT A14, 20802 and 20836 (NOT mc1 and FExx, order open), 20870 e |
+| i3: NAND4 column 17 20899 | 20902 -> V 6810 | 20938 e, 20973 NOT A14, 21008 NOT FExx, 21043 NOT mc1 |
+| i4: NAND5 column 18 21432 | 21424 -> V 5655 -> 19297 -> V 6090 | 21462 FFxx, 21496 NOT FExx, 21533, 21565, 21600 = A5 to A7 |
+| internal: NAND5 column 16 20378 | 20381 -> 20313 -> V 9144 -> 20246 -> V 10100 | 20415 to 20555 |
+| x0: NAND6 column 17 20073 | 20065 -> V 6175 | 20100 NOT FFxx, 20135 NOT all-RAM, 20169 NOT mc3, 20206 mc0, 20240 mc1, 20276 h |
+| x1: NAND8 column 17 20317 | 20589 -> V 6145 | 20309 mc0, 20344 mc1, 20380 mc3, 20414 NOT all-RAM, 20448 h, 20484 NOT FExx, 20519 NOT FFxx, 20554 h |
+| x2: NAND5 column 18 20314 | 20307 -> V 5596 | 20344 n, 20380 NOT mc1, 20414 NOT mc3, 20446 NOT all-RAM, 20484 NOT FFxx |
+| x3: NAND6 column 18 20070 | 20063 -> V 5617 | 20098 n, 20134 NOT FFxx, 20170 NOT FExx, 20204 mc3, 20238 NOT all-RAM, 20274 NOT mc1 |
+| cartridge: NAND4 column 17 19759 | 19750 -> V 6144 -> 19718 -> V 7604 -> 17413 | x0 to x3 |
+
+- mc3 = V 6752, inverse V 6410; mc1 = V 6640, inverse V 6440; mc0 = V 6475, inverse V 6790. **Which wire is mc1 and which mc0 is by use** (it fits the latches near their ends: 19580 = D1, 18810 = D0), not followed into the latch.
+- With E: rom = NAND2 column 13 17151 (17140 E, 17209; output 17175 -> V 9964 -> V 8523). cts = NAND2 column 15 17321 (17343 E, 17413; output 17378 -> V 8580).
+
+**Device select.** A10 to A15 come as FFxx, A9 and lower through NOT FExx.
+
+| gate | output | inputs |
+|---|---|---|
+| FF40-FF47, D2 = 0: NAND8 column 15 14341 | 14619 -> V 8712 | 14338 NOT D2, 14373 NOT FExx, 14408 FFxx, 14444 NOT A3, 14479 A6, 14513 NOT A4, 14548 NOT A5, 14583 NOT A7 |
+| FF48-FF4F, D2 = 0: NAND8 column 15 15401 | 15387 -> V 8712 lower part | 15422 NOT A7, 15456 NOT A5, 15492 NOT A4, 15527 A6, 15562 A3, 15596 FFxx, 15630 NOT FExx, 15666 NOT D2 |
+| FF40-FF5F, D2 = 1: NAND6 column 16 14317 | 14520 -> V 7285 | 14302 D2, 14344 FFxx, 14373 NOT FExx, 14406 NOT A5, 14448 A6, 14486 NOT A7 |
+| FF50-FF5F, D2 = 0: NAND8 column 16 14769 | 15036 -> V 7381 | 14757 NOT D2, 14790 NOT FExx, 14830 FFxx, 14867 A4, 14896 NOT A7, 14934 NOT A5, 14971 A6, 15000 NOT A7 |
+| SCS: NAND2 column 16 15083 + inverter column 15 15296 | V 7480 -> 14792 | the two above |
+| PIAs: NAND5 column 15 15925 | 15910 -> V 8426 | 15946 FFxx, 15981 NOT FExx, 16016 NOT A4, 16051 NOT A6, 16086 NOT A7 |
+| unused 1: NAND5 column 15 16134 | 16119 -> V 8332 | 16155 NOT FExx, 16191 FFxx, 16228 NOT A7, 16260 NOT A6, 16296 A4 |
+| unused 2: NAND5 column 16 13968 | 14134 -> V 7746 | 13959 A5, 13994 A6, 14030 NOT A7, 14065 FFxx, 14100 NOT FExx |
+| unused: NAND2 column 15 15773 + inverter column 14 15777 | V 9188 -> 15356 | the two above |
+| x0: NAND4 column 15 14668 | 14652 -> V 7445 | 14688 rom, 14723 PIAs, 14758 FF40-47, 14792 SCS |
+| x1: NAND4 column 14 14810 | 14794 -> x 10180 -> 14763 -> V 11598 | 14830 rom, 14865 cts, 14902 FF40-47, 14934 FF48-4F |
+| x2: NAND4 column 14 15263 | 15249 -> V 9656 | 15286 cts, 15319 PIAs, 15356 unused, 15389 rom |
+
+- The A4 at 16296 rests on one bend (row 16296 to 16259 at x 7545) seen in the photo.
+- D2 = latch 104 (FF90 bit 2): Q 13222 -> V 9091 -> V 7614; inverse 13293 -> V 8339 -> V 7610.
+- **False joins:** at (7610, 15666 / 15700) NOT D2 and NOT A1 are two wires, bare gap at y 15683. V 8712 is two wires, split between 14902 and 14934.
+
+**Encoder to pads, every hop seen.** Three two-way switches (type 150), three strong drivers of two stages (no inversion), then the pads:
+
+| pin | switch | encoder side, passed at select 1 | other side, passed at select 0 | way out |
+|---|---|---|---|---|
+| S0 | column 16 11104 | 11242 <- V 7456 <- x0 | 11137 <- V 8411 <- 8870 = composite level b (V 7305) | 11102 -> V 6808 -> 9776 -> V 4182 -> driver column 19 9562 -> 9627 -> x 3290 -> pad y 7488 |
+| S1 | column 12 11011 | 11145 <- V 11598 <- x1 | 11038 <- V 12073 = composite level a | 11003 -> V 10687 -> 6461 -> driver column 14 6291 -> 6355 -> V 7954 -> 6248 -> V 6783 -> 6457 -> 6416 -> pad y 6384 |
+| S2 | column 14 10096 | 10235 <- V 9669 <- x2 | 10129 <- V 10310 <- 8594 = composite level c (V 10908) | 10094 -> V 9648 -> 4191 -> driver column 14 4011 -> 4083 -> 4045 -> 4115 -> 4077 -> pad y 5298 |
+
+- The code table then needs one more inversion in the pad drivers, on both chips. Not read there; it is what the board needs.
+- **In test mode S2, S1, S0 carry c, a, b,** the three composite level wires, as a three-bit number. Their weights 4 : 2 : 1 had been inferred from the video levels; the designers' own order on these pins says the same. It also fixes which switch belongs to which pin.
+
+**THE TEST PIN RESTS HIGH.** All three selects are the TEST pad's buffer (V 6496, V 7246, V 9607). The encoder is on the side passed at select 1. Four things agree:
+- the switches here, the line clock switches 17 10236 and 16 10477, and the 1987's (its level 1 was already concluded there);
+- the pad buffer (type 117, column 17 10600) counted stage by stage in the transistor photo: four inversions, so none;
+- the board: pin 39 TEST - R8, 4.7K - +5 V (Tandy service manual, PAL schematic; the NTSC one shows the same, with worn lines);
+- the 1987's OR2 9 11258 (reset, test): clears act on low, so a high TEST keeps RESET off the clock divider in normal use. That gate had been the argument for the opposite sense.
+
+**Consequence for FF91.** Bits 1 and 2 are ANDed with the inverse of this line before their latches (1986: 13 10088 and 13 10833 with inverter 13 11112; 1987: column 36 15430 with inverter 35 15046). TEST is high, the inverse is low, so **on a real CoCo 3 both bits are always stored as 0 and do nothing, on both chips.** The earlier warning (every read answered by the chip, expect a crash) holds only with the TEST pin pulled low. What they switch is unchanged. Not tried on a machine.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

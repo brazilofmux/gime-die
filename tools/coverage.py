@@ -27,30 +27,32 @@ CELLS = {'1986': C86, '1987': C87}
 # --- cited rows
 PART = r'(?:X?N?AND\d*|X?N?OR\d*|AOI\d*|OAI\d*|INV|inverter|latch|flip-flop|buffer|switch|driver|selector|gate|cell|stage|adder|counter|decoder|comparator)s?'
 NUM = r'\d{4,5}(?:\s?(?:-|to)\s?\d{4,5})?'
-RX = re.compile(rf'(?:\b{PART}\b[^|;:.\d]{{0,18}}?(?:column |col )?|\bcolumns? )(\d{{1,2}}) (?:NAND\d |NOR\d |AND\d |inverter )?({NUM}(?:(?:,| and|/| \([^)]{{0,20}}\),) ?{NUM})*)')
+RX = re.compile(rf'(?:\b{PART}\b[^|;:.\d]{{0,18}}?(?:column |col )?|\bcolumns? )(\d{{1,2}}) (?:{PART},?(?: \(?(?:input|output|out|in|of|row|rows|at))? |(?:rows?|input|output|inputs) )?({NUM}(?:(?:,| and|/| \([^)]{{0,20}}\),) ?{NUM})*)')
 def cites(s):
     for m in RX.finditer(s):
         for n in re.findall(NUM, m[2]):
             y = [int(v) for v in re.findall(r'\d{4,5}', n)]
             if len(y) == 1 or 0 < y[1] - y[0] < 900: yield int(m[1]), y[0], y[-1]
 # Which chip?  The layouts decide where they can: only the 1987 has columns above 19, its columns 0-13 lie in the upper half
-# and 14-37 in the lower half. Rows that fit both go with the votes of their line, else of their section, else the years named there.
+# and 14-37 in the lower half. Rows that fit both go with the votes of their line, else of their section, else the years named there,
+# else the heading.
 def sure(c, y):
     if c > 19: return '1987'
     return '1986' if (y > 12000 if c < 14 else y < 13000) else None
 out = {'1986': set(), '1987': set()}; how = collections.Counter()
 sec = []; secs = [sec]
 for l in text('NOTES.md').split('\n'):
-    if l.startswith('#') or re.match(r' {0,10}- \*\*', l): sec = []; secs.append(sec)
+    if l.startswith('#') or re.match(r' {4,10}- \*\*', l): sec = []; secs.append(sec)
     sec.append(l)
 def vote(c): return c.most_common(1)[0][0] if c and (len(c) == 1 or c.most_common(2)[0][1] > 2 * c.most_common(2)[1][1]) else None
 for sec in secs:
     L = [list(cites(l)) for l in sec]; V = [collections.Counter(filter(None, (sure(c, a) for c, a, b in x))) for x in L]
     S = vote(sum(V, collections.Counter()))
+    old = '1986' if sec and sec[0].startswith('##') and '1987' not in sec[0] else None    # the notes' plain sections are 1986 work
     yr = vote(collections.Counter(re.findall(r'\b(198[67])\b', ' '.join(sec))))
     for x, v in zip(L, V):
         for c, a, b in x:
-            for k, chip in (('place', sure(c, a)), ('line', vote(v)), ('section', S), ('year', yr), ('dropped', None)):
+            for k, chip in (('place', sure(c, a)), ('line', vote(v)), ('section', S), ('year', yr), ('heading', old), ('dropped', None)):
                 if chip or k == 'dropped': break
             how[k] += 1
             if chip: out[chip].add((c, a, b))
@@ -58,6 +60,13 @@ for f in files:
     if f.endswith('.v'):
         for t in cites(text(f)): out[sure(t[0], t[1]) or ('1987' if '87' in f else '1986')].add(t)
 print('chip decided by:', dict(how))
+
+# 1986 latches are cited by their number in cells86/latches.json: count those with a known data bit
+if not rev or 'cells86/latchbits.json' in git('ls-tree', '-r', '--name-only', rev):
+    B = json.loads(text('cells86/latchbits.json'))
+    for l in json.load(open(f'{G}/cells86/latches.json')):
+        b = B.get(str(l['id']), {})
+        if b.get('bits') or b.get('how'): m = sorted(l['rows'].values()); m = m[len(m) // 2]; out['1986'].add((l['col'], m, m))
 
 def hits(cells, cc):                              # one cell per row: the one it is deepest inside, or 6 px off at most
     e = collections.defaultdict(list); r = set()
