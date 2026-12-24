@@ -1,7 +1,8 @@
 // When the 1987 GIME moves on by one row, and when it takes a new screen start address. Column 34 16078-16822 and the address
 // flip-flops (795 px cell, 16 copies in columns 26-37). NOTES: "THE 1987 TAKES THE START ADDRESS DURING VERTICAL SYNC".
-// border = the picture/border latch, taken over once per line by 36 15578. row_end = gime_rowdecode. Logic senses are by use,
-// but the clock is read: one edge per line, when signal E goes high at the start of the visible line (count 16). HSYNC clears step again before the next line.
+// border = the picture/border latch, taken over once per line by 36 15578. row_end = gime_rowdecode. The sense of
+// border and vsync is by use, the rest is read: one clock edge per line, when signal E goes high at the start of the visible line
+// (count 16), and HSYNC clears step again before the next line. The reset clears the address flip-flops; it is left out here.
 module gime87_step (input border, vsync, row_end, output step);
     assign step = border ? vsync : row_end;                 // switch 34 16660, in front of the flip-flop 34 16078
 endmodule
