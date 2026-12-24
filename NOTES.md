@@ -1329,14 +1329,30 @@ Not settled for the rest: whether differences are transcription errors in gimera
 
               The 8 between the widths fits exactly, and so does the 1987 not caring about the width. Between the chips the die gives 12 and 4, Luc 11 and 3: one count too many. **(Next entry: sync reaches its pin late, and that was not counted.)**
             - **For emulation, 1986:** text row, start address load and vertical border interrupt change at the left edge of the picture, so 8 counts earlier in 40/80 column widths. 1987: at count 16 always.
-          - **THE ONE COUNT BETWEEN THE DIE AND LUC DION'S CHIP-TO-CHIP NUMBERS: DELAYS THAT WERE LEFT OUT, NOT A MISREADING (2026-12-23).** The size fits, the exact value is not derived.
+          - **THE ONE COUNT BETWEEN THE DIE AND LUC DION'S CHIP-TO-CHIP NUMBERS: DELAYS THAT WERE LEFT OUT, NOT A MISREADING (2026-12-23).** The size fits here, the exact value is in the next entry.
             - The table above counts from decode to decode. Two things come after the decodes:
               - **Sync reaches its pin late, on both chips:** latch set part way into its count (1986: second half, by NOT CK/16; 1987: second or third quarter), then two flip-flops.
               - **1987: signal E is late too.** (E is the visible-line signal of flip-flop 7 5934, once per line, NOT the CPU's E clock.) Its latch opens in count 16, the flip-flop takes it at a later edge of crystal / 16: at 16.5 or 17, which one is not read.
               - **1986: the picture start is not late.** Gates only from the counter to the strobe V 17501.
             - So on the 1987 the two delays cancel, on the 1986 only sync is late and the gap from sync shrinks.
             - **Numbers:** Daniel Spears (gime-data, CC BY-SA 4.0), 1987, 32-column text: /FS 137 dots after /HS, VBORD 2 dots before /FS, so 135 dots = 16.9 counts. With E at 16.5 or 17 that puts sync 0.6 or 1.1 counts late. The same delay on the 1986 gives 29 - 0.6 to 1.1 = 27.9 to 28.4 and a chip difference of 11.0 to 11.5; Luc sees 11 in whole cycles. ASSUMED: the same delay on both chips.
-            - **1986 sync flip-flop 13 11685, clock:** buffer 13 12007 (input 12054) <- V 10681 <- 12264 = NAND2 13 12237 of V 8620 and V 10950; V 10950 = 12369, the gate 13 12377 with V 7399 and V 10921. V 10921 is one of the wires that pick the fetch timing by video mode ("selector column 13 12458"). So the delay depends on the mode on the 1986 as well. That is the way both testers see /HS move by a few dots with the mode while VBORD stays. The clocks V 8620 and V 7399 are not named; the second flip-flop's clock is not read.
+            - **(WRONG, corrected in the next entry: V 10681 and V 8620 have nothing to do with sync.)** The clock of the 1986 sync flip-flop 13 11685 was first given as 12054 <- V 10681. That row has its own via at x 10664 and never enters the cell.
+          - **THE SYNC PIN IS TWO DOT CLOCKS LATE, SO IT MOVES WITH THE VIDEO MODE; ALL MEASURED SHIFTS FIT (2026-12-23).** `tools/syncphase.py`.
+            - **1986, read:** buffer 13 12007 has its input on **12015** -> (11439,12015) = V 11441. The same wire is the input of the buffer 13 13926 (second sync flip-flop, 13 13999) and of 12 10062 and 10167 beside the flip-flop 12 10232 (horizontal border). **V 11441 = the DOT CLOCK** ("After the colour gates": rows 10066, 10167, 12015, 13926).
+            - So sync and the horizontal border both go through flip-flops on the dot clock. They move together, and the gap between them does not change with the dot rate (Daniel Spears saw that).
+            - **Calculated:** the latch opens in the second half of its count, then two rising edges of the dot clock (gates of `gime_dotclock.v`). Shift of /HS against 128-pixel graphics, in dots of 69.8 ns. Measured by Daniel Spears on a 1987 (gime-data, CC BY-SA 4.0; 2 colours in all graphics modes):
+
+              | Mode | Dot rate | Calculated | Measured |
+              |---|---|---|---|
+              | graphics HRES 0-1 | 3.58 MHz | 0 | 0 |
+              | graphics HRES 2-3, text HRES 0-3 | 7.16 | 4 earlier | 4 earlier |
+              | graphics HRES 4-5, text HRES 4-7, CoCo mode with HRES 4-7 | 14.3 | 6 earlier | 6 earlier |
+              | graphics HRES 6-7 | 1.79 (no rate chosen, the slowest) | 8 later | 8 later |
+
+            - HRES 6-7 with 2 colours is no documented mode. That it falls to the slowest rate is read from the 1986 gates. The 1987 does the same, so **the 1987 has the same dot rate table, and its sync flip-flops (clock 11 4818) run on the dot clock: by this fit, not traced.** The latch must open at the middle of the count there too, so the 1987 strobe b is the third quarter, not the second.
+            - The CoCo mode line fits as well: HRES2 goes to the rate gates without a CoCo 3 gate, as read.
+            - **The one count between the chips is closed.** The sync delay is the same on both, so it drops out. What stays: signal E rises at 17, one count after its decode (16.5 would give 11.5 and 3.5). 1986 minus 1987, from sync to vertical border: narrow 29 - 18 = **11**, wide 21 - 18 = **3**. Luc Dion measured 11 and 3 (64 / 56 against 53).
+            - Luc's 1986 rows for 160 and 80 dots (55 and 54 cycles, not 56) fit: the slower rates bring sync 0.5 and 1.5 cycles later.
           - **Delay line, where it stood (SOLVED above):** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
