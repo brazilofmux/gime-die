@@ -3521,8 +3521,8 @@ Letters, semigraphics and graphics are read and proved.
       - So Z is NOT CK/32 delayed by a fixed few clocks: 16 clocks low, 16 high, one cycle per 32-column character. This holds for any phase of the pulse.
       - **WRONG, false join at x 21900, see the RAM address selectors:** Z also clocks the flip-flop at column 3 14724-15252 (clock 15252, D 15212 = the F1 AND F2 gate) and feeds column 3 15355, column 1, columns 5 and 6 (20311 / 20303). Not read.
       - Buffered NOT CK/32 (V 23596, V 24517) also feeds five gates of the mode-dependent bank in column 0 (16685-17804). That bank is the next place to look for the load signal.
-    - **From HRES2 (FF99 D4), no CoCo 3 gate on it:** with D4 on in CoCo 1/2 text the right half never comes, so blocks would repeat their left half. The dot rate changes too. A prediction, not tested.
-    - Not checked: that Z's edges line up with the pixels after the pipeline delay.
+    - **From HRES2 (FF99 D4), no CoCo 3 gate on it:** with D4 on in CoCo 1/2 text the right half never comes, so blocks would repeat their left half. The dot rate changes too. A prediction, not tested. **(CONFIRMED on both chips by Luc Dion, see "THE LEFT AND RIGHT OF A BLOCK".)**
+    - Not checked: that Z's edges line up with the pixels after the pipeline delay. **(Checked since, same section.)**
 - **Old graphics, all four bits** (`verilog/gime_oldgfx.v`). M = graphics, C = four colours in graphics, q0/q1 = pixel register:
 
 | bit | gate | inputs |
@@ -3622,6 +3622,16 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **What it does:** 0 at count 15, 1 from the first count with bits 0 and 2 set (5), held to the end of the row. With BASIC's FF9C = 15 the lines run 15, 0-4 upper, 5-10 lower: 6 + 6. In every other lines-per-row setting it stays 0.
 - **WHAT FOLLOWS (PREDICTION, both chips, not measured):** only count 15 clears it. In the CoCo 1/2 modes every row starts at FF9C. With FF9C = 0 to 10 the count never gets to 15, so the latch stays set: **every line of a block shows its lower half**, blocks with only the upper half lit turn black. Letters are not touched. Test: `hwtest/SG4HALF.BAS`. Not in the published data of Luc Dion or Daniel Spears (looked today; Luc's FF9C photos are text and graphics).
 - **Names gained for the underline decoder** (replaces "by elimination"): 17755 = row bit 2 (V 9142 -> 18279 -> V 8406 -> 18559 -> V 7378 -> 18908); 17860 = LPR0 (V 9115 -> 18698); 17790 = row bit 1 (V 9282, step under row 18279, V 9270 -> 18942 -> V 7548). That leaves 17929 = NOT LPR2 and, through the inverter 24 19620, 18138 = LPR2. Still by elimination: 17999, 18034, 18069.
+
+## THE LEFT AND RIGHT OF A BLOCK: the half-character clock is the same on both chips (2026-12-24)
+- `verilog/gime_semiside.v`; `check_fetchseq.py` now also runs it clock by clock (three broken copies fail).
+- **1987, z = Q (9602) of flip-flop 6 9092.** Data 9182 = V 14416 = NOT h0 = NOT crystal/32. Clock 9147 -> via (14804,9147) -> V 14804 -> 10264 over the OR2 7 10246 -> bend x 15585 -> 10404 over 8 -> V 16288 -> 10787 over 9 -> V 17059 -> 11240 over 10 -> V 18221 -> 10681 = output of NOR2 11 10600 (acid photo: two gates in parallel on the left, two in series on the right).
+  - Its inputs: 10612 = V 19577 = the load pulse (10996); 10646 <- V 19050 <- 10751 <- V 20416 <- 9914 = true output of ring latch 13 9908. The 1986 has the same NOR2 with the same two signals.
+  - Clear 9392 = V 14014 / V 14015, shared with other cells; its source is not traced, nor is the 1986's.
+- **Result, 32/40 columns:** from the clock a character lands in the second register, `left` is 1 for 16 crystal clocks and 0 for 16. Nothing is fitted: z is taken in the same pulse that loads the character. This closes "the half-select sense is not provable by the run" and "not checked: that Z's edges line up".
+- **64/80 columns (HRES2 on):** left stays 1. **CONFIRMED on both chips** by Luc Dion for FF99 bit 4 in CoCo 1/2 text: "A semigraphics block shows only its left half" (gime-measurements, section 9, CC BY 4.0). The gate was read and the prediction written down before this was noticed.
+- **With this the 1987's semigraphics are read from the screen byte to the colour bits.**
+- **False join:** row 9147 between columns 6 and 7 (via at x 14804; the stub at x 14910 belongs to column 7).
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

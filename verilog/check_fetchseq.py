@@ -4,10 +4,12 @@
 # load pulse = the clock with t1 low and t2 still high.
 # Text: at every load the third register must hold the next character and, with attributes on, the first register that character's
 # own attribute. The second-stage registers copy both on a pulse cut from the same load signal.
+# Semigraphics: for as long as a character stands in the second register, `left` must be 1 for the first half and 0 for the second
+# (32/40 columns). With HRES2 on it must stay 1. The ring's latch changes in the middle of the pulse clock, so z is taken there.
 # ASSUMED: the RAM bus shows the first byte of a fetched word at the strobe and the second at the p that follows.
 import json, os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
-cmd = 'read_verilog gime87_load.v gime87_fetch.v gime_load.v gime_fetch.v; proc; flatten; opt; simplemap; opt_clean; write_json -noscopeinfo -'
+cmd = 'read_verilog gime87_load.v gime87_fetch.v gime_load.v gime_fetch.v gime_semiside.v; proc; flatten; opt; simplemap; opt_clean; write_json -noscopeinfo -'
 cmd = cmd.replace(' -noscopeinfo', '')
 out = subprocess.run([os.environ.get('YOSYS', 'yosys'), '-q', '-p', cmd], cwd=here, capture_output=True, text=True)
 if out.returncode: print(out.stdout[-2000:] + out.stderr); sys.exit(1)
@@ -55,6 +57,18 @@ def run(chip, hres, clocks=1024, txt=0, attr=0):
         if openw: w = bus
         t = [1 - (c >> 2 & 1)] + t[:3]
     return got
+def sides(chip, hres, clocks=1024):
+    z, t, seen, rows = 0, [0, 0, 0, 0], None, []
+    for c in range(clocks):
+        n1, h0, h1, h2 = (c >> 3) & 1, (c >> 4) & 1, (c >> 5) & 1, (c >> 6) & 1
+        strobe, p, pulse = int(n1 and all(t)), int(t[0] and not t[1] and not n1), int(t[1] and not t[0])
+        load = chip(n1, h0, h1, h2, hres, strobe, p, pulse, 1, 0)[3]
+        s = evaluate('gime_semiside', pulse_n=1 - pulse, ring=t[0], c32=h0, text=1, hres2=hres >> 1, z=z)   # ring: after the change
+        if seen is not None: seen.append(s['left'])
+        if load: rows.append(seen); seen = []
+        if s['z_clk']: z = s['z_next']
+        t = [1 - (c >> 2 & 1)] + t[:3]
+    return rows[2:]
 bad = 0
 for name, chip, h in [(n, c, h) for n, c in (('1986', chip86), ('1987', chip87)) for h in range(4)]:
     got = run(chip, h); tail = got[4:]                                    # the first loads come before the first fetch
@@ -67,4 +81,8 @@ for name, chip, h, attr in [(n, c, h, a) for n, c in (('1986', chip86), ('1987',
     step = 2 if attr else 1
     ok = ok and all(b[0] == a[0] + step for a, b in zip(tail, tail[1:])) and (not attr or all(g[0] % 2 == 0 and g[1] == g[0] + 1 for g in tail)); bad |= not ok
     print('%s, %s columns, attributes %s: %3d loads, %s' % (name, '32/40' if h == 0 else '64/80', 'on ' if attr else 'off', len(got), 'right' if ok else 'WRONG ' + str(got[:10])))
+for name, chip, h in [(n, c, h) for n, c in (('1986', chip86), ('1987', chip87)) for h in (0, 2)]:
+    rows = sides(chip, h); want = [1] * 16 + [0] * 16 if h == 0 else [1] * 16
+    ok = len(rows) > 20 and all(x == want for x in rows); bad |= not ok
+    print('%s, blocks at %s columns: %s' % (name, '32/40' if h == 0 else '64/80', ('left half, then right half' if h == 0 else 'left half only') if ok else 'WRONG ' + str(rows[3])))
 sys.exit(bad)
