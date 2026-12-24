@@ -1194,6 +1194,23 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - The bit names use the documented meaning; each bit number is from the data wire.
             - **D7 is stored and goes nowhere:** both output rows of 20 13416 (13427, 13497) are capped at both ends. Same as latch 36 on the 1986.
             - This also settles two old open points: D4 latch 36 13556 is FF99 D4, and 37 15536 (D1) is FF99 D1.
+          - **FF90 IS COMPLETE, 1987: THE TWO INTERRUPT ENABLES FOUND (2026-12-23).**
+
+            | Bit | Documented use | Latch | Buffer |
+            |---|---|---|---|
+            | D7 | CoCo 1/2 mode | 27 13686 | 27 14014 |
+            | D6 | MMU enable | 25 14288 | 25 14606 |
+            | D5 | IRQ enable | 21 17736 | 21 17630 |
+            | D4 | FIRQ enable | 20 17222 | 20 17540 |
+            | D3 | constant RAM | 31 17270 | 31 17176 |
+            | D2 | SCS | 32 17840 | 32 17734 |
+            | D1 | ROM map | 31 17746 | 31 18064 |
+            | D0 | ROM map | 31 18200 | 31 18518 |
+
+            - **New piece of the strobe:** past buffer 25 14606: 14647 -> V 11231 -> small hidden steps between y 15950 and 16100 (this wire steps left at y 16080) -> V 11222 / 11226 -> 20408 over 24 -> V 10297 -> 18696 over 23 -> V 9357 -> 18802 over 22 -> via (8225,18802) going UP -> step at y 18490 -> V 8242 -> step at y 17750 -> via (8222,17686) -> 17686 = buffer 21 17630 -> over 21 -> bend x 7637 -> 17582 = buffer 20 17540.
+              - The via (8258,17686) next to it is another wire (V 8268).
+            - **Data:** 21 17736 on 17757 = D5, 20 17222 on 17512 = D4 (both wires: "FF94, FF95 AND FF9F ARE COMPLETE").
+            - D4 = FIRQ and D5 = IRQ from the documentation; their outputs were not followed to the interrupt pins. First step of 20 17222's Q: 17233 -> V 6667 -> 16989 -> V 5937 -> 16920, the +59 row of the cell 18 16860 (net data).
           - **Delay line, where it stood (SOLVED above):** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
