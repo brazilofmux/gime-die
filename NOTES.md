@@ -1566,7 +1566,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
       - Column 22 gates: 16152 = NOT a0, NOT a1, NOT a2, NOT a3, a4 = **16**; 16616 = a0, row 16812, NOT a2, NOT a3, NOT a4 = **3** if row 16812 is a1; 14870 = NOT a0, NOT a1, NOT a3 and row 14928 = **4** if that is a2. 1986 decodes 3, 4 and 16 too.
     - **THE LINES-PER-FIELD DECODER IS COLUMN 20 15676, and setting 10 is NOT CONNECTED on the 1987 either.** Rows are the 1986 ones turned round: y87 = 29726 - y86, seven of them within 6 px. The two "10" outputs (1986 rows 13298 and 13856 -> 16428 and 15870) are capped at both ends in the photo, as in 1986. **CONFIRMED on both chips by Luc Dion** (reported 2026-12-22; Luc filmed it on 8 November, before this was read on the die): the 1986 and the 1987 behave the same. Picture or border stays latched, depending on when FF99 is written, the vertical border interrupt never comes, and the video address is never reloaded, so it runs on through all of RAM. That fits the 1986 circuit, where one wire is border switch, border interrupt and start address load: a frozen latch gives no new edge and, if frozen in the picture, no load. On the 1987 the behavior is measured; the gates around the decoder are still not read. (Rows 16534 and 16674 only pass over this cell: NOT b0 and NOT b1.)
     - Not placed: column 25 15220 (toggle, inverse 15804); column 19 14084, which clocks column 18 13458.
-  - **MEANING OPEN.** With E off, A3 and A4 of the row start are held at 0 and A5-A8 come from flip-flops. A1-A8 is the row address of the memory chips, so memory refresh is a fair guess. But a plain refresh count would use neighbouring bits, and here A5 and A7 are bits 1 and 3 and A6 is a separate flip-flop. So this is weaker than first written. Needed: E's driver, and the data inputs of column 28 14470 and of A8's source. Whether the 1986 chip does the same is open: its A5-A8 were never read.
+  - **MEANING OPEN.** With E off, A3 and A4 of the row start are held at 0 and A5-A8 come from flip-flops. A1-A8 is the row address of the memory chips, so memory refresh is a fair guess. But a plain refresh count would use neighbouring bits, and here A5 and A7 are bits 1 and 3 and A6 is a separate flip-flop. So this is weaker than first written. Needed: E's driver, and the data inputs of column 28 14470 and of A8's source. **(2026-12-24: the 1986 does the same, all four bits read: b1, b2, b3, b0 on A5-A8. It is refresh. See "1986: A5-A8 OF THE VIDEO ADDRESS ARE READ". On the 1987 b2 on A6 and b0 on A8 are then expected, not read.)**
   - **FALSE JOINS in nets87j here:** (15884 / 15918, 17892) are two wires; V 18568 (row 17297, row 19111, the second select of the RAM selectors) is not V 18627 (rows 17960, 17402).
   - **NAND4 (types 207, 204, 217): output at +155 from the cell's start, at the end with ONE contact on the series strip; inputs +17, +51, +86, +121.** Upside down, count from the other end. This corrects an earlier line that had it the wrong way round. Same rule as in 1986. Evidence: with 435 joins across cells, no wire gets two outputs this way, and 13 did the old way; the transistor photo agrees; and b3 is then one wire through both column 24 gates.
     - By the same count, not by transistors: NAND5 type 161 output +155, type 157 +190, NAND3 type 253 +17. Others open. NAND8 type 88 stays at +17.
@@ -3126,7 +3126,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Next:** the right array's address wires (V 19552 -> column 9 10489 and column 8 11227; V 19581 -> column 6 10882; V 19609 -> 10845; V 19638; V 19702 -> column 8 14098): A13-A15, the task bit and the write address. Then the inputs of the three off-value gates.
 
 ## The video address is a sum: row start + FF9F counter; Z0-Z7 = A1-A8 / A9-A16, Z8 = A17 / A18 (2026-12-22)
-`verilog/gime_vsum.v`, `check_vsum.py` (proved with `gime_zmux.v`; four broken copies fail). The proof fills A5-A8, A12, A15-A18 and a zero carry into A3 with the same cells; those are not read.
+`verilog/gime_vsum.v`, `check_vsum.py` (proved with `gime_zmux.v`; four broken copies fail). The proof fills A12, A15-A18 and a zero carry into A3 with the same cells; those are not read. (A5-A8: read 2026-12-24, see "1986: A5-A8 OF THE VIDEO ADDRESS ARE READ".)
 
 **Order of the data inputs in every selector:** S1 = 1: +35 (processor), +140 (video) = the high half. S1 = 0: +105 (processor), +175 (video) = the low half. Which half goes out first in time is not read.
 
@@ -3149,7 +3149,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Input receivers of the address pads:** a small inverter (types 359, 378, 422) and a strong buffer in the NEXT cell (types 215, 139, 160), output about 22 px from the buffer's far end. A4 21248, A6 21004 (V 4213), A8 21499 (V 9182), A9 column 15 21085 (V 8811), A10 column 14 19862 (V 8840), A11 column 14 20106 (V 8867; the pad comes by 20498 -> 20390 -> V 9588). A5 and A14: type 117, both in one cell. The decoder at column 14 15934-16260 takes A8 16228, A9 16192, A10 16158, A11 16125, A12 16052 in order, which confirms the names.
 - **How the wrong reading happened:** row 21223 (column 15) is the bottom row of the neighbouring cell, 10 px from the A9 inverter. It is a different wire. V 8927 also feeds the decoder at the foot of column 17 beside V 6088, V 6203 (the Z5 and Z6 high inputs), so those look like mapped address bits.
 - **Traps:** V 4746 is two wires (break 16925-16960). V 5239 at 16155-16374 is the adder's own wire, not x5. V 9558 is two wires. V 11276 is two parallel wires, x 11270 (V 8927's branch to Z8) and x 11297 (the reset).
-- **Next:** V 6096, V 6088, V 6203, V 8416, V 8927, V 12018 back to their drivers = the memory mapper's outputs. Then A5-A8 of the adder and what HVEN does to the carry.
+- **Next:** V 6096, V 6088, V 6203, V 8416, V 8927, V 12018 back to their drivers = the memory mapper's outputs. Then what HVEN does to the carry. (A5-A8 done 2026-12-24.)
 
 ## The RAM address pins Z0-Z8 are matched to their selectors; (2026-12-22)
 `verilog/gime_zmux.v` (inferred names are marked in it).
@@ -3938,6 +3938,26 @@ Verilog `gime_arrayrw.v`, proof `check_arrayrw.py`.
 - **CoCoSDC:** nothing on it should answer at FF80, and it would not explain a $7E. **Repeated on the same machine without the CoCoSDC: 126 again.**
 - **Next test:** `hwtest/LEFTOVER.BAS` does both kinds of read. Predicted from the gates, both chips: PEEK 126, LDA 27 ($1B). A 0 for LDA on a 1986 would repeat Luc's result and point at the way in from the pins.
 - One machine, with and without the CoCoSDC. No 1987 result yet.
+
+## 1986: A5-A8 OF THE VIDEO ADDRESS ARE READ, AND THEY SHOW THE MEMORY REFRESH (2026-12-24)
+`verilog/gime_refresh.v`, `check_refresh.v/.py` (proved; four broken copies fail). Closes "NOT READ: A5-A8" and the question whether the 1986 does what the 1987 does: it does.
+- **Four two-way switches (type 150)** stand between the adder and the RAM address selectors:
+
+| Bit | Switch | Select | Input 1 (visible) = sum | Input 0 (blanking) = line counter |
+|---|---|---|---|---|
+| A5 | column 16, 13497 (out) - 13682, upside down | 13682 | 13638, LEFT side -> 13648 -> V 6737 -> NAND4 column 19 3240 | 13533 -> 13500 -> V 8747 -> 13363 -> V 11409 -> 13308 -> corner x 13520 -> 13279 -> 13212 -> 14162 = V 19662 = **b1** |
+| A6 | column 11, 13941-14116 | 13941 -> V 13289 -> 14671 | 13976 -> V 12676 -> NAND4 column 11 13660 | 14081 -> x 13556 -> 13592 -> V 14804 -> 13455 -> V 15561 -> 14199 -> V 19817 = **b2** |
+| A7 | column 12, 14671-14846 | 14671 | 14706 -> V 12056 / 12071 -> NAND4 column 12 11946 | 14812 -> 14009 -> x 13851 -> 13349 -> V 14964 -> 13073 -> V 15504 -> 14300 -> 13885 = V 19879 = **b3** |
+| A8 | column 12, 15614-15788 | 15614 | 15648 -> V 12032 -> NOR2 column 12 15404 | 15753 -> 15651 -> V 13169 -> 15582 -> 15271 -> V 16238 -> 15033 -> V 17071 -> 14233 -> V 18768 -> 11790 = V 19846 = **b0** |
+
+- **The select is one wire, V 6517 = the horizontal blanking latch** (column 17 18110), directly, with no flip-flop between as on the 1987: 17063 over column 15 -> V 9151 -> 15913 -> 15706 -> V 11137 -> 15604 and 14660.
+- **What it means: refresh.** A1-A8 is the row address of the RAM chips. In blanking the FF9F counter supplies A1-A4 and the scan line supplies A5-A8. 16 counts x 16 lines = all 256 rows, each once, in 16 lines = about 1 ms. Blanking lasts 20 counts of the 114, so 16 fit. The order b1, b2, b3, b0 does not matter for that.
+- **A3's row start is held at 0 in blanking:** AND2 column 17 15597 (V 6517), 15667 (<- V 5423 <- 13432 <- V 4753, the A3 flip-flop) -> 15702 = V 5297. For A4 the same is likely, not followed (V 10757 north of 14594). The refresh works without it too; proved both ways.
+- **Adder operands:** counter bits: A5 V 5504 (column 18 3241, 3417, 3697); A6 Q 7745 -> corner x 5340 -> 7886 -> V 10904; A7 Q 7988 -> 8482 -> V 7400 -> 9811 -> V 9980. Row starts: A5 V 4335 -> 3834; A6 V 4494 -> 9945 -> V 7689 -> 11348 -> V 11139; A7 V 4787 -> 13084 -> 12940 -> V 9904 / 9916; A8 12320 -> 12591 -> V 9160 -> V 10239.
+- **A7's full adder:** NAND3 column 13 11530 (11425, 11460, 11496), NOT carry V 10950, NANDs 11563, 12264, 12404 -> NAND4. **A8 is a half adder:** AND2 column 13 15288, NOR2 15322; its carry V 11437 -> 17254 is A9's operand, so the chain joins the part read before. Carry into A6 = V 11412 / 11425, from A5's place at the top of columns 18 and 19.
+- **Not read:** A5's gates pin by pin; carry A7 -> A8 between NOT carry V 10950 and the inverter column 12 14566 -> 14602 -> V 10693 (V 11047, 13782); the counter's clock during blanking (V 5210), so that it really makes 16 steps there is expected, not proved.
+- **False joins found:** V 8903 (a CPU data wire) and the A5 switch at (7220, 13638); reset row 14417 and V 11137 (which starts at 14670); V 11595 joins A8's output 15788 to the stub 15858; V 10758 and row 14590. The timer flag's gate column 12 15486 looks like part of A8's adder and is not.
+- **Q of upside-down counter flip-flops:** counted from the other end: A6 7745, A7 7988.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
