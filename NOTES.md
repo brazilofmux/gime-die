@@ -3935,9 +3935,9 @@ Verilog `gime_arrayrw.v`, proof `check_arrayrw.py`.
 - **The leftover-byte reading holds on this 1986:** 126 = $7E is the byte after `LDB ,X` in BASIC's PEEK, as predicted from the pin circuit. The prediction was made for the 1987; for the 1986 a 0 was expected from Luc Dion's list. **That expectation was wrong for this machine.** The die was right: no pull-down was found, because LIKELY there is none.
 - **So "empty registers read $00 on a 1986" is not general.** Do not use it as a rule in an emulator.
 - **Why Luc's 1986 gave $00 is open.** One difference: before PEEK's read the last byte came from RAM, through the chip's own latches. With an extended address (LDA $FF80) the last byte comes from the ROM through the data pins (the dead cycle at FFFF, $1B). Which instruction Luc's program uses is not known here.
-- **CoCoSDC:** nothing on it should answer at FF80, and it would not explain a $7E. Not tested without it.
+- **CoCoSDC:** nothing on it should answer at FF80, and it would not explain a $7E. **Repeated on the same machine without the CoCoSDC: 126 again.**
 - **Next test:** `hwtest/LEFTOVER.BAS` does both kinds of read. Predicted from the gates, both chips: PEEK 126, LDA 27 ($1B). A 0 for LDA on a 1986 would repeat Luc's result and point at the way in from the pins.
-- One machine, one report. No 1987 result yet.
+- One machine, with and without the CoCoSDC. No 1987 result yet.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

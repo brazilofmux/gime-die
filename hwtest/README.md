@@ -89,5 +89,5 @@ VCC, for comparison: it returns without drawing anything when both bits are on (
 - FF80 has no register behind it. The dies say nothing drives the data wires then, so they keep the byte read just before.
 - The program reads FF80 in two ways. PEEK: the byte before is $7E, from RAM. LDA with a full address: the byte before is $1B, from the last ROM address (the 6809's idle cycle).
 - Predicted for both chips: `PEEK: 126`, `LDA : 27`.
-- **Known so far:** PEEK gives 126 on one 1986 (CoCoSDC plugged in). Luc Dion's 1986 gave 0 and Luc's 1987 gave 27, with another program.
+- **Known so far:** PEEK gives 126 on one 1986, with and without a CoCoSDC. Luc Dion's 1986 gave 0 and Luc's 1987 gave 27, with another program.
 - Record both numbers, the GIME's year, and what is in the cartridge slot.
