@@ -2964,7 +2964,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 | F4 | FFCE/F | E / F | right-hand strobe | column 15 17466 / 18478 |
 | F5 | FFD0/1 | 0 / 1 | V 8204 | column 14 11883 / 11733 |
 | F6 | FFD2/3 | 2 / 3 | V 8204 | column 14 12325 / 12188 |
-| R1 | FFD8/9 | 8 / 9 | V 12265 | column 11 14163 / 14324. By elimination: F1 already has 8 / 9 in FFCx. Goes to a flip-flop, column 10 14255. |
+| R1 | FFD8/9 | 8 / 9 | V 12265 | column 11 14163 / 14324. By elimination: F1 already has 8 / 9 in FFCx; confirmed by use, its output 14359 is the RAM cycle's speed select. (Not the flip-flop column 10 14255, it only passes.) |
 | TY | FFDE/F | ? / F | V 8204 | column 15 19383 / 19688. Set side read only. |
 
 - **V 8204 = low for FFD0-FFDF:** column 15 14987, NAND8 with A4. That F5 and F6 hang on it while F0-F4 and V0-V2 do not is the documented split.
@@ -2972,7 +2972,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Trap:** the right-hand strobe is called V 5667 by the tracer (rows 9778, 9988, 10617, 13849, 17448, 18568 of column 15). That is a false join with FF9E's clock.
 - V 10329 / V 9151, V 13649 and the wire at x 9030 all sit on the reset input of these cells: all reset, low when active.
 
-**Next:** FF93 and the interrupt logic from IL2 (V 4221); the source of the write wire (V x 8500), V 6523 and V 5220; R1's flip-flop in column 10 (processor speed); TY's use (ROM / RAM map).
+**Next:** FF93 and the interrupt logic from IL2 (V 4221); the source of the write wire (V x 8500), V 6523 and V 5220; TY's use (ROM / RAM map).
 
 ## THE REGISTER ADDRESS DECODERS ARE READ, MOST OF THEM (2026-12-22)
 **Partly corrected by the section above: FF9B, the "reset" input, and the open list.**
@@ -3012,7 +3012,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - So FF22 is copied only while FF23 bit 2 is 1. In the PIA that bit picks the data register over the direction register, so this is the right thing to do. A4 is not decoded: FF32 and FF33 work as well.
 
 **Still open:**
-- **FF99:** decoder 1001 at column 13 14819 -> V 11441 -> row 14392 over column 12 -> column 11 14324, an OAI21 with V 12265 and V 12676; its output V 13559 goes on to column 11 14163 and column 10. NOT a NOR3 like the rest. FF99's clocks V 13452 / V 10213 have not been followed back to it.
+- **FF99:** decoder 1001 at column 13 14819 -> V 11441 -> row 14392 over column 12 -> column 11 14324, an OAI21 with V 12265 and V 12676; its output V 13559 goes on to column 11 14163 and column 10. NOT a NOR3 like the rest. V 13559 goes on to the RAM cycle: this pair is the SPEED bit, not FF99's write gate. FF99's clock V 13452 comes from NOR3 column 10 13642 (section "THE 1986'S SPEED WIRE"); V 10213 is not followed.
 - **A decoder for 1011 exists** (column 13 15762-16088, V 11371) and ends in the same kind of OAI21 (column 11 15336). FF9B is not a documented register. What it does is not read.
 - **FF9C:** decoder 1100 at column 16 11702 -> V 7493 -> NOR3 column 15 11555 -> V x 7280, up to 7040 -> column 17 6980 (V 6469). The last step to V 3749 / V 3715 is missing.
 - **FF9D:** no 1101 decoder found.
@@ -3759,7 +3759,7 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **u = switch 4 14204**, output 14205 -> V 21520 / 21530: select 14375; at 1 14345 = V 20939; at 0 14237 = AND2 5 15109 of 15215 (V 20939 again) and 15145 = NOT crystal/32 (V 24682 <- inverter 0 11906). Same pin offsets as the 1987's switch 10 11328.
 - N1 on 13789 and 12499: V 22672 <- 16158 <- V 23714, the N1 wire of the earlier section. 12847 joins it by the via at (22679, 12848) (photo).
 - **Two of the three control wires are followed since, see the next section:** bank select = processor A0, "address is RAM" = the decoder. (Their "ends in column 7" were a misreading: rows 16744, 14271 and 13363 cross that column.)
-- **STILL OPEN:** the speed select 14375 -> 14445 -> V 19099 -> 14550 -> V 18515 -> 13363 over column 7 -> 13362 -> V 17256 -> 14617 over column 8 -> V 16545 -> 15482 over column 9 -> V 14569, lost in the photo at y 14000 and 13700 (two seams, tracks do not pair up). SAM R1 by its place. The four drivers to their pads.
+- **The speed select and the four routes to the pins are followed since:** section "THE 1986'S SPEED WIRE, AND THE FOUR RAM PINS". The route 14445 -> V 19099 -> 14550 -> V 18515 -> ... -> V 14569 given here before was WRONG: that is the clock of FF99.
 
 ## THE 1986'S RAM DECODER, AND WHAT CHOOSES THE BANK (2026-12-24)
 - `verilog/gime_ramsel.v`, `check_ramsel86.py`: proved equal to the 1987's decoder and to the documented map, for every address, MMU page and mode.
@@ -3782,6 +3782,26 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - TY's cells (column 15 19383 / 19688) are now read on both sides: true output 19755 -> V 7471, inverse 19439 -> V 7950.
 - **Differs from the 1987 only here:** the last two terms use top / NOT top; the 1987 has FExx and a wire that is likely reset. Same result.
 - **Traps:** V 12759 is two wires, vias at 18270 (FF93 enable) and 18305 one track apart. V 14633 likewise at 16597 / 16633. In both a photo shows bare chip between the vias.
+
+## THE 1986'S SPEED WIRE, AND THE FOUR RAM PINS (2026-12-24)
+- **Speed select = SAM bit R1, followed end to end:** 14359 = output of OAI21 column 11 14324 -> V 13559 / over column 10 as 14361 -> over 9 -> 14366 / 14364 -> over 8 -> 14373 -> metal 2 bend at x 17573 -> 14408 -> metal 2 bend at x 17604 -> 14443 -> over 7 -> 14446 -> over 6 -> 14445 -> bend x 19845 -> 14375 over 5 = select of switch 4 14204. No flip-flop between: the one in column 10 14255 is only passed.
+- **Sense:** that OAI21 is the set side (14323 <- V 12676 from the clear side; 14393 <- decoder 1001; 14430 <- strobe V 12265). A write to FFD9 makes it 1 = 1.79 MHz.
+- **What I had wrong:** V 19099 is metal inside latch 36, not a joint. 14550 -> V 18515 -> 13362 -> V 17256 -> 14617 (latch 49's clock pin) -> V 16545 -> 15482 -> V 14569 -> 13313 -> V 13562 -> V 13452 is **the clock of FF99**, driven by the clock buffer column 10 13244-13313 from V 13693 (the write gate 13642). So FF99's clock is now traced to its write gate.
+- **The photo seams on V 14569 (y 14000 and 13700)** are settled with single frames (7,142 / 7,199 / 7,256, anchored positions): the gaps between tracks match one to one, first track right of the wide gap in all three.
+- **Traps:** row 13313 holds two wires, vias at 14570 and 14605. x 17573 / 17604 at y 14373-14443: metal 2 bends that the tracer took for vias to V 17573 and V 17604 (V 17604 is NOT R7, unrelated).
+- **RAS and CAS to the pins:** 1 11620 (in 11765, out 11624) and 1 10119 (in 10262, out 10121) have pins 141 apart, like the 1987's two-stage buffer 11 3760 (139): LIKELY the same cell, no inversion. Then one strong driver each in column 0 (inverts), then the pad's own output pair (inverts):
+
+| Signal | Driver in -> out, column 0 | Route | Pad |
+|---|---|---|---|
+| CAS | 9950 -> 9845 | V 25050 upper -> 10615 -> V 25230 -> 9320 -> V 25465 -> 7460 and 7660 | 21 CAS |
+| RAS | 10193 -> 10090 | V 25110 -> 10655 -> V 25325 -> 9410 -> V 25585 -> 8290 and 8495 | 22 RAS |
+| E | 10405 -> 10300 | V 25085 -> 10582 -> V 25205 -> 9295 -> V 25440 -> 6620 and 6820 | 20 E |
+| Q | 10655 (V 25050 lower) -> 10545 | V 25180 -> 9270 -> V 25415, not looked at above y 6500 | 19 Q, by order |
+
+- **WE1:** gate 11520 -> driver 1 (in 11169, out 11065) -> 11099 -> V 22390 -> 10991 -> V 21741 -> 11130 -> V 20686 -> 11022 -> V 19394 -> 11267 -> V 18340 -> 11090 over 7 -> V 17399 -> 10530 over 8 -> 10528 -> V 15495 -> 3123 -> 3088 -> x 13540 -> 2370 -> x 14030 -> 2087 -> 2152 -> 2228 -> 2235 -> **pad 15**. Select 1, so A0 = 1.
+- **WE0:** gate 11870 -> driver 1 (in 11415, out 11310) -> 11272 over 2 -> 11237 -> V 21768 -> 11268 -> V 19758 -> 11162 -> V 18809 -> 10986 over 7 -> 10984 -> V 17051 -> 10496 over 8 -> V 16463 -> bend 8500 -> V 16236 -> 3090 -> x 15035 -> 2111 -> 2179 -> 2262 -> **pad 16**. Select 0, so A0 = 0.
+- The two were followed from both ends and meet. The WE1 / WE0 names no longer rest on the 1987.
+- The crossings over columns 6, 7 and 8 pair up row by row on both sides; not looked at inside the cells.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

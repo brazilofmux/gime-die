@@ -1,11 +1,11 @@
-// 1986 GIME: RAS, CAS and the write enables, up to the drivers in column 1. See NOTES.md "THE 1986'S RAM CYCLE".
+// 1986 GIME: RAS, CAS and the write enables. Followed on to their pads. See NOTES.md "THE 1986'S RAM CYCLE".
 // Read gate by gate on its own; check_ramctl86.py proves it does the same as the 1987's gime87_ramctl.v with gime87_we.v.
 module gime_ramctl (
     input  wire c16,         // N1 = crystal / 16 (V 22672 <- 16158): 1 = picture's half
     input  wire t1, l1, t2,  // ring taps: V 23204 (FF3 14697), latch 2 13370 true output 13650, V 23750 (FF0)
     input  wire ram,         // the address is RAM: gime_ramsel.v, inverter 4 15774 -> V 20939
     input  wire h0,          // crystal / 32, 0 11350; its inverse is 0 11906 -> V 24682 -> 15145
-    input  wire fast,        // 14375 <- V 18515 <- V 16545 <- V 14569. SAM R1 by its place, NOT followed to the flip-flop
+    input  wire fast,        // 14375 <- 14446 <- 14373 <- 14361 <- V 13559 = SAM R1, set by FFD9 (OAI21 11 14324)
     input  wire rst_n,       // V 21914, reset by use
     input  wire hold,        // the loop's old value, as in gime87_ramctl
     input  wire rw,          // R/W pin, high = read (12707 <- V 24166)
@@ -24,5 +24,5 @@ module gime_ramctl (
     wire w = ~((ras_n & cas_n) | rw | g);       // AND-OR-INVERT 3 12600 (12600, 12635, 12707, 12739), output 12670
     assign wea_n = ~(w &  sel);                 // NAND2 1 11484 (11484, 11554), output 11520 -> driver input 11169
     assign web_n = ~(w & ~sel);                 // NAND2 1 11836 (11836, 11904), output 11870 -> 11415; 11904 = inverter 11974 <- 12011
-    // RAS: 13091 -> driver 1 11624 (input 11765). CAS: 12847 -> driver input 10262. Drivers to pads not followed.
+    // Pads: RAS 22, CAS 21, wea_n = WE1 15 (A0 = 1), web_n = WE0 16 (A0 = 0). Routes in NOTES.md.
 endmodule
