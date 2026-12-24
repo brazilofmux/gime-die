@@ -3679,7 +3679,7 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **D1 IS OPEN (SOLVED in the next section; the "broken row" below is wrong).** By elimination 7 10664, whose bus wire is 11032 -> V 14596 -> 11417 over 6 and 5 -> V 13023 -> 11277 -> V 12324 -> 10685 -> V 11480 -> 10580 = the open bus pin of text cell 1 9910. But text cell 0 10090 sits on D1's own branch V 9268, and no joint between the two wires is found.
   - D1's branch goes 10755 over 0 and 1 -> bend x 10823 -> 10823 at the left of cell 2 10266. **Row 10824 at the right of that cell is D2** (-> bend x 11557 -> 10859 over 3 -> V 11990 -> 11313 over 4 -> V 12852 -> 11382 over 5 -> bend x 13791 -> 11556 over 6 -> 11590). As D1 and D2 cannot be one wire, the row must be broken inside 2 10266 (taken from this logic, the photo there is unclear).
   - The piece of row 10754 east of x 11213 is another wire (V 11213).
-- **Not settled:** what opens the latches. And the enable has no read/write term: on a write to RAM these drivers and the pins' input side would meet on the inner bus, unless the data port slices are built for that (their transistors are not read).
+- **Not settled:** what opens the latches (READ since, next section but one). And the enable has no read/write term: on a write to RAM these drivers and the pins' input side would meet on the inner bus, unless the data port slices are built for that (their transistors are not read).
 - **Fits Luc Dion's leftovers:** a latch keeps the last RAM byte. For FF80-FF9F these drivers are off, so what a read there returns is the charge or value left on the inner bus, not a latch: LIKELY, not proved.
 - The second inverter, 8 11536 (output 11554 -> V 17478 -> 11484 of 10 11328 and 11031 of the AND2 10 10910), is not followed further. Row 11554 east of x 17560 is another wire.
 
@@ -3698,6 +3698,21 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
   - **Chain: D0 -> D1 -> D2 -> D3 -> D4 -> D5 -> D6 -> NAND.** D0 is first and has no load input, so it can only supply a constant. Its data input is not read; by its place the empty dot column that follows the glyph.
 - **The driver end is the same in the RAM latches and the text cells** (means agree 0.93 metal, 0.92 acid). So the reading made for the text cells holds for both: enable high = the bus carries the stored bit.
 - **Data port slices, looked at, NOT read:** the average of all eight (`tools/port87.py`) shows the pad's wire at row 8688 on one inverter-like gate pair, the only control stub (V 3613) on gates in the right-hand block, and the inner bus on a via at (3465, 8845). The layers in the middle are too dense to join up. Whether the CPU's data and the RAM latches can meet on the inner bus during a write to RAM stays OPEN.
+
+## WHEN THE CPU'S BYTE IS TAKEN: THE STROBE OF THE EIGHT RAM LATCHES (1987, 2026-12-24)
+- `verilog/gime87_ramtake.v`, `check_ramtake87.py` (proved; a broken copy fails).
+- **Each of the eight latches has its own type 340 buffer right above it,** input about 50 px above the latch: rows 6423, 6983, 10613, 11172 (column 7), 10927 (8), 3142, 3700, 4224 (9). Its two outputs enter the latch at x -36 and x -148 from the column centre, the same places as in latch 4 6476 / buffer 4 6804, where the sense was read: **input low = open**.
+- **One wire for all eight:** V 17306 (3142, 3700) -> (17309,3875) -> 4224 over 9 -> V 16193 (jogs at y 5690-5790 and 7880) -> 10927 over 8 -> V 15314 / 15315 -> V 15306 / 15305 -> steps at y 6770 and 6630 -> V 15308 -> 6423. The whole wire looked at in the photo.
+  - **NOT a via:** the small ring at (15303,9143), where it crosses T1's row 9147. It is half the size of the real via 100 px to the west: a speck. T1 (3.58 MHz) is not the strobe.
+- **Back to the source:** 3875 = output of inverter 10 3790 <- 3805 <- V 18548 <- 3350 = output of the two-stage buffer 11 3192-3362, input 3211 <- V 19258 <- 3630 = inverter 11 3614 (three fingers on one poly piece; a single inverter, first taken for two stages) <- 3734 <- V 19254 <- 6456 = **NAND2 12 6404**. Row 3280 only passes over 11 3192-3362: it is RAM data on its way to latch 9 3194.
+  - Input 6422 <- V 20056 <- 6946 = **NOR3 13 6918** of 6982 (V 21053 <- 5062 = NOT crystal/2), 7016 (V 20536 <- 6039 = crystal/16), 7051 (V 20281 <- 6702 = NOT crystal/8).
+  - Input 6492 -> V 19254 (another piece, 6502-7458) -> 7470 -> bend x 19470 -> 7505 = **switch 12 7488** (type 150): 7644 = crystal/4 at select 1, 7540 (V 19284 <- 7121) = NOT crystal/4 at select 0; select 7679.
+  - In the inverters behind the divider stages (type 328 flipped) +60 is taken as the true output and +26 as the inverse, as in the entries before.
+- **Result: open for one crystal clock (35 ns) in every 16: clock 5, or clock 7 when the select is 1.** Same count as the video strobe: video takes its two bytes at clocks 12 and 1 of the next 16. So every 16 clocks (0.56 us) hold three bytes from RAM: two for the picture, one for the processor.
+- **No address, no R/W, no E in it:** the latches take whatever is on the RAM pins in every such slot. At 0.89 MHz that is twice in one CPU cycle; the last one before the end of the cycle counts.
+- **On a write** the latches also open and see the RAM pins. That does not settle whether their drivers meet the CPU's data on the inner bus: still OPEN.
+- **OPEN: the select.** 7679 <- V 19055 / V 19050 (also row 6003 at 12 5916 and row 5759 at 12 5744) <- 8342 over 11 -> metal 2 bend down at x 18392 -> 8482 over 10 -> bend down at x 17475 into a crowded spot near y 8580. Something moves the CPU's slot by two crystal clocks (70 ns). GUESS: a memory speed choice. This V 19050 is not the NOT HRES2 wire of the same number.
+- **A twin:** 12 6200-6365 (output 6213 -> V 19514 -> 3770 -> two-stage buffer 11 3760-3910, output row about 3900) sits beside this one. Not read; LIKELY RAS or CAS.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
