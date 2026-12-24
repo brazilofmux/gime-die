@@ -1,9 +1,9 @@
 // 1986 GIME (TCC1014 / VC2645QC): which 16-clock slots fetch a new word of screen memory, transcribed from the die photos. See NOTES.md.
-// PARTLY READ. A strobe comes once per 16 crystal clocks (column 1 NAND5, output 15578: N1 and four taps of the start-up ring).
-// These gates pick the slots. Two bytes per slot is inferred from the rates. A second set of terms (column 1 NAND6 17137 and NAND2
-// 16230), taken at another ring phase, clocks the same two registers again; it is not modelled here.
+// A strobe comes once per 16 crystal clocks (column 1 NAND5, output 15578: N1 and four taps of the start-up ring).
+// These gates pick the slots. Each slot brings two bytes: gime_fetch takes the first at the strobe, gime_fetch2 (below) the second
+// at pulse p, 5 crystal clocks later. check_fetch87.py proves both sets equal to the 1987's.
 module gime_fetch (
-    input  wire c32, c64, c128, // crystal / 32, / 64, / 128. True or inverse sense of c64 and c128 not checked: it moves the slot only
+    input  wire c32, c64, c128, // crystal / 32, / 64, / 128. c64 is the INVERSE output (V 23258 from 16261), c128 the true one (15499)
     input  wire [2:1] hres,
     input  wire       attr,     // CRES0 = V 24455, inverse V 24571 and V 23740
     input  wire       gfx, txt,
@@ -21,4 +21,27 @@ module gime_fetch (
     wire t64  = ~(txt &  hres[2] & ~attr & ~c32);                   // column 0 NAND4, output 17388
     wire t64a = ~(txt &  hres[2] &  attr);                          // column 3 NAND3, output 17032: every slot
     assign slot3 = ~(g128 & t32 & t32a & t64 & t64a);               // column 0 NAND5, output 17453
+endmodule
+
+// The second byte of each slot. Clock gates: column 0 AND-OR-INVERT 16231-16372 (p 16231, this 16265, strobe 16300, first 16370) and
+// 15755-15895 (p 15755, this 15790, strobe 15825, first 15895).
+// p = NOT N1 AND first ring tap (V 23204) AND NOT that tap after the two latches (13442) = column 2 NAND3 13195-13305, inverted at column 0.
+module gime_fetch2 (
+    input  wire c32, c64, c128, // same wires and senses as above
+    input  wire [2:1] hres,
+    input  wire       attr, gfx, txt,
+    output wire       slot1b,   // to the first RAM-data register
+    output wire       slot3b    // to the third one
+);
+    wire g16b  = ~(gfx & ~hres[2] & ~hres[1] & c32 & c64 & ~c128);  // column 2 NAND6, output 17240 -> bend x 23712 -> 17172
+    wire g32b  = ~(gfx & ~hres[2] &  hres[1] & c32 & ~c64);         // column 1 NAND5, output 17417 -> V 24151 -> 17348
+    wire g64   = ~(gfx &  hres[2] & ~hres[1] & ~c32);               // column 0 NAND4 17069 again -> V 24306 -> 17279
+    wire g128b = ~(gfx &  hres[2] &  hres[1]);                      // column 1 NAND3, output 19095 -> V 24111 -> 17313
+    wire t32c  = ~(txt & ~hres[2] &  attr & c32);                   // column 1 NAND4, output 17071 -> V 24120 -> 17208
+    wire t64c  = ~(txt &  hres[2] &  attr);                         // column 0 NAND3, output 15613 -> V 24282 -> 17243
+    assign slot1b = ~(g16b & g32b & g64 & g128b & t32c & t64c);     // column 1 NAND6, output 17137 -> V 24208 -> 16265
+
+    wire t32b  = ~(txt & ~hres[2] & ~attr & c32 & ~c64);            // column 1 NAND5, output 16335 -> V 24121 -> 16267
+    wire t64b  = ~(txt &  hres[2] & ~attr & ~c32);                  // column 2 NAND4, output 16090 -> V 23264 -> 16195
+    assign slot3b = ~(t32b & t64b);                                 // column 1 NAND2, output 16230 -> V 24405 -> 15790
 endmodule
