@@ -27,6 +27,7 @@ module gime_hsync(input ck_n, eol_n, eight_n, reset_n, input sync_in, other_in, 
 endmodule
 // From here sync goes through two flip-flops (column 13 11685 and 13999) to one wire, hs (V 9883 = V 7823 = V 12676 = V 17284).
 // hs is the timer's slow clock AND the source of the HSYNC pin. Only the flip-flops' clock pins and outputs are read; they are taken as delays.
+// The first one's clock (column 13 12007) is gated by a wire that depends on the video mode, so the pin moves a few dots with the mode.
 
 // The sync outputs. hs = the wire above, vs = the field sync latch V 17633 (gime_vcount.v), both high during sync.
 // csync = column 8 14978-15198 (type 132, the only copy on the chip), read transistor by transistor.
