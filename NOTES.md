@@ -3749,7 +3749,16 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 
 - The write enable falls with RAS, one clock before CAS. The term s AND t in the write gate adds nothing at whole clocks: CAS is only low while RAS is.
 - Clock numbers are whole crystal clocks from the ring's taps; gate, driver and pad delays are not in them. L1 is taken as open in the first half of the clock, the only sense that leaves the four taps one clock apart.
-- **OPEN:** the picture's half runs RAS even where no byte is fetched (no fetch term in the gate): LIKELY this is the refresh. How data taken at 5, 7 and 17, after CAS has gone high, is held on the pins (the board has parts between RAM and GIME). The wire from the bank select to A0. The 1986's RAS and CAS.
+- **OPEN:** the picture's half runs RAS even where no byte is fetched (no fetch term in the gate): LIKELY this is the refresh. How data taken at 5, 7 and 17, after CAS has gone high, is held on the pins (the board has parts between RAM and GIME). The wire from the bank select to A0. (The 1986's RAS and CAS: READ, see the next section.)
+
+## THE 1986'S RAM CYCLE: THE SAME GATES (2026-12-24)
+- `verilog/gime_ramctl.v`, `check_ramctl86.py` (proved equal to the 1987's gates for every input). So RAS, CAS and the write enables have the clock table of the section before, at the drivers' inputs.
+- **RAS = NAND2 2 13056** (13056 <- V 22702 <- 12917 = OR2 3 12810 of N1 and u; 13129 = first ring tap V 23204), output 13091 -> V 23752 -> 11765 = input of the strong driver 1 11620, output 11624 -> V 24200 -> 10193, then toward column 0.
+- **CAS = two gates feeding each other:** NAND3 2 12743 (12743 <- V 21914, reset by use; 12777 <- V 23237 <- 13650 = the ring latch; 12813 <- 12952), output 12847; NAND2 2 12917 (12917 = CAS; 12988 <- 13756), output 12952. 13756 = OAI21 2 13719 (13719 = V 23750 = second ring tap; 13789 = N1; 13823 = u). CAS -> V 23728 -> 10262 = input of a strong driver of the same kind, column 1.
+- **Write gate = AND-OR-INVERT 3 12600:** 12600 RAS, 12635 CAS, 12707 <- V 24166 = the R/W pin (known), 12739 = NAND2 3 12947 (u, NOT N1). Output 12670 -> V 23667 -> two NAND2 in column 1: 11484 (select 11484 <- V 23576) -> V 23758 -> 11169, and 11836 (NOT select 11904 = inverter 11974 <- 12011 <- V 23576) -> V 24127 -> 11415. By the 1987 the first is WE1, the second WE0.
+- **u = switch 4 14204**, output 14205 -> V 21520 / 21530: select 14375; at 1 14345 = V 20939; at 0 14237 = AND2 5 15109 of 15215 (V 20939 again) and 15145 = NOT crystal/32 (V 24682 <- inverter 0 11906). Same pin offsets as the 1987's switch 10 11328.
+- N1 on 13789 and 12499: V 22672 <- 16158 <- V 23714, the N1 wire of the earlier section. 12847 joins it by the via at (22679, 12848) (photo).
+- **NOT FOLLOWED, named only by their place in the gates:** V 20939 ("address is RAM") -> V 19715 -> 16744 -> V 17875 -> column 7 16885; the speed select 14375 -> 14445 -> V 19099 -> 14550 -> V 18515 -> column 7 13363; the bank select V 23576 -> 14033 -> V 21851 -> 14168 -> 14131 -> 14271 -> V 17942, column 7 about 14210. The four drivers to their pads.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
