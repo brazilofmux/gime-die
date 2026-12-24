@@ -1,7 +1,7 @@
 // 1986 GIME (TCC1014 / VC2645QC): the graphics pixel register and its colour terms, transcribed from the die photos. See NOTES.md.
 // Positions are metal-photo column and row. The data bit names d[7:0] come from the pattern of the 24 load connections
 // (only one naming fits all three pixel sizes; gime87_gfx.v is the 1987's version); the eight wires come from
-// the byte switches in gime_fetch.v (gime_bytesel), which confirms the naming for bits 0, 2, 4, 6 and 7; 1, 3 and 5 are not followed all the way.
+// the byte switches in gime_fetch.v (gime_bytesel), which confirms the naming for all eight.
 
 // Next state of the 8-bit register. q[0] is the pixel's low bit. It shifts down by 1, 2 or 4.
 module gime_gfxnext (
