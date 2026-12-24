@@ -11,7 +11,7 @@ module gime87_gfxnext (
     input  wire [7:0] q,
     input  wire [7:0] d,
     input  wire cres1, cres0,
-    input  wire shift,         // V 12816, its source is not followed
+    input  wire shift,         // V 12816 = NOT load, see gime87_load.v
     output wire [7:0] next
 );
     wire s1 = shift | cres0;   // column 5 OR2 4488, output 4610

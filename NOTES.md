@@ -1412,6 +1412,24 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **cells87.csv is wrong at both enables:** 3 6860 (t365u) and 2 7346 (t365) are only the output halves; the NAND3 halves are missing from the list.
             - **Traps met:** row 6635 east of x 11520 is E1, the piece west of it is E0 and bends up to 6600. Row 4785 west of x 12310 bends down and is not q2.
             - **Still open:** the shift source, the byte wires back to their latches, the clock and clear pins of type 54, the flip-flops of q3 and q6. The terms' outputs (V 10511, V 11469, 7787, 7158) are not followed into the final colour gates.
+          - **1987 LOAD SIGNAL READ: SAME GATES AS THE 1986, AND THE SAME PLACE IN THE COUNT (2026-12-24).** `verilog/gime87_load.v`, proved equal to `gime_load.v` by `check_load87.py`.
+            - **Route, back from the pixel register:** shift = V 12816 -> hidden step under row 6845 -> V 12844 -> step at y 7680 -> V 12821 -> 8101 over 4 -> V 12160 -> 8275 = output of inverter 3 8256; input 8310 = **LOAD** -> V 12128 -> 9917 over 4 -> V 12985 -> 9811 over 5 -> bend x 14040 -> 9776 over 6 -> V 14595 -> 9985 -> bend x 14870 -> 9950 over 7 -> bend x 15515 -> 10090 over 8 -> bend x 16505 -> 10160 over 9 -> V 17088 -> 11135 over 10 -> bend x 18570 -> **11099** over the tap 11 11082 -> V 19432 -> 10788 = output of the large inverter 12 10780. Its input 10926 <- 11031 = NOR2 12 10944 = NOR(10995 = pulse, 10961 = NOT enable).
+            - **NOT enable:** 10961 -> V 20157 -> jogs at y 8840 and 8620 -> 7889 -> bend x 20580 -> 7924 = NOR2 13 7838. Behind it two NAND3 (12 7350, 13 7524) and six gates:
+
+              | Gate | Inputs | Loads |
+              |---|---|---|
+              | NAND6 11 6814 | gfx, NOT HRES1, NOT HRES2, NOT crystal/16, h0, NOT h1 | every 64 clocks |
+              | NAND5 12 7862 | gfx, NOT HRES2, HRES1, NOT crystal/16, h0 | 32 |
+              | NAND4 12 7698 | text, NOT HRES2, NOT crystal/16, h0 | 32 |
+              | NAND4 13 7208 | gfx, HRES2, NOT HRES1, NOT crystal/16 | 16 |
+              | NAND3 13 7674 | text, HRES2, NOT crystal/16 | 16 |
+              | NAND3 13 7384 | gfx, HRES2, HRES1 | 8 |
+
+            - **Names:** NOT crystal/16 (row 6946), h0 (row 7854) and NOT h1 (row 7016) were known before from other entries. The HRES wires here (V 20137, V 20480, V 19024, V 20190, V 19164) are named by use: only this naming gives six sensible gates. They are not followed to the latches.
+            - **The 1986's open sense of CK/64 is settled:** column 2 buffer 17521 takes V 22490 = row 16261, the inverse output by the flip-flop pin table (clear 280 below it, Q 72 below it). So both chips load a 16 or 20 byte row at crystal/16 = 0, h0 = 1, h1 = 0, once in 64 clocks.
+            - **Pulse:** NAND2 12 11048 (11065 = second stage's data, 11134 = NOT first stage) of the start-up ring: flip-flop 13 11154 -> latches 13 10222, 13 9908 -> flip-flops 13 9478, 12 10212, 11 10072 -> back to the pair 12 11166 / 12 11258 with crystal/8. The 1986 also uses a NAND2 of two ring taps, but the ring's parts differ.
+            - **Still open:** in which of the 8 clocks the pulse falls, on either chip. So a difference of less than 8 crystal clocks between the chips is not excluded.
+            - **Traps met:** row 11135 east of x 18590 is another wire (pin of 11 11118). Row 7784 is two wires: west of x 19330 it is V 19338 (h0 to its buffer), east it bends down at x 19362 to a via at (19362,7819) = V 19024. The output 8515 of NAND6 12 8278 bends into the next cell, 8551; it is not one of the six gates.
           - **Delay line, where it stood (SOLVED above):** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
@@ -3316,7 +3334,7 @@ The column 0 bank (16580-18225) picks the 16-clock slots in which screen memory 
 - **Proof:** one load per byte in all 32 FF99 settings in CoCo 3 graphics, in both text widths and in all CoCo 1/2 modes; and the pixels of one byte exactly fill the time to the next load in every mode tested. Three broken copies fail.
   - The pixel test leaves out CRES = 3, more than 640 pixels, and 16 colours in 16 or 20 bytes (32 or 40 pixels): no dot rate is slow enough for that last one, so it would shift 4 times for 2 pixels.
 - **Gault's PMODE 4 result:** with HRES2 on the register loads every 8 clocks and the dots come every 16, so only bit 7 is ever shown. With V0 set it is one load per 16 clocks at 14.3 MHz: all 8 bits. His result is explained at both ends. (Memory slots also speed up, see the fetch section above.)
-- **Not read:** the absolute position of the pulse within the 8 clocks against the dot clock, the CK/64 sense. The column 0 bank turned out to be the fetch timing, next section up.
+- **Not read:** the absolute position of the pulse within the 8 clocks against the dot clock. (The CK/64 sense is settled since: it is the inverse, see "1987 LOAD SIGNAL READ".) The column 0 bank turned out to be the fetch timing, next section up.
 
 ## Nick Marentes' 256-colour page: a hardware match for FF99 D4, and nothing on a palette bypass (2026-12-22)
 Source: https://nickmarentes.com/ProjectArchive/256mode.html (from the Discord group, via the user).

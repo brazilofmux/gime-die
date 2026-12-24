@@ -4,8 +4,8 @@ module gime_load (
     input  wire pulse_n,        // column 2 NAND2, output 14904 (V 22583): low for one ring step in every 8 crystal clocks
     input  wire n1,             // crystal / 16; the gates see it inverted (V 23560)
     input  wire c32,            // crystal / 32, buffered (V 22643 -> row 16437 -> V 23446)
-    input  wire c64,            // crystal / 64: column 3 15700-16280, buffered (V 23258). Its true/inverse sense is not checked:
-                                // that would move the load by 32 crystal clocks, not change how often it comes
+    input  wire c64,            // crystal / 64: column 3 15700-16280, buffered (V 23258). It is the INVERSE: the buffer
+                                // column 2 17521 takes V 22490 = row 16261, the flip-flop's inverse output. So c64 = NOT CK/64
     input  wire [2:1] hres,     // [2] V 23413, inverse V 24238; [1] V 23709, inverse V 23530. HRES0 is not used here.
     input  wire       gfx,      // V 23496
     input  wire       txt,      // V 23623
