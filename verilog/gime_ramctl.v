@@ -3,13 +3,13 @@
 module gime_ramctl (
     input  wire c16,         // N1 = crystal / 16 (V 22672 <- 16158): 1 = picture's half
     input  wire t1, l1, t2,  // ring taps: V 23204 (FF3 14697), latch 2 13370 true output 13650, V 23750 (FF0)
-    input  wire ram,         // V 20939 <- column 7 16885. "The address is RAM" by its place in the gates, NOT followed to the decoder
+    input  wire ram,         // the address is RAM: gime_ramsel.v, inverter 4 15774 -> V 20939
     input  wire h0,          // crystal / 32, 0 11350; its inverse is 0 11906 -> V 24682 -> 15145
-    input  wire fast,        // 14375 <- V 18515 <- column 7 13363. SAM R1 by its place, NOT followed to the flip-flop
+    input  wire fast,        // 14375 <- V 18515 <- V 16545 <- V 14569. SAM R1 by its place, NOT followed to the flip-flop
     input  wire rst_n,       // V 21914, reset by use
     input  wire hold,        // the loop's old value, as in gime87_ramctl
     input  wire rw,          // R/W pin, high = read (12707 <- V 24166)
-    input  wire sel,         // bank select, V 23576 <- 14033 <- 14271 <- column 7. LIKELY A0, NOT followed
+    input  wire sel,         // bank select = processor A0 (V 17123 -> 14271 -> 14033 -> V 23576)
     output wire u, hold_next, ras_n, cas_n, wea_n, web_n
 );
     wire own = ram & ~h0;                       // AND2 5 15109 (15215, 15145), output 15109 -> 14237

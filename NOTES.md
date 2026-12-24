@@ -3758,7 +3758,30 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **Write gate = AND-OR-INVERT 3 12600:** 12600 RAS, 12635 CAS, 12707 <- V 24166 = the R/W pin (known), 12739 = NAND2 3 12947 (u, NOT N1). Output 12670 -> V 23667 -> two NAND2 in column 1: 11484 (select 11484 <- V 23576) -> V 23758 -> 11169, and 11836 (NOT select 11904 = inverter 11974 <- 12011 <- V 23576) -> V 24127 -> 11415. By the 1987 the first is WE1, the second WE0.
 - **u = switch 4 14204**, output 14205 -> V 21520 / 21530: select 14375; at 1 14345 = V 20939; at 0 14237 = AND2 5 15109 of 15215 (V 20939 again) and 15145 = NOT crystal/32 (V 24682 <- inverter 0 11906). Same pin offsets as the 1987's switch 10 11328.
 - N1 on 13789 and 12499: V 22672 <- 16158 <- V 23714, the N1 wire of the earlier section. 12847 joins it by the via at (22679, 12848) (photo).
-- **NOT FOLLOWED, named only by their place in the gates:** V 20939 ("address is RAM") -> V 19715 -> 16744 -> V 17875 -> column 7 16885; the speed select 14375 -> 14445 -> V 19099 -> 14550 -> V 18515 -> column 7 13363; the bank select V 23576 -> 14033 -> V 21851 -> 14168 -> 14131 -> 14271 -> V 17942, column 7 about 14210. The four drivers to their pads.
+- **Two of the three control wires are followed since, see the next section:** bank select = processor A0, "address is RAM" = the decoder. (Their "ends in column 7" were a misreading: rows 16744, 14271 and 13363 cross that column.)
+- **STILL OPEN:** the speed select 14375 -> 14445 -> V 19099 -> 14550 -> V 18515 -> 13363 over column 7 -> 13362 -> V 17256 -> 14617 over column 8 -> V 16545 -> 15482 over column 9 -> V 14569, lost in the photo at y 14000 and 13700 (two seams, tracks do not pair up). SAM R1 by its place. The four drivers to their pads.
+
+## THE 1986'S RAM DECODER, AND WHAT CHOOSES THE BANK (2026-12-24)
+- `verilog/gime_ramsel.v`, `check_ramsel86.py`: proved equal to the 1987's decoder and to the documented map, for every address, MMU page and mode.
+- **Bank select = processor A0:** V 23576 -> 14033 -> V 21851 -> 14168 -> 14131 -> 14271, crosses column 7 -> 14269 -> V 17131 -> 15383 = V 17123, known as A0. So even addresses are written with one enable, odd ones with the other. On the 1987 the same place was only LIKELY A0.
+- **"Address is RAM":** V 20939 is TWO wires: 14331-15774 = output of the inverter column 4 15774, 15809-16647 = its input (gap seen). The input is NOT RAM -> 16640 -> V 19715 -> 16744 over 6 and 7 -> 16880 over 8 -> 17055 over 9 -> V 14444 -> **17189 = NOR2 column 10** (17224, 17260). Other loads: inverter column 4 16085; 17294 -> 17290 -> 17454 = input of NAND3 column 13 17383, whose output 17488 goes to the data pin gates (V 10291): the chip answers a read from RAM, same place as on the 1987.
+- **Seven terms, in two groups,** each 0 for "RAM":
+
+| Gate | Inputs | Means |
+|---|---|---|
+| NAND2 10 17086 | 17086 <- V 14594 <- inverter 9 17855 (mapped A18, 17925), N | A18 = 0 |
+| NAND2 9 16598 | 16598 <- step at x 14665 <- 16562 <- V 14381 <- inverter 9 17017 (17087 <- V 15012 <- 20820 <- V 13772 <- 20960 <- V 12607 <- 21204 = V 8927, mapped A17), N | A17 = 0 |
+| NAND2 11 17187 | 17187 <- V 12529 <- inverter 11 16943 (16873, mapped A16), N | A16 = 0 |
+| NAND2 18 20762 | T, 20832 <- V 5288 <- inverter 17 20622 (20694 = V 6203, mapped A15) | last 64K, A15 = 0 |
+| NAND4 18 21005 | T, top, 21112 = V 5682 = NOT TY, 21146 = V 5352 = FF90 D3 | constant RAM at FE00-FEFF |
+| NAND3 18 20865 | T, top, 20973 = V 5442 = TY | all-RAM mode, FExx |
+| NAND3 18 21181 | T, NOT top (V 5413), 21287 = TY | all-RAM mode, below FE00 |
+
+- N = V 14253 / 12029 -> 16941 -> 16161 = V 7279 = 0 in page FF. T = V 4574 = inverter 18 21634 of NAND4 17 21531 (21531 = V 7279; 21567, 21602, 21636 = A16-A18 by use, the same wires as the "last 8K" NAND6).
+- First group -> NAND3 10 16945, out 17052 -> 17224. Second -> NAND4 18 20588 -> V 5560 -> 19474 over 17 -> 19193 over 16 -> 19197 over 15 -> V 8448 -> 18431 over 14 -> 18084 over 13 -> 18408 over 12 -> V 12759 lower piece -> 18305 over 11 -> V 13819 -> 17260.
+- TY's cells (column 15 19383 / 19688) are now read on both sides: true output 19755 -> V 7471, inverse 19439 -> V 7950.
+- **Differs from the 1987 only here:** the last two terms use top / NOT top; the 1987 has FExx and a wire that is likely reset. Same result.
+- **Traps:** V 12759 is two wires, vias at 18270 (FF93 enable) and 18305 one track apart. V 14633 likewise at 16597 / 16633. In both a photo shows bare chip between the vias.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
