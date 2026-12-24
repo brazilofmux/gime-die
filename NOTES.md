@@ -1142,16 +1142,41 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - Still open: the wire 18068 on V 13271 (called LIKELY reset in its own entry) is not checked against this wire.
           - **THE THREE UNNAMED D6 LATCHES ARE NAMED, 1987: FF95, FF99, FF9F (2026-12-23).** Each strobe followed back to its NOR2 of page X (FF9x) and a number wire.
             - **16 17980 = FF95 D6 (timer, low byte).** Strobe with exactly eight latches: 14 13788, 16 13604, 17 13336, 18 14068, 16 14208 (D3), 15 18154, 15 18712, 16 17980 (D6). Gate: NOR2 18 18712, output 18735 -> V 5373 -> 18630 = input of the strong inverter 16 18540-18640 (the cell map wrongly has two small cells there) -> 18562, low when written. Inputs: 18804 -> V 6153 -> 20306 over column 19 -> V 6784 -> 20620 = **number 5** of the decoder in column 19; 18769 = the page.
-            - **Beside it FF94's gate:** NOR2 18 18572, inputs 18595 (the same page wire, V 5908) and 18630 -> V 5939 -> jog at y 19045 -> jog at y 19818 -> V 5911 -> 19992 -> V 6811 -> 20480 = **number 4**. Output 18665 -> inverter 17 18862. From there to FF94's latches not followed.
+            - **Beside it FF94's gate:** NOR2 18 18572, inputs 18595 (the same page wire, V 5908) and 18630 -> V 5939 -> jog at y 19045 -> jog at y 19818 -> V 5911 -> 19992 -> V 6811 -> 20480 = **number 4**. Output 18665 -> inverter 17 18862. From there on: see the next entry.
             - The page wire's name at these two gates rests on the shared input and on numbers 4 and 5; it was not followed on the photo to X (14889).
             - **20 14872 = FF99 D6 (lines per field, high bit).** V 9999 -> passes under row 17161 -> V 10007 -> 20338 -> bend x 12430 -> 20268 over 26 -> V 13242 -> 19604 -> V 13870 -> 19499 -> V 14871 -> 14156 -> V 15617 -> 13493 -> V 16666 -> 13597 -> V 17421 -> 13701 -> V 18033 -> 14085 -> bend x 18900 -> 14155 over 34 -> bend x 19620 -> 14085 over 35 -> bend x 20425 -> 13980 = output of the strong inverter 36 13964 <- 14050 <- bend x 20445 <- 14085 = output of NOR2 36 14034. Inputs: 14120 = X; 14155 -> V 20180 -> 14329 = set number of the speed bit R1's pair (FFD9) = **number 9**.
               - **Independent check:** the same strobe goes east, 13980 -> V 21156 -> 15342 -> buffer 36 15306 -> latch 36 14988, known before as FF99 D2.
-              - Same strobe: buffers 20 13734 (latch 20 13416 = D7, a bit without a documented use), 20 14154 (20 13826, D5 by elimination, data not followed), 29 14118.
+              - Same strobe: buffers 20 13734 (latch 20 13416 = D7, a bit without a documented use), 20 14154 (20 13826 = D0: its data row 14124 is on V 7757; CORRECTED, was "D5 by elimination"), 29 14118.
               - A dark mark at (9993,17163) looks a little like a via between V 9999 and row 17161. It has no ring, and as a joint it would tie two outputs together: taken as a mark.
             - **23 18084 = FF9F D6 (horizontal offset).** Buffer row 18033 -> via (9392,18034) -> jogs under 18105 -> V 9384 -> 19990 -> 20026 (buffer 21 19984); and 18033 -> V 10268 -> 20058 -> V 11396 -> 18243 -> V 11962 -> 17545 -> V 11953 -> 16288 -> V 12861 -> 16427 -> V 14168 (15590-16415) -> 15588 -> via -> V 15126 -> 15483 over 29 -> V 15768 -> 15343 over 30 -> via (16690,15343) -> V 16695 -> 15204 = output of the strong inverter 31 15188 <- 15273 <- V 17100 <- 15412 <- buffer 31 15326 <- 15343 (right end) <- V 17130 <- 15169 = output of **NOR2 31 15082 = X and number F**.
               - Row 15343 at column 31 is TWO wires: the west one ends at its via (16690,15343), the cell's own row begins at x 16740. The tracer joins them.
-              - Buffers on it: 23 17978, 24 20018 (24 19700 = D4), 25 18188 (25 18294), 25 17490 (25 17596 = D1), 21 19984 (21 19656), 31 16108 (31 15790). The other bits are not named.
+              - Buffers on it: 23 17978, 24 20018 (24 19700 = D4), 25 18188 (25 18294), 25 17490 (25 17596 = D1), 21 19984 (21 19656), 31 16108 (31 15790). The other bits: next entry.
             - **All five FF9x gates read so far have the same build:** NOR2 of page and number, (buffer type 314 for some), strong inverter, strobe low when written.
+          - **FF94, FF95 AND FF9F ARE COMPLETE, 1987: EVERY BIT NAMED FROM ITS DATA WIRE (2026-12-23).**
+
+            | Bit | FF95 (timer low) | FF94 (timer high) | FF9F |
+            |---|---|---|---|
+            | D0 | 16 13604 | 18 14384 | 21 20692 |
+            | D1 | 17 13336 | 16 15152 | 25 17596 |
+            | D2 | 14 13788 | 16 15570 | 25 18294 |
+            | D3 | 16 14208 | 16 14686 | 21 19656 |
+            | D4 | 15 18154 | none | 24 19700 |
+            | D5 | 15 18712 | none | 21 20180 |
+            | D6 | 16 17980 | none | 23 18084 |
+            | D7 | 18 14068 | none | 31 15790 (HVEN) |
+
+            - Twelve timer bits, eight FF9F bits, as documented; no spare latch on any of the three strobes.
+            - **FF94's strobe:** 18665 -> V 5317 -> 18910 = input of the strong inverter 17 18822-18930 (two small cells in the map) -> 18840 -> V 5397 -> 14755 -> buffer 18 14712 (D0); and 18840 -> V 4615 -> jog at y 16345 -> V 4633 -> buffers 16 15898 (D2), 16 15480 (D1) -> jog at y 14930 -> V 4604 -> buffer 16 14592 (D3).
+            - **Data wires, as far as followed:**
+              - D0: 13638 -> V 4548 -> jog 16232 -> jog 16330 -> V 4557 -> jog 16810 -> V 4537 -> jog 18700 -> V 4586 -> 19993 over 17 -> V 5342 -> 14686 (18 14384 too) -> bend x 6110 -> 14510 over 19 -> V 6796 -> 14125 -> V 7757 (known D0) -> 20724 (21 20692).
+              - D1: 13638 -> V 5423 / 5415 straight up through the bus -> via (5410,12002) = D1. The same 13638 -> V 4689 -> 15454 (16 15152).
+              - D2: 13814 -> step x 3460 -> 13849 -> V 3934 -> 15873 over 16 (16 15570) -> bend x 4830 -> 15908 over 17 and 18 -> V 5830 -> 16046 -> V 6773 = the known D2 wire. 25 18294: 18313 -> V 11199 / 11193, known D2.
+              - D3: 19955 of 21 19656 is D3's known row.
+              - D4: 18457 -> bend x 4720 -> 18421 -> V 5427 -> 17723 -> bend x 6900 -> 17512 over 20 -> bend x 7425 -> 17477 over 21 -> V 8169 -> 17337 over 22 and 23 -> V 10240 = data wire of 24 19700.
+              - D5: 18736 -> step x 4070 -> 18666 over 16 -> V 4568 -> 17445 over 17 -> (5275,17445) -> jog -> V 5209 -> 18944 over 18 -> bend x 6235 -> 18909 over 19 -> V 6829 -> 14475 over 20 -> V 7563 -> 17757 over 21 -> bend x 8350 -> 17791 over 22 and 23 = the known D5 wire (23 17350). From (8347,17791) down V 8347 -> small steps at y 18400-18650 -> V 8337 -> jog at y 19675 -> V 8356 -> 20200 (21 20180).
+              - D7: 14091 -> V 6238 -> 13916 -> V 6940 -> 13706 = D7. 31 15790: 16076 = D7's known row.
+            - Not every joint of every wire was seen in the photo; the wires that join an already known data wire were.
+            - Tracer traps met: row 15873 does not reach the cap at (4860,15873), it bends to 15908; row 18944 at column 19 is two wires.
           - **Delay line, where it stood (SOLVED above):** its input is NOT(clear OR likely test). With the clear line a plain reset again, eight delayed copies picked by the count still have no known purpose. OPEN. What drives V 16968 is the next step there. No sign that it clears the horizontal counter in mid line, so nothing new for the missing sync count.
           - **FALSE JOIN in the net data, n81042:** at (18818, 16870-16918) the column 33 row 16912 steps UP to column 34 row 16878 (n87889). It does not meet the via (18850, 16912), which joins column 34 row 16912 to V 18850. In the same way the left row 16878 steps up to 16840. V 18850 is an OUTPUT wire: strong buffer in column 34 -> V 18850 -> row 21715 -> row 21745 -> x 12180 -> two gates of the pad driver at x 10900.
           - **Selects are shared by both copies.** Followed on the photo: s0 = 8344 -> 9 7819 -> V 17302 -> row 7156 over column 10 -> V 18202 going up. s1 = 7542 -> 9 7646 -> V 17355 -> row 7190 -> V 17907 -> row 6807, to the right. s2 = 7471 -> row 8447 over column 9 -> V 17128, 17150 -> row 9040 over column 10 -> V 18275. Sources not reached. The net data joins s0, s2 and h1 into one wire (n71311); that join is FALSE, on the photo they are three wires.
