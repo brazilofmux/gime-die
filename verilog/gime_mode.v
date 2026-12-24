@@ -1,6 +1,7 @@
 // 1986 GIME (TCC1014 / VC2645QC): the mode wires that steer the colours and the dot rate, transcribed from the die photos. See NOTES.md.
 // Inputs are register bits in true sense. The register names are inferred: the data bits and the use match the documents,
 // but no address decoder has been read. Positions are metal-photo column and row.
+// The 1987 has the same gates for graphics, cres1 and attr_en, followed from the latches to the dot rate gates (see NOTES.md).
 module gime_mode (
     input  wire coco,        // latch 112: D7 of an 8-bit register, taken as FF90 bit 7 (1 = CoCo 1/2 mode)
     input  wire bp,          // latch 91: FF98 bit 7 (1 = graphics)
