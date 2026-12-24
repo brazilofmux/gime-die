@@ -3909,6 +3909,7 @@ Verilog `gime_cpuport.v`, proof `check_cpuport.py`. Read from the average of all
 - **OPEN: the 1986 reads $00 there** (Luc), with the same pin circuit. Something on that chip must pull the wires low. Not found. (Searched in the next section: the palette and the MMU registers are not the cause, and D0, D1, D3 have no unknown driver.)
 
 ## READ AND WRITE GATES OF THE PALETTE AND THE MMU REGISTERS (1986, 2026-12-24); WHAT PULLS THE EMPTY REGISTERS TO 0: NOT FOUND
+**(A 1986 has since given 126, not 0: see "HARDWARE: `PRINT PEEK(&HFF80)` GIVES 126 ON A 1986". There may be nothing to find.)**
 Verilog `gime_arrayrw.v`, proof `check_arrayrw.py`.
 
 | | Select AND E | Read | Write |
@@ -3929,6 +3930,14 @@ Verilog `gime_arrayrw.v`, proof `check_arrayrw.py`.
   - The arrays are out: their gates above are closed for empty registers.
   - Luc's test value on the 1987 was $1B, so $00 on the 1986 proves a 0 on bits 0, 1, 3 and 4 only.
   - Not excluded either: a different cycle before the read in Luc's program.
+
+## HARDWARE: `PRINT PEEK(&HFF80)` GIVES 126 ON A 1986 (2026-12-24, by Discord; tester not named, CoCoSDC plugged in)
+- **The leftover-byte reading holds on this 1986:** 126 = $7E is the byte after `LDB ,X` in BASIC's PEEK, as predicted from the pin circuit. The prediction was made for the 1987; for the 1986 a 0 was expected from Luc Dion's list. **That expectation was wrong for this machine.** The die was right: no pull-down was found, because LIKELY there is none.
+- **So "empty registers read $00 on a 1986" is not general.** Do not use it as a rule in an emulator.
+- **Why Luc's 1986 gave $00 is open.** One difference: before PEEK's read the last byte came from RAM, through the chip's own latches. With an extended address (LDA $FF80) the last byte comes from the ROM through the data pins (the dead cycle at FFFF, $1B). Which instruction Luc's program uses is not known here.
+- **CoCoSDC:** nothing on it should answer at FF80, and it would not explain a $7E. Not tested without it.
+- **Next test:** `hwtest/LEFTOVER.BAS` does both kinds of read. Predicted from the gates, both chips: PEEK 126, LDA 27 ($1B). A 0 for LDA on a 1986 would repeat Luc's result and point at the way in from the pins.
+- One machine, one report. No 1987 result yet.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
