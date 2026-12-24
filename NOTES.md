@@ -1026,7 +1026,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - Its two data inputs: 17402 = the signal E (driven by 7 5934) and 17297 = V 18568, the RAM selectors' phase wire. Which one passes in normal running is NOT READ. That it is E (one step per line instead of several per character) is by use only, and how often E moves is not read either.
             - **Two-stage driver 31 15440-15730, settled:** input 15552 (gate contact (16902,15555)), first stage's output = row 15450 and the second stage's gate, second stage's output = row 15727 (metal 1 strip x 16890 down to the via (16885,15723)). Row 15692 has no via there: the strobe only passes over. So the driver buffers the flip-flop's output (16110 = 15552), true on 15727 and inverted on 15450.
             - Loads of 15727: a cell in column 32 from about 15680 (looks like a latch; 13 other places in the chip match it at 0.75 or better) and the unmapped cells at 32 16110, 29 15620, 31 16808. None read.
-            - **HSYNC (16563) goes on west**, partly by the tracer: V 18768 -> 16633 -> 16668 over 32 and 31 -> metal 2 bend at x 16540 -> y 16773 -> x 16450 -> 16808 over 30 -> V 15712 -> 16949 over 29 -> V 14599 -> 16879 over 28 -> bend at x 14110 -> 16950 over 27 -> bend at x 13380 -> 17056 over 26 -> V 11991 -> 17998 = switch 25 17954. (So 17056 / V 11991 is not the read/write wire, which ends at (14170,16950).) A timer clock switch would fit there, as on the 1986; not read.
+            - **HSYNC (16563) goes on west**, partly by the tracer: V 18768 -> 16633 -> 16668 over 32 and 31 -> metal 2 bend at x 16540 -> y 16773 -> x 16450 -> 16808 over 30 -> V 15712 -> 16949 over 29 -> V 14599 -> 16879 over 28 -> bend at x 14110 -> 16950 over 27 -> bend at x 13380 -> 17056 over 26 -> V 11991 -> 17998 = switch 25 17954. (So 17056 / V 11991 is not the read/write wire, which ends at (14170,16950).) It IS the timer clock switch, READ since, see "THE 1987 COUNTER CELL AND TIMER ARE READ".
             - **(First half WRONG, see the next entry.)** **STILL OPEN:** the flip-flop 34 16078 has HSYNC on its data row and is cleared through the switched sync, so if its clock is a per-line signal its output is a pulse on every line. The load gate 30 14452 has that wire (14540) and the old mode wire (14470) as inputs. A reload on every line in the old modes is ruled out by the measurements. So one of these is still wrong or unread: how often the clock moves, the sense or name of 14470, or the use of w. The name ROW STEP for 14540 is not supported by its source.
           - **(HALF WRONG: HSYNC does only pass over, but 16285 is NOT the data pin; the data comes from the switch built onto the cell. See "THE 1987 END OF ROW IS FOUND".)** **THE DATA PIN OF THE FLIP-FLOP 34 16078 IS 16285; HSYNC ONLY PASSES OVER (1987, 2026-12-23).** Method: other copies of the same cell found by the acid photo (tools/copies87.py), the same row then compared in metal, with and without a wire (tools/mont87.py).
             - **Row 16563 (HSYNC) is not a pin:** of 14 copies (match 0.64 or better) six have no metal 2 wire at that height at all (12 3630, 12 4454, 13 4558, 26 15242, 32 14826, 37 18154). The type 40 pin map (+489) does not hold for this cell.
@@ -1573,7 +1573,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
     - By the same count, not by transistors: NAND5 type 161 output +155, type 157 +190, NAND3 type 253 +17. Others open. NAND8 type 88 stays at +17.
   - **Wires cut by dirt: 216 joined again** (maps/heal87.csv). tools/heal87.py finds facing wire ends; those in the open channels (275) were each looked at in the photo.
   - tools/cross87.py joins the two ends of a row over a gate, one from each side (a row holds at most one pin); tools/gates87.py then lists the NAND gates of some columns with input names; tools/orient87.py checks which way up each gate is; tools/tips87.py shows where a wire was lost.
-- **THE COUNTER FLIP-FLOP: 35 copies, in three groups of 12, 7 and 16** (tools/meancell87.py from column 29 15172: 35 copies match 0.68 or better, the next 0.50). A 795 px cell, clock inverter included, not in the 1986 set. Columns 14-17: 12. Columns 23-25: 7. Columns 26-37: 16. The 1986 chip's loadable counters have 12 (timer), 7 (FF9F) and 16 (start address A3-A18) stages. INFERRED from the numbers and from the places (the adder's operand A wires leave toward columns 23-25, B toward the right), not from register addresses.
+- **THE COUNTER FLIP-FLOP: 35 copies, in three groups of 12, 7 and 16** (tools/meancell87.py from column 29 15172: 35 copies match 0.68 or better, the next 0.50). A 795 px cell, clock inverter included, not in the 1986 set. Columns 14-17: 12. Columns 23-25: 7. Columns 26-37: 16. The 1986 chip's loadable counters have 12 (timer), 7 (FF9F) and 16 (start address A3-A18) stages. INFERRED from the numbers and from the places (the adder's operand A wires leave toward columns 23-25, B toward the right), not from register addresses. (The 12 are the timer, READ since by data, load and event wires.)
   - Links (called ripple at first; for the 7-stage group they are carries, see "1987: THE CLOCK OF THE FF9F COUNTER IS READ"): the -2 end of one goes to the +104 pin of the next: 14 14159 -> 15 13356 -> 15 15101 -> 15 15973 -> 14 17092; 15 14229 -> 14 15276; 24 20199 -> 25 20095 -> 25 18941 -> 23 18452; 23 20164 -> 24 18802; 30 15660 -> 29 15172 -> 28 15102.
   - Pin rows by statistics (tools/pins87.py 700): +35, +70, +489, +524 are only passed over. Others not named yet.
   - So the 1987 row step logic should sit around the first six of the 16.
@@ -4001,9 +4001,46 @@ Same circuit as `gime_xclk` in `verilog/gime_refresh.v`, pin for pin. With the e
 - **Selects:** two AND2 (type 260). S1 <- V 19130 <- 11065 = column 11 10944 (10960, 11030). S2 <- bend x 18575 <- 11554 = column 10 11536 (11589, 11657). **Shared input: 11030 = V 17932 = 11589 -> V 17054 = signal E, the visible line,** the very wire that switches the address bits (it was listed as a load of E long ago).
 - **Q** (to S1) = 10960 = V 18578 (9435-10949) = output of NAND3 column 11 9304. Input 9355 = V 18453 = output of 11 8432 (text, HRES2, NOT CRES0), a term only Q has on the 1986. **P** (to S2) = 11657 -> bend x 18302 -> 11589 over column 11 -> V 20100 -> V 20075 -> 8447 = output of NAND2 column 13 8408. Input 8482 = output of 13 8500 (text, NOT HRES2, NOT CRES0), a term only P has. The other inputs (9320, 9390; 8412 <- 13 7930) are not followed to their gates.
 - **Output:** 11449 -> V 19157 -> 11554 -> three-finger inverter 11 11536 -> 11658 -> V 18571 -> through the supply bus -> 12776 -> V 12030 -> hidden step under row 17196 -> V 12048 -> hidden step left under row 17475 -> V 12018 -> 18732 -> **two-phase clock driver column 25 18606 (type 105, the type that drives the crystal divider, 13 3128)** -> 18661 and 18870.
-- **ALL STAGES SHARE THE CLOCK: the 1987's FF9F counter is synchronous.** The two phases go to +384 and +454 of the counter cell. Looked up at six of the seven stages (25 18941, 25 20095, 24 20199, 23 18452, 23 20164, 24 18802): the same two wires (V 11261 / 10383 and V 11141 / 10035). The pins are 70 apart, like the clock pins of the divider stages. So the link from the -2 end of one stage to +104 of the next, called ripple before, is a carry. That it is the clock and not the load rests on where the wire comes from; the inside of the cell is not read. The 1986 counter ripples.
+- **ALL STAGES SHARE THE CLOCK: the 1987's FF9F counter is synchronous.** The two phases go to +384 and +454 of the counter cell. Looked up at six of the seven stages (25 18941, 25 20095, 24 20199, 23 18452, 23 20164, 24 18802): the same two wires (V 11261 / 10383 and V 11141 / 10035). The pins are 70 apart, like the clock pins of the divider stages. So the link from the -2 end of one stage to +104 of the next, called ripple before, is a carry. (The inside of the cell is read since: they are the clock pins, see the next section.) The 1986 counter ripples.
 - **Switch polarity:** E = 1 in the visible line, the sum enters at +35, and select 1 picks +35 on type 150. So E = 0 passes the line counter.
 - **Not read:** the load wire of the counter, and the seventh stage's clock pins.
+
+## THE 1987 COUNTER CELL AND TIMER ARE READ (2026-12-24)
+`verilog/gime87_timer.v`, `check_timer87.py` (proved, three broken copies fail, ten cases measured by Luc Dion on a 1987 agree).
+
+**The cell** (795 px, 35 copies, mean picture of all of them; seventh FF9F stage found = column 23 19292 flipped). Narrow strip = N, as everywhere. From the cell start:
+
+| Pin | Use |
+|---|---|
+| +104 | carry in |
+| -2 | carry out = carry in AND Q (NAND2, inverter) |
+| +174 | select: 1 = data, 0 = Q XOR carry |
+| +279 | data |
+| +384, +454 | the two clock phases. First latch open while +384 = 1; data taken when +454 rises |
+| +589 | clear, active low |
+| +728, +763 | inverse of Q, Q |
+
+- Half adder (NAND2, OAI21, inverter), an inverting switchable driver for the data against a pass switch for the sum, then two latches. **So a load needs a clock edge, and a chain of these cells is a synchronous counter.** That +384 / +454 are clock pins no longer rests on where the wire comes from. It agrees with the earlier reading "the step is taken when E rises" (+454 = the step, buffered).
+- Not read: how the clear acts inside the second latch (the lower metal between +560 and +660), and a second input (contact +490) of the NAND2 in the first latch's feedback. Q going to the XOR is by function: with the inverse the cell could not hold its value.
+
+**The group of 12 in columns 14-17 is the timer.** It was placed by the number 12 only. Now:
+- **Data** (+279 <- inverse outputs of the latches): bit 2 14 13788, 3 16 14208, 4 15 17700, 5 15 18712, 6 16 17980, 7 18 14068, 9 16 15152, 11 16 14686, followed wire by wire. 8 (18 14384) and 10 (16 15570): the rows meet the latch pins (14616, 15805), not seen end to end. 0 and 1 by order.
+- **Carry:** 14 14160 -> 15 13357 -> 15 15101 -> 15 15973 -> 14 17093 -> 14 17965 -> 14 16149 -> 17 14962 -> 17 14091 -> 15 14229 -> 14 15277 -> 15 16847, the same order as the data bits. Links 6-7, 7-8 and 8-9 go through short jogs taken from the tracer. Bit 0's carry in (14862 -> V 2889 -> 17027) ends on the tie 14 16952; that it is tied to 1 is by use.
+- **Load = OR2 16 17698:** output 17724 = V 3512 (columns 14, 15) and V 4806 (column 17); inputs 17759 = carry out of bit 11 (V 4050) and 17794 -> V 4728 -> 18910 -> V 5317 = 18665 = **the FF94 write signal** (NOR2 18 18572).
+- **Event = flip-flop 17 18152:** data 18247 <- V 4816 = the same carry out; clock 18211; output 18666 = V 5261 -> V 6151 (interrupt, text blink, known).
+- **So at 0 the event flips on the very edge that reloads: period N + 1.** The 1986 registers the zero first and lets the load act by itself for one more clock, N + 2. Both known figures now have their cause.
+
+**The clock.** Two-phase driver 16 17302-17650 (one large cell, the map has 365 + 105 there): input 17445 = V 4485 = also the event's clock; outputs 17312 (inverted) and 17650. V 4485 -> 18213 -> bend x 5440 -> 18246 over 18, 19, 20 -> V 7408 -> 18140 over 21 -> bend x 8645 -> 18175 over 22, 23 -> V 10062 -> 19010 over 24 -> V 11023 -> 18139 = **output of the switch 25 17954** (type 162).
+- Input at select 1: 17998 = HSYNC (V 11991, known). Input at select 0: 18103 -> V 11425 -> 19849 over 24 -> 19885 over 23 -> 19920 over 22 -> V 8604 -> 19816 over 21, 20 -> V 6871 -> 20166 = crystal / 8 (known at the step x 6220).
+- Select 17964 <- V 11288 <- 18941 <- V 10327 <- 18766 <- V 9300 <- 18837 = **NOR2 22 18782** of 18906 = V 9474 = FF91 D5 (latch 23 17350) and 18872 = V 8284 -> 18384 -> V 7555 -> 18664 = **the FF94 write signal again**.
+- **So while FF94 is written the timer runs on crystal / 8, whatever D5 says.** Needed: the load waits for a clock, and a line is far longer than a write.
+- FALSE JOIN: row 18213 at column 16. The left piece is the pin of latch 16 17980 and ends in a cap at x 4435.
+
+**What this explains (measured by Luc Dion, gime-measurements section 1, before this was read):**
+- "Write 0 to a running timer, 0.89 MHz: flag at once" on the 1987 (the 1986 waits for the next HS). At 0.89 MHz a write lasts two fast clocks: the first loads 0, the second finds it.
+- "1.79 MHz: at once if written 0 to 8 cycles after HS, otherwise at the next HS". The write lasts only one fast clock. When it ends the clock goes back to HSYNC, and if that is high there is one more rising edge. The sync of the 1987 is 9 cycles wide.
+- "Pending reload is cancelled": there is none, a write loads directly.
+- With N > 0 that extra edge must not count, or a restart during sync would run out one line early. Measured, M5_V0.6_1987 Z001-Z012 (+0 to +11 cycles): no shift. So the edge still finds the load on. This order of two falling signals can't be read from the photos.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
