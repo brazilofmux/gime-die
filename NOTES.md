@@ -3711,8 +3711,22 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **Result: open for one crystal clock (35 ns) in every 16: clock 5, or clock 7 when the select is 1.** Same count as the video strobe: video takes its two bytes at clocks 12 and 1 of the next 16. So every 16 clocks (0.56 us) hold three bytes from RAM: two for the picture, one for the processor.
 - **No address, no R/W, no E in it:** the latches take whatever is on the RAM pins in every such slot. At 0.89 MHz that is twice in one CPU cycle; the last one before the end of the cycle counts.
 - **On a write** the latches also open and see the RAM pins. That does not settle whether their drivers meet the CPU's data on the inner bus: still OPEN.
-- **OPEN: the select.** 7679 <- V 19055 / V 19050 (also row 6003 at 12 5916 and row 5759 at 12 5744) <- 8342 over 11 -> metal 2 bend down at x 18392 -> 8482 over 10 -> bend down at x 17475 into a crowded spot near y 8580. Something moves the CPU's slot by two crystal clocks (70 ns). GUESS: a memory speed choice. This V 19050 is not the NOT HRES2 wire of the same number.
-- **A twin:** 12 6200-6365 (output 6213 -> V 19514 -> 3770 -> two-stage buffer 11 3760-3910, output row about 3900) sits beside this one. Not read; LIKELY RAS or CAS.
+- **The select** 7679 <- V 19055 / V 19050 (also row 6003 at 12 5916 and row 5759 at 12 5744) <- 8342 over 11 -> metal 2 bend down at x 18392 -> 8482 over 10 -> bend down at x 17475 into a crowded spot near y 8580. **LIKELY the processor's A0**, see the next section. (First guessed to be a memory speed choice: WRONG.) This V 19050 is not the NOT HRES2 wire of the same number.
+- The cell beside this one, 12 6200, is the write gate (first guessed to be RAS or CAS: WRONG).
+
+## THE WRITE ENABLES WE0 AND WE1 (1987, 2026-12-24)
+- `verilog/gime87_we.v`, `check_we87.py` (proved).
+- **12 6200-6365 is an AND-OR-INVERT, not a driver:** output 6283 = NOT((6213 AND 6248) OR 6317 OR 6352), from the gate contacts in the acid photo. High = write.
+  - 6317 = V 19229 = the R/W pin, high = read. So a read can never write.
+  - 6352 <- V 20511 <- 6842 = NAND2 13 6790 of 6807 (V 20967 / 20966 = NOT crystal/16) and 6876 (V 20225 <- 7575 <- V 19241 <- 9843; called u). So writes happen only while crystal/16 = 0, the half that also holds the processor's read slot.
+  - 6213 = s: V 19514, V 20245 -> same-layer bend at y 9774 (photo) -> V 20274 <- 11414 = output of NAND2 12 11364. Its input 11379 = V 19156 = output 10925 of OR2 11 10804 (inputs crystal/16 = V 19078, and V 18163). The other input, near 11449, is not followed. s also goes to 3770 = buffer 11 3760 -> 3909 -> V 18269 -> 3351 -> V 17536: a widely used wire (tracer route only).
+  - 6248 = t <- V 19424 <- 7226 = output of NAND3 12 7210. Inputs not followed.
+- **The split:** 6283 -> V 19605 -> 5934 -> metal 2 bend x 20330 -> 5899 feeds two NAND2:
+  - 12 5814 with NOT select (inverter 12 5744, 5794 -> bend -> 5829): output 5864 -> V 19605 (another piece) -> 4293 = driver 11 4114 -> 4189 -> V 18573 -> 2950 -> V 2424 -> 2815 -> V 2255 -> **pad WE0**.
+  - 12 5916 with the select (6003): output 5968 -> V 19368 -> 4014 -> V 18237 -> 3910 = driver 10 3880 -> 4015 -> V 17398 -> 2920 -> 2923 -> 2888 -> 2892 -> 2904 -> V 2323 -> 3793 -> V 2232 -> **pad WE1**. Rows 2920 to 2892 are one wire drawn at slightly different heights: straight in the photo at x 15200-15500, 11500-11750 and 17300.
+- **So select 0 = bank 0, select 1 = bank 1.** The same select moves the read slot from clock 5 to clock 7. A signal that picks the byte of a 16-bit word is the processor's lowest address bit: **the select is LIKELY A0** (even byte = bank 0 = clock 5, odd byte = bank 1 = clock 7). By use, not by wire: the route to the A0 pad is not closed.
+- It fits the video side, whose two bytes also come one after the other (clocks 12 and 1).
+- **OPEN:** the exact clocks of the write pulse (needs t, u and the second input of s); the wire from the select to A0.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
