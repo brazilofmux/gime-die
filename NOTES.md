@@ -3922,10 +3922,13 @@ Verilog `gime_arrayrw.v`, proof `check_arrayrw.py`.
 - **Read driver per column:** at the top of each array column (y 3780-4200) there is a driver on the data wire, with two control rows 3785 and 3815 (the control and its inverse).
 - **Why the 1986 returns $00 from empty registers (Luc Dion) is STILL OPEN.** Looked for: anything besides known cells on D0-D7. Method: every row of each data wire that touches a cell column (`busbits86.py` nets), minus the known latches, RAM latches, flags and arrays.
   - For D0, D1 and D3 nothing is left that is not a known register latch (the five rows in column 16 are the latches of `latches16.json`), an interrupt flag, or a gate input. No repeated pull-down cell, no unknown driver.
-  - D2, D4, D5, D6, D7 were listed but not cleared row by row.
+  - **D4 cleared too (same day, later):** 16574 (column 15) and 16491 (column 10) = interrupt flags; 9563 only passes over column 16 (-> V 6662 -> columns 17 and 16, 9006 / 8972: LIKELY the way to latch 120, not followed to the pin); the rows 15683, 16683, 16858, 17048, 17730, 18046, 14714, 16316 are the flags' clear wire, joined to D4 by the tracer. **So all four bits known to read 0 (0, 1, 3, 4) have no unknown driver and no pull-down cell.**
+  - D2, D5, D6, D7 (these are 0 in $1B anyway): D2 15445 and 16983 turn on vias just left of column 8, D6 17264 passes over it. The rest not cleared row by row.
+  - **The text dot drivers (E1) are only three:** the wire V 16038 / V 16046 ends on 9795, 10703, 11366 (drivers of D0, D1, D5) and on the OR2 input 12169. No other load found. The 1987 has seven.
+  - **What is left is not a separate cell:** something inside the port slice or the arrays' column drivers, or an effect of charge on the long D wires (they run through both arrays). The gates alone do not give the 0.
   - The arrays are out: their gates above are closed for empty registers.
   - Luc's test value on the 1987 was $1B, so $00 on the 1986 proves a 0 on bits 0, 1, 3 and 4 only.
-  - Not excluded: something inside the port slice too small for the averaged photos; the text dot drivers of the bits not looked for; a different cycle before the read in Luc's program.
+  - Not excluded either: a different cycle before the read in Luc's program.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
