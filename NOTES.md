@@ -3127,7 +3127,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Next:** the right array's address wires (V 19552 -> column 9 10489 and column 8 11227; V 19581 -> column 6 10882; V 19609 -> 10845; V 19638; V 19702 -> column 8 14098): A13-A15, the task bit and the write address. Then the inputs of the three off-value gates.
 
 ## The video address is a sum: row start + FF9F counter; Z0-Z7 = A1-A8 / A9-A16, Z8 = A17 / A18 (2026-12-22)
-`verilog/gime_vsum.v`, `check_vsum.py` (proved with `gime_zmux.v`; four broken copies fail). The proof fills A12, A15-A18 and a zero carry into A3 with the same cells; those are not read. (A5-A8: read 2026-12-24, see "1986: A5-A8 OF THE VIDEO ADDRESS ARE READ".)
+`verilog/gime_vsum.v`, `check_vsum.py` (proved with `gime_zmux.v`; four broken copies fail). The proof fills A12, A15-A18 and a zero carry into A3 with the same cells; those are not read. (Carry into A3: read since, it is a tie to 0. A5-A8: read 2026-12-24, see "1986: A5-A8 OF THE VIDEO ADDRESS ARE READ".)
 
 **Order of the data inputs in every selector:** S1 = 1: +35 (processor), +140 (video) = the high half. S1 = 0: +105 (processor), +175 (video) = the low half. Which half goes out first in time is not read.
 
@@ -3963,17 +3963,17 @@ Verilog `gime_arrayrw.v`, proof `check_arrayrw.py`.
 
 | Bit | Switch | Select | Input 1 (visible) = sum | Input 0 (blanking) = line counter |
 |---|---|---|---|---|
-| A5 | column 16, 13497 (out) - 13682, upside down | 13682 | 13638, LEFT side -> 13648 -> V 6737 -> NAND4 column 19 3240 | 13533 -> 13500 -> V 8747 -> 13363 -> V 11409 -> 13308 -> corner x 13520 -> 13279 -> 13212 -> 14162 = V 19662 = **b1** |
+| A5 | column 16, 13497 (out) - 13682, upside down | 13682 | 13638, LEFT side -> 13648 -> V 6737 -> NAND4 column 19 3240 (WRONG cell: it is column 17 3767-3908 -> 3910 -> V 6757, see "THE CARRY CHAIN") | 13533 -> 13500 -> V 8747 -> 13363 -> V 11409 -> 13308 -> corner x 13520 -> 13279 -> 13212 -> 14162 = V 19662 = **b1** |
 | A6 | column 11, 13941-14116 | 13941 -> V 13289 -> 14671 | 13976 -> V 12676 -> NAND4 column 11 13660 | 14081 -> x 13556 -> 13592 -> V 14804 -> 13455 -> V 15561 -> 14199 -> V 19817 = **b2** |
 | A7 | column 12, 14671-14846 | 14671 | 14706 -> V 12056 / 12071 -> NAND4 column 12 11946 | 14812 -> 14009 -> x 13851 -> 13349 -> V 14964 -> 13073 -> V 15504 -> 14300 -> 13885 = V 19879 = **b3** |
 | A8 | column 12, 15614-15788 | 15614 | 15648 -> V 12032 -> NOR2 column 12 15404 | 15753 -> 15651 -> V 13169 -> 15582 -> 15271 -> V 16238 -> 15033 -> V 17071 -> 14233 -> V 18768 -> 11790 = V 19846 = **b0** |
 
 - **The select is one wire, V 6517 = the horizontal blanking latch** (column 17 18110), directly, with no flip-flop between as on the 1987: 17063 over column 15 -> V 9151 -> 15913 -> 15706 -> V 11137 -> 15604 and 14660.
 - **What it means: refresh.** A1-A8 is the row address of the RAM chips. In blanking the FF9F counter supplies A1-A4 and the scan line supplies A5-A8. 16 counts x 16 lines = all 256 rows, each once, in 16 lines = about 1 ms. Blanking lasts 20 counts of the 114, so 16 fit. The order b1, b2, b3, b0 does not matter for that.
-- **A3's row start is held at 0 in blanking:** AND2 column 17 15597 (V 6517), 15667 (<- V 5423 <- 13432 <- V 4753, the A3 flip-flop) -> 15702 = V 5297. For A4 the same is likely, not followed (V 10757 north of 14594). The refresh works without it too; proved both ways.
+- **A3's row start is held at 0 in blanking:** AND2 column 17 15597 (V 6517), 15667 (<- V 5423 <- 13432 <- V 4753, the A3 flip-flop) -> 15702 = V 5297. For A4 the same: READ since, column 11 14936. The refresh works without it too; proved both ways.
 - **Adder operands:** counter bits: A5 V 5504 (column 18 3241, 3417, 3697); A6 Q 7745 -> corner x 5340 -> 7886 -> V 10904; A7 Q 7988 -> 8482 -> V 7400 -> 9811 -> V 9980. Row starts: A5 V 4335 -> 3834; A6 V 4494 -> 9945 -> V 7689 -> 11348 -> V 11139; A7 V 4787 -> 13084 -> 12940 -> V 9904 / 9916; A8 12320 -> 12591 -> V 9160 -> V 10239.
 - **A7's full adder:** NAND3 column 13 11530 (11425, 11460, 11496), NOT carry V 10950, NANDs 11563, 12264, 12404 -> NAND4. **A8 is a half adder:** AND2 column 13 15288, NOR2 15322; its carry V 11437 -> 17254 is A9's operand, so the chain joins the part read before. Carry into A6 = V 11412 / 11425, from A5's place at the top of columns 18 and 19.
-- **Not read:** A5's gates pin by pin; carry A7 -> A8 between NOT carry V 10950 and the inverter column 12 14566 -> 14602 -> V 10693 (V 11047, 13782) . The counter's clock during blanking: READ since, next section.
+- A5's gates and the carry A7 -> A8: READ since, see "THE CARRY CHAIN". The counter's clock during blanking: READ since, next section.
 - **False joins found:** V 8903 (a CPU data wire) and the A5 switch at (7220, 13638); reset row 14417 and V 11137 (which starts at 14670); V 11595 joins A8's output 15788 to the stub 15858; V 10758 and row 14590. The timer flag's gate column 12 15486 looks like part of A8's adder and is not.
 - **Q of upside-down counter flip-flops:** counted from the other end: A6 7745, A7 7988.
 
@@ -4063,6 +4063,35 @@ Same circuit as `gime_xclk` in `verilog/gime_refresh.v`, pin for pin. With the e
 - **Result:** the load is on for one count's time, across the beginning of count 20 (wide) or 28 (narrow). In every mode, also with the slowest clock of 8 counts, exactly one step falls in it, because both numbers leave 4 when divided by 8 and CK/128 changes there. So FF9F is taken once per line, at the picture start, as on the 1986.
 - **Traps:** cells87.csv has 5 8918 and 5 8986 as two cells; they are one buffer. Row 8973 only passes over it (RAMD1). The ring at (13528,6950) is a surface mark, smaller than a via.
 - **RAMD1 from its pad:** (19040,1190) -> V 20592 -> pin buffer 13 3728 -> 3909 -> V 20026 -> under 7330 -> V 19996 -> 8691 -> V 19344 -> 9285 -> V 18394 -> 9984 -> V 17424 -> 10264 -> V 16453 -> 10612 -> 10683 = data of RAM read latch 7 10664 (D1, as named) -> V 14525 -> 8658 -> V 13676 -> 8973 -> 9007 -> V 12916 -> V 12904 = d1 screen byte latches 4 8606, 4 8188 (as named).
+
+## 1986: THE CARRY CHAIN OF THE VIDEO ADDRESS IS READ FROM A3 TO A8; A5'S ADDER PIN BY PIN (2026-12-24)
+Closes "not read" for A5, the carry into A3, A3 -> A4, A4 -> A5 and A7 -> A8. The equations in `verilog/gime_vsum.v` and `gime_refresh.v` were right; only the labels change.
+- **A5 = one full adder in columns 18 and 17, y 3100-3910** (photo and transistors). x = counter bit 4 = V 5504 (18 3241, 3417, 3697; 17 3210). y = row start = V 4343 (18 3171, 3765; 17 3171, 3279). z = carry in = V 5448 (18 3102, 3346; 17 3139, 3454).
+
+| Gate | Output | To |
+|---|---|---|
+| NAND2 zy, 18 3102-3171 | 3138 | V 5240 -> 3626 |
+| NAND2 zx, 18 3346-3417 | 3382 | V 4804 -> 3556 |
+| NAND2 xy, 18 3697-3765 | 3730 | V 5210 -> 3591 and 3662 (tied) |
+| carry gate (type 163), 18 3486-3662 | 3486 = NOT carry | V 5713 -> 17 3384, joins 17 3350 and 18 3313 by a metal 2 bend at x 5720 |
+| NAND3 xyz, 17 3102-3210 | 3102 | V 6094 -> 3871 |
+| NAND2 x, NOT carry, 18 3241-3313 | 3279 | V 5181 -> 17 3767 |
+| NAND2 y, NOT carry, 17 3279-3350 | 3313 | V 6151 -> 3803 |
+| NAND2 z, NOT carry, 17 3384-3452 | 3418 | V 6121 -> 3839 |
+| NAND4, 17 3767-3908 | 3908 = sum | 3910 -> V 6757 -> V 6737 -> blanking switch 13638 |
+
+  - **CORRECTED:** the sum gate was given as "NAND4 column 19 3240". That row is the output of the A0 pin's input buffer (type 117), V 4221.
+  - Row 3520 over both columns only passes.
+- **Carry into A3 = 0, a TIE CELL.** z of A3 = V 4780: rows 16015, 16713, 16290 (the LEFT piece only, a pin of column 19's NAND2 16221-16290; the right piece from x 4802 is V 5239) and 16258. Row 16258 of column 18 lies on a supply strip with ONE contact on its left side instead of two, and a via onto the left rail in its place, the mirror image of the tie-high cell of A17. The left strip is the N side here (series stacks without middle contacts), so the rail is ground.
+- **A3's other operands:** V 5297 = row start; V 4400 = row 17306 = Q of counter bit 2 (column 19 17238-17885), checked on the photo.
+- **A3 -> A4:** NOT carry 16435 -> V 6821 -> 16329 over column 16 -> V 7710 -> 18042 over 15 -> V 8331 -> 17904 over 14 -> V 9928 -> 17279 over 13 -> V 10724 -> 16965 / 16975 over 12 -> V 12698 -> **inverter column 11 16315 -> 16352** -> V 12764 / 12777 -> 9435 -> V 10777 / 10773 / 10758 = x of A4. The crossings of columns 12 to 16 mostly by the tracer.
+- **A4 has gates in two places.** Up: NAND2s column 12 9364-9435 (zx), 9469-9539 (zy), column 13 10587-10656 (xy); carry gate column 11 10798-10973, inputs 10798 = 10868 (V 12575 <- 9505), 10833 (<- 10620), 10901 (<- 9399), output 10973. Down: the sum gates in columns 13 and 14, y 18780-19240, as read before.
+  - z = V 10023 / 10038 -> 7858 -> bend x 8347 -> 7821 -> V 7828 -> 7680 -> bend x 6381 -> 7503 -> V 5260 -> 7327 -> V 4214 -> 7290 = Q of counter bit 3 (column 19 6823-7386, upside down).
+  - y = V 11190 / 11198 / 11213 -> 9539 -> V 12302 / 12292 -> 14952 = **AND2 column 11 14936**; inputs 15059 (<- V 12084 <- 14671 = V 6517, blanking) and 14989 (<- 15148 <- V 9965 <- 14969 <- V 8490 <- 14827 <- V 7674 <- ... 11241 at column 17, tracer). So A4's row start is held at 0 in blanking like A3's. NOT followed: its end at the A4 stage's flip-flop (column 18 14806).
+- **A4 -> A5:** NOT carry V 11365 = 18689 = V 12473 / 12484 = 10973 -> V 12494 -> **inverter column 11 4167 -> 4131** -> bend -> 4055 -> V 10697 -> 4124 -> bend -> 3981 -> V 8418 -> 3594 -> bend -> 3454 = z of A5.
+- **A5 -> A6:** NOT carry 3350 -> bend x 6884 -> **inverter column 16 3317 -> 3282** -> V 8364 -> 3632 -> V 11425.
+- **A7 -> A8:** NOT carry V 10950 -> 14557 -> **inverter column 12 14566 -> 14602** -> 14590 -> V 10693 -> 15182 and 15357 = the two gates of A8's half adder (the other operand V 10239 on 15253 and 15393).
+- **TRAP, A STITCH ERROR: in w2s, about x 10100 to 11300, the band y 14330 to 14640 is drawn 62 px TOO FAR RIGHT** (nearly two tracks; `tools/stitchjump86.py` measures +59 / +65 at the upper edge; at the lower edge read off the photo, all wires and the rails of column 13). A vertical wire followed straight across that band lands on a neighbour. Rows leaving the band to the left or right are fine. This made the false join of V 10758 (A4) with row 14590 (A7 -> A8). Other places the scan reports, not looked at: w1n (14310, 3190), w1s (13775, 13700), w2n (10600, 4840), w2s (7100, 21700) and (8600, 21500), w3s (3700, 12580). A real change of wires can look the same to it.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.

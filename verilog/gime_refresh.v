@@ -4,7 +4,7 @@
 //   Select pin = V 6517 on all four. Input 1 = the adder's sum. Input 0 = one of the low four bits of the scan-line counter: A5 b1, A6 b2, A7 b3, A8 b0.
 // READ: the A3 row start is held at 0 in blanking by an AND2 (column 17 15597, 15667 -> 15702 = V 5297).
 // The 1987 is the same: line counter b1, b2, b3, b0 on A5-A8, select = signal E (1 = visible), ANDs on A3 and A4.
-// INFERRED: the same AND for A4 (as on the 1987; its wire V 10757 is not followed to a gate). GATE_A4 = 0 leaves it out.
+// READ (2026-12-24): the same AND for A4: column 11 14936, 15059 = V 6517, 14989 = row start, output 14952. GATE_A4 = 0 leaves it out.
 module gime_vlow #(parameter GATE_A4 = 1)
     (input wire vis, input wire [3:0] line, input wire [18:3] start, input wire [7:1] x, output wire [8:1] a);
     wire [18:1] sum;
