@@ -2945,7 +2945,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 | **FF92** | column 14 14432 (0010), V 9300 | NOR3 column 13 13772 -> V 9811 -> column 14 15077 -> V 8398 / V 8847 = latches 84, 93, 83 (D3, D4, D5). D0-D2 not found. |
 | **FF99** | column 13 14819 (1001), V 11441 | row 14392 over columns 12 and 11 -> V 13683 -> NOR3 column 10 13642 (in 13734, strobe 13663, out 13629) -> V 13693 = the clock V 13692 |
 | **FF9C** | column 16 11702 (1100), V 7493 | NOR3 column 15 11555 -> V x 7280 -> 7046 over column 16 -> 6975 over column 17 -> 6930 over column 18 -> V x 4210 -> 6313, buffer column 19 6249 -> V 3781 -> 4773, clock buffer in column 19 type 35 (start + 442, as on FF91: column 14 8921 + 440) |
-| **FF9D** | column 12 14892 (1101), V 12350 | over column 11 14815 -> V 13453 / V 13442 -> NOR3 column 10 13783 -> V 14352 -> inverter 13957 -> V 14351 -> clock buffer column 10 15422 |
+| **FF9D** | column 12 14892 (1101), V 12350 | over column 11 14815 -> V 13453 / V 13442 -> NOR3 column 10 13783 -> V 14314 -> two-stage buffer 13942 -> 14009 -> V 14348 -> clock buffer column 10 15422 (corrected 2026-12-24) |
 
 - Strobe in columns 10-13: V 10054 -> 13275 over column 11 -> V 13221.
 - **(FF93 and FF92 D0-D2 are found since, see the section above.)**
@@ -3127,7 +3127,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Next:** the right array's address wires (V 19552 -> column 9 10489 and column 8 11227; V 19581 -> column 6 10882; V 19609 -> 10845; V 19638; V 19702 -> column 8 14098): A13-A15, the task bit and the write address. Then the inputs of the three off-value gates.
 
 ## The video address is a sum: row start + FF9F counter; Z0-Z7 = A1-A8 / A9-A16, Z8 = A17 / A18 (2026-12-22)
-`verilog/gime_vsum.v`, `check_vsum.py` (proved with `gime_zmux.v`; four broken copies fail). The proof fills A12, A15-A18 and a zero carry into A3 with the same cells; those are not read. (Carry into A3: read since, it is a tie to 0. A5-A8: read 2026-12-24, see "1986: A5-A8 OF THE VIDEO ADDRESS ARE READ".)
+`verilog/gime_vsum.v`, `check_vsum.py` (proved with `gime_zmux.v`; four broken copies fail). The proof fills A12, A15-A18 and a zero carry into A3 with the same cells; those were not read then. (A12, A15-A18: READ since, see "THE VIDEO ADDRESS ADDER IS READ COMPLETELY".) (Carry into A3: read since, it is a tie to 0. A5-A8: read 2026-12-24, see "1986: A5-A8 OF THE VIDEO ADDRESS ARE READ".)
 
 **Order of the data inputs in every selector:** S1 = 1: +35 (processor), +140 (video) = the high half. S1 = 0: +105 (processor), +175 (video) = the low half. Which half goes out first in time is not read.
 
@@ -3141,7 +3141,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 | Z5 | V 9144 | A14: NOR column 15 20594 = V 7891 | - | V 9920 / V 6088 (mapper, likely) |
 | Z6 | 18910 | V 6819 (A15) | V 5148 | V 6203 (mapper, likely) |
 | Z7 | V 10257 | V 9646 (A16) | A8, V 9182 | V 8416 (mapper, likely) |
-| Z8 | A17: V 13813 -> column 11 NOR 21623 | V 12753 / 13157 -> column 10 21589 | V 8927 (mapper, likely) | V 12018 (mapper, likely) |
+| Z8 | A17: V 12753 lower (V 13813 is its Q, corrected) | V 12753 / 13157 -> column 10 21589 | V 8927 (mapper, likely) | V 12018 (mapper, likely) |
 
 - **Counter outputs, from the flip-flop pins** (638-tall form: inverse +0, Q +72, clock +596): A9 Q = V 12023, A10 V 10717, A11 V 12495, A12 V 11587 / 9590, A13 V 9050, A14 V 9556, A15 V 10285, A17 V 13813. The table further down lists the clear and set gates' outputs, which are NOT Q.
 - **Half adders, A9 up:** sum = NOR(NOR(a, c), AND(a, c)), carry = the AND. Carries: into A10 V 11042, A11 V 9802, A12 V 9643, A13 V 8353, A14 V 7892, A15 V 6327.
@@ -4091,7 +4091,37 @@ Closes "not read" for A5, the carry into A3, A3 -> A4, A4 -> A5 and A7 -> A8. Th
 - **A4 -> A5:** NOT carry V 11365 = 18689 = V 12473 / 12484 = 10973 -> V 12494 -> **inverter column 11 4167 -> 4131** -> bend -> 4055 -> V 10697 -> 4124 -> bend -> 3981 -> V 8418 -> 3594 -> bend -> 3454 = z of A5.
 - **A5 -> A6:** NOT carry 3350 -> bend x 6884 -> **inverter column 16 3317 -> 3282** -> V 8364 -> 3632 -> V 11425.
 - **A7 -> A8:** NOT carry V 10950 -> 14557 -> **inverter column 12 14566 -> 14602** -> 14590 -> V 10693 -> 15182 and 15357 = the two gates of A8's half adder (the other operand V 10239 on 15253 and 15393).
-- **TRAP, A STITCH ERROR: in w2s, about x 10100 to 11300, the band y 14330 to 14640 is drawn 62 px TOO FAR RIGHT** (nearly two tracks; `tools/stitchjump86.py` measures +59 / +65 at the upper edge; at the lower edge read off the photo, all wires and the rails of column 13). A vertical wire followed straight across that band lands on a neighbour. Rows leaving the band to the left or right are fine. This made the false join of V 10758 (A4) with row 14590 (A7 -> A8). Other places the scan reports, not looked at: w1n (14310, 3190), w1s (13775, 13700), w2n (10600, 4840), w2s (7100, 21700) and (8600, 21500), w3s (3700, 12580). A real change of wires can look the same to it.
+- **TRAP, A STITCH ERROR (REPAIRED 2026-12-24, see "TWO BANDS OF THE 50x PICTURES"):** in w2s, x 9790 to 11400, y 14316 to 14648 was drawn 58 to 64 px too far right. This made the false join of V 10758 (A4) with row 14590 (A7 -> A8). In coordinates read before the repair, subtract about 62 there.
+
+## 1986: A12 AND A15 TO A18 READ, SO THE VIDEO ADDRESS ADDER IS READ COMPLETELY, A3 TO A18 (2026-12-24)
+Closes the "not read" of `verilog/gime_vsum.v`; the equations were right. Each bit is the known half adder: carry out = AND2(Q, carry in), n = NOR2(Q, carry in), sum = NOR2(n, carry out). Pins on the metal photos; the cells of columns 10, 11, 12, 14 and 15 and A15's AND2 (column 17) also on the transistor photo, column 16 not (no picture there).
+
+| Bit | Q | Carry in | AND2: inputs -> carry out | NOR2 n: inputs -> output | Sum NOR2: n, carry -> sum |
+|---|---|---|---|---|---|
+| A12 | V 9590 (19560 -> V 11587 -> 19655) | V 9643 | column 14: 19058, 19129 -> 19163 = V 8353 | column 14: 18990, 19025 -> 18953 -> V 8385 | column 15: 18674, 18637 -> 18601 -> V 7803 = Z3 |
+| A15 | V 10285 -> 19967 -> V 7308 -> 19929 | V 6327 | column 17: 19926, 19996 -> 20031 -> V 6062 -> 19125 -> V 8327 -> 19269 -> 19342 -> V 11484 | column 16: 19892, 19929 -> 19857 -> V 6819 (lower) | column 16: 19160, 19125 -> 19089 -> V 6819 (upper) = Z6 |
+| A16 | V 12018 (20713, 20922, 20992) | V 11484 | column 12: 20851, 20922 -> 20957 = V 12042 | column 12: 20991, 21026 -> 21061 -> V 12365 -> 21411 -> V 12435 | column 11: 21485, 21447 -> 21412 -> V 12724 -> 19631 -> V 9646 = Z7 |
+| A17 | V 13813 (20400, 20579, 21623) | V 12042 | column 10: 20577, 20646 -> 20541 = V 13712 | column 11: 21622, 21658 -> 21692 -> V 12752 | column 11: 21587, 21553 -> 21516 -> V 12753 (lower) -> 21273 = Z8 low |
+| A18 | 21239 -> bend x 14214 -> 21449, 21695 | V 13712 | column 10: 21379, 21449 -> 21484 -> V 14241 -> 21554 | column 10: 21660, 21695 -> 21623 -> V 14274 -> 21518 | column 10: 21518, 21554 -> 21589 -> V 13157 -> 20716 -> V 12753 (upper) -> 21238 = Z8 high |
+
+- The carry of A18 goes only to its own sum. A13's AND2 looked at again: column 15 19930, 20000 -> 20035 = V 7892.
+- **CORRECTION:** V 13813 is A17's Q, not its sum, so the Z8 table's "A17: V 13813" names the adder's input. V 13157 is A18's sum.
+- **Traps:** row 21623 is two wires: A17's Q ends in a cap at x 13820, A18's n starts at 13863. V 6819 is two wires (break between 19100 and 19148). V 12753 is two wires (21243 / 21267). Row 19266 over column 15 (to x 8300, V 7737) is not the carry 19269 (from x 8327). 20991 left of column 12 at x 11481-11545 is the carry, bending down to 21026; 20991 from x 11638 on is Q.
+- **Still not read:** the last hop of A4's row start (11241 at column 17) to its flip-flop.
+
+## 1986: TWO BANDS OF THE 50x PICTURES WERE DRAWN SIDEWAYS; REPAIRED AND TRACED AGAIN (2026-12-24)
+- **Check:** `tools/stitchmap86.py NAME` matches 600 x 88 px patches of a stitch with the whole-chip photo and lists the ones out of place (12 s for the six w stitches together). Run on all 14 stitches in use: exactly two bad bands.
+
+| Stitch | Band y | x, true position | Shift to apply to the old drawing |
+|---|---|---|---|
+| w2s | 14316-14648 | 9726 (from y 14436: 9784) to 11400 | -64 left of 10640, -58 right of it |
+| w1s | 13703-14003 | 13258 to 13700; 13700 to 14733 | +12; -44 |
+
+- The six other places of the earlier scan: looked at, one was the w1s band, the others are ordinary changes of wires. Four or five short reports of the new map lie on nearly empty rows, where the match is ambiguous.
+- **Repair:** `tools/fixstitch86.py w1s|w2s` moves the bands back (47 px and 58 px at their right ends, 13 px at the left of w1s, come from the 1x photo). Then `trace86d.py` on both and `viascan86.py`. The old files are kept as `*_unfixed*`. The upper and lower edges stay soft: a row at y 14003-14020 in w1s shows a ghost 44 px to the right.
+- **What it changed:** 11 contacts inside the bands now join another vertical wire. The tracer follows the carry A7 -> A8 by itself now. The routes in these notes that cross a band were checked again: FF9D's clock, F1 (V 10083 -> V 10859), b3, FF99's row 14392. No conclusion changes.
+- **FF9D's clock, wire names corrected:** NOR3 column 10 13783, output 13767 -> V 14314 -> 13942 = input of the **two-stage buffer** (type 314, not an inverter) -> 14009 -> V 14348 -> 15514 -> clock buffer column 10 15422 -> V 13481 / V 13449 = all eight latches.
+- **Traps there:** V 14314 is two wires (rings at 13942 and 13976, bare chip between); 13976 only passes over the buffer (it belongs to column 8 19426 -> V 16300 -> 14083). Row 14009 is two wires: b3 ends at its via at x 13854, the buffer's output starts inside column 10.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
