@@ -3679,7 +3679,7 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **D1 IS OPEN (SOLVED in the next section; the "broken row" below is wrong).** By elimination 7 10664, whose bus wire is 11032 -> V 14596 -> 11417 over 6 and 5 -> V 13023 -> 11277 -> V 12324 -> 10685 -> V 11480 -> 10580 = the open bus pin of text cell 1 9910. But text cell 0 10090 sits on D1's own branch V 9268, and no joint between the two wires is found.
   - D1's branch goes 10755 over 0 and 1 -> bend x 10823 -> 10823 at the left of cell 2 10266. **Row 10824 at the right of that cell is D2** (-> bend x 11557 -> 10859 over 3 -> V 11990 -> 11313 over 4 -> V 12852 -> 11382 over 5 -> bend x 13791 -> 11556 over 6 -> 11590). As D1 and D2 cannot be one wire, the row must be broken inside 2 10266 (taken from this logic, the photo there is unclear).
   - The piece of row 10754 east of x 11213 is another wire (V 11213).
-- **Not settled:** what opens the latches (READ since, next section but one). And the enable has no read/write term: on a write to RAM these drivers and the pins' input side would meet on the inner bus, unless the data port slices are built for that (their transistors are not read).
+- **Not settled:** what opens the latches (READ since, next section but one). And the enable has no read/write term: on a write to RAM these drivers and the pins' input side would meet on the inner bus, unless the data port slices are built for that (their transistors are not read). **Read since ("THE DATA PIN SLICE"): they do meet, and it does no harm.**
 - **Fits Luc Dion's leftovers:** a latch keeps the last RAM byte. For FF80-FF9F these drivers are off, so what a read there returns is the charge or value left on the inner bus, not a latch: LIKELY, not proved.
 - The second inverter, 8 11536 (output 11554 -> V 17478 -> 11484 of 10 11328 and 11031 of the AND2 10 10910), is not followed further. Row 11554 east of x 17560 is another wire.
 
@@ -3697,7 +3697,7 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
   - Output 10439 -> V 10822 -> 10196 over 1 -> bend at x 10020 -> 10161 = shift input of the D1 cell.
   - **Chain: D0 -> D1 -> D2 -> D3 -> D4 -> D5 -> D6 -> NAND.** D0 is first and has no load input, so it can only supply a constant. Its data input is not read; by its place the empty dot column that follows the glyph.
 - **The driver end is the same in the RAM latches and the text cells** (means agree 0.93 metal, 0.92 acid). So the reading made for the text cells holds for both: enable high = the bus carries the stored bit.
-- **Data port slices, looked at, NOT read:** the average of all eight (`tools/port87.py`) shows the pad's wire at row 8688 on one inverter-like gate pair, the only control stub (V 3613) on gates in the right-hand block, and the inner bus on a via at (3465, 8845). The layers in the middle are too dense to join up. Whether the CPU's data and the RAM latches can meet on the inner bus during a write to RAM stays OPEN.
+- **Data port slices, looked at, NOT read (READ since, "THE DATA PIN SLICE"):** the average of all eight (`tools/port87.py`) shows the pad's wire at row 8688 on one inverter-like gate pair, the only control stub (V 3613) on gates in the right-hand block, and the inner bus on a via at (3465, 8845). The layers in the middle are too dense to join up. Whether the CPU's data and the RAM latches can meet on the inner bus during a write to RAM stays OPEN.
 
 ## WHEN THE CPU'S BYTE IS TAKEN: THE STROBE OF THE EIGHT RAM LATCHES (1987, 2026-12-24)
 - `verilog/gime87_ramtake.v`, `check_ramtake87.py` (proved; a broken copy fails).
@@ -3710,7 +3710,7 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
   - In the inverters behind the divider stages (type 328 flipped) +60 is taken as the true output and +26 as the inverse, as in the entries before.
 - **Result: open for one crystal clock (35 ns) in every 16: clock 5, or clock 7 when the select is 1.** Same count as the video strobe: video takes its two bytes at clocks 12 and 1 of the next 16. So every 16 clocks (0.56 us) hold three bytes from RAM: two for the picture, one for the processor.
 - **No address, no R/W, no E in it:** the latches take whatever is on the RAM pins in every such slot. At 0.89 MHz that is twice in one CPU cycle; the last one before the end of the cycle counts.
-- **On a write** the latches also open and see the RAM pins. That does not settle whether their drivers meet the CPU's data on the inner bus: still OPEN.
+- **On a write** the latches also open and see the RAM pins. That does not settle whether their drivers meet the CPU's data on the inner bus. **Read since ("THE DATA PIN SLICE"): they do.**
 - **The select** 7679 <- V 19055 / V 19050 (also row 6003 at 12 5916 and row 5759 at 12 5744) <- 8342 over 11 -> metal 2 bend down at x 18392 -> 8482 over 10 -> bend down at x 17475 into a crowded spot near y 8580. **LIKELY the processor's A0**, see the next section. (First guessed to be a memory speed choice: WRONG.) This V 19050 is not the NOT HRES2 wire of the same number.
 - The cell beside this one, 12 6200, is the write gate (first guessed to be RAS or CAS: WRONG).
 
@@ -3839,7 +3839,7 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **This explains the strobes:** picture bytes at clocks 12 (CAS low 10-12) and 17 (CAS high); processor even 5, odd 7. It is independent support for select = A0 and for WE0 = even.
 - **Proof with the board in the loop:** `verilog/board_ram.v`, `check_ramboard.py`, using the 1986's RAM control and strobe gates. The picture's two bytes and the processor's odd byte are right even with no delay. **The even byte at clock 5 is taken just after CAS rises inside the chip;** it is right if the RAMD pins follow about one clock (35 ns) later than the latches, wrong at zero delay. Drivers, pad, R23 / C66 on the CAS line, the 244's turn-off, the 7404 and the 374's turn-on all sit in that path, so this is plausible, but it is not measured. The picture's clocks 12 and 17 are taken from the earlier sections, not from gates in this check.
 - **At 0.89 MHz** the slot without a processor access opens the latches too. CAS stays high then, so the 374 still shows the picture's last odd byte. The processor must have read before that, so E has to fall between its own slot's strobe and the next one, 16 clocks later. **Confirmed on the 1987 in the next section: E falls at clock 10.**
-- **Data port slices:** averaged over all eight (1986: x 16440 + 378 k, y 3080-3720; matches 0.84-0.97), transistors clear, metal dense. Not read. Still OPEN: whether the CPU's data and the RAM latches can meet on the inner bus during a write to RAM.
+- **Data port slices:** averaged over all eight (1986: x 16440 + 378 k, y 3080-3720; matches 0.84-0.97), transistors clear, metal dense. **Read since, see "THE DATA PIN SLICE".**
 
 ## WHERE E AND Q FALL IN THE CRYSTAL COUNT (1987, 2026-12-24)
 - `verilog/gime87_eq.v`, `check_eq87.py` (proved; four broken copies fail).
@@ -3891,6 +3891,22 @@ brizalevivacoco asks what the "210" lines-per-field setting does and where it la
 - **Loads of R/W on V 6256:** 12805 (the inverter above) and **the two read numbers: NAND5 column 17 11797 (number 2) and 12041 (number 3), inputs 11974 and 12218.** So FF92 / FF93 are read when R/W is high; nothing else is needed to tell reads from writes. Also 21288 and 21357 in column 17, not read.
 - **Trap:** row 13698 ends at a rounded cap (x 14205); the tracer's "V 14230 -> 12827" beside it is another wire (input of the inverter column 9 12795).
 - **Not read:** the page gates of the read selects (column 17 10896, 11106).
+
+## THE DATA PIN SLICE: WHEN THE CHIP DOES NOT DRIVE THE PIN, THE PIN DRIVES THE CHIP (BOTH CHIPS, 2026-12-24)
+Verilog `gime_cpuport.v`, proof `check_cpuport.py`. Read from the average of all eight slices (`tools/port87.py`; 1986 the same way). Coordinates: 1987, first slice (x 2990-3650, y 8630-9030); the pad is on the left.
+- **One control wire S** (V 3613, via (3614, 8802), poly contact (3548, 8830)). High = drive the pin, known from its gates.
+- **Output half, right-hand blocks** (x 3345-3430 and 3485-3555): NAND2 8740 + 8771 / 8760 (S, NOT D); NAND2 8866 + 8897 / 8888 (D, S); inverter 8803 / 8832 makes NOT D; inverters 8708 and 8928 / 8950 follow the two NANDs. D is the via (3465, 8845). An ordinary three-state output.
+- **The poly of S goes on to the left** at (3320, 8897), to two more gates: 8878, one of two P transistors in line, and the inverter 8940, whose output reaches the contact (3135, 8893) = gate 8846, one of two N transistors in line.
+- **Input half, left-hand blocks:** pad -> inverter 8688 (wide N, narrow P) -> inverter 8757 -> inverter 8792 -> gates 8825 (N) and 8858 (P) of that in-line stage, which drives D. Four inversions = true.
+- **So the input driver is on exactly when S is low.** Which side is P: the wide blocks. If they were N, the two output gates would be NORs and S would drive the pin when LOW, against the gates that make S.
+- **1986: the same cell, turned by 90 degrees.** S from (235, 3685) -> contact (198, 3623) -> poly 3645 -> x 140 -> output gate 128 -> (100, 3395) -> gate 85 (inverter, N part at y 3190) and the in-line stage's gate 150. Local x, pitch 378.
+- **Not joined one by one:** the last stages before the big pad transistors, and which of the two pad wires pulls high. In crowded places the metal was matched by position; the transistors and the poly are clear.
+- **THE COLLISION IS REAL.** On a write to RAM S is low, so the processor's byte drives D0-D7, and the RAM latches drive them too (their enable is "address is RAM", without R/W). Both drivers are on for as long as the address and R/W stay like that.
+- **It does no harm to the data (proved for this model):** it happens only for RAM addresses, never in FF00-FFFF, so no register is loaded then, and the processor's byte goes to RAM through the board's 74LS244s, not through the GIME. How much current it costs, or whether the latch happens to hold the same byte, is not read.
+- **EMPTY REGISTERS: WHERE LUC DION'S $1B COMES FROM (LIKELY).** On a read of an address the chip answers for but has nothing in, S is high, so the pin does not drive D, and nothing else does. The eight wires keep the byte of the cycle before. A 6809 read with an extended or direct address has a dead cycle just before the data, with FFFF on the address bus. FFFF is ROM, outside the chip, and its byte there is **$1B** (reset address 8C1B, checked in the ROM). Luc measured $1B on 1987 machines (gime-measurements, section 7; M26 log).
+- **PREDICTION, not tested:** with `LDB ,X` the cycle before the data reads the next byte of the program (from the 6809's documented cycles, from memory). BASIC's PEEK is `E6 84 7E B4 F3` in ROM at B752, so **`PRINT PEEK(&HFF80)` should give 126 ($7E) on a 1987.**
+- **Bits 7-6 of FFA0-FFAF on a 1987:** Daniel Spears reads 00 on one machine and argues that floating bits would give 10 (from the operand $A8). With the dead cycle in between, the leftover is $1B, whose top bits are also 00. So that test does not tell a zero from a leftover. `LDB ,X` followed by an instruction whose first byte has its top two bits set (for example `STB >addr`, $F7) would.
+- **OPEN: the 1986 reads $00 there** (Luc), with the same pin circuit. Something on that chip must pull the wires low. Not found.
 
 ## Rebuilding the 1987 wire data (2026-12-24)
 Work directory W, not in git. Everything runs with `python -I` from the repo root.
