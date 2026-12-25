@@ -4565,3 +4565,9 @@ Video and the memory mapper working together: NitrOS-9 boots, `startup` opens tw
 - **The portraits** (`share/gime_portraits.png`): each chip shows its own die photo, sent through `grfdrv` as GPLoad / PutBlk blocks. Both screens complete. They are different pictures, so not compared dot by dot. Die photos: Sean Riddle, Erik Gavriluk, Roger Taylor (NOT under the MIT licence).
 - No change to the chip logic or the board. The one failure was in my disk: a leading `1b 24` (close window) on a window that was not open = error 196, which ends the startup file.
 - Not covered: 640-dot and 4 colour window types, overlay windows, mouse, floppy writes.
+
+## THE CHIPS AS A C++ MODEL ANYONE CAN RUN (2026-12-25)
+
+Craig asked for one. `cpp/`: `make_cpp.py` writes `model86/top.cc` and `model87/top.cc` from the Verilog (yosys, `tools/cxxfix.py`), adds the Verilog text to each statement and `GAP n` at every place not read from that die (16 for the 1986, 12 for the 1987, plus three things not modelled at all). `gime.h` = pins in, pins out. `gimerun` = script tool. `check_cpp.py`: 16 random pictures with palette and border writes in the frame equal the old bench in every dot, and the model files are what the Verilog gives.
+
+**When a register write shows** (`cpp/examples/split.txt`, simulated, both chips): palette in the picture and FF9A in the border both change the RGB pins 9 or 10 dots (14.3 MHz) after the write cycle begins (E falls). Two writes in a row are 16 dots apart at 0.89 MHz and 8 at 1.79 MHz. So neither 16 nor 32 dots is a fine enough grid for an emulator: use the dot.

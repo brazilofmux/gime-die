@@ -12,6 +12,7 @@
 !/share/
 !/rom/
 !/maps/
+!/cpp/
 !/cells86/
 !/tiles86/
 
@@ -26,15 +27,22 @@
 !/maps/page/
 
 /cells86/*
+!/cpp/
 !/cells86/*.json
+!/cpp/
 !/cells86/pinmaps/
 /cells86/pinmaps/*
+!/cpp/
 !/cells86/pinmaps/*.json
+!/cpp/
 !/cells86/templates/
 /cells86/templates/*
+!/cpp/
 !/cells86/templates/*.json
+!/cpp/
 !/cells86/metal/
 /cells86/metal/*
+!/cpp/
 !/cells86/metal/*.json
 
 /tiles86/*
@@ -45,3 +53,9 @@ __pycache__/
 *.pyc
 .DS_Store
 /scratch/
+/cpp/*.o
+/cpp/*.ppm
+/cpp/gimerun
+/cpp/coco86
+/cpp/coco87
+__pycache__/

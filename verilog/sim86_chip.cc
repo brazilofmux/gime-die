@@ -49,6 +49,10 @@ struct Board {
             uint32_t h = m.p_hs.data[0], v = m.p_vs.data[0];
             if (h && !hs) {                                    // a line begins; a frame begins with the first line in field sync
                 if (v && !vs) { if (state == 2) { state = 0; std::ofstream(out + "/" + cap + ".bin", std::ios::binary).write((char *)pic.data(), pic.size());
+#ifdef PPM                                                     // cpp/Makefile: a picture that any viewer opens, every line twice
+                    std::ofstream f(out + "/" + cap + ".ppm", std::ios::binary); f << "P6 912 " << pic.size() / 912 * 2 << " 255\n";
+                    for (size_t i = 0; i < pic.size() * 2; i++) { int c = pic[i / 912 / 2 * 912 + i % 912]; for (int k = 0; k < 3; k++) f.put(((c >> (5 - k) & 1) * 2 + (c >> (2 - k) & 1)) * 85); }
+#endif
                     if (tv) std::ofstream(out + "/" + cap + ".tv", std::ios::binary).write((char *)wave.data(), wave.size()); } else if (state == 1) { state = 2; pic.clear(); wave.clear(); } }
                 if (state == 2) while (pic.size() % 912) pic.push_back(0);
                 vs = v;

@@ -1,0 +1,31 @@
+# On which dot does a register write show? The border register FF9A and palette register 0 are changed in the middle of a line.
+# RGB is printed with the exact dot. One slow processor cycle is 16 dots, one fast cycle 8.
+W ff90 44
+W ff98 80
+W ff99 1e
+W ff9d c0 00
+W ff9a 00
+W ffb0 00
+FILL 60000 30720 00
+FRAME split.ppm
+UNTIL 0 40             # the frame begins
+UNTIL 60 40
+UNTIL 100 300          # inside the picture: palette
+WATCH ff9a
+WATCH RGB
+BEAM
+W ffb0 24
+W ffb0 12
+UNTIL 101 200
+W ffb0 00
+UNTIL 240 300          # below the picture: border
+BEAM
+W ff9a 24
+W ff9a 12
+FAST
+W ff9a 09
+W ff9a 24
+W ff9a 00
+SLOW
+UNWATCH
+WAIT

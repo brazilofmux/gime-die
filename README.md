@@ -6,6 +6,7 @@ Reverse-engineering the CoCo 3 GIME chip, 1986 (VLSI VC2645QC) and 1987, from di
 - **Working notes** (every method, number and dead end): `NOTES.md`
 - **Write-up page:** https://claude.ai/artifact/FWXp99JqrxmxNtzGMLoWLP (`share/` is a snapshot of the first-pass version)
 - **Verilog of the logic read so far:** `verilog/` (row decoders, mode and attribute wires, text pixel path, the 4-bit text colour, the dot clock)
+- **C++ model of both chips:** `cpp/`. Needs only a C++ compiler. Runs small test scripts, or a whole CoCo 3 with your own ROM; places not read from the die are marked `GAP` in the source
 - **Hardware test for text rows 8–11:** `hwtest/`
 - **The joined chip:** `verilog/gime86_top.v` puts the separately read modules of the 1986 together (video half), `verilog/gime86_chip.v` adds the processor half. `verilog/check_frame86.py` runs whole frames and compares every dot, `verilog/check_chip86.py` drives the chip with 6809 bus cycles, `verilog/boot86.py` boots BASIC on it (bring your own CoCo 3 ROM image), `verilog/check_video86.py` decodes its composite video; `verilog/gime87_chip.v` is the 1987 chip (`CHIP=87` for `boot86.py`), `tools/twochips.py` shows both side by side; `tools/demo86.py` makes `share/gime86_draws.png`
 
