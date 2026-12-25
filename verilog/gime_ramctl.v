@@ -6,7 +6,7 @@ module gime_ramctl (
     input  wire ram,         // the address is RAM: gime_ramsel.v, inverter 4 15774 -> V 20939
     input  wire h0,          // crystal / 32, 0 11350; its inverse is 0 11906 -> V 24682 -> 15145
     input  wire fast,        // 14375 <- 14446 <- 14373 <- 14361 <- V 13559 = SAM R1, set by FFD9 (OAI21 11 14324)
-    input  wire rst_n,       // V 21914, reset by use
+    input  wire rst_n,       // V 21914, reset OR TEST: gime_reset.v
     input  wire hold,        // the loop's old value, as in gime87_ramctl
     input  wire rw,          // R/W pin, high = read (12707 <- V 24166)
     input  wire sel,         // bank select = processor A0 (V 17123 -> 14271 -> 14033 -> V 23576)

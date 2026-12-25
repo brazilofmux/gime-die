@@ -10,12 +10,12 @@ module gime86_cell (input ck, set_n, clr_n, d, output reg q);          // flip-f
     always @(posedge ck or negedge clr_n or negedge set_n) if (!clr_n) q <= 1'b0; else if (!set_n) q <= 1'b1; else q <= d;
 endmodule
 
-module gime86_phase (input open, rst, d, output reg q);                // one latch of the colour phase line
-    always @* if (rst) q = 0; else if (open) q = d;
+module gime86_phase (input open, d, output reg q);                     // one latch of the colour phase line. No clear: its clear pin is tied to the supply
+    always @* if (open) q = d;
 endmodule
 
 module gime86_top #(parameter HB = 2, parameter LATE = 1) (
-    input ck, rst, blink_on, mono, bpi,                                // FF98 D4, D5
+    input ck, rst, test_pin, blink_on, mono, bpi,                                // FF98 D4, D5
     input coco, bp, h50, input [2:0] lpr, input [7:0] ff99, input [5:0] ff9a, input [3:0] ff9c, input [7:0] ff9d, ff9e, ff9f,
     input [7:3] ff22, input [2:0] v, input [6:0] f,                    // the chip's copy of FF22; SAM V2-V0, F6-F0
     input [95:0] palette, input [7:0] ramd, input [1279*4-1:0] font,   // font: 128 characters x 8 rows x 5 dots, bit 4 of 5 = leftmost
@@ -27,15 +27,18 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
 );
     reg hq;                                                            // the end-of-line flip-flop, column 3 14725
     // ---- clocks: the divider changes when the crystal falls (ring_taps.v)
-    reg [4:0] dlow; always @(negedge ck) if (rst) dlow <= 0; else dlow <= dlow + 5'd1;
+    // Three resets: rst, rst_div (never on a CoCo 3 board, where TEST is high) and rst_line: gime_reset.v
+    wire div_n, line_rn; gime_reset_div rdv (.rst_n(~rst), .test_pin(test_pin), .div_n(div_n)); wire rst_div = ~div_n;
+    reg [4:0] dlow; always @(negedge ck) if (rst_div) dlow <= 0; else dlow <= dlow + 5'd1;
     // The last two stages, crystal/64 and /128, start again at every line end: their clear V 22344 (rows 15988 and 15288) is the output 14384 of
     // the AND2 in column 3 at 14375 (reset 14416, NOT end-of-line flip-flop 14485 = V 21851), the twin of the one that clears the line's counter.
-    reg [1:0] dhigh; wire line_end = rst | hq; always @(negedge ck or posedge line_end) if (line_end) dhigh <= 0; else if (&dlow) dhigh <= dhigh + 2'd1;
+    reg [1:0] dhigh; wire line_end = rst_div | hq; always @(negedge ck or posedge line_end) if (line_end) dhigh <= 0; else if (&dlow) dhigh <= dhigh + 2'd1;
     wire [6:0] div = {dhigh, dlow};
     wire f2 = div[0], f1 = div[1], t = div[2], n1 = div[3], h0 = div[4], h1 = div[5], h2 = div[6];
     wire t1, l1, l2, t2, t3, t4, pulse_n;
     ring_taps ring (.h({div[2:0], ck}), .t1(t1), .l1(l1), .l2(l2), .t2(t2), .t3(t3), .t4(t4), .pulse_n(pulse_n));
     wire ck_n = ~n1;                                                   // the line counter's clock
+    gime_reset_line rln (.rst_n(~rst), .ck16(n1), .ck32(h0), .line_n(line_rn));
 
     // ---- modes
     wire ag = ff22[7]; wire [2:0] gm = ff22[6:4]; wire css = ff22[3];
@@ -49,17 +52,17 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
 
     // ---- along the line
     reg [6:0] h; wire [6:0] h_next; wire hq_next;
-    gime_hstep hstep (.h(h), .q(hq), .reset_n(~rst), .h_next(h_next), .q_next(hq_next));
+    gime_hstep hstep (.h(h), .q(hq), .reset_n(line_rn), .h_next(h_next), .q_next(hq_next));
     always @(posedge ck_n) begin h <= h_next; hq <= hq_next; end
     wire eol_n, eight_n; gime_hline_gates hg (.h(h), .eol_n(eol_n), .eight_n(eight_n));
-    wire sync, sync_o; gime_hsync hsl (.ck_n(ck_n), .eol_n(eol_n), .eight_n(eight_n), .reset_n(~rst), .sync_in(sync), .other_in(sync_o), .sync(sync), .other(sync_o));
+    wire sync, sync_o; gime_hsync hsl (.ck_n(ck_n), .eol_n(eol_n), .eight_n(eight_n), .reset_n(line_rn), .sync_in(sync), .other_in(sync_o), .sync(sync), .other(sync_o));
     reg hs1, hs2; always @(posedge dot) begin hs1 <= sync; hs2 <= hs1; end
     assign hs = hs2;
     wire p_start, p_end, b_start, b_end, pic, p_idle, vis, hblank;
     gime_hgates hgt (.h(h), .x5(x5), .p_idle(p_idle), .p_start(p_start), .p_end(p_end), .b_start(b_start), .b_end(b_end));
-    reg ps1, ps2; always @(posedge ck_n) if (rst) begin ps1 <= 0; ps2 <= 0; end else begin ps1 <= p_start; ps2 <= ps1; end
-    gime_hlatch pl (.ck(ck_n), .start_dly(ps2), .stop(p_end), .clear_n(~rst), .q_in(pic), .qn_in(p_idle), .q(pic), .qn(p_idle));
-    gime_hlatch bl (.ck(ck_n), .start_dly(b_start), .stop(b_end), .clear_n(~rst), .q_in(vis), .qn_in(hblank), .q(vis), .qn(hblank));
+    reg ps1, ps2; always @(posedge ck_n) if (~line_rn) begin ps1 <= 0; ps2 <= 0; end else begin ps1 <= p_start; ps2 <= ps1; end
+    gime_hlatch pl (.ck(ck_n), .start_dly(ps2), .stop(p_end), .clear_n(line_rn), .q_in(pic), .qn_in(p_idle), .q(pic), .qn(p_idle));
+    gime_hlatch bl (.ck(ck_n), .start_dly(b_start), .stop(b_end), .clear_n(line_rn), .q_in(vis), .qn_in(hblank), .q(vis), .qn(hblank));
     reg [2:0] hb; always @(posedge dot) hb <= {hb[1:0], p_idle};
     assign hborder = HB == 0 ? p_idle : hb[HB-1];
 
@@ -113,8 +116,8 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
 
     // ---- RAM
     reg hold; wire hold_next, u, s1;
-    always @(posedge ck) if (rst) hold <= 0; else hold <= hold_next;   // the loop's memory; its set and clear last several clocks
-    gime_ramctl ram (.c16(n1), .t1(t1), .l1(l1), .t2(t2), .ram(cpu_ram), .h0(h0), .fast(cpu_fast), .rst_n(~rst), .hold(hold), .rw(cpu_rw), .sel(cpu_a0),
+    always @(posedge ck) if (rst_div) hold <= 0; else hold <= hold_next;   // the loop's memory; its set and clear last several clocks
+    gime_ramctl ram (.c16(n1), .t1(t1), .l1(l1), .t2(t2), .ram(cpu_ram), .h0(h0), .fast(cpu_fast), .rst_n(div_n), .hold(hold), .rw(cpu_rw), .sel(cpu_a0),
                      .u(u), .hold_next(hold_next), .ras_n(ras_n), .cas_n(cas_n), .wea_n(wea_n), .web_n(web_n));
     gime_colsel cs (.c16(n1), .u(u), .l2(l2), .s1(s1));
     gime_zmux zm (.s1(s1), .s2(ck_n), .cpu(cpu_a), .vid(vid), .z(z));
@@ -167,9 +170,9 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
     // (it would move burst and picture together). level = {c, a, b}, weights 4 2 1; the drivers and the pad are left out.
     wire open_n, close_n, shut, win, csync; wire [7:0] line8; wire [8:0] tap = {line8, t};
     gime_burst_gates bg (.h(h), .b_idle(hblank), .open_n(open_n), .close_n(close_n));
-    gime_burst bu (.ck_n(ck_n), .open_n(open_n), .close_n(close_n), .reset_n(~rst), .shut_in(shut), .win_in(win), .shut(shut), .win(win));
+    gime_burst bu (.ck_n(ck_n), .open_n(open_n), .close_n(close_n), .reset_n(line_rn), .shut_in(shut), .win_in(win), .shut(shut), .win(win));
     gime_syncout so (.hs(hs), .vs(vs), .hsync_n(), .vsync_n(), .csync(csync));
-    generate for (i = 0; i < 8; i = i + 1) begin : ph gime86_phase p (.open(ck ^ i[0]), .rst(rst), .d(tap[i]), .q(line8[i])); end endgenerate
+    generate for (i = 0; i < 8; i = i + 1) begin : ph gime86_phase p (.open(ck ^ i[0]), .d(tap[i]), .q(line8[i])); end endgenerate
     gime_composite_gates cg (.line(line8), .pal({r[1], g[1], b[1], r[0], g[0], b[0]}), .mono(mono), .bpi(bpi), .burst_win(win), .blank(blank), .csync(csync),
                              .a(level[1]), .b(level[0]), .c(level[2]));
     assign div_o = dlow, h_o = h, line_o = line, row_o = row, start_o = a, vid_o = vid;

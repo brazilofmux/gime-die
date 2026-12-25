@@ -139,7 +139,7 @@ if __name__ == '__main__':
         some = [j for j in jobs if j[0] in ('gfx_16b_2c', 'gfx_32b_16c', 'gfx_160b_16c', 'text_80_attr', 'lpr3', 'scroll5', 'height5', 'oldtext_00', 'old_90', 'old_f0')]
         T = 'gime86_top.v'
         broken = [] if 'quick' in sys.argv else [
-                ('crystal/64 and /128 not started again at the line end', '', (T, 'wire line_end = rst | hq;', 'wire line_end = rst;')),
+                ('crystal/64 and /128 not started again at the line end', '', (T, 'wire line_end = rst_div | hq;', 'wire line_end = rst_div;')),
                 ('rows counted when sync begins', '', (T, 'assign tick = ~hs;', 'assign tick = hs;')),
                 ('one stage of delay less in the side border', '-chparam HB 1', None),
                 ('one more', '-chparam HB 3', None),

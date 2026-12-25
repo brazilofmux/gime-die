@@ -17,7 +17,7 @@ module gime87_cell16 (input ck, clr_n, sel, ci, dat, output co, output reg q);  
 endmodule
 
 module gime87_top (
-    input ck, rst, blink_on, mono, bpi,                                // FF98 D4, D5
+    input ck, rst, test_pin, blink_on, mono, bpi,                                // FF98 D4, D5
     input coco, bp, h50, input [2:0] lpr, input [7:0] ff99, input [5:0] ff9a, input [3:0] ff9c, input [7:0] ff9d, ff9e, ff9f,
     input [7:3] ff22, input [2:0] v, input [6:0] f,                    // the chip's copy of FF22; SAM V2-V0, F6-F0
     input [95:0] palette, input [7:0] ramd, input [1279*4-1:0] font,   // font: 128 characters x 8 rows x 5 dots, bit 4 of 5 = leftmost
@@ -30,7 +30,8 @@ module gime87_top (
     genvar i;
     // ---- clocks: the divider changes when the crystal falls (ring_taps.v). Its last three stages are the first bits of the line position
     reg hq;                                                            // the end-of-line flip-flop, 9 4696
-    reg [4:0] dlow; always @(negedge ck) if (rst) dlow <= 0; else dlow <= dlow + 5'd1;
+    wire div_n; gime_reset_div rdv (.rst_n(~rst), .test_pin(test_pin), .div_n(div_n));     // OR2 9 11258: TEST is high on the board, so RESET never stops the clocks
+    reg [4:0] dlow; always @(negedge ck) if (~div_n) dlow <= 0; else dlow <= dlow + 5'd1;
     wire line_end = rst | hq;                                          // AND2s 11 5218 (h1, h2) and 10 5396 (h3-h6)
     reg [1:0] dhigh; always @(negedge ck or posedge line_end) if (line_end) dhigh <= 0; else if (&dlow) dhigh <= dhigh + 2'd1;
     wire [6:0] div = {dhigh, dlow};
@@ -172,7 +173,7 @@ module gime87_top (
     gime87_burst_gates bg (.h(h), .b_idle(hblank), .open_n(open_n), .close_n(close_n));
     gime_burst bu (.ck_n(sb_n), .open_n(open_n), .close_n(close_n), .reset_n(~rst), .shut_in(shut), .win_in(win), .shut(shut), .win(win));   // 8 7138 + 6928
     gime_syncout so (.hs(hs), .vs(vs), .hsync_n(), .vsync_n(), .csync(csync));                              // XOR 12 11474
-    generate for (i = 0; i < 8; i = i + 1) begin : ph gime86_phase p (.open(ck ^ i[0]), .rst(rst), .d(tap[i]), .q(line8[i])); end endgenerate
+    generate for (i = 0; i < 8; i = i + 1) begin : ph gime86_phase p (.open(ck ^ i[0]), .d(tap[i]), .q(line8[i])); end endgenerate   // whether these have a clear here is not looked at; the line fills itself again in four clocks
     gime87_composite cg (.line(line8), .pal(rgb), .mono(mono), .bpi(bpi), .burst_win(win), .blank(blank), .csync(csync), .a(level[1]), .b(level[0]), .c(level[2]));
     assign div_o = dlow, h_o = h, line_o = line, row_o = row, start_o = a, vid_o = vid;
 endmodule

@@ -91,7 +91,7 @@ module gime87_chip (
                   .clr92(~c92_n), .clr93(~c93_n), .irq_f(fi), .firq_f(ff), .irq_n(irq_n), .firq_n(firq_n));
 
     // ---- the picture half
-    gime87_top top (.ck(ck), .rst(rst), .blink_on(blink), .mono(ff98[4]), .bpi(ff98[5]), .level(level), .coco(coco), .bp(ff98[7]), .h50(ff98[3]), .lpr(ff98[2:0]), .ff99(ff99), .ff9a(ff9a), .ff9c(ff9c),
+    gime87_top top (.ck(ck), .rst(rst), .test_pin(test_pin), .blink_on(blink), .mono(ff98[4]), .bpi(ff98[5]), .level(level), .coco(coco), .bp(ff98[7]), .h50(ff98[3]), .lpr(ff98[2:0]), .ff99(ff99), .ff9a(ff9a), .ff9c(ff9c),
         .ff9d(ff9d), .ff9e(ff9e), .ff9f(ff9f), .ff22(vdg[7:3]), .v(sam[2:0]), .f(sam[9:3]), .palette(palette), .ramd(ramd), .font(font),
         .cpu_ram(ram), .cpu_fast(fast), .cpu_rw(rw), .cpu_a0(a[0]), .cpu_a({m, a[12:1]}), .pal_cpu(pal_cpu), .pal_a(a[3:0]),
         .z(z), .ras_n(ras_n), .cas_n(cas_n), .wea_n(wea_n), .web_n(web_n), .div_o(div), .pal_row(prow),

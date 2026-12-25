@@ -3,8 +3,8 @@
 // check_chip86.py drives it with 6809 bus cycles only (sim86_chip.cc) and compares it with the documented CoCo 3.
 //
 // NOT READ, so that it can run:
-//  - that reset clears the register latches (the latch cell has a clear pin; the 1987 shows the same), and that the palette and the mapper registers keep
-//    whatever they hold (here they start at 0);
+//  - what the palette, the mapper registers and the clock divider hold when the power comes on (here 0). RESET does not touch them. It clears every
+//    register below: gime_reset.v;
 //  - a data wire that nothing drives keeps its level. That is a property of the wires, not a gate (NOTES: "EMPTY REGISTERS"). See `bus`;
 //  - who wins on D0-D7 when the processor writes to RAM and the RAM latches drive too: here the pins. It changes nothing outside;
 //  - what is listed as NOT READ in gime86_top.v.
@@ -99,7 +99,7 @@ module gime86_chip (
                   .clr92(~c92_n), .clr93(~c93_n), .irq_f(fi), .firq_f(ff), .irq_n(irq_n), .firq_n(firq_n));
 
     // ---- the picture half
-    gime86_top top (.ck(ck), .rst(rst), .blink_on(blink), .mono(ff98[4]), .bpi(ff98[5]), .level(level), .coco(coco), .bp(ff98[7]), .h50(ff98[3]), .lpr(ff98[2:0]), .ff99(ff99), .ff9a(ff9a), .ff9c(ff9c),
+    gime86_top top (.ck(ck), .rst(rst), .test_pin(test_pin), .blink_on(blink), .mono(ff98[4]), .bpi(ff98[5]), .level(level), .coco(coco), .bp(ff98[7]), .h50(ff98[3]), .lpr(ff98[2:0]), .ff99(ff99), .ff9a(ff9a), .ff9c(ff9c),
         .ff9d(ff9d), .ff9e(ff9e), .ff9f(ff9f), .ff22(vdg[7:3]), .v(sam[2:0]), .f(sam[9:3]), .palette(palette), .ramd(ramd), .font(font),
         .cpu_ram(ram), .cpu_fast(fast), .cpu_rw(rw), .cpu_a0(a[0]), .cpu_a({m, a[12:1]}), .pal_cpu(pal_sel), .pal_a(a[3:0]),
         .z(z), .ras_n(ras_n), .cas_n(cas_n), .wea_n(wea_n), .web_n(web_n), .div_o(div), .pal_row(prow),

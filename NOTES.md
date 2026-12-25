@@ -2533,8 +2533,8 @@ Tools: `tools/longstrip86.py` (one vertical track over a long run, from the phot
 - **NOT G** = column 7 inverter, input 15559 (G), output 15524 -> V 18235, about 20 pins in columns 2 to 7.
 - **G's real route from the colour gates:** V 20640 <- H 15980 <- V 19235 <- H 15770 <- V 18827 <- H 15559 <- V 17749 (upper) <- H 15906 over column 8 (also an input there) <- V 16414..16433 (one wire, 8525-18728) <- corner (16433, 8525) <- V 16203 <- H 3650 and H 3303 <- H 3298 <- V 13156 (3298-18410).
   - V 16203 is the wire once wrongly given to B. It passes under a metal-2 corner at y 7310; the photo shows it going on.
-- **What G does:** enables colour gates; drives the clear pins of latches 50, 51, 55, 56, 57, 64, 65, 66; drives the select row of four 2-to-1 muxes (column 11 rows 5878, 16978, 18410; column 10 row 15864); inputs of about ten NANDs (column 11 rows 12546 and 13871, column 9 rows 16564 and 18728, column 8 rows 15906, 16743 and 18556, column 7 row 15385, columns 2 to 4).
-  - The tracer missed two vias on V 13156: row 12546 and row 4414 (latch 65 clear).
+- **What G does:** enables colour gates; ~~drives the clear pins of latches 50, 51, 55, 56, 57, 64, 65, 66~~ (**WRONG: it only passes over them, their clear pins are tied to the supply; see "WHAT RESET CLEARS"**); drives the select row of four 2-to-1 muxes (column 11 rows 5878, 16978, 18410; column 10 row 15864); inputs of about ten NANDs (column 11 rows 12546 and 13871, column 9 rows 16564 and 18728, column 8 rows 15906, 16743 and 18556, column 7 row 15385, columns 2 to 4).
+  - The tracer missed two vias on V 13156: row 12546 and row 4414 (latch 65 clear; it passes over that pin, see "WHAT RESET CLEARS").
   - This is the use of a steady mode signal, not of a clock.
 - **G's driver: NOT FOUND.** Every pin seen is an input or a crossing. (Found since, see the next section.)
 - **Hypothesis, not a finding: G = "CoCo 3 mode" (COCO = 0).** NOT G AND screen bit 7 is the semigraphics condition of the old video chip. COCO's inverse drives the same select pin of the same mux type (column 14 row 13574). Against: no wire from latch 112's outputs (rows 11242, 11314; inverter 5582) reaches G. All their traced pins were listed.
@@ -4614,3 +4614,42 @@ These were the last two circuits of the 1986 model that came from the 1987's die
 - The three FF91 test drivers in column 8 (enable E1) sit on the outputs of the empty cell, p5 and p1.
 
 **The interrupt clear** counted as taken from the 1987 in `cpp/`. It had been read on the 1986 on 23 December ("THE 1986 CLEARS ITS INTERRUPT FLAGS THE SAME WAY"); the label is gone. So no circuit in the 1986 model comes from the 1987 any more. What stays open there is assumed or inferred, listed by `cpp/gimerun gaps`. The numbers of the gaps have shifted.
+
+## WHAT RESET CLEARS (1986, 2026-12-25)
+`verilog/gime_reset.v`, `check_reset86.py` (proved; three broken copies fail). The wires were followed with the tracer; the pin, the drivers, the gates, the flip-flops and the long runs named here were looked at in the photos.
+
+**From the pin.** RESET pad (4375) -> V 25200 -> 8940 over column 0 -> pad buffer column 1 8940-9150 (the cell the R/W pin has) -> 9113 -> V 23487, straight down past the text clock gates near y 15750-15990 (two rows end on tracks beside it, no via on it; the tracer stops at the photo edge at y 16000) -> V 23471 -> 19825 = clear pin of latch 6.
+
+**One wire over the chip, passed on from clear pin to clear pin:**
+
+| Part | Vertical runs | Joined to the part before at |
+|---|---|---|
+| columns 2, 3 | V 22456-22477 | clear of latch 6, 19825 |
+| columns 4, 5 | V 20567-20603 (also V 19754, blink) | clear of latch 14, 21010 |
+| columns 6, 7 | V 18668 / 18689 | clear of latch 35, 12978 |
+| columns 8, 9 | V 15627 / 15637 | clears of latches 42 and 48: 13677 -> V 17222 -> 13640 -> V 15747 -> 13603 |
+| columns 10, 11 | V 13649 / 13653, then V 13658 / 13668 | 16879 -> V 14345 -> clear of latch 59, 16808 |
+| columns 12 to 15 | V 11079-11104, V 9021-9044 | 6925 -> bend at x 12785 -> 6884 |
+| columns 16, 17 | V 6386-6411 | 19648 over column 16 |
+| columns 18, 19 | V 4405-4425 | 15353 (latch 124) -> V 5694 -> clear of latch 127, 15630 |
+
+- **126 of the 134 latches and all six in column 16 hang on it: every register, FF90 to FF9F, and the FF22 copy.** The clear pin has its own via in all 126 (each one looked at, latch by latch).
+- SAM bits: 10093, 10512, 11912 and 12364, the reset pins of the four pairs read before, are on it too.
+- Active high, for the video address counters, the FF9F counter and the vertical latches (V 4430, V 7477, V 8485, V 10262, V 11300, V 13841, V 14442, V 15823, V 17550, V 18816: one wire): inverter column 8 11508, input 11541 on the reset wire.
+
+**The eight colour phase latches (50, 51, 55, 56, 57, 64, 65, 66) are never cleared.** There the clear contact is joined sideways to the supply strip in metal 1, and the row of G (CoCo 3 mode) runs over it with no via. In the 126 others the via is there. The earlier note that G clears them was wrong. It would have meant no colour on composite in the CoCo 1/2 modes; Luc Dion's TV pictures show PMODE 4 in colour on both chips.
+- Trap: latch 64 has a small ring on that row, a speck, half the size of a via.
+
+**Not on the reset wire directly: two groups.**
+- **The clock divider: reset OR TEST.** Column 4 9730-9850, NOR2 and inverter (N side two gates side by side, P side in series). Inputs 9799 = reset (V 20591) and 9765 = TEST: 9727 -> V 19856 -> 10253 over columns 6 and 7 -> V 17461 -> 10565 over column 8 -> bend -> 10633 / 10625 over column 9 -> V 13864 -> 11181 over columns 11 and 12 -> bend at x 11150 -> 11148, the TEST wire of column 13. Output 9836 = V 21914 = V 24443 (row 14495 over column 1).
+  - It clears the ring latches 0 and 1, the start-up ring, the divider, and holds the CAS loop.
+  - **TEST rests high on the board, so on a CoCo 3 the RESET pin never stops the clocks.** The 1987 has the same gate (OR2 9 11258). E and Q and RAM refresh go on through a reset.
+- **The position in the line: reset through two flip-flops.** Column 2 9390-9840 (upside down): data 9769 = reset, clock 9804 = V 22522 = NOT CK/16, output 9426 -> V 23206 -> column 2 11130-11590: data 11203, clock 11169 = NOR2 column 2 10993 (CK/32, NOT CK/16), output 11549 -> V 22835 -> 14554 -> V 21730 -> 15247 -> V 19812 -> 15701 -> V 18797 -> 15733 -> V 17632 -> 15977 -> 15970 over column 8 -> V 15389 -> 16319 over column 9 -> V 14896 -> 16249 -> V 14381 -> 16387 -> 16420 over column 11 -> V 12117 -> 16480 -> V 10824 -> 16614 -> V 9562 -> 17031 -> V 8515; V 5599.
+  - It holds the line counter (column 3 14560, input 14554), the sync latch, the burst window, the picture latch and its two start flip-flops. The blanking latch is the same circuit beside it; its clear pin was not followed separately.
+  - **Why:** the divider runs on, but the picture must start on the right half of CK/32 (video and processor take turns). The second flip-flop steps only when CK/16 rises while CK/32 is low, once in 32 crystal clocks. Proved: the line logic is let go at one fixed point of the divider, whenever RESET is released.
+  - The 1987 has no such circuit in its line logic as read: there the position in the line is made of the divider's own last stages.
+  - INFERRED: the edge of the clock pin (rising, like column 3 14725 on the same wire).
+
+**Reset does not touch** the palette, the mapper registers, or (TEST high) the divider. What they hold at power-on cannot be read from a die.
+
+**Also closed:** the timer's slow clock was still marked as not followed in `cpp/`. It is followed (see "To the timer": V 9596 -> column 13 11685 -> V 10182 -> column 13 13999 -> V 7823). For the 1987, "every register is cleared" keeps its mark: its clear wires are followed in three trees, not latch by latch.

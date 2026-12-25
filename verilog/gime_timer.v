@@ -63,7 +63,7 @@ endmodule
 //   column 15 10659 (T, bit 5) -> V 8948    column 15 10367 (line clock, NOT bit 5) -> V 8860    column 14 9789 -> 9851 = V 8512
 //   NOT bit 5 = column 15 10134.
 // clk8 = T, the crystal divided by 8: 279.4 ns. line_clk = V 7823, from a flip-flop at column 13 13999.
-// line_clk is horizontal sync by the documentation and by measurement; its source is NOT followed to the sync generator.
+// line_clk is horizontal sync, followed: sync latch V 9596 -> flip-flop column 13 11685 -> V 10182 -> flip-flop column 13 13999 -> V 7823.
 module gime_timer_clk (input clk8, line_clk, tins, output tck);
     wire fast_n = ~(clk8 & tins);
     wire slow_n = ~(line_clk & ~tins);

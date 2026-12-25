@@ -31,7 +31,7 @@ int main(int argc, char **argv) {
         for (int c = 0; c < 1024; c++) for (int b = 0; b < 5; b++) if (rom[c] >> b & 1) m.p_font.data[(c * 5 + b) / 32] |= 1u << ((c * 5 + b) % 32);
         uint32_t row = 0, col = 0, ras = 1, cas = 1, hs = 0, vs = 0; uint8_t held = 0; long n = 0; int frames = 0, dots = 0; bool on = false;
         std::vector<uint8_t> pic; uint32_t base = R("base");
-        set(m.p_rst, 1);
+        set(m.p_rst, 1); set(m.p_test__pin, 1);
         for (long half = 0; half < 5000000; half++) {
             if (half == 400) set(m.p_rst, 0);
             set(m.p_ck, half & 1); while (m.eval(), m.commit()) {} n++;
