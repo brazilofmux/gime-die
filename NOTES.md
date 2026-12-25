@@ -476,7 +476,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **A CONTRADICTION IN THE 1987 NOTES:** the select of the switches 0 9186, 9396, 9606 (address inputs of the upper array) is joined to K = pin E. The corner at (9955-9963, 9393-9427) was looked at on both layers and the join is real; so is the crossing of column 1. But if the upper array is the palette and its address followed E alone, the picture would be disturbed on every CPU cycle. So one of these is wrong or incomplete: the name "palette" for the upper array, what the switches' other inputs are, or K = E. OPEN, decides the mark question too.
             - **(WRONG WIRE: V 17123 is processor A0, not the select. See "THE 1986 PALETTE SELECT".)** 1986 palette select, part of the way: V 17123 -> 14271 -> V 19841 -> 14131 over column 5 -> 14168 over 4 -> V 21851 -> 14031 -> x 23008. Source not reached.
           - **1987 PALETTE ADDRESS SWITCHES: WHAT IS SETTLED, AND WHAT STILL DOES NOT FIT (2026-12-23).**
-            - **The upper array IS the palette, now from its outputs.** 9485 -> x 9085 -> 9533 over 0 -> V 10060 -> 9707 = data pin of flip-flop 2 9616; 9625 -> 9705 over 0 -> V 9764 -> 9323 = data pin of flip-flop 1 9232. Clock of 1 9232 = V 10027, the text register's clock. The other four outputs not followed to a pin.
+            - **The upper array IS the palette, now from its outputs.** 9485 -> x 9085 -> 9533 over 0 -> V 10060 -> 9707 = data pin of flip-flop 2 9616; 9625 -> 9705 over 0 -> V 9764 -> 9323 = data pin of flip-flop 1 9232. Clock of 1 9232 = V 10027, the text register's clock. The other four outputs not followed to a pin. **(FOLLOWED since, see "THE 1987's PALETTE OUTPUTS".)**
             - **Address inputs = four two-way switches:** 0 9186, 0 9396, 0 9606 and, new, **4 9068** (out 9241 -> V 11535 -> 9148 -> V 10671 -> 9009 -> V 9169 -> 8640).
             - **Their register side:** 0 9396 takes 9463 <- V 9704 <- 8520 = inverter pair 0 8448, 0 9606 takes 9673 <- V 9937 <- 9148 = inverter pair 0 9076, whose gate is poly from flip-flop 0 8568 above it (acid photo). 0 7940 and 0 8568 are on V 10027 too. So pixel colour bits, by use; their data wires (8031, 7927) not followed.
             - **Their CPU side:** 9568 = A1 (same net as 13704, checked again). 9359 (V 9189) and 9778 (V 9206) not named. **(Named since: A3 and A2.)**
@@ -4399,7 +4399,7 @@ In `gime86_top.v`: burst window, composite sync, the phase line as eight latches
 - **Composite:** 6.70 and 5.03 us (Luc: 6.71, 5.03). Hues follow Luc's photo of a real 1987 within 32 degrees (35 allowed), double step between hues 11 and 12 included. Of the 640-dot patterns the largest miss is 35.
 - **BASIC boots** (`CHIP=87 boot86.py`), PEEK(&HFF80) = 126, WIDTH 80 works.
 - **Read because the join asked for it:**
-  - **THE PALETTE'S OUTPUT REGISTERS.** Without them the picture was one dot off its window. Six flip-flops side by side: 1 8726, 1 9232, 2 8360, 2 9110, 2 9616, 3 9530, all on the dot clock (V 10027 / V 11268). Palette outputs 9485 and 9625 were already known to end on 2 9616 and 1 9232. Same stage as on the 1986 (`gime_rgbout.v`). The other four data wires, and the six outputs to the border cells, are not followed. In `gime87_border.v`.
+  - **THE PALETTE'S OUTPUT REGISTERS.** Without them the picture was one dot off its window. Six flip-flops side by side: 1 8726, 1 9232, 2 8360, 2 9110, 2 9616, 3 9530, all on the dot clock (V 10027 / V 11268). Palette outputs 9485 and 9625 were already known to end on 2 9616 and 1 9232. Same stage as on the 1986 (`gime_rgbout.v`). The other four data wires, and the six outputs to the border cells, are not followed **(all followed since: "THE 1987's PALETTE OUTPUTS, FROM THE MEMORY TO THE BORDER CELLS")**. In `gime87_border.v`.
   - **THE CLOCK OF THE LOAD SELECT 36 15578:** 15621 <- V 20398 <- 17192 over 35 -> via (19445,17192) -> short V -> via (19442,17297) -> 17297 = the phase wire, crystal/16. So the select is the border signal one count late: the row step has passed by then. (V 20930, 17193 and 15622 east of column 36 are other wires by use; the tracer's "over" joins there were not looked at.)
   - **HVEN HOLDS A3-A7:** NOT HVEN = strong inverter 36 16152 (output 16250) -> V 21029 / 21033 -> AND2s 37 17734 (A6) and 37 18748 (A4); -> V 20379 / 20384 -> 18448 (NAND8 of A8) -> V 19451 -> AND2s 35 18958 (A5) and 35 19130 (A7); -> 18274 -> V 18767 -> 18204 -> AND2 32 18154 (A3, by what is left). The outputs of the first four meet the +101 pins of their stages. Joints by the tracer.
   - The line counter steps when signal E falls (inverter 16 14520 on the strobe, known before): the latches have used the old number by then.
@@ -4781,3 +4781,21 @@ Closes the inferred senses in `gime87_step.v` and `gime87_xcount.v`, and correct
   - **The unknown was swept:** how many px of wire one transistor gate counts for, 0 to 800. The order never changes.
 - The wire out to the latch (21,123 px) is the same wire as the step's clock, so it slows both alike. Its resistance is neglected; it would only delay the load further.
 - **Left:** by how many nanoseconds. In the model it is one crystal clock (35 ns); the real one is probably shorter. Nothing in the picture depends on it.
+
+## THE 1987's PALETTE OUTPUTS, FROM THE MEMORY TO THE BORDER CELLS (2026-12-25)
+- **All six wires followed at both ends.** Tracer, with every doubtful corner looked at in the metal photo. A border cell's palette pins are at start +160 and +195, joined by a short wire outside the cell.
+
+| Memory output | Data pin of flip-flop | True output -> border cell | Colour bit |
+|---|---|---|---|
+| 9345 -> 9323 over 0 -> 9360 -> V 10090 -> 9604 over 1 -> V 10822 -> 9532 | 2 9110 | 9113 -> V 11506 -> 9288 over 3 -> V 11933 -> under row 9393 -> V 11960 -> 9533 over 4 -> 5 9237 | R high |
+| 9485 -> 9533 over 0 -> V 10060 -> 9706 | 2 9616 | 10126 -> V 11537 -> 9916 over 3 -> V 11960 -> 9602 over 4 -> V 12868 -> 5 10004 | G high |
+| 9625 -> 9705 over 0 -> V 9764 -> 9323 | 1 9232 | 9742 -> V 10758 -> 9812 over 2, 3, 4 -> V 12784 -> 9322 -> 9287 over 5 -> V 13560 -> 9951 over 6 -> V 14718 -> 7 9406 | B high |
+| 9765 -> 9745 -> V 9294 -> 9498 over 0, 1 -> V 10788 -> 9777 over 2 -> V 11560 -> 9531 | 3 9530 | 9951 -> x 11985 (metal 2) -> 9847 over 4 -> V 13016 -> V 13000 -> 10160 over 5 -> V 14045 -> 6 10772 | R low |
+| 9905 -> 9883 over 0 -> V 9791 -> 8380 over 1 -> 8450 | 2 8360 | 8867 -> 8904 over 3 -> 8869 over 4 -> V 12875 -> 8450 -> 5 8224 | G low |
+| 10043 -> 9972 over 0 -> V 9825 -> 9043 -> V 10090 -> 9148 | 1 8726 | 8727 -> 8731 over 2 -> 8624 over 3 -> V 12296 -> 8450 over 4 -> 8414 over 5 -> V 13721 -> 6 8114 | B low |
+
+- **The memory's rows from top to bottom are R1 G1 B1 R0 G0 B0, the documented order and the 1986's.** The cells were given their colours earlier from their other end, by FF9A's data bits and the pads. So the two ends check each other.
+- **No inversion on the way:** the memory gives the bit as written, the flip-flops send their true outputs, the border cell passes the colour upright.
+- **Reset of the sixth, 3 9530:** 9742 -> V 12102 -> 8554 over 3 -> V 11409 -> 8659 over 2 -> V 10613, the chip reset. All six have it.
+- **False joins the tracer makes here:** 9846 over column 5 to V 13504, and 10160 over column 6 to V 14416. In both cases the wire already ends at a via before the cell, and the row on the far side is another wire.
+- **Left:** the processor's side of the array, that is which data line enters which row. By the colour order it must be D5 at the top.

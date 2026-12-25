@@ -47,9 +47,9 @@ module gime87_border (input border, coco, blank, input [5:0] palette, ff9a, inpu
     gime87_rgbcell c0 (border, coco, blank, old[0], ff9a[0], palette[0], rgb[0]);   // B low:  6 8114,  V 14551, driver 9 7640
 endmodule
 
-// One flip-flop per palette bit between the palette and the border cells, as on the 1986 (gime_rgbout.v). Found because the joined chip (gime87_top.v)
-// was one dot off without them. READ: six flip-flops side by side, 1 8726, 1 9232, 2 8360, 2 9110, 2 9616, 3 9530, all on the dot clock (V 10027 / V 11268), five
-// seen on the reset wire V 10613; palette outputs 9485 and 9625 end on the data pins of 2 9616 and 1 9232. The other four data wires and the outputs are not followed.
+// One flip-flop per palette bit between the palette and the border cells, as on the 1986 (gime_rgbout.v). READ, all wires followed at both ends:
+// palette output 9345 -> 2 9110 -> R high; 9485 -> 2 9616 -> G high; 9625 -> 1 9232 -> B high; 9765 -> 3 9530 -> R low; 9905 -> 2 8360 -> G low;
+// 10043 -> 1 8726 -> B low. That is the documented order. True outputs; dot clock (V 10027 / V 11268), chip reset (V 10613) on all six.
 module gime87_palreg (input clk, reset_n, input [5:0] d, output reg [5:0] q);
     always @(posedge clk or negedge reset_n) if (!reset_n) q <= 6'd0; else q <= d;
 endmodule
