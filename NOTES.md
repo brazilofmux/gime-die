@@ -4983,7 +4983,7 @@ Transistor photo of each, and its wires with `tools/cellnets86.py`. No Verilog w
 | 18 7993, 18 8237, 18 8482 | load gates of the row counter, shared input V 4664 |
 | 17 11660, 17 12952, 17 13080, 18 15847, 13 21097, 13 21410 | clear gates of address counter stages: all of one shape, with the reset line and the load line. By their wires and shape, not pin by pin |
 
-- **Not matched yet:** 2 21475, 3 21506, 16 21472 (pin-receiver shape, pin not followed), 14 17499, 12 12618, 6 13834, 13 14463, 15 14842, 15 20272, 16 12489, 17 4854, 18 14697, 19 15321. All are gates or buffers by their transistors; none is storage.
+- **(Most of these are settled since, see "GLUED CELLS CUT APART" below.)** **Not matched yet:** 2 21475, 3 21506, 16 21472 (pin-receiver shape, pin not followed), 14 17499, 12 12618, 6 13834, 13 14463, 15 14842, 15 20272, 16 12489, 17 4854, 18 14697, 19 15321. All are gates or buffers by their transistors; none is storage.
 - **(The first version of this entry said here that IL1's wire only passes over AND2 12 12479. WRONG, it is IL1's FIRQ gate. See the next entry.)**
 
 ## THE SIX FIRQ EVENT GATES OF THE 1986, ALL READ (2026-12-25)
@@ -5000,4 +5000,34 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 
 - **Pins of this AND2 (types 260, 266):** four rows 35 px apart: input, passing wire, input, output, or the mirror image. Checked on 14 19070, already known. The two input contacts are to be looked for beside the first and third rows.
 - **Read by use, not seen:** row 16908 crosses the inverter 11 16877 with a gap in the upper metal, x 13012-13080. The same cell type at 9 17020 has the same gap in row 17055, which is one wire by its known users. So a wire crosses this cell type on a lower layer. Without that, flag 9 17224's clock would have no driver.
-- **THE CELL MAP GLUES CELLS TOGETHER.** Both cells of map type 50 (10 17613 and 11 15519) are a latch and an AND2, and that hid two of these gates. The map has 81 cells of 300 px or more whose type occurs once or twice; some of them may be glued pairs too. They must be split before the pins of every cell can be listed by a program.
+- **THE CELL MAP GLUES CELLS TOGETHER.** Both cells of map type 50 (10 17613 and 11 15519) are a latch and an AND2, and that hid two of these gates. The map has 81 cells of 300 px or more whose type occurs once or twice; some of them may be glued pairs too **(all looked at since, next entry)**. They must be split before the pins of every cell can be listed by a program.
+
+## GLUED CELLS CUT APART, AND THE LAST UNMATCHED LARGER CELLS OF THE 1986 (2026-12-25)
+**The map now has 1674 cells instead of 1631.** 32 entries were two or more cells in one.
+
+- **Why:** the old splitter (`cellsplit86.py`) looked only inside types that occur once. Glued pairs that occur twice got through.
+- **Tool:** `tools/glued86.py [out.csv] [min height]` looks for copies of the common small cells inside every tall one, both ways up, with bare field above and below. 109 types against 349 tall cells, 27 seconds. Test: it finds the latch and the AND2 in both cells of type 50.
+- **Cuts:** `maps/cuts86.csv`, placed by eye on the transistor photo of the 84 cells of 290 px or more whose type occurs at most twice, and moved to the nearest bare rows. Column 6 16123 and column 17 18293 have no clean bare rows there; the cut is by eye. `parts` = the matching type, 2000 and up = no match, 434 = supply tie strip. `coverage.py` and `unnamed86.py` read the file.
+- **Left whole:** flip-flops with their own clock inverter, latches with theirs, wide NANDs, and column 4 12986-13880, a decoder whose gates are joined in polysilicon.
+- **What came out: nothing new.** Six of the 75 pieces have no mention the script can find: three supply tie strips or edge pieces, the data bus driver D0 (5 19612, row 19745), and the FIRQ gates 10 17608 and 11 15820 of the last entry. The three alike pieces in column 6 (16188, 16431, 16676) are the byte switches of bits 3, 7 and 6 in `gime_fetch.v`.
+- **Not looked at:** glued cells under 290 px, and types that occur three times or more. The tool lists parts in some of those; they look like one standard cell each (latch + clock inverter, inverter + switch).
+
+**The 13 larger cells that were not matched:**
+
+| Cell | What it is | How sure |
+|---|---|---|
+| 2 21475 | RAMD6's receiver: pad -> V 22816 -> 21710, output 21536 -> V 22485 | wires; the step between the two cells by the pattern of R4 |
+| 3 21506 | RAMD7's receiver: pad -> V 21900 -> 21706, output 21532 -> V 21721 -> 18008 | wires |
+| 16 21472 | processor A8's receiver, 21499 | already named by row |
+| 15 14842 | inverter of processor A3 (V 6858 -> V 8649 -> 14936) | wires |
+| 15 20272 | A14's carry AND2 in the video address adder: carry in 20279 = V 7892, carry out 20385 = V 7859 -> V 6327 = A15's carry in. The Q input (20349) was not followed | wires |
+| 12 12618 | NAND2 of the carry into A6 (12682 = V 11412) and 12611, output 12647 -> V 12535 -> 13592. By the shape of A7's adder, 12611 is A6's NOT carry; not followed | half by use |
+| 17 4854 | inverter of counter bit A6: V 5319 -> 4921, output 4885 -> V 5715 | wires |
+| 18 14697 | clock inverter of A4's flip-flop, input 14758 = V 5216 = its clock gate | wires |
+| 6 13834 | clock inverter beside a flip-flop, input 13852 <- V 18706 | shape |
+| 16 12489 | NAND5 of the register decoders: A5 (V 4157), NOT A6 (V 6765), NOT A7 (V 7292), two more | output not followed |
+| 14 17499 | two inverters; one is on V 9056 (h1) -> 17523. V 8899 (17627, the IRQ read select) and the reset wire (17590) cross it | half read |
+| 13 14463 | three-input gate beside the set and clear gates 13 14597, on V 10148 and V 9965 | not read |
+| 19 15321 | NAND2 on V 3791 (the clock gate of A6's flip-flop), output 15383 -> x 4791 | not read |
+
+- None of them is storage.

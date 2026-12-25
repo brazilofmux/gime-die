@@ -16,6 +16,12 @@ files = git('ls-tree', '-r', '--name-only', rev, 'verilog').split() if rev else 
 W, H = 28708, 24298
 fit = json.load(open(f'{G}/tools/acid86_to_metal.json')); cols = json.load(open(f'{G}/tools/cols86_acid1.json'))
 raw = json.load(open(f'{G}/cells86/cells2.json')); typ = json.load(open(f'{G}/cells86/types_cells2.json'))['cl']
+CUT = {(int(r['column']), int(r['acid_y0'])): r for r in csv.DictReader(open(f'{G}/maps/cuts86.csv'))}   # glued cells, cut by hand (glued86.py)
+_n = []
+for (c, a, b), t in zip(raw, typ):
+    r = CUT.get((c, a)); Y = [a] + [int(y) for y in r['cuts'].split()] + [b] if r else [a, b]
+    _n += [((c, u, v), int(k)) for u, v, k in zip(Y, Y[1:], r['parts'].split() if r else [t])]
+raw, typ = zip(*_n)
 C86 = []
 for (c, a0, a1), t in zip(raw, typ):
     if a1 - a0 < 30 or t == 434: continue
