@@ -8,9 +8,9 @@
 //  - the screen address and the FF9F offset are synchronous counters. The start address is taken by the row step during vertical sync.
 //
 // The mode gates (gime_mode) are the 1986 module, but every output is read here and equal; HRES1's two old-mode terms are named by use.
-// NOT READ ON THE 1987, taken over from the 1986 so that it can run ("TAKEN" below):
-//  - the clear of the text shift register on rows 8-15; the count at which the burst window opens;
-//  - `strobe_d`: the frame latches open a moment after the flip-flops on the same strobe have taken their data.
+// No circuit here is TAKEN from the 1986 unread any more. Files named gime_*.v used here are the same gates on both chips.
+// Some wires are still named or given their sense BY USE; the head of each file says which. The pad circuits are not read.
+// ASSUMED, on both chips: `strobe_d`, the frame latches open a moment after the flip-flops on the same strobe have taken their data.
 module gime87_cell16 (input ck, clr_n, sel, ci, dat, output co, output reg q);   // one 795 px counter cell with its flip-flop
     wire d; gime87_count c (.ci(ci), .sel(sel), .dat(dat), .q(q), .co(co), .d(d));
     always @(posedge ck or negedge clr_n) if (!clr_n) q <= 1'b0; else q <= d;
@@ -141,7 +141,7 @@ module gime87_top (
     // ---- letters
     wire font6, font5, invert; gime87_oldfont of (.coco3(coco3), .ag(ag), .gm(gm[1:0]), .s(bw[6:5]), .r(rb[6:5]), .font6(font6), .font5(font5), .invert(invert));
     wire [4:0] glyph = font[{font6, font5, bw[4:0], row[2:0]} * 5 +: 5];
-    wire clr_n = ~(row[3] | rst), fg; reg [6:0] sr;                    // clear TAKEN. Empty cell, five dots, empty cell; zeros behind
+    wire clr_n, fg; gime87_dotclear dc (.row3(row[3]), .reset_n(~rst), .clr_n(clr_n)); reg [6:0] sr;     // Empty cell, five dots, empty cell; zeros behind
     always @(posedge dot or negedge clr_n) if (!clr_n) sr <= 0; else sr <= load ? {1'b0, glyph, 1'b0} : {sr[5:0], 1'b0};
     gime87_textdot td (.pixel(sr[6]), .attr6(at[6]), .attr7(at[7]), .attr_en(attr_en), .underline(underline), .blink_on(blink_on), .fg(fg));
 
@@ -169,7 +169,7 @@ module gime87_top (
 
     // ---- composite video. As on the 1986 it is not read which half of the crystal opens the first phase latch. level = {c, a, b}
     wire open_n, close_n, shut, win, csync; wire [7:0] line8; wire [8:0] tap = {line8, t};
-    gime_burst_gates bg (.h(h), .b_idle(hblank), .open_n(open_n), .close_n(close_n));                       // close: 10 7628 = 15. Open: TAKEN
+    gime87_burst_gates bg (.h(h), .b_idle(hblank), .open_n(open_n), .close_n(close_n));
     gime_burst bu (.ck_n(sb_n), .open_n(open_n), .close_n(close_n), .reset_n(~rst), .shut_in(shut), .win_in(win), .shut(shut), .win(win));   // 8 7138 + 6928
     gime_syncout so (.hs(hs), .vs(vs), .hsync_n(), .vsync_n(), .csync(csync));                              // XOR 12 11474
     generate for (i = 0; i < 8; i = i + 1) begin : ph gime86_phase p (.open(ck ^ i[0]), .rst(rst), .d(tap[i]), .q(line8[i])); end endgenerate

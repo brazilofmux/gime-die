@@ -4478,3 +4478,14 @@ The 1986's circuit, gate for gate. `verilog/gime87_vstep.v`, `check_vstep87.py` 
 - **FALSE JOINS:** row 16394 of column 21 is not the clear (cap at x 7412); 16045 over 20 (the decoder's own output, ends at x 7315) and 16045 over 21 (the clear) are two wires; V 4747 / 4754 (reset) is not V 4662.
 - **x5 on the 1987** was read earlier and is easily missed under that name: NAND2 35 14838 of CoCo 3 mode (14853) and FF99 D2 (14922), double inverter 35 14942, output 15030 -> V 19558. With it every output of `gime_mode` is read here; HRES1's two old-mode terms are named by use.
 - **Still taken from the 1986:** clear of the text shift register, opening count of the burst window; `strobe_d` is an assumption on both.
+
+## THE LAST TWO BORROWED PIECES OF THE 1987 ARE READ: BURST OPENING AND TEXT CLEAR (2026-12-24)
+`verilog/gime87_burst.v`, `check_burst87.py` (proved equal to the 1986's gates; five broken copies fail). No circuit of `gime87_top.v` or `gime87_chip.v` is taken from the 1986 unread any more. Still by use: the wires listed in the head of each file; not read: the pad circuits.
+- **Burst opens at count 10** = NAND6 9 7208. All six inputs named: 7436 NOT h6, 7332 h3 (via (17415,7332) -> 7225), 7295 NOT h2 (V 17067 -> 6979), 7401 h1 (via (17184,7401) -> 7749), **7366 NOT h0** (V 17273 <- 9250 <- 9635 = buffer 10 9548, the wire of the entry "Wire NOT h0"), 7262 blanking. The "level n2185, not named" of the burst window entry is NOT h0.
+  - The tracer's list for 7401 still has V 17097 = h0 in it: the old false join at (17097,7053).
+- **Text clear** = NOR2 0 10806, output 10893 -> V 9885 -> the shared pin at +387 of the text cells (10475, 10300, 11347; 11347 over 1 and 2 -> V 11213 -> 10754 over 3 and 10650 of the D0 cell). So +387 IS the clear, which was "by position, not proved".
+  - 10860 <- V 9037 <- 12555 (x 9045 to 12346) <- via (12347,12553) <- V 12346 <- 15101 = true output of the row counter's fourth flip-flop 26 14610 = **row bit 3**. This is the "V 12346, not followed" of the row counter table.
+  - 10824 <- V 9999 <- 10719 = inverter 1 10673 of 10685 = V 10613, **the chip reset** (low = reset). The same reset row goes on east, turns up at x 10820 -> 10615 -> V 11324 -> 7299 = input of NOR2 3 7208.
+  - **FALSE JOIN:** row 10719 of cell 2 10266 (a clock pin, own cap at x 10843) is not the reset row that turns up beside it. Joined, the clear looks as if it were gated by the clock.
+- **Pin rule, type 361 (inverter):** the input is the row with the gate contact, +18; the output is +53. Seen in the acid photos of 1 10673, 11 8360, 12 10142.
+- The whole 1987 boots BASIC again with nothing borrowed: WIDTH 80, PEEK(&HFF80) = 126.
