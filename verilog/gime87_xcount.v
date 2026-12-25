@@ -21,7 +21,8 @@ module gime87_xcount_next (input load, input [6:0] ff9f, q, output [6:0] q_next)
 endmodule
 
 // The load: the picture start gates 9 6546 and 9 6856, NAND2 8 6824, then flip-flop 8 4818. Its output 4818 goes on to the next stage of the
-// picture start (8 3664) and, buffered in 5 8918-9052, to the select pins of all seven cells. That the output is high for a start is by use.
+// picture start (8 3664) and, buffered in 5 8918-9052, to the select pins of all seven cells. 4818 is the true output
+// (data pin 5238 - 421, as in the line counter), so high = start.
 // h = position in the line, wide = 320 / 640 pixels, idle = no picture open.
 module gime87_xstart (input [6:0] h, input wide, idle, output start);
     assign start = idle & ~h[6] & ~h[5] & h[4] & h[1] & h[0] & ~h[2] & (wide ? ~h[3] : h[3]);   // 19 or 27

@@ -1,8 +1,8 @@
 // Blanking on the 1987 GIME. NOTES.md: "THE THIRD WIRE IS BLANKING". Two latches and one OR, gate for gate.
 // h = line position (gime87 counter, 0-113), line = line of the frame, sb_n = the per-count strobe (V 15712, low = act),
 // g = the once-per-line strobe (V 7790 = V 6105), fifty = the 50 Hz mode bit (row 16570).
-// Row 16570 = the 50 Hz bit and V 5853 = line[8]: inferred at first, READ since (NOTES "THE 1987 END OF FRAME"). INFERRED:
-// and the inputs of the 50 Hz gate, of which four are followed. BY USE: what the six border cells do with blank.
+// Row 16570 = the 50 Hz bit and V 5853 = line[8]: inferred at first, READ since (NOTES "THE 1987 END OF FRAME"), like all
+// seven inputs of the 50 Hz gate. What the border cells do with blank: gime87_border.v.
 module gime87_hblank (input [6:0] h, input sb_n, reset_n, on_in, off_in, output on, off);
     wire open_n  = ~&{~h[6], ~h[5], h[4]};                // NAND3 column 8 6510, out 6528 = V 15389: counts 16-31
     wire close_n = ~&{h[6], h[5], h[3], h[2], h[0]};      // NAND5 column 9 5334, out 5516 = V 16543: count 109 (and 111)

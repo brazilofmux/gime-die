@@ -10,7 +10,8 @@ module gime87_group (input a2, a3, output [3:0] g_n);
 endmodule
 
 // A0, A1 and an enable -> one of four numbers, outputs low when picked. Four copies: columns 27, 19, 32, 31.
-// How number 3 is made (from number 2) is the best explanation of the gates seen, not read strip by strip.
+// Numbers 2 and 3 are two NAND3s back to back that share one gate line; a third gate sits on number 2's own row, so number 3 takes NOT number 2
+// in place of A0. That gives the same function as taking A0, whichever way the inner metal runs.
 module gime87_numdec (input a0, a1, en_n, output [3:0] n);
     wire en = ~en_n;
     assign n[0] = ~(en & ~a1 & ~a0);  // -14

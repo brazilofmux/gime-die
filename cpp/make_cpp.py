@@ -21,10 +21,7 @@ GAPS = [
  ('86', 'INFERRED', 'gime_textpixel.v', r'assign fg =', '1 = letter colour, 0 = background'),
  ('86', 'INFERRED', 'gime_irq.v', r'assign pin_n =', 'IRQ and FIRQ are active low at the pin'),
  ('86 87', 'INFERRED', 'gime_cpuport.v', r'assign out = |assign in_en', 'which of the two pad wires pulls the data pin high'),
- ('87', 'INFERRED', 'gime87_sam.v', r'assign n\[3\]', 'how number 3 is decoded from number 2'),
- ('87', 'INFERRED', 'gime87_step.v', r'assign step =', 'the sense of the border and vertical sync inputs'),
- ('87', 'INFERRED', 'gime87_blank.v', r's50_n =|assign blank', 'four of the seven 50 Hz inputs are followed; how the border cells use blank is by use'),
- ('87', 'INFERRED', 'gime87_xcount.v', r'assign start', 'the start wire is high for a start'),
+ ('87', 'INFERRED', 'gime87_border.v', r'wire z   =', 'end of a border colour cell: the metal joints inside it, and that its two selector halves are active low'),
 ]
 WHOLE = ['gate delays inside the chip: none. Everything settles at once, twice per crystal clock (every 17.5 ns)',
          'the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1 inferred)',

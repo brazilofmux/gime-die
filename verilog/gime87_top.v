@@ -85,13 +85,14 @@ module gime87_top (
     gime87_vblank vb (.line(line), .fifty(h50), .g(gl), .rst(rst), .q_in(vq), .vb_in(vblank), .q(vq), .vb(vblank));
 
     // ---- rows
-    reg border_d; always @(posedge ck_n or posedge rst) if (rst) border_d <= 0; else border_d <= border;     // 36 15578 on the phase wire crystal/16: one count late
+    // 36 15578 on the phase wire crystal/16: the border one count late. Its output is the one the clear drives HIGH, so reset sets it.
+    reg border_d; always @(posedge ck_n or posedge rst) if (rst) border_d <= 1; else border_d <= border;
     reg step; wire step_d; wire [3:0] row; wire row_end, underline, load_r, clear_r;
     gime_rowdecode rd (.lpr(code), .row(row), .row_end(row_end), .count11_n(), .underline());
     gime87_underline ul (.lpr(code), .row(row), .underline(underline));
     gime87_step st (.border(border_d), .vsync(vs), .row_end(row_end), .step(step_d));
     always @(posedge vis or posedge hs or posedge rst) if (rst) step <= 0; else if (hs) step <= 0; else step <= step_d;                    // 34 16078
-    gime_rowload rl (.coco(coco), .step(step), .vborder(border), .reset_n(~rst), .load(load_r), .clear(clear_r));
+    gime_rowload rl (.coco(coco), .step(step), .vborder(border_d), .reset_n(~rst), .load(load_r), .clear(clear_r));
     wire [3:0] rset_n = ~({4{load_r}} & ff9c), rclr_n = ~(({4{load_r}} & ~ff9c) | {4{clear_r}});
     generate for (i = 0; i < 4; i = i + 1) begin : rc                  // 33 14086, 32 13422, 28 14470, 26 14610
         wire tick; if (i == 0) assign tick = ~hs; else assign tick = ~row[i-1];
