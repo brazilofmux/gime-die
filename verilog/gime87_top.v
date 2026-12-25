@@ -7,9 +7,8 @@
 //  - field, border and row step follow signal E, the visible part of the line (`vis`), not the picture start;
 //  - the screen address and the FF9F offset are synchronous counters. The start address is taken by the row step during vertical sync.
 //
+// The mode gates (gime_mode) are the 1986 module, but every output is read here and equal; HRES1's two old-mode terms are named by use.
 // NOT READ ON THE 1987, taken over from the 1986 so that it can run ("TAKEN" below):
-//  - the line counter's double line 0 and the last-line gate (gime_vstep), the vertical sync's start and end lines;
-//  - the mode gates (gime_mode; graphics, cres1 and attr_en are read here and equal);
 //  - the clear of the text shift register on rows 8-15; the count at which the burst window opens;
 //  - `strobe_d`: the frame latches open a moment after the flip-flops on the same strobe have taken their data.
 module gime87_cell16 (input ck, clr_n, sel, ci, dat, output co, output reg q);   // one 795 px counter cell with its flip-flop
@@ -75,13 +74,13 @@ module gime87_top (
 
     // ---- down the frame. The three latches are open while vis is high; the line number steps when it falls (inverter 16 14520)
     reg [8:0] line; reg end_q; wire [8:0] line_next; wire end_next;
-    gime_vstep vstep (.line(line), .end_q(end_q), .h50(h50), .lpf(ff99[6:5]), .line_next(line_next), .end_next(end_next));                 // TAKEN
+    wire vs_start, vs_stop; gime87_vstep vstep (.line(line), .end_q(end_q), .h50(h50), .line_next(line_next), .end_next(end_next), .sync_start(vs_start), .sync_stop(vs_stop));
     always @(negedge vis or posedge rst) if (rst) begin line <= 0; end_q <= 0; end else begin line <= line_next; end_q <= end_next; end
     reg strobe_d; always @(posedge ck) strobe_d <= vis;
     wire gl = vis & strobe_d, first, end_, vblank, vq;
     gime87_vcount vc (.line(line), .h50(h50), .lpf(ff99[6:5]), .first(first), .end_(end_), .sel_n());
     gime_vlatch bl (.prev(border), .rst(rst), .g(gl), .start(end_), .stop(first), .out(border));                                          // 25 15850
-    gime_vlatch vl (.prev(vs), .rst(rst), .g(gl), .start(end_next), .stop(~line[8] & line[1]), .out(vs));                                 // 22 17522, lines TAKEN
+    gime_vlatch vl (.prev(vs), .rst(rst), .g(gl), .start(vs_start), .stop(vs_stop), .out(vs));                                             // 22 17522
     gime87_vblank vb (.line(line), .fifty(h50), .g(gl), .rst(rst), .q_in(vq), .vb_in(vblank), .q(vq), .vb(vblank));
 
     // ---- rows
