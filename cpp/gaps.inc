@@ -9,7 +9,7 @@
 {1986, 9, "INFERRED", "gime_textpixel.v", 26, "1 = letter colour, 0 = background"},
 {1986, 10, "INFERRED", "gime_irq.v", 57, "IRQ and FIRQ are active low at the pin"},
 {1986, 11, "INFERRED", "gime_cpuport.v", 18, "which of the two pad wires pulls the data pin high"},
-{1987, 2, "ASSUMED", "gime87_top.v", 80, "the frame latches open one crystal clock after the flip-flops on the same strobe. The delay is not read"},
+{1987, 2, "INFERRED", "gime87_top.v", 81, "the frame latches open one crystal clock after the row step on the same strobe. The order follows from a measurement on a real 1987 (last FF9D write that counts, Luc Dion); the delay is not read"},
 {1987, 3, "ASSUMED", "gime86_chip.v", 12, "starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them"},
 {1987, 4, "ASSUMED", "gime87_chip.v", 78, "inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win"},
 {1987, 5, "ASSUMED", "gime86_top.v", 14, "colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it"},

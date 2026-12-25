@@ -5,7 +5,7 @@
 //   (strong inverter 31 18746; no E and no Q, unlike this chip's palette): 24 14348 = A13 or A0, 23 13534 = A14 or A1, 24 14032 = A15 or A2,
 //   23 16570 = the task bit (latch 23 16836) or A3.
 // gime87_mmu: six two-way switches, one select wire. Off inputs: A13 (24 13626), A14 (23 13324), A15 (23 13882); the other three
-//   (22 13324, 22 13858, 24 13334) sit on tie cells: supply strips 13565, 17756 and 13599 with one contact in place of two.
+//   (22 13324 = A16, 24 13334 = A17, 22 13858 = A18, by the mapper rows D3, D4, D5 that feed them) sit on tie cells: supply strips 13565, 17756 and 13599 with one contact in place of two.
 //   Select = NAND2 25 14174 of FF90 D6 (latch 25 14288) and NAND2 26 17420 of FF90 D3 (17475) and page FE (17545).
 // Sense of the selects: in all ten switches the pin beside the select (A0-A3; the off inputs) passes at select 1 (type 162 read on this die,
 //   type 150 on the 1986: tools/muxsim86.py), and both select wires are high for that side.

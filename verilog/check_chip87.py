@@ -23,7 +23,8 @@ if __name__ == '__main__':
             ('speed bit not connected', (TOP, '.r1(sam[10])', ".r1(1'b0)")),
             ('interrupt flags not cleared by the read', (TOP, '.clr93(~c93_n)', ".clr93(1'b0)")),
             ('all-RAM bit not connected', (TOP, 'wire ty = sam[11];', "wire ty = 1'b0;")),
-            ('start address switched by the border on every line', ('gime87_top.v', 'gime87_step st (.border(border_d), .vsync(vs)', "gime87_step st (.border(border_d), .vsync(1'b1)"))]
+            ('start address switched by the border on every line', ('gime87_top.v', 'gime87_step st (.border(border_d), .vsync(vs)', "gime87_step st (.border(border_d), .vsync(1'b1)")),
+            ('row step after the field sync latch, not before', ('gime87_top.v', 'always @(posedge vis or posedge hs or posedge rst) if (rst) step', 'reg sd2; always @(posedge ck) sd2 <= strobe_d; always @(posedge sd2 or posedge hs or posedge rst) if (rst) step'))]
         def brk(k):
             d = make(tmp, 'b%d' % k, broken[k][1]); r = []
             for t in C.tests(True):

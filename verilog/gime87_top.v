@@ -10,7 +10,8 @@
 // The mode gates (gime_mode) are the 1986 module, but every output is read here and equal, HRES1's two old-mode terms too.
 // No circuit here is TAKEN from the 1986 unread any more. Files named gime_*.v used here are the same gates on both chips.
 // Some wires are still named or given their sense BY USE; the head of each file says which. The pad circuits are not read.
-// ASSUMED, on both chips: `strobe_d`, the frame latches open a moment after the flip-flops on the same strobe have taken their data.
+// INFERRED: `strobe_d`, the frame latches open a moment after the row step on the same strobe has taken its data. Luc Dion's last FF9D write that counts, 452
+//   cycles after field sync, decides it: the model gives 453 this way and 339 the other way. The delay itself is not read.
 module gime87_cell16 (input ck, clr_n, sel, ci, dat, output co, output reg q);   // one 795 px counter cell with its flip-flop
     wire d; gime87_count c (.ci(ci), .sel(sel), .dat(dat), .q(q), .co(co), .d(d));
     always @(posedge ck or negedge clr_n) if (!clr_n) q <= 1'b0; else q <= d;

@@ -428,7 +428,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **E2's route:** 14853 -> V 20210 -> 15656 over 35 -> V 19652 -> 15831 over 34 (input of NOR3 34 15712) -> V 18890 -> 16179 over 33 -> V 17888 / 17902 -> 15378 over 32 -> bend x 17477 -> 15308 over 31 -> V 16336 -> 15204 over 30 and 29 -> V 14899 -> 15065 -> V 14844 -> 15170 over 28 -> V 14113 -> 15065 over 27 -> V 13123 -> 15519 over 26 -> bend x 12460 -> 15450 over 25 -> V 11006 -> 13424 over 24 -> V 10238 -> 14473 over 23 -> V 9038 -> 13949 over 22 -> metal 2 bend x 8365 (on top of another wire, V 8367) -> 13740 over 21, 20 -> bend x 6900 -> 13567 = input of OR2 19 13474.
             - **False joins on the way:** 16179 across column 34 (bare chip x 18900-19320); 15308 left of column 30 is another wire; 15450 across column 26; 14473 across column 22. Row 15204 only passes the FF90 strobe inverter 30 15106.
             - **OR2 19 13474 (acid photo):** inputs 13532 and 13567, output 13497 -> V 6738 -> 12587 -> V 8717 -> 8973 -> via (8395, 8970) -> bend up at x 8395 -> row 8773 along the top of the upper memory array.
-            - **The upper array (x 4900-8400, y 9200-10100) is the PALETTE, by use:** its six outputs (9345, 9485, 9625, 9765, 9905, 10043) all go into columns 0 to 2 at the top, among flip-flops near the R G B pads; none was seen going down to the RAM selectors. So the lower array is the memory mapper (by elimination, not traced).
+            - **The upper array (x 4900-8400, y 9200-10100) is the PALETTE, by use:** its six outputs (9345, 9485, 9625, 9765, 9905, 10043) all go into columns 0 to 2 at the top, among flip-flops near the R G B pads; none was seen going down to the RAM selectors. So the lower array is the memory mapper (by elimination, not traced). **(Both read since: "THE 1987's MEMORIES: WHICH DATA LINE IS WHICH ROW".)**
             - **TWO STACKED WIRES AT x 8395, y 8740-8970 (the mistake):** the acid photo shows the metal 1 strip as an L: from the via at row 8739 down to y 8820 and right into row 8816. The metal 2 row 8773 bends down on top of it and goes on to the via (8395, 8970). So **8739 = 8816 = switch 0 9186, and 8773 = the OR2 output.**
             - **The array's four address inputs** are the rows 8640, 8676, 8705, 8739; at the left end (x 4300-4700) each comes down to a double buffer that makes true and inverse. The stubs at x 3860-4300 end free. 8739 = switch 0 9186, 8705 = switch 0 9606, 8676 = switch 0 9396 (one input = A1: 9568 -> V 9173 -> 12621 -> V 10300 -> 13704), 8640 = row 9009, source not read. Which is which bit: only A1 checked.
             - **Row 8773 is a control, not an address bit:** at x 4765 it turns down to an inverter (4740-4840, 8980) -> row 8990 -> via (4147, 8990) -> V 4150 -> gates at the lower left corner, towards the side of the CPU data port. The data drivers themselves were not followed.
@@ -4404,7 +4404,7 @@ In `gime86_top.v`: burst window, composite sync, the phase line as eight latches
   - **HVEN HOLDS A3-A7:** NOT HVEN = strong inverter 36 16152 (output 16250) -> V 21029 / 21033 -> AND2s 37 17734 (A6) and 37 18748 (A4); -> V 20379 / 20384 -> 18448 (NAND8 of A8) -> V 19451 -> AND2s 35 18958 (A5) and 35 19130 (A7); -> 18274 -> V 18767 -> 18204 -> AND2 32 18154 (A3, by what is left). The outputs of the first four meet the +101 pins of their stages. Joints by the tracer.
   - The line counter steps when signal E falls (inverter 16 14520 on the strobe, known before): the latches have used the old number by then.
 - **TAKEN FROM THE 1986, not read here:** double line 0 and last-line gate, start and end line of field sync, row length selects, row / column switch of the RAM address, clear of the text shift register, opening count of the burst window, register write strobes, address side of the mapper (the last two READ since, see the next two sections; the RAM address switch too, see "BOTH SELECTS OF THE RAM ADDRESS"). The heads of the two files list them.
-- **One assumption about order:** the frame latches open just after the flip-flops on the same strobe have taken their data (`strobe_d`). With the load select on the border signal itself, not delayed, the simulation gives the same pictures.
+- **One assumption about order:** the frame latches open just after the flip-flops on the same strobe have taken their data (`strobe_d`). With the load select on the border signal itself, not delayed, the simulation gives the same pictures. **(DECIDED since by Luc Dion's measurement, see "THE ROW STEP SEES FIELD SYNC AS IT WAS".)**
 - **LPRTEST on the 1987** was run by Luc Dion (gime-measurements 1.4, section 14 says so).
 
 ## THE 1987 MAPPER'S ADDRESS SIDE AND OFF SWITCHES ARE READ (2026-12-24)
@@ -4419,7 +4419,7 @@ In `gime86_top.v`: burst window, composite sync, the phase line as eight latches
 | 3 | 23 16570 | 16635 = task latch 23 16836 | 16741 = A3 |
 
 - **Their select is one wire = FFA0-FFAF, address only:** 13739, 14228 and 14368 on V 9970 -> step at y 14714 -> V 9942 -> step at 15030 -> V 9972 -> step at 15310 -> V 9947 -> 16776 -> step at 16845 -> V 9973 -> via (9973,17510) -> row 17510, the term of the strong inverter 31 18746. So on the 1987 the palette waits for E OR Q and the mapper does not.
-- **Six off switches:** 24 13626 = A13, 23 13324 = A14, 23 13882 = A15; 22 13324, 22 13858 and 24 13334 = A16-A18 (which is which: not followed). Array inputs go straight up on V 10391, 9399, 9258, 8616, 8645, 10424.
+- **Six off switches:** 24 13626 = A13, 23 13324 = A14, 23 13882 = A15; 22 13324, 22 13858 and 24 13334 = A16-A18 (**named since: A16, A18, A17**, see "THE 1987's MEMORIES: WHICH DATA LINE IS WHICH ROW"). Array inputs go straight up on V 10391, 9399, 9258, 8616, 8645, 10424.
 - **Off value 1 = three tie cells**, the 1986's kind: strips 13565 (from 13495, bend at x 8650), 17756 (from 14019, V 9202 -> 14439 -> V 9091 -> V 9110, by the tracer) and 13599 (from 13494, V 10436) each have ONE contact on the supply side where a passing row has two. Acid photo.
 - **Their select:** row 13529 -> V 9407 / V 11377 -> 14227 = output of NAND2 25 14174. Inputs: 14261 = 14298 of latch 25 14288 (FF90 D6), and 14194 <- V 11926 <- 17510 (left) = output of NAND2 26 17420. Its inputs: 17475 = FF90 D3 (V 12949 -> 17615, the wire of 27 17594, 29 17104 and 29 17866, the gates that take MC3) and 17545 = page FE (via (13095,17650)).
 - **False joins:** row 14996 is NAND6 24 14768's output and not on V 9970; row 15275 is NOT(NOT GM2) and not on V 9947; row 13599 ends at x 10865, the via (10893,13599) is another wire; rows 13355 and 14054 / 14053 are cut at the columns.
@@ -4798,7 +4798,7 @@ Closes the inferred senses in `gime87_step.v` and `gime87_xcount.v`, and correct
 - **No inversion on the way:** the memory gives the bit as written, the flip-flops send their true outputs, the border cell passes the colour upright.
 - **Reset of the sixth, 3 9530:** 9742 -> V 12102 -> 8554 over 3 -> V 11409 -> 8659 over 2 -> V 10613, the chip reset. All six have it.
 - **False joins the tracer makes here:** 9846 over column 5 to V 13504, and 10160 over column 6 to V 14416. In both cases the wire already ends at a via before the cell, and the row on the far side is another wire.
-- **Left:** the processor's side of the array, that is which data line enters which row. By the colour order it must be D5 at the top.
+- **Left:** the processor's side of the array, that is which data line enters which row. By the colour order it must be D5 at the top. **(READ since, it is D5, next sections.)**
 
 ## THE ANALOG PADS ARE READ: three equal switches, three unequal resistors (1987, 2026-12-25)
 R, G, B and CVIDEO are one circuit, copied four times. Coordinates are for CVIDEO; R is -4674 in x, G -3081, B -1541. Read on the median of the four copies and checked on single ones.
@@ -4835,3 +4835,31 @@ The pads lie outside the cell stitches. `tools/padstitch86.py R|G|B|V` puts one 
 - **What it explains:** a small step from colour 16 to 32 on both chips: 11 to 14 % of the whole as drawn, against 29 % for an even 4 : 2 : 1.
 - **What it does NOT explain:** why Luc's two chips differ in that step, 23 % on the 1986 and 17 % on the 1987. The drawing is the same, so that is manufacture, supply or board. This step is C minus A, a small difference of two large numbers: 10 % more or less on one resistor moves it by about 5 % of the whole.
 - **Correction:** the page said for about an hour that slightly different resistors on the 1986 would explain the difference between the chips. They are not different.
+
+## THE 1987's MEMORIES: WHICH DATA LINE IS WHICH ROW (2026-12-25)
+All vias below seen in the metal photo.
+- **The processor's data wires** pass left of the two arrays: D0 V 3843, D1 3815, D2 3788, D3 3759, D4 3730, D5 3702, D6 3674, D7 3646. The port's exits D2 to D6 (9605, 9984, 10364, 10744, 11124) are seen meeting them.
+- **Palette (upper array), top to bottom:** 9277 = D5, 9417 = D4, 9557 = D3, 9697 = D2, 9836 = D1, 9977 = D0. With the output table above: D5 to D0 = R1 G1 B1 R0 G0 B0, the documented register. So a palette write is followed from the data pins to the R, G and B pins.
+- **Mapper (lower array), the same thing mirrored:** 10329 = D0, 10469 = D1, 10608 = D2, 10748 = D3, 10888 = D4, 11027 = D5. That the lower array is the mapper is now read, no longer "by elimination".
+- **The mapper's outputs** leave at the lower right corner as a staircase, the top row to the right:
+
+| Row out | Way | Switch | Address bit |
+|---|---|---|---|
+| D0, 10362 | V 8678 -> 12359 -> V 10391 | 24 13626 | A13 |
+| D1, 10500 | V 8328 -> 12747 -> V 9399 | 23 13324 | A14 |
+| D2, 10640 | V 8293 -> 12878 -> V 9258 | 23 13882 | A15 |
+| D3, 10780 | V 8258 -> 12844 -> V 8616 | 22 13324 | **A16** |
+| D4, 10920 | V 8237 -> V 8224 -> 12258 -> V 10427 | 24 13334 | **A17** |
+| D5, 11060 | V 8188 -> 12556 -> V 8651 | 22 13858 | **A18** |
+
+- **Checks:** A13 to A15 were known from the processor's side of their switches, and D0 to D2 land on them in order. A17 is known from its other end: output 13355 of 24 13334 -> V 11435 -> 13669 -> V 11900 -> 19535 = pin +126 of the Z8 selector 26 19408, named A17 long before. The outputs of the A16 and A18 switches are not followed that far.
+- Inside the crowded right edge (x 8250 to 8340) the staircase is read from the steps of its vias; that part is the least clear.
+
+## THE ROW STEP SEES FIELD SYNC AS IT WAS: AN ASSUMPTION SETTLED BY A MEASUREMENT (1987, 2026-12-25)
+- **The question** (`strobe_d` in `gime87_top.v`): one wire, signal E, opens the field sync latch (22 17522) and clocks the row step (34 16078), which takes vertical sync as its data in the border. Does the step see the old state of the latch or the new one?
+- **Nothing else depends on it.** The border reaches the step and the load select through 36 15578, a count (16 crystal clocks) late.
+- **What it changes:** the last step of field sync takes FF9D / FF9E for the next picture. Old state: that is the strobe that ends sync, 4 lines = 456 cycles after its start. New state: one line sooner.
+- **Measured by Luc Dion on a 1987** (gime-measurements section 4): last FF9D write still taken 452 cycles after waking on field sync.
+- **The model, by search over the write's time:** 453 with the old state, 339 with the new one. (Its zero is known to a few cycles only; a line is 114.) **So the step sees the old state.** Decided by what a real chip does, not read from the die.
+- `check_chip87.py` has the other order as a broken copy; it fails the start address test.
+- **Left:** by how much the latch is later. In the model it is one crystal clock.

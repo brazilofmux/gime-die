@@ -11,7 +11,7 @@ here = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(here, '..', 
 # (chips, kind, file, pattern of the lines or '' for the whole file, text)
 GAPS = [
  ('86', 'INFERRED', 'gime86_top.v', r'reg late;|LATE != 0', 'first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model\'s'),
- ('87', 'ASSUMED', 'gime87_top.v', r'strobe_d', 'the frame latches open one crystal clock after the flip-flops on the same strobe. The delay is not read'),
+ ('87', 'INFERRED', 'gime87_top.v', r'strobe_d', 'the frame latches open one crystal clock after the row step on the same strobe. The order follows from a measurement on a real 1987 (last FF9D write that counts, Luc Dion); the delay is not read'),
  ('86 87', 'ASSUMED', 'gime86_chip.v', r'output reg \[W-1:0\] q', 'starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them'),
  ('86 87', 'ASSUMED', 'gime%s_chip.v', r'gime86_hold #\([62]\)', 'inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win'),
  ('86 87', 'ASSUMED', 'gime86_top.v', r'if \(open\) q = d', 'colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it'),
