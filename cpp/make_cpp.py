@@ -16,8 +16,6 @@ GAPS = [
  ('86 87', 'ASSUMED', 'gime%s_chip.v', r'gime86_hold #\([62]\)', 'inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win'),
  ('86', 'INFERRED', 'gime_vcount.v', r'h50 \? line >=', 'vertical blanking: its start is written by the lines it covers, not gate by gate'),
  ('86', 'INFERRED', 'gime_textpixel.v', r'assign fg =', '1 = letter colour, 0 = background'),
- ('86', 'INFERRED', 'gime_irq.v', r'assign pin_n =', 'IRQ and FIRQ are active low at the pin'),
- ('86 87', 'INFERRED', 'gime_cpuport.v', r'assign out = |assign in_en', 'which of the two pad wires pulls the data pin high'),
 ]
 WHOLE = ['gate delays inside the chip: none. Everything settles at once, twice per crystal clock (every 17.5 ns)',
          'the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1; real chips are nearer 3.5-3.9 : 2.2 : 1)',

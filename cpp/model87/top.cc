@@ -5,7 +5,6 @@
 //   GAP 2 INFERRED (gime87_top.v:81): the frame latches open one crystal clock after the row step on the same strobe. The order follows from a measurement on a real 1987 (last FF9D write that counts, Luc Dion); the delay is not read
 //   GAP 3 ASSUMED (gime86_chip.v:12): starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 //   GAP 4 ASSUMED (gime87_chip.v:78): inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
-//   GAP 8 INFERRED (gime_cpuport.v:18): which of the two pad wires pulls the data pin high
 // Not modelled at all:
 //   gate delays inside the chip: none. Everything settles at once, twice per crystal clock (every 17.5 ns)
 //   the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1; real chips are nearer 3.5-3.9 : 2.2 : 1)
@@ -7252,49 +7251,41 @@ bool p_gime87__chip::eval(performer *performer) {
 	// [port[7].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[7].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[7].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_7_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_7_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<7>().val())));
 	// [port[5].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[5].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[5].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[5].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_5_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_5_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<5>().val())));
 	// [port[4].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[4].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[4].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[4].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_4_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_4_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<4>().val())));
 	// [port[3].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[3].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[3].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[3].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_3_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_3_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<3>().val())));
 	// [port[2].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[2].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[2].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[2].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_2_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_2_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<2>().val())));
 	// [port[1].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[1].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[1].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[1].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_1_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_1_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<1>().val())));
 	// [port[0].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[0].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[0].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[0].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_0_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_0_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<0>().val())));
 	// [port[6].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[6].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[6].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[6].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_6_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_6_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<6>().val())));
 	// gime87_regsel.v:31   ~(x | n[4]), // 18 18572
 	// [rs] gime87_regsel.v:31   ~(x | n[4]), // 18 18572
@@ -7513,12 +7504,12 @@ bool p_gime87__chip::eval(performer *performer) {
 	// gime87_top.v:171   assign inside = ~outside, r = {rgb[5], rgb[2]}, g = {rgb[4], rgb[1]}, b = {rgb[3], rgb[0]};
 	// [top] gime87_top.v:171   assign inside = ~outside, r = {rgb[5], rgb[2]}, g = {rgb[4], rgb[1]}, b = {rgb[3], rgb[0]};
 	p_inside = not_u<1>(p_top_2e_bd_2e_c0_2e_border);
-	// [irq.g.si] gime_irq.v:57   assign pin_n = ~(any & master); // the driver (type 158) is drawn as a plain buffer; its sense is taken from the pin
+	// [irq.g.si] gime_irq.v:57   assign pin_n = ~(any & master); // the driver (type 158) inverts once and works the pad's pull-down; the pull-up's gate is tied to the supply (open drain)
 	// [irq.g.si] gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
 	// [irq.g.si] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
 	// [irq.g.si] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
 	p_irq__n = not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr, p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr), p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr)), not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr, p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr), p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr)))), p_ff90.curr.slice<5>().val()));
-	// [irq.g.sf] gime_irq.v:57   assign pin_n = ~(any & master); // the driver (type 158) is drawn as a plain buffer; its sense is taken from the pin
+	// [irq.g.sf] gime_irq.v:57   assign pin_n = ~(any & master); // the driver (type 158) inverts once and works the pad's pull-down; the pull-up's gate is tied to the supply (open drain)
 	// [irq.g.sf] gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
 	// [irq.g.sf] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
 	// [irq.g.sf] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
@@ -10419,49 +10410,41 @@ void p_gime87__chip::debug_eval() {
 	// [port[7].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[7].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[7].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_7_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_7_5d__2e_p_2e_p__on, p_port_5b_7_5d__2e_p_2e_n__on);
 	// [port[5].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[5].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[5].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[5].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_5_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_5_5d__2e_p_2e_p__on, p_port_5b_5_5d__2e_p_2e_n__on);
 	// [port[4].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[4].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[4].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[4].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_4_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_4_5d__2e_p_2e_p__on, p_port_5b_4_5d__2e_p_2e_n__on);
 	// [port[3].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[3].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[3].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[3].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_3_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_3_5d__2e_p_2e_p__on, p_port_5b_3_5d__2e_p_2e_n__on);
 	// [port[2].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[2].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[2].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[2].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_2_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_2_5d__2e_p_2e_p__on, p_port_5b_2_5d__2e_p_2e_n__on);
 	// [port[1].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[1].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[1].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[1].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_1_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_1_5d__2e_p_2e_p__on, p_port_5b_1_5d__2e_p_2e_n__on);
 	// [port[0].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[0].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[0].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[0].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_0_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_0_5d__2e_p_2e_p__on, p_port_5b_0_5d__2e_p_2e_n__on);
 	// [port[6].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[6].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[6].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[6].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 8 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_6_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_6_5d__2e_p_2e_p__on, p_port_5b_6_5d__2e_p_2e_n__on);
 	// gime87_chip.v:58   wire [5:0] pout = palette[{2'b0, prow} * 6 +: 6], mout = mapper[{2'b0, mrow} * 6 +: 6];
 	p_pout = shiftx_us<6>(p_cells_5b_15_5d__2e_p_2e_q.curr.concat(p_cells_5b_14_5d__2e_p_2e_q.curr).concat(p_cells_5b_13_5d__2e_p_2e_q.curr).concat(p_cells_5b_12_5d__2e_p_2e_q.curr).concat(p_cells_5b_11_5d__2e_p_2e_q.curr).concat(p_cells_5b_10_5d__2e_p_2e_q.curr).concat(p_cells_5b_9_5d__2e_p_2e_q.curr).concat(p_cells_5b_8_5d__2e_p_2e_q.curr).concat(p_cells_5b_7_5d__2e_p_2e_q.curr).concat(p_cells_5b_6_5d__2e_p_2e_q.curr).concat(p_cells_5b_5_5d__2e_p_2e_q.curr).concat(p_cells_5b_4_5d__2e_p_2e_q.curr).concat(p_cells_5b_3_5d__2e_p_2e_q.curr).concat(p_cells_5b_2_5d__2e_p_2e_q.curr).concat(p_cells_5b_1_5d__2e_p_2e_q.curr).concat(p_cells_5b_0_5d__2e_p_2e_q.curr).val(), add_uu<32>(mul_uu<32>(value<28>{0u}.concat(p_prow).val(), value<32>{0x6u}), value<32>{0u}));

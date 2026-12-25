@@ -13,7 +13,7 @@ module gime_cpuport (
     wire dn = ~bus;                 // inverter 8803 / 8832
     wire hi = ~(s & bus);           // NAND2 8866, 8897 / 8888: 0 = pull the pin high
     wire lo = ~(s & dn);            // NAND2 8740, 8771 / 8760: 0 = pull the pin low
-    // The stages from here to the big pad transistors were not joined one by one; which side pulls high is by use.
+    // Read on to the pad on both chips: lo, inverted once, is the gate of the pull-down; hi, inverted twice, the gate of the pull-up.
     assign out_en = ~(hi & lo);
     assign out = ~hi;
     // in: three inverters, then an inverter that can be switched off

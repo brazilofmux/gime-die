@@ -54,5 +54,5 @@ module gime_isum (input [5:0] f, input master, output pin_n);
     wire a = ~(f[0] | f[1] | f[2]);     // IRQ: column 17 4753
     wire b = ~(f[3] | f[4] | f[5]);     // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
     wire any = ~(a & b);                // IRQ: column 15 8215. FIRQ: column 11 14687
-    assign pin_n = ~(any & master);     // the driver (type 158) is drawn as a plain buffer; its sense is taken from the pin
+    assign pin_n = ~(any & master);     // the driver (type 158) inverts once and works the pad's pull-down; the pull-up's gate is tied to the supply (open drain)
 endmodule

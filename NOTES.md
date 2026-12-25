@@ -3960,7 +3960,7 @@ Verilog `gime_cpuport.v`, proof `check_cpuport.py`. Read from the average of all
 - **Input half, left-hand blocks:** pad -> inverter 8688 (wide N, narrow P) -> inverter 8757 -> inverter 8792 -> gates 8825 (N) and 8858 (P) of that in-line stage, which drives D. Four inversions = true.
 - **So the input driver is on exactly when S is low.** Which side is P: the wide blocks. If they were N, the two output gates would be NORs and S would drive the pin when LOW, against the gates that make S.
 - **1986: the same cell, turned by 90 degrees.** S from (235, 3685) -> contact (198, 3623) -> poly 3645 -> x 140 -> output gate 128 -> (100, 3395) -> gate 85 (inverter, N part at y 3190) and the in-line stage's gate 150. Local x, pitch 378.
-- **Not joined one by one:** the last stages before the big pad transistors, and which of the two pad wires pulls high. In crowded places the metal was matched by position; the transistors and the poly are clear.
+- **Not joined one by one:** the last stages before the big pad transistors, and which of the two pad wires pulls high **(both READ since, "THE LAST STAGES OF THE DATA PINS")**. In crowded places the metal was matched by position; the transistors and the poly are clear.
 - **THE COLLISION IS REAL.** On a write to RAM S is low, so the processor's byte drives D0-D7, and the RAM latches drive them too (their enable is "address is RAM", without R/W). Both drivers are on for as long as the address and R/W stay like that.
 - **It does no harm to the data (proved for this model):** it happens only for RAM addresses, never in FF00-FFFF, so no register is loaded then, and the processor's byte goes to RAM through the board's 74LS244s, not through the GIME. How much current it costs, or whether the latch happens to hold the same byte, is not read.
 - **EMPTY REGISTERS: WHERE LUC DION'S $1B COMES FROM (LIKELY).** On a read of an address the chip answers for but has nothing in, S is high, so the pin does not drive D, and nothing else does. The eight wires keep the byte of the cycle before. A 6809 read with an extended or direct address has a dead cycle just before the data, with FFFF on the address bus. FFFF is ROM, outside the chip, and its byte there is **$1B** (reset address 8C1B, checked in the ROM). Luc measured $1B on 1987 machines (gime-measurements, section 7; M26 log).
@@ -4884,3 +4884,28 @@ Until now the model assumed it (`gime86_phase`, `open(ck ^ i[0])`). It was right
   - Input 9111 -> V 18124 -> 3560 = output of the crystal's input buffer 11 3378 -> V 19311 -> row 9704, where V 20307 arrives as well. So it is the wire that clocks the divider and the ring.
 - **On both chips the divider moves when this wire falls** (read before). So a new value of crystal/8 stands for half a clock before the first latch passes it on.
 - Burst and picture take the same line, so no colour depended on this.
+
+## THE LAST STAGES OF THE DATA PINS, AND IRQ / FIRQ, READ TO THE PAD ON BOTH CHIPS (2026-12-25)
+Closes two inferred items: which pad wire pulls a data pin high, and that IRQ and FIRQ are active low.
+
+**Data pin, inside the slice (1987, median of all eight slices):**
+- NAND2 of S and NOT D -> gate contact (3450,8717) of one two-finger inverter -> wire **A**, row 8664. A = S AND NOT D: high when the chip drives a 0.
+- NAND2 of S and D -> (3465,8917), inverter -> (3460,8983), a second two-finger inverter -> wire **B**, row 9004. B = NOT (S AND D): low when the chip drives a 1.
+- Row 8690 between them is the pin's way in.
+
+**From there to the pad:**
+
+| | A | in | B |
+|---|---|---|---|
+| 1987, first slice | 8664 -> via (2609,8661) -> (2610,8719) -> V 2548 -> 5646 -> V 2016 -> 5605, through the inner block -> via (1600,5607) -> past the pad -> outer block = **pull-down** | 8691 -> V 2571 -> 5577 | 9006 -> V 2522 -> 5845 -> gate loops of the inner block = **pull-up** |
+| 1986, first slice (pad D7, x 13056) | V 16815 -> 2380 -> ... -> 2155 -> V 13500, right block = **pull-down** | V 16787 -> 2410 -> ... -> 2190 -> V 12580 | V 16470 -> 2435 -> ... -> 2230 -> V 12640, left block = **pull-up** |
+
+- The 1986's three wires run side by side the whole way and never change places. Its slice is the 1987's, turned and mirrored; the wires leave it in the mirrored order.
+
+**IRQ and FIRQ, 1986:**
+- Driver column 14 3121 (type 158): five transistor pairs side by side, one gate plate, one contact (row 3282 = V 9594). **One stage, so it inverts once.** FIRQ's, 3330, is the same cell.
+- IRQ pad (x 10240): V 10675 <- 2225 <- x 11190 <- driver works the right block. The left block's gate wire (x 9815) runs into the wide rail at y 2290.
+- FIRQ pad (x 11584), the mirror image: V 11140 <- 2185 <- x 12430 <- driver works the left block; the right block's gate goes over x 12145 to the same rail.
+- That rail (y 2290-2730) feeds the right, wide-transistor side of the cell columns: the positive supply. The narrow band below it (2750-2970) feeds the other side. So the tied block is a pull-up that never conducts.
+- So: interrupt waiting and enabled -> NAND2 low -> driver high -> pull-down on -> pin low. Active low, open drain, as on the 1987.
+- **On the 1986 neighbouring pads are mirror images,** so pull-ups stand next to pull-ups.
