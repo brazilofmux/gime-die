@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 here = os.path.dirname(os.path.abspath(__file__)); src = open(here + '/regsel86.v').read()
 I, O = (x.split(', ') for x in re.search(r'\(input (.*?), output (.*?)\)', src).groups()); drv = {o[2:] for o in O}
 G = {'V6842': 'a[2]', 'V10919': 'a[1]', 'V5183': 'a[4]', 'H12805_2': 'rw', 'V7925': 'a[6]', 'V11225': 'e', 'V11339': 'a[3]', 'V17125': 'a[0]', 'V8785': '~a[3]', 'V7320': '~a[1]', 'V8363': '~a[0]', 'V5381': 'a[0]', 'V8585': '~a[2]',
-     'H10964': 'a[0]', 'V16206': 'a[1]', 'V16235': 'a[2]', 'H14869': '~a[1]', 'V9087': 'a[0]', 'V6874': 'a[3]', 'V11407': 'a[2]', 'V7807': '~a[5]', 'V7680': '&a[15:8]', 'V6360': 'a[7]', 'V5478': 'a[5]', 'H12775': '~a[7]', 'V8617': 'a[7]', 'V9021': 'rn', 'H12596': 'ddr'}
+     'H10964': 'a[0]', 'V16206': 'a[1]', 'V16235': 'a[2]', 'H14869': '~a[1]', 'W15951': 'a[0]', 'V6874': 'a[3]', 'V11407': 'a[2]', 'V7807': '~a[5]', 'V7680': '&a[15:8]', 'V6360': 'a[7]', 'V5478': 'a[5]', 'H12775': '~a[7]', 'V8617': 'a[7]', 'V9021': 'rn', 'H12596': 'ddr'}
 SAM = ('V7885 V7860', 'H13470 V9112', 'W9917 V7339', 'H18066 H18419', 'V9965 H14587', 'H15338_2 H15373_2', 'V12673 H14850', 'H18465_2 V8391', 'V11254 H11877', 'V9713 H12261', 'H14220 H14362', 'V7950_2 H19369_2')     # inverse, bit: V0 V1 V2 F0-F6 R1 TY
 SAM = [s.split() for s in SAM]; inv = re.search(r'assign o_(\w+) = .*// 15 9917', src)[1]; SAM[2][0] = inv
 st = {n: (i, k) for i, s in enumerate(SAM) for k, n in enumerate(s)}

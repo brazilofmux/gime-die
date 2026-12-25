@@ -1,0 +1,76 @@
+# The memory mapper of the 1986 without its memory: which register (task bit and A13-A15, or A0-A3), mapped or not (A13-A18), "is it RAM", and the gates of the memory's read and write wires.
+# Rows from the transistor photo; wires from chip86_wires (the whole chip). See hcount86.cells for the format. The memory (16 words of 6 bits) is not made of library cells and is not here: tools/arraysim.py.
+# --- register number: out, select (1 = FFA0-FFAF), normal, A0-A3
+MUX    9 12793 12968 12828 12933        # A13, A0
+MUX   13 12458 12633 12492 12598        # A14, A1
+MUX   13 16266 16091 16232 16125        # A15, A2
+MUX   13 11181 11356 11216 11321        # task bit FF91 D0, A3
+# --- address: out, select (1 = mapper off), from the memory, off
+MUX    9 15935 15761 15900 15795        # A13
+MUX    9 21102 20928 21064 20961        # A14
+MUX   14 19199 19373 19234 19339        # A15
+MUX    9 16145 15971 16111 16005        # A16: off = tie to the supply, row 17820
+MUX   14 11177 11352 11212 11317        # A17: tie 14 11422
+MUX    9 17960 18135 17994 18100        # A18: tie 7 20229
+# --- when it is off
+INV   14 15842 15879                    # NOT A8
+NAND  14 16543 16265 16298 16333 16367 16403 16438 16475 16508    # FE00-FEFF
+NAND  14 15948 15983 16018 16053 16089 16124 16158 16193 16228    # FF00-FFFF
+INV   18 21321 21392
+NAND  16 20975 20940 21011              # FF90 D3 and page FE
+NAND  15 20979 20944 21014              # FF90 D6
+# --- is it RAM
+NAND  17 21671 21531 21566 21602 21636  # last 64K, page FF excepted
+INV   18 21635 21670
+INV    9 17855 17925
+NAND  10 17121 17086 17156              # A18 = 0
+INV    9 17017 17087
+NAND   9 16634 16598 16669              # A17 = 0
+INV   11 16944 16874
+NAND  11 17223 17187 17258              # A16 = 0
+INV   17 20623 20693
+NAND  18 20796 20762 20832              # A15 = 0
+NAND  18 21006 21041 21076 21111 21145  # constant RAM at FExx
+NAND  18 20866 20901 20937 20972        # all RAM, FExx
+NAND  18 21180 21216 21252 21286        # all RAM, below
+NAND  10 17051 16946 16980 17016
+NAND  18 20585 20622 20657 20693 20727
+NOR   10 17190 17224 17260
+# --- the memory's read and write wires
+INV   12  8596  8631                    # NOT R/W
+NAND   9 12691 12654 12723              # E and FFA0-FFAF
+NOR    9 10000 10072 10035              # read
+NOR    9 10138 10175 10210              # write
+INV   17 20869 20797                    # page FF for the register decoders. Two fingers, input contact joined to row 20797; row 20833 is Z8's wire and only passes
+# --- joints by eye: the processor's address
+join V14408 H12719 V10208               # A14: x 14408 -> 12933 -> x 13492 -> 12719; x 10208
+join V14919 V9742 H15985                # A15: 17470 over 10 -> x 13280 -> 16838 -> x 12555 (upper piece) -> 16348 -> x 11046 -> 16231 over 13; 15985
+join V7225 V5413                        # not page FE, row 20483 over 17
+join V5532 V6117                        # row 19507 over 17
+join V9087 H21533_3 V5260_2             # not page FF: 21397 over 16, 21532 over 17 -> x 5260
+join V9087 H16896 H16668_2              # 16161 over 13 -> x 10724 -> 16896 over 13 -> 16941 over 12, 11 -> x 14253
+join V5352 V6754                        # FF90 D3, row 20380 over 17
+# --- the mapper's switch
+join H20976 H21013                      # row 20975 -> x 7220 -> 21013
+join V9123 V14953                       # 19690 over 13-11 -> x 13480 -> 19251 over 10
+pin 14 15842 V9653
+pin 11 16874 H16772                     # lower piece of x 12555 (16873-18768); the upper piece is A15
+# --- mapped address, back to the RAM decoder
+join H16772 V8416 H21567_2              # A16: 16772 over 10 -> x 13194 -> 16873 -> x 12555 -> 18753 -> x 11620 -> 19440 over 13, 14 -> x 8416 -> 21157 over 15 -> 21255 over 16 -> x 6351
+join V8927 H21218 V15012                # A17: 21225 over 15 -> 21220 over 16; and 21204 -> x 12607 -> 20960 -> x 13772 -> 20820
+join V14627 H20844 H21113               # A18: 20854 -> x 13612 -> 20996 -> x 12575 -> 21132 -> x 11360 -> 20844; 21192 over 13, 21190 over 14, 15, 21186 over 16 -> via (6535,21184), which the tracer has missed
+join V8740 V6209                        # A15: 21117 -> x 7340 -> 21325 over 16
+join H17017 H16598_2                    # x 14381 -> 16562 -> x 14665
+join V4574 H21042 H20902_3 H21215 H20762
+join V4738 H20658_2
+join V5566 V13819                       # 19474 over 17 ... 18305 over 11, NOTES.md
+# --- read and write wires
+pin 12 8596 V14973                      # NOT R/W: x 12106 (upper piece) -> 9297 over 11 -> 8566 over 10. The lower piece of x 12106 (from 9330) is data bit D7
+# --- the rest
+join H18135 H15763 V14953               # its pins at A18 and A13
+join V10729 V14869                      # FFA0-FFAF: 11600 over 11 -> x 13792 -> 14502 over 10
+join V14363 V11065                      # R/W
+pin 14 11317 W9605                      # tie to the supply (row 11422), not the CoCo 3 wire x 9206
+pin 9 15935 W15935                      # mapped A13; the tracer has data bit D0 on it
+pin 9 16634 W16634                      # x 14633 below 16633; the piece above 16597 is another wire (NOTES.md)
+pin 10 16980 W16634

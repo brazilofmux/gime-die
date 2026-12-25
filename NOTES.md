@@ -3837,7 +3837,7 @@ The block right of the font ROM, columns 0-4. Each data input was followed back 
 | NAND3 18 20865 | T, top, 20973 = V 5442 = TY | all-RAM mode, FExx |
 | NAND3 18 21181 | T, NOT top (V 5413), 21287 = TY | all-RAM mode, below FE00 |
 
-- N = V 14253 / 12029 -> 16941 -> 16161 = V 7279 = 0 in page FF. T = V 4574 = inverter 18 21634 of NAND4 17 21531 (21531 = V 7279; 21567, 21602, 21636 = A16-A18 by use, the same wires as the "last 8K" NAND6).
+- N = V 14253 / 12029 -> 16941 -> 16161 = V 7279 = 0 in page FF. T = V 4574 = inverter 18 21634 of NAND4 17 21531 (21531 = V 7279; 21567, 21602, 21636 = A16-A18, followed by metal since, see "TWELFTH BLOCK").
 - First group -> NAND3 10 16945, out 17052 -> 17224. Second -> NAND4 18 20588 -> V 5560 -> 19474 over 17 -> 19193 over 16 -> 19197 over 15 -> V 8448 -> 18431 over 14 -> 18084 over 13 -> 18408 over 12 -> V 12759 lower piece -> 18305 over 11 -> V 13819 -> 17260.
 - TY's cells (column 15 19383 / 19688) are now read on both sides: true output 19755 -> V 7471, inverse 19439 -> V 7950.
 - **Differs from the 1987 only here:** the last two terms use top / NOT top; the 1987 has FExx and a wire that is likely reset. Same result.
@@ -5155,3 +5155,18 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **Wires the tracer had run together:** x 20939 is three wires (output of NOR 4 15215 ends at x 20960; "RAM"; "NOT RAM" below 15800); Z3's wire (16364, 15628) and a piece of the reset (row 17098) with NOT crystal/16; Z2's driver output with NOT A4 (x 8746); Z0's with a row counter wire (x 5169).
 - **By eye:** 17 joints and 11 pins in the cells file, and 14 wires to the other blocks, among them most of the video address (A2, A4, A6-A8, A10, A12-A14, A16-A18). The run uses all of these, so a wrong one would show.
 - **Outside still:** the mapper. The run gives mapped A13-A18 and "not RAM" at random. Some branches of the processor's address to the register decoders are also still given from outside. The mapper block comes next.
+
+## TWELFTH BLOCK OF THE NETLIST, 1986: THE MEMORY MAPPER AND "IS IT RAM" (2026-12-25)
+`netlist/mmu86.*`, 37 cells: the four register-number selectors, the six address selectors, mapper on / off, the page FE and page FF gates, the RAM decoder, and the gates of the memory's read and write wires.
+- **`check_mmu86.py`:** equal to `gime_mmu.v`, `gime_ramsel.v` and the MMU half of `gime_arrayrw.v` for all inputs; 9 broken copies fail. Nothing in the hand-read logic had to change.
+- **`check_joined86.py`: twelve blocks, 799 cells.** The program now also writes the 16 mapper registers over the data bus, and a processor address goes from the pins A0-A15 through the mapper to the pins Z0-Z8. The expected address is worked out apart from the netlist, from the documented rules: FF91 D0 picks the task, FF90 D6 switches the mapper on, off = the top 64K, FF90 D3 holds page FE at 7FE00. Nine new broken copies each take one of these rules away, and all fail.
+- **The memory itself is a model.** Its 16 x 6 bits are not library cells. The model has the number, read and write wires of the netlist and the data bus. Reading a mapper register back over the data bus is not in the run.
+- **NEW: A16, A17, A18 at the "last 64K" gate (NAND4 17 21531) by metal,** before only by use:
+  - 21567 = A16: row 21255 over 16 -> x 7835 -> 21157 over 15 -> x 8416.
+  - 21602 = A17: 21220 over 16 -> 21225 over 15 -> x 8927.
+  - 21636 = A18: x 6540 -> via (6535,21184), missed by the tracer -> 21186 over 16 -> 21190 over 15 and 14 -> 21192 over 13 -> 20844.
+- **NEW: the driver of "page FF" for the register decoders** is the strong inverter 17 20738-20894 (two fingers): in 20797 (x 5260, the "not page FF" wire), out 20869 -> x 5508 -> x 7680. Row 20833 in the middle of the cell is Z8's wire and only passes.
+- **NOT A0's input at 13 15951 is A0,** on x 9838; the tracer had joined it to "not page FF" (14 15948), which ends on the next track.
+- **Two wires in one track:** x 12106 (NOT R/W above, data bit D7 below 9330); x 12555 (A15 above, mapped A16 below 16873); x 14633 (break at 16597-16612); mapped A13 (9 15935) and data bit D0.
+- **By eye:** 20 joints and the pins in the cells file, and 10 wires to the other blocks.
+- **Outside now:** only the crystal, RESET, TEST and the processor. A few inverted address branches to the register decoders are still given from outside.

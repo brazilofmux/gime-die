@@ -160,3 +160,4 @@ pin 11 14254 W14972
 pin 16 13323 V7807                       # NOT A5; x 4653 is another wire's track further up
 pin 15 13919 V7807
 pin 15 15141 V7807
+pin 13 15951 W15951                      # A0. The tracer has it on "not page FF" (14 15948), which ends on the next track, x 9838
