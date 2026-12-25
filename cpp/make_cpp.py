@@ -10,7 +10,7 @@ here = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(here, '..', 
 #       INFERRED = the circuit is read, but a level, a name or one connection is decided by what the chip does
 # (chips, kind, file, pattern of the lines or '' for the whole file, text)
 GAPS = [
- ('86', 'ASSUMED', 'gime86_top.v', r'reg late;|LATE != 0', 'first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read'),
+ ('86', 'INFERRED', 'gime86_top.v', r'reg late;|LATE != 0', 'first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model\'s'),
  ('87', 'ASSUMED', 'gime87_top.v', r'strobe_d', 'the frame latches open one crystal clock after the flip-flops on the same strobe. The delay is not read'),
  ('86 87', 'ASSUMED', 'gime86_chip.v', r'output reg \[W-1:0\] q', 'starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them'),
  ('86 87', 'ASSUMED', 'gime%s_chip.v', r'gime86_hold #\([62]\)', 'inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win'),

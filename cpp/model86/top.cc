@@ -2,7 +2,7 @@
 // The logic of the 1986 GIME as read from its die. The comments show the lines of Verilog each statement comes from: [component] file:line text.
 // Numbers such as "column 6 11093" or "V 18177" in them are places on the die.
 // "GAP n" marks every place that was not read from this die:
-//   GAP 1 ASSUMED (gime86_top.v:84): first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
+//   GAP 1 INFERRED (gime86_top.v:84): first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's
 //   GAP 3 ASSUMED (gime86_chip.v:12): starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 //   GAP 4 ASSUMED (gime86_chip.v:87): inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
 //   GAP 5 ASSUMED (gime86_top.v:14): colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
@@ -303,7 +303,7 @@ struct p_gime86__chip : public module {
 	wire<1> p_top_2e_ph_5b_0_5d__2e_p_2e_q;
 	// \hdlname: top late
 	// gime86_top.v:84   reg late; always @(posedge ck) late <= border;
-	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
+	// GAP 1 INFERRED: first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's
 	wire<1> p_top_2e_late;
 	// \hdlname: top ph[1].p q
 	// gime86_top.v:13
@@ -2564,7 +2564,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<4> p_top_2e_rset__n;
 	// \hdlname: top load_a
 	// gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
-	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
+	// GAP 1 INFERRED: first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's
 	/*outline*/ value<1> p_top_2e_load__a;
 	// \hdlname: top clear_r
 	// gime86_top.v:80   reg step; wire [3:0] row; wire row_end, underline, load_r, clear_r;
@@ -5227,7 +5227,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	value<4> p_top_2e_rset__n;
 	// \hdlname: top load_a
 	// gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
-	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
+	// GAP 1 INFERRED: first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's
 	value<1> p_top_2e_load__a;
 	// \hdlname: top clear_r
 	// gime86_top.v:80   reg step; wire [3:0] row; wire row_end, underline, load_r, clear_r;
@@ -6236,9 +6236,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.vsel] gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
 	p_top_2e_m16 = not_u<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y);
 	// gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
-	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
+	// GAP 1 INFERRED: first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's
 	// [top] gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
-	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
+	// GAP 1 INFERRED: first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's
 	p_top_2e_load__a = or_uu<1>(p_top_2e_bd_2e_vborder, p_top_2e_late.curr);
 	// [top.gs.n] gime_gfx.v:18   wire four = ~(cres1 | ~attr_en); // column 11 NOR2, output 8423
 	p_top_2e_gs_2e_n_2e_four = not_u<1>(or_uu<1>(p_top_2e_gc_2e_cres1, i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y));
@@ -7407,7 +7407,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_xc_5b_6_5d__2e_s_2e_q.next = p_top_2e_xc_5b_6_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<6>().val() ? (p_top_2e_xl_2e_set__n.slice<6>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
 	p_top_2e_xc_5b_6_5d__2e_s_2e_q.next = p_top_2e_xc_5b_6_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<6>().val().bit_not());
 	// gime86_top.v:84   reg late; always @(posedge ck) late <= border;
-	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
+	// GAP 1 INFERRED: first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's
 	if (posedge_p_ck) {
 		p_top_2e_late.next = p_top_2e_bd_2e_vborder;
 	}
@@ -8803,9 +8803,9 @@ void p_gime86__chip::debug_eval() {
 	// [top.vsel] gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
 	p_top_2e_m16 = not_u<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y);
 	// gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
-	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
+	// GAP 1 INFERRED: first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's
 	// [top] gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
-	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
+	// GAP 1 INFERRED: first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's
 	p_top_2e_load__a = or_uu<1>(p_top_2e_bd_2e_vborder, p_top_2e_late.curr);
 	// gime_rowcount.v:11   wire coco3 = ~coco; // V 6723
 	// [top.rl] gime_rowcount.v:11   wire coco3 = ~coco; // V 6723

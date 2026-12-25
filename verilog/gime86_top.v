@@ -5,7 +5,7 @@
 // check_frame86.py runs whole frames with a model of the RAM chips and compares every dot with the documented picture.
 //
 // No circuit here is taken from the 1987 any more. NOT READ, filled in so that it can run:
-//  - `late`: the order of two events at the first picture line, see `load_a`.
+//  - `late`: the order of two events at the first picture line, see `load_a`. From wire lengths, tools/racepath86.py; the full clock between them is the model's.
 module gime86_cell (input ck, set_n, clr_n, d, output reg q);          // flip-flop with set and clear
     always @(posedge ck or negedge clr_n or negedge set_n) if (!clr_n) q <= 1'b0; else if (!set_n) q <= 1'b1; else q <= d;
 endmodule
