@@ -4504,3 +4504,27 @@ The 1986's circuit, gate for gate. `verilog/gime87_vstep.v`, `check_vstep87.py` 
 - **HRES1's old-mode terms:** 13633 = NAND2 28 13440 of COCO (13458, V 13775, latch 27 13686) and NOT A/G (13527, V 14110). 13598 = output 13455 of NAND3 27 13290 (cell map: t217u, it has three inputs): the wire bends down in the UPPER metal at x 13380 on top of V 13381 and turns into the pin. Inputs 13353 = COCO, 13389 = A/G (V 13381, latch 27 14104), 13424 -> V 14197 -> 13843 = output of 28 13754 = **NOT V0** (its partner 28 13928 gives V0). Same as the 1986. FALSE JOIN: 13424 over column 28 (x 14183 / 14513), the right piece is CoCo 3 mode.
 - **Vertical counter:** 15836 of the 50 Hz gate (line bit 5) <- V 6631 <- 15627 over 20 <- V 7488 <- 15733 <- V 7453 <- 15975 over 21 <- V 8481 <- 15313 of flip-flop 22 15308. a16 to its second NOR2: 16184 -> V 9054 -> sidestep under row 15312 -> V 9038 -> 15103. Every wire between the gates is followed now; some decode bits are still the 1986's numbers (head of `gime87_vcount.v`).
 - **Old headers were behind the notes:** FF90 D0, D1, D3 and FF98 D0-D2 had been matched to data wires already.
+
+## THE 1987'S LINE DECODES ARE READ PIN BY PIN (2026-12-24)
+
+All 63 input pins of the fifteen decodes of `gime87_vcount.v` are followed back to the nine flip-flops of the line counter. They take the same bits as on the 1986, so nothing in the Verilog's logic changed; what changed is that no decode number is borrowed any more. This replaces "The bits a decode takes are read at some pins" in "1987: FIRST AND LAST PICTURE LINE ARE READ".
+
+**Counter stage.** Pins of type 40 from the cell start: own inverse as data +5 or so, clock +55 (flipped) or +460 (upright), inverse out +90 (flipped) or +425 (upright). Next to each stage is a type 328 inverter that makes the true output: 16 16494 (b0), 21 16250 (a4), 22 15212 (a1), 23 14722 (a2), and one under 25 15220 (a3, in 15800, out 15728).
+
+| Line bit | True wire | Inverse wire |
+|---|---|---|
+| b0 | 16501, V 5315, 16500, V 6075, 15942, V 6882, 17093, V 7524, 17722, V 8370 / 8342, 17407, V 9141, 17161, bend at x 10070, 17091 | 16081, V 4531, 16571, bend at x 5461, 16535, V 6021 / 6018, 15558, V 6657, 16744; also 16535, 16534, V 7351, 16464 and V 8368, 15661, V 10252 |
+| b1 | 16186, V 6188, 15976, bend, 17128, bend, 17162, V 8493, 17441, bend at x 9355, 17406, V 10082, 16322 | 16605, V 5937, 16708, bend at x 6968, 16674, V 7536, 16498, V 8626, 17092, and by V 10219 to 16498, 16671, 17126 |
+| b2 | 15559, V 5938, 15907, V 7591, 16533, V 8662, 17476, bend at x 9389, 17441, V 10411, 16357 | 15977, V 5885, 16255, V 6721, 17163, V 7371 / 7337, 16708, V 8238, 16602, bend at x 9407, 16671, V 10109, 16531, 16706, 17161 |
+| b3 | 14930 ... 16044, 15935, 16391, V 11022, 16741, 17196 (address bit A7's route) | 15351, V 6240, 16639, V 6608, 17198, V 7588, 16568, V 8518, 17511, V 9307, 17091, V 9839, 16566 |
+| a0 | 16185, V 6684, 15592, V 7432 / 7403, 15871, bend at x 7625, 15905, V 8566, 15870, V 9381, 15486; also 14578 | 16604, V 6631, 16150, V 8539, 15766, V 9167, 15903, V 9920, 15485 |
+| a1 | 15975, V 8481, 15311, V 9393, 15451, V 10107, 15869; also V 8481, 16708 | 15241, V 9083 / 9066, 14543, 14963; and 15731, V 9080, 15904, 16253 |
+| a2 | 14822, V 9125 / 9135, 14928, 15834, 15416 | 15241, V 9283 / 9266, 14508; V 9279 / 9276, 15939, 16288, 16672; V 10107, 15415 |
+| a3 | 15728, V 11140, 13459, V 10266, **bend at y 14508**, V 10138, 15380, 15799 | 15800, V 8456 / 8511, 14473, 14892, 15975, 16327, 16638; V 11063, 15380 |
+| a4 | 16045 / 16254, V 8600, 16358, 16009 | 15836, V 8316 / 8320, 16777 |
+
+- **What was in the way.**
+  - NOT b1 and NOT b2 look like one wire to the tracer: both use a row 16708. The NOT b1 row ends at x 6968 and turns up into row 16674 of column 20; row 16708 right of column 20 starts at a via at x 7340 and is NOT b2.
+  - Decode 0's fourth input (24 16406, row 16566) goes DOWN V 9839 to 17091. Decode 8's output (row 16602) goes UP V 9868 to 15591. The two vias sit side by side and the tracer swaps them.
+  - The true wire of a3 steps sideways at y 14508, one of three neighbours that do so together. The tracer ends it there.
+- **By use:** the two vias of NOT a1 at x 9083 (rows 15241 and 15276) are 35 px apart; whether the lower metal joins them there is not visible. Both carry NOT a1 either way.
