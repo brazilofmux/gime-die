@@ -4566,7 +4566,7 @@ Video and the memory mapper working together: NitrOS-9 boots, `startup` opens tw
 - **1986 against 1987, one frame at 28.3 s and the last at 30.8 s:** equal after the 1987's 8 dots of later sync, but for 32 border dots in two lines (the same as with the OS-9 text screen). Both processors had run the same number of instructions (8,002,395).
 - **The portraits** (`share/gime_portraits.png`): each chip shows its own die photo, sent through `grfdrv` as GPLoad / PutBlk blocks. Both screens complete. They are different pictures, so not compared dot by dot. Die photos: Sean Riddle, Erik Gavriluk, Roger Taylor (NOT under the MIT licence).
 - No change to the chip logic or the board. The one failure was in my disk: a leading `1b 24` (close window) on a window that was not open = error 196, which ends the startup file.
-- Not covered: 640-dot and 4 colour window types, overlay windows, mouse, floppy writes.
+- Not covered: 640-dot and 4 colour window types, overlay windows (both DONE since, "OS-9 WINDOW TYPES 5, 6, 7"), mouse, floppy writes.
 
 ## THE CHIPS AS A C++ MODEL ANYONE CAN RUN (2026-12-25)
 
@@ -4926,3 +4926,11 @@ Closes two inferred items of the model.
 - P side, top to bottom: supply, gate A, **contact n1**, gate B, supply, gate n1, **contact n2**, gate B, no contact, gate A, supply, gate n2, output 20835. A = 20659 (fg), B = 20765 (invert).
 - So n1 = NAND(A, B), n2 = NOT(n1 AND (A OR B)), S = NOT n2 = **A XOR B**. A NOR at the start would give XNOR; its two P gates would have no contact between them.
 - With invert = 0, S = fg. A cleared pixel is background: rows 8-11 are blank and the underline shows, seen by Craig on a 1986.
+
+## OS-9 WINDOW TYPES 5, 6, 7 AND AN OVERLAY WINDOW, BOTH CHIPS (2026-12-25)
+`tools/os9win.py`: one disk opens a full screen of type 5 (640 dots, 2 colours), 6 (320, 4) and 7 (640, 4) in turn, then opens and closes an overlay window on the last. The shapes (stripes and chequers one dot wide, bars, frame, lines) can be computed without the chip.
+- **All three are right in every dot on both chips** (12, 15 and 23 frames each; the line of text is left out of the comparison).
+- One thing was learned from the first run and put into the expected picture: `grfdrv` draws 45 degree lines as stairs. The same rule then held for the other two types and on the 1986.
+- **Overlay:** opens over the bars; after it closes the screen equals the one before it in every dot.
+- **1986 against 1987:** same number of instructions at 33.8 s (9,410,754); pictures equal after the 8 dots of later sync but for the same 32 border dots as before.
+- No change to the chip logic. Still not covered: mouse, floppy writes.
