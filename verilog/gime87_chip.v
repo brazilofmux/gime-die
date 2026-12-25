@@ -1,9 +1,9 @@
 // 1987 GIME, both halves joined: the same pins as gime86_chip.v, so the same benches run it (check_chip87.py, boot87.py).
 // The logic is in the modules, each read from the die on its own. This file holds only the wires and the storage between them.
 //
-// TAKEN from the 1986, because on this chip only the function or a part of it is read: the FF91 test bits' gates
-// (gime_ff91test). The notes list what is read of each.
-// NOT READ on either chip: see the head of gime86_chip.v. Also marked TAKEN in gime87_top.v.
+// Nothing here is TAKEN from the 1986 unread. Modules named gime_ are the same circuit on both chips (the FF91 test bits: AND2 37 15850, latches 37 16026
+// and 37 16536). What is still taken over is in gime87_top.v.
+// NOT READ on either chip: see the head of gime86_chip.v.
 module gime87_chip (
     input ck, rst, test_pin, input [15:0] a, input rw, input [7:0] d_in, input [2:0] il,     // il: the pins, high at rest
     output [7:0] d_out, output d_oe, output e, q, irq_n, firq_n, output [2:0] s,

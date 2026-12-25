@@ -9,7 +9,7 @@
 //
 // NOT READ ON THE 1987, taken over from the 1986 so that it can run ("TAKEN" below):
 //  - the line counter's double line 0 and the last-line gate (gime_vstep), the vertical sync's start and end lines;
-//  - the mode gates (gime_mode; graphics, cres1 and attr_en are read here and equal), row length selects (gime_vsel), the two address halves (gime_colsel);
+//  - the mode gates (gime_mode; graphics, cres1 and attr_en are read here and equal), row length selects (gime_vsel);
 //  - the clear of the text shift register on rows 8-15; the count at which the burst window opens;
 //  - `strobe_d`: the frame latches open a moment after the flip-flops on the same strobe have taken their data.
 module gime87_cell16 (input ck, clr_n, sel, ci, dat, output co, output reg q);   // one 795 px counter cell with its flip-flop
@@ -126,8 +126,8 @@ module gime87_top (
     gime87_ramctl ram (.c16(n1), .t1(t1), .l1(l1), .t2(t2), .ram(cpu_ram), .h0(h0), .fast(cpu_fast), .rst_n(~rst), .hold(hold),
                        .u(u), .hold_next(hold_next), .ras_n(ras_n), .cas_n(cas_n));
     gime87_we we (.rw(cpu_rw), .c16(n1), .s(ras_n), .t(cas_n), .u(u), .sel(cpu_a0), .we0_n(web_n), .we1_n(wea_n));
-    gime_colsel cs (.c16(n1), .u(u), .l2(l2), .s1(s1));                                  // TAKEN
-    gime_zmux zm (.s1(s1), .s2(ck_n), .cpu(cpu_a), .vid(vid), .z(z));
+    gime_colsel cs (.c16(n1), .u(u), .l2(l2), .s1(s1));                                  // same gate as the 1986: NAND2 13 10874
+    gime_zmux zm (.s1(s1), .s2(ck_n), .cpu(cpu_a), .vid(vid), .z(z));                      // s2: driver 13 10985, NOT crystal/16
 
     // ---- the bytes: latch groups X and W, then the second stage
     wire strobe = n1 & t1 & t2 & t3 & t4, p1 = t1 & ~l2 & ~n1;
