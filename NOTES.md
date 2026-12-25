@@ -3798,7 +3798,7 @@ The block right of the font ROM, columns 0-4. Each data input was followed back 
 - **s = NAND2 12 11364** of 11379 = OR2(crystal/16, u) and 11449 <- V 20475 = first ring tap 13 11572. RAS low: 1.0 to 6.0 of each 8 clocks (corrected, was "clocks 1 to 4").
 - **t = two gates feeding each other:** NAND3 12 7210 (output 7226; 7261 <- via (20000,7155) <- 7156 = the other gate; 7296 <- V 19971 -> 8733 -> V 19997 -> 9251 -> V 19970 -> 10193 = latch 13 10222, the first tap again; 7331 <- V 20396 / 20397) and NAND2 13 7070 (output 7156; 7121 = t; 7191 <- V 20140 <- 7051 <- V 19367 / 19371 <- 9774).
   - 9774 = OAI21 11 9720 = NOT(9739 AND (9808 OR 9843)): 9739 -> via (19480,9735) -> V 19489 = ring tap 13 9380, one clock after the first; 9808 crystal/16; 9843 u. So CAS falls two clocks after RAS and rises half a clock after it. CAS low: 3.0 to 6.5 (corrected, was "clocks 2 to 4").
-  - V 20396 / 20397 = the divider stages' own reset, by its loads (4922, 5864, 6562 at column 13). Its source is not followed.
+  - V 20396 / 20397 = the divider stages' own reset, by its loads (4922, 5864, 6562 at column 13). Its source: OR2 9 11258, reset or TEST (see "WHAT RESET CLEARS ON THE 1987").
   - Row 7156 right of column 12 (gate) and left of it (crystal/4) are two wires.
 - **The cycle** (n = crystal clocks 0 to 15, crystal/16 = 0 first):
 
@@ -4652,7 +4652,7 @@ These were the last two circuits of the 1986 model that came from the 1987's die
 
 **Reset does not touch** the palette, the mapper registers, or (TEST high) the divider. What they hold at power-on cannot be read from a die.
 
-**Also closed:** the timer's slow clock was still marked as not followed in `cpp/`. It is followed (see "To the timer": V 9596 -> column 13 11685 -> V 10182 -> column 13 13999 -> V 7823). For the 1987, "every register is cleared" keeps its mark: its clear wires are followed in three trees, not latch by latch.
+**Also closed:** the timer's slow clock was still marked as not followed in `cpp/`. It is followed (see "To the timer": V 9596 -> column 13 11685 -> V 10182 -> column 13 13999 -> V 7823). For the 1987 see "WHAT RESET CLEARS ON THE 1987".
 
 ## WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE (both chips, 2026-12-25)
 `tools/muxsim86.py`: both selector cells of the 1986 as transistor lists, every input state simulated. Output right, no float, no short.
@@ -4698,3 +4698,15 @@ These were the last two circuits of the 1986 model that came from the 1987's die
 - CSS, NOT GM1, NOT A/G and A/G carry names from the letter and colour gates read earlier (see "CSS route", "NOT GM1", "P = NOT A/G").
 - Trap: V 17093 is two wires in one track, 19450-19746 and the bend 19775-19846.
 - The selectors' senses are read as well: select NOT COCO beside the FF9A input (13624 / 13589; column 11 5878 / 5843), see "WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE".
+
+## WHAT RESET CLEARS ON THE 1987 (2026-12-25)
+The wire itself was followed before ("ONE RESET WIRE, 1987", "THE CLEAR LINE IS THE CHIP'S RESET"). New: latch by latch, the source of the divider's clear, and the colour phase latches.
+
+- **All 133 latches with a clear pin (types 85, 90, 149) have their own contact on the clear row.** Rows from the cell's top: type 85 +127 (flipped +194), type 90 +183 (flipped +134), type 149 +122. Each one looked at in the metal photo. Every one of these rows belongs to the reset wire's branches, but two. The branches were joined with the tracer's pieces and the joints listed in the earlier entries; two more joints seen in the photo: the staircase (12125, 7961) -> (12102, 8030) and the bend (10636, 3285) -> (10625, 3317).
+  - So every register FF90 to FF9F, the FF22 copy, the timer bytes and the eight latches between RAM and processor (type 149) start at 0.
+- **The other two are the start-up ring's latches, 13 9908 and 13 10222.** Their clear is the divider's clear:
+  - OR2 9 11258 (reset, TEST), output 11275 -> V 16538 -> 10124 over column 9 -> V 17509 -> 9739 over column 10 -> V 18363 -> 10297 over column 11 (clear of 11 10072) -> V 19185 -> 10437 over column 12 (clear of 12 10212) -> V 20359. From there 11378 (13 11154), 10400 (13 10222), 10087 (13 9908), and up: V 20362 -> step left-right at y 9805 -> V 20388 -> 9703 (13 9478) -> **hidden step under row 9600** to V 20372 -> step at y 8165 -> V 20397: the divider stages, and 7331, the CAS loop.
+  - **The model was wrong here:** it cleared the CAS loop with plain reset. As on the 1986, RESET on a CoCo 3 (TEST high) stops neither the clocks nor RAS and CAS. `cpp/resetcheck.cc` counts them with RESET held.
+  - **FALSE JOIN: net n85725 is two wires.** At the staircase y 9730-9870 every track steps one place to the left, and the tracer went straight on. The clear is V 20359-20362 below it and V 20388 above; the crystal clock (output 9669 of inverter 12 9650) is V 20418 above and V 20388-20391 below: pins 9810 (13 9478), 10123, 10472, 11240.
+- **The eight colour phase latches cannot be cleared: they have no clear transistor.** Column 8 8408 (type 328 + 434) beside latch 13 9908 in the acid photo: the core has four gates in a row (data, clock, clock, feedback) where the ordinary latch has a fifth, and only the pins data, two clocks and two outputs. The 1986 uses the ordinary latch there with the clear tied off. Same behaviour, smaller cell.
+- **No counterpart of the 1986's two reset flip-flops** ahead of the line logic: on the 1987 the line logic hangs on the plain reset wire, and the first bits of the position in the line are the divider's own, h0 on the divider's clear, h1 and h2 on reset or line end.

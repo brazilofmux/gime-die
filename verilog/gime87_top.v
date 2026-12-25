@@ -30,7 +30,7 @@ module gime87_top (
     genvar i;
     // ---- clocks: the divider changes when the crystal falls (ring_taps.v). Its last three stages are the first bits of the line position
     reg hq;                                                            // the end-of-line flip-flop, 9 4696
-    wire div_n; gime_reset_div rdv (.rst_n(~rst), .test_pin(test_pin), .div_n(div_n));     // OR2 9 11258: TEST is high on the board, so RESET never stops the clocks
+    wire div_n; gime_reset_div rdv (.rst_n(~rst), .test_pin(test_pin), .div_n(div_n));     // OR2 9 11258 -> V 16538 -> V 17509 -> V 18363 -> V 19185 -> V 20397: TEST is high on the board, so RESET never stops the clocks
     reg [4:0] dlow; always @(negedge ck) if (~div_n) dlow <= 0; else dlow <= dlow + 5'd1;
     wire line_end = rst | hq;                                          // AND2s 11 5218 (h1, h2) and 10 5396 (h3-h6)
     reg [1:0] dhigh; always @(negedge ck or posedge line_end) if (line_end) dhigh <= 0; else if (&dlow) dhigh <= dhigh + 2'd1;
@@ -122,8 +122,8 @@ module gime87_top (
 
     // ---- RAM
     reg hold; wire hold_next, u, s1;
-    always @(posedge ck) if (rst) hold <= 0; else hold <= hold_next;   // the loop's memory; its set and clear last several clocks
-    gime87_ramctl ram (.c16(n1), .t1(t1), .l1(l1), .t2(t2), .ram(cpu_ram), .h0(h0), .fast(cpu_fast), .rst_n(~rst), .hold(hold),
+    always @(posedge ck) if (~div_n) hold <= 0; else hold <= hold_next; // the loop's memory; its set and clear last several clocks
+    gime87_ramctl ram (.c16(n1), .t1(t1), .l1(l1), .t2(t2), .ram(cpu_ram), .h0(h0), .fast(cpu_fast), .rst_n(div_n), .hold(hold),
                        .u(u), .hold_next(hold_next), .ras_n(ras_n), .cas_n(cas_n));
     gime87_we we (.rw(cpu_rw), .c16(n1), .s(ras_n), .t(cas_n), .u(u), .sel(cpu_a0), .we0_n(web_n), .we1_n(wea_n));
     gime_colsel cs (.c16(n1), .u(u), .l2(l2), .s1(s1));                                  // same gate as the 1986: NAND2 13 10874

@@ -1,10 +1,10 @@
 # Checks this folder against the Verilog: (1) model86 and model87 are what the Verilog gives today, (2) gimerun draws the same frames, dot for dot, as the
-# bench that ../verilog/check_chip86.py and check_chip87.py use, on random modes, palettes and RAM.   usage: YOSYS=path python check_cpp.py
+# bench that ../verilog/check_chip86.py and check_chip87.py use, on random modes, palettes and RAM, (3) the RAM keeps its cycles while RESET is held (resetcheck).   usage: YOSYS=path python check_cpp.py
 import os, random, re, subprocess, sys, tempfile
 import numpy as np
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(here, '..', 'verilog'))
 import check_frame86 as F, check_chip86 as C, check_chip87 as D
-subprocess.run(['make', '-s', '-C', here, 'gimerun'], check=True); bad = 0
+subprocess.run(['make', '-s', '-C', here, 'gimerun', 'resetcheck'], check=True); bad = subprocess.run([os.path.join(here, 'resetcheck')]).returncode != 0
 bare = lambda t: [l for l in t.split('\n') if not re.match(r'\s*//', l) and l.strip()]
 with tempfile.TemporaryDirectory() as tmp:
     for year, top, files in (('86', 'gime86_chip', C.FILES), ('87', 'gime87_chip', D.FILES)):

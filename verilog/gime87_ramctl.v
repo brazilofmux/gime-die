@@ -6,7 +6,7 @@ module gime87_ramctl (
     input  wire ram,         // the processor's address is RAM (V 17478)
     input  wire h0,          // crystal / 32
     input  wire fast,        // SAM R1, set by FFD9 (row 12456 -> 11519)
-    input  wire rst_n,       // V 20396 / 20397, the divider's own reset (by its loads)
+    input  wire rst_n,       // V 20396 / 20397, the divider's clear: reset OR TEST, OR2 9 11258 (followed, NOTES "WHAT RESET CLEARS ON THE 1987")
     input  wire hold,        // the latch: value of set_n's partner before this moment, see below
     output wire u,           // the processor gets this slot
     output wire hold_next,   // NAND2 13 7070, output 7156

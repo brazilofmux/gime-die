@@ -56,6 +56,7 @@ __pycache__/
 /cpp/*.o
 /cpp/*.ppm
 /cpp/gimerun
+/cpp/resetcheck
 /cpp/coco86
 /cpp/coco87
 __pycache__/

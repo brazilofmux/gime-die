@@ -3,15 +3,15 @@
 // Numbers such as "column 6 11093" or "V 18177" in them are places on the die.
 // "GAP n" marks every place that was not read from this die:
 //   GAP 1 ASSUMED (gime86_top.v:84): first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
-//   GAP 4 ASSUMED (gime86_chip.v:12): starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-//   GAP 5 ASSUMED (gime86_chip.v:87): inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
-//   GAP 6 ASSUMED (gime86_top.v:14): colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
-//   GAP 7 INFERRED (gime_mmu.v:35): mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are). And a bit in the mapper array reads back as it was written, not inverted (the same is taken for the palette array)
-//   GAP 8 INFERRED (gime_reset.v:22): the two flip-flops that pass reset on to the line logic act on the rising edge of their clock pin
-//   GAP 9 INFERRED (gime_vcount.v:56): vertical blanking: its start is written by the lines it covers, not gate by gate
-//   GAP 10 INFERRED (gime_textpixel.v:26): 1 = letter colour, 0 = background
-//   GAP 11 INFERRED (gime_irq.v:57): IRQ and FIRQ are active low at the pin
-//   GAP 12 INFERRED (gime_cpuport.v:18): which of the two pad wires pulls the data pin high
+//   GAP 3 ASSUMED (gime86_chip.v:12): starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+//   GAP 4 ASSUMED (gime86_chip.v:87): inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
+//   GAP 5 ASSUMED (gime86_top.v:14): colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+//   GAP 6 INFERRED (gime_mmu.v:35): mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are). And a bit in the mapper array reads back as it was written, not inverted (the same is taken for the palette array)
+//   GAP 7 INFERRED (gime_reset.v:22): the two flip-flops that pass reset on to the line logic act on the rising edge of their clock pin
+//   GAP 8 INFERRED (gime_vcount.v:56): vertical blanking: its start is written by the lines it covers, not gate by gate
+//   GAP 9 INFERRED (gime_textpixel.v:26): 1 = letter colour, 0 = background
+//   GAP 10 INFERRED (gime_irq.v:57): IRQ and FIRQ are active low at the pin
+//   GAP 11 INFERRED (gime_cpuport.v:18): which of the two pad wires pulls the data pin high
 // Not modelled at all:
 //   gate delays inside the chip: none. Everything settles at once, twice per crystal clock (every 17.5 ns)
 //   the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1 inferred)
@@ -502,7 +502,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[0].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_0_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: tm st[2].s q
@@ -529,7 +529,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[0].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_0_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: tm st[4].s q
@@ -545,7 +545,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[1].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_1_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: tm st[5].s q
@@ -572,7 +572,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[1].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_1_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: tm st[7].s q
@@ -588,7 +588,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[2].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_2_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: tm st[8].s q
@@ -615,7 +615,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[2].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_2_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: tm st[10].s q
@@ -631,7 +631,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[3].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_3_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: tm st[11].s q
@@ -653,59 +653,59 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: high q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<2> p_high_2e_q;
 	// \init: 0
 	// \hdlname: cells[3].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_3_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: low q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_low_2e_q;
 	// \init: 0
 	// \hdlname: cells[4].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_4_5d__2e_p_2e_q;
 	// gime_hline.v:26   assign other = ~((ck_n | eight_n) & sync_in);
 	wire<1> i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1042__Y;
 	// \init: 0
 	// \hdlname: cells[4].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_4_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: cells[5].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_5_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: cells[5].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_5_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: cells[6].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_6_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: cells[6].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_6_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: cells[7].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_7_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: cells[7].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_7_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: eq qp
@@ -734,14 +734,14 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[8].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_8_5d__2e_p_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	wire<1> i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[8].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_8_5d__2e_m_2e_q;
 	// gime_regsel.v:90   wire c_n = ~(pg & ~a[4]); // column 15 13823, NAND8 (NOT A4 on two inputs)
 	wire<1> i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1752__Y;
@@ -752,7 +752,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[9].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_9_5d__2e_p_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	wire<1> i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
@@ -761,14 +761,14 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[9].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_9_5d__2e_m_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	wire<1> i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[10].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_10_5d__2e_p_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	wire<1> i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
@@ -777,7 +777,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[10].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_10_5d__2e_m_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	wire<1> i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
@@ -786,14 +786,14 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[11].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_11_5d__2e_p_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	wire<1> i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[11].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_11_5d__2e_m_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	wire<1> i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
@@ -802,7 +802,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[12].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_12_5d__2e_p_2e_q;
 	// gime_vrow.v:26   assign ck[8] = ~(t[8] & row_n); // NAND2: HVEN does not stop it, it turns t[8] on
 	value<1> i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y;
@@ -813,7 +813,7 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[12].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_12_5d__2e_m_2e_q;
 	// gime_refresh.v:29   assign step_clk = ~(s2 ? a : b);
 	value<1> i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y;
@@ -824,32 +824,32 @@ struct p_gime86__chip : public module {
 	// \init: 0
 	// \hdlname: cells[13].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_13_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: cells[13].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_13_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: cells[14].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_14_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: cells[14].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_14_5d__2e_m_2e_q;
 	// \init: 0
 	// \hdlname: cells[15].p q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_15_5d__2e_p_2e_q;
 	// \init: 0
 	// \hdlname: cells[15].m q
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_15_5d__2e_m_2e_q;
 	// gime86_chip.v:78   reg [7:0] rq; always @* if (rst) rq = 0; else if (open) rq = ramd; // gime_ramread, its three-state drivers moved into `bus`
 	wire<8> p_rq;
@@ -2931,7 +2931,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_tm_2e_st_5b_2_5d__2e_s_2e_set__n;
 	// \hdlname: cells[0].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_0_5d__2e_p_2e_en;
 	// \hdlname: top rate b2
 	// gime_dotclock.v:21   wire b2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 20147
@@ -2944,7 +2944,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_tm_2e_st_5b_3_5d__2e_s_2e_set__n;
 	// \hdlname: cells[0].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_0_5d__2e_m_2e_en;
 	// \hdlname: tm st[4].s clr_n
 	// gime_timer.v:56
@@ -2954,7 +2954,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_tm_2e_st_5b_4_5d__2e_s_2e_set__n;
 	// \hdlname: cells[1].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_1_5d__2e_p_2e_en;
 	// \hdlname: tm st[5].s clr_n
 	// gime_timer.v:56
@@ -2973,7 +2973,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_tm_2e_st_5b_6_5d__2e_s_2e_set__n;
 	// \hdlname: cells[1].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_1_5d__2e_m_2e_en;
 	// \hdlname: top hsl eol_n
 	// gime_hline.v:24
@@ -2989,7 +2989,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_top_2e_hsl_2e_eight__n;
 	// \hdlname: cells[2].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_2_5d__2e_p_2e_en;
 	// \hdlname: tm st[8].s clr_n
 	// gime_timer.v:56
@@ -3029,7 +3029,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_tm_2e_st_5b_9_5d__2e_s_2e_set__n;
 	// \hdlname: cells[2].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_2_5d__2e_m_2e_en;
 	// \hdlname: top rd e011
 	// gime_rowdecode.v:19   wire e011 = ~(ln[2] & l[1] & l[0] & b[3]);
@@ -3066,7 +3066,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_top_2e_rd_2e_count11__n;
 	// \hdlname: cells[3].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_3_5d__2e_p_2e_en;
 	// \hdlname: top rd row
 	// gime_rowdecode.v:7   input wire [3:0] row, // row counter
@@ -3091,26 +3091,26 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_tc_2e_slow__n;
 	// \hdlname: high en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_high_2e_en;
 	// \hdlname: high d
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<2> p_high_2e_d;
 	// \hdlname: cells[3].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_3_5d__2e_m_2e_en;
 	// \hdlname: top vstep u h50
 	// gime_vcount.v:6
 	/*outline*/ value<1> p_top_2e_vstep_2e_u_2e_h50;
 	// \hdlname: low en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_low_2e_en;
 	// \hdlname: low d
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<6> p_low_2e_d;
 	// \hdlname: top rl c
 	// gime_rowcount.v:12   wire c = ~(coco3 & step); // column 16 NAND2, output 9355 -> V 7248 -> 10021 over column 16
@@ -3150,7 +3150,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_tk_2e_half;
 	// \hdlname: cells[4].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_4_5d__2e_p_2e_en;
 	// \hdlname: top rl coco
 	// gime_rowcount.v:7
@@ -3247,14 +3247,14 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_ds_2e_x2;
 	// \hdlname: cells[4].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_4_5d__2e_m_2e_en;
 	// \hdlname: top sh c
 	// gime_semihalf.v:14   wire c = ~(code110 & not15 & d_was); // 1986 column 8, 9235 / 1987 21 17490 NAND3: 17512, 17547, 17582 -> 17617
 	/*outline*/ value<1> p_top_2e_sh_2e_c;
 	// \hdlname: cells[5].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_5_5d__2e_p_2e_en;
 	// \hdlname: top sh a
 	// gime_semihalf.v:13   wire a = ~(row[0] & row[2] & code110 & not15); // 1986 column 8 / 1987 20 18850 NAND4: 18943, 18908, 18873, 18978 -> 19012
@@ -3342,14 +3342,14 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<7> p_top_2e_vs0_2e_sam__f;
 	// \hdlname: cells[5].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_5_5d__2e_m_2e_en;
 	// \hdlname: top bl ck
 	// gime_hcount.v:20
 	/*outline*/ value<1> p_top_2e_bl_2e_ck;
 	// \hdlname: cells[6].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_6_5d__2e_p_2e_en;
 	// \hdlname: rsl nff
 	// gime_ramsel.v:4   input wire nff, // V 7279 = 15947 / 16161: 0 for FF00-FFFF (column 14 NAND8)
@@ -3398,7 +3398,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_top_2e_bl_2e_start__dly;
 	// \hdlname: cells[6].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_6_5d__2e_m_2e_en;
 	// \hdlname: mm mmuen
 	// gime_mmu.v:27   input wire mmuen, // FF90 D6, latch 113
@@ -3417,7 +3417,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_mm_2e_ena2;
 	// \hdlname: cells[7].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_7_5d__2e_p_2e_en;
 	// \hdlname: mad regsel
 	// gime_mmu.v:9   input wire regsel, // 1 = the processor addresses the registers themselves (FFA0-FFAF)
@@ -3493,14 +3493,14 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_eq_2e_d;
 	// \hdlname: cells[7].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_7_5d__2e_m_2e_en;
 	// \hdlname: top vsel hres
 	// gime_vsel.v:5
 	/*outline*/ value<2> p_top_2e_vsel_2e_hres;
 	// \hdlname: cells[8].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_8_5d__2e_p_2e_en;
 	// \hdlname: tb n_even
 	// gime_regsel.v:80
@@ -3519,7 +3519,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_tb_2e_c0;
 	// \hdlname: cells[8].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_8_5d__2e_m_2e_en;
 	// \hdlname: sb was
 	// gime_regsel.v:88
@@ -3553,7 +3553,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_sb_2e_v0_2e_n__even;
 	// \hdlname: cells[9].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_9_5d__2e_p_2e_en;
 	// \hdlname: sb v1 c0
 	// gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
@@ -3590,7 +3590,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_sb_2e_v2_2e_n__even;
 	// \hdlname: cells[9].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_9_5d__2e_m_2e_en;
 	// \hdlname: top hstep eol_n
 	// gime_hline.v:13   wire eol_n, eight_n;
@@ -3615,7 +3615,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_sb_2e_f0_2e_n__even;
 	// \hdlname: cells[10].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_10_5d__2e_p_2e_en;
 	// \hdlname: sb f1 c0
 	// gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
@@ -3652,7 +3652,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_sb_2e_f2_2e_n__even;
 	// \hdlname: cells[10].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_10_5d__2e_m_2e_en;
 	// \hdlname: sb f3 c0
 	// gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
@@ -3677,7 +3677,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_sb_2e_f4_2e_s0;
 	// \hdlname: cells[11].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_11_5d__2e_p_2e_en;
 	// \hdlname: sb f4 was
 	// gime_regsel.v:80
@@ -3711,7 +3711,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_sb_2e_f5_2e_n__even;
 	// \hdlname: cells[11].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_11_5d__2e_m_2e_en;
 	// \hdlname: top hstep clear_n_after
 	// gime_hline.v:17   wire clear_n_after = reset_n & ~q_next; // low as soon as the flip-flop has changed
@@ -3769,7 +3769,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_is_2e_n3;
 	// \hdlname: cells[12].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_12_5d__2e_p_2e_en;
 	// \hdlname: top vrow a
 	// gime_vrow.v:9
@@ -3851,7 +3851,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_top_2e_vck_2e_row__n;
 	// \hdlname: cells[12].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_12_5d__2e_m_2e_en;
 	// \hdlname: top vck hven
 	// gime_vrow.v:23
@@ -3864,7 +3864,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_top_2e_xck_2e_b;
 	// \hdlname: cells[13].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_13_5d__2e_p_2e_en;
 	// \hdlname: top xck a
 	// gime_refresh.v:27   wire a = s1 ? ~div[6] : div[5]; // pins +35 (V 23228), +105 (V 22612)
@@ -3886,7 +3886,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_top_2e_xck_2e_p;
 	// \hdlname: cells[13].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_13_5d__2e_m_2e_en;
 	// \hdlname: top xl dn
 	// gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
@@ -3899,7 +3899,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<7> p_top_2e_xl_2e_d;
 	// \hdlname: cells[14].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_14_5d__2e_p_2e_en;
 	// \hdlname: top add hi[18].h s
 	// gime_vsum.v:14
@@ -3909,7 +3909,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_co;
 	// \hdlname: cells[14].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_14_5d__2e_m_2e_en;
 	// \hdlname: top add hi[17].h s
 	// gime_vsum.v:14
@@ -3919,7 +3919,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_co;
 	// \hdlname: cells[15].p en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_15_5d__2e_p_2e_en;
 	// \hdlname: top add hi[16].h s
 	// gime_vsum.v:14
@@ -3932,7 +3932,7 @@ struct p_gime86__chip : public module {
 	/*outline*/ value<1> p_top_2e_rate_2e_a3;
 	// \hdlname: cells[15].m en
 	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_15_5d__2e_m_2e_en;
 	// \hdlname: top add hi[15].h s
 	// gime_vsum.v:14
@@ -5714,7 +5714,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_bd_2e_hblank = not_u<1>(i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1019__Y.curr);
 	// [top.vl.w] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
-	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
+	// GAP 8 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
 	p_top_2e_bd_2e_vblank = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, (p_ff98.curr.slice<3>().val() ? ge_uu<1>(p_top_2e_line.curr, value<32>{0x137u}) : ge_uu<1>(p_top_2e_line.curr, value<32>{0x104u})))), i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.curr);
 	// [top.vl.v] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
@@ -5740,7 +5740,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.next = and_uu<1>(p_so_2e_vs__drv, not_u<1>(and_uu<1>(p_top_2e_p__start, and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<1>().val()))));
 	// [top.vl.w] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
-	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
+	// GAP 8 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
 	i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.next = and_uu<1>(p_top_2e_bd_2e_vblank, not_u<1>(and_uu<1>(p_top_2e_p__start, and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<2>().val()), p_top_2e_line.curr.slice<0>().val()))));
 	// [top.hsl] gime_hline.v:25   assign sync = ~((ck_n | eol_n) & reset_n & other_in);
 	// [top.hsl] gime_hline.v:26   assign other = ~((ck_n | eight_n) & sync_in);
@@ -5941,7 +5941,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [mm] gime_mmu.v:34   wire sel = ~(mmuen & ena2);
 	// [mm] gime_mmu.v:33   wire ena2 = ~(mc3 & ~top_n);
 	// [mm] gime_mmu.v:32   wire top_n = ~(&cpu[15:9] & ~cpu[8]); // V 5413, low for FE00-FEFF. Eight inputs: 16263 = NOT A8 (first read as seven, FE00-FFFF)
-	// GAP 7 INFERRED: mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are). And a bit in the mapper array reads back as it was written, not inverted (the same is taken for the palette array)
+	// GAP 6 INFERRED: mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are). And a bit in the mapper array reads back as it was written, not inverted (the same is taken for the palette array)
 	p_m = (and_uu<1>(p_ff90.curr.slice<6>().val(), not_u<1>(and_uu<1>(p_ff90.curr.slice<3>().val(), and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val()))))) ? p_mm_2e_d : value<3>{0x7u}.concat(p_a.slice<15,13>()).val());
 	// gime86_chip.v:70   wire ram; gime_ramsel rsl (.nff(~&a[15:8]), .fe(&a[15:9] & ~a[8]), .m(m[18:15]), .ty(ty), .mc3(mc3), .ram(ram));
 	p_rsl_2e_fe = and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val()));
@@ -6048,7 +6048,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.tp] gime_textpixel.v:23   wire p3 = ~(pixel & attr_off); // column 4 NAND2, output 17133
 	// [top.tp] gime_textpixel.v:22   wire p2 = ~( attr7 & pixel & attr_en & blink_on); // column 4 NAND4, output 15877
 	// [top.tp] gime_textpixel.v:21   wire p1 = ~(~attr7 & pixel & attr_en); // column 3 NAND3, output 16890
-	// GAP 10 INFERRED: 1 = letter colour, 0 = background
+	// GAP 9 INFERRED: 1 = letter colour, 0 = background
 	p_top_2e_fg = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_at.curr.slice<7>().val()), p_top_2e_sr.curr.slice<6>().val()), p_top_2e_fa_2e_attr)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_at.curr.slice<7>().val(), p_top_2e_sr.curr.slice<6>().val()), p_top_2e_fa_2e_attr), p_bk_2e_s1.curr))), not_u<1>(and_uu<1>(p_top_2e_sr.curr.slice<6>().val(), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_at.curr.slice<7>().val()), p_top_2e_at.curr.slice<6>().val()), p_top_2e_tp_2e_underline), p_top_2e_fa_2e_attr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_at.curr.slice<7>().val(), p_top_2e_at.curr.slice<6>().val()), p_top_2e_tp_2e_underline), p_top_2e_fa_2e_attr), p_bk_2e_s1.curr))));
 	// [top.of] gime_oldfont.v:29   assign invert = ~(i0 & i1 & i2 & i3); // column 5 NAND4, output 21392 -> V 20264 -> column 4 row 20765
 	// [top.of] gime_oldfont.v:28   wire i3 = ~(old & txt & ~gm[1] & r[6]); // column 5 NAND4, output 21568
@@ -6444,49 +6444,49 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [port[7].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[7].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[7].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_7_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_7_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<7>().val())));
 	// [port[5].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[5].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[5].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[5].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_5_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_5_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<5>().val())));
 	// [port[4].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[4].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[4].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[4].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_4_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_4_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<4>().val())));
 	// [port[3].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[3].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[3].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[3].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_3_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_3_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<3>().val())));
 	// [port[2].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[2].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[2].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[2].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_2_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_2_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<2>().val())));
 	// [port[1].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[1].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[1].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[1].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_1_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_1_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<1>().val())));
 	// [port[0].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[0].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[0].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[0].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_0_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_0_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<0>().val())));
 	// [port[6].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[6].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[6].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[6].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_6_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_6_5d__2e_p_2e_p__on, and_uu<1>(not_u<1>(p_port_5b_0_5d__2e_p_2e_s), not_u<1>(p_d__in.slice<6>().val())));
 	// [tc] gime_timer.v:70   assign tck = ~(fast_n & slow_n);
 	// [tc] gime_timer.v:69   wire slow_n = ~(line_clk & ~tins);
@@ -6830,13 +6830,13 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [irq.g.si] gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
 	// [irq.g.si] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
 	// [irq.g.si] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
-	// GAP 11 INFERRED: IRQ and FIRQ are active low at the pin
+	// GAP 10 INFERRED: IRQ and FIRQ are active low at the pin
 	p_irq__n = not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr, p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr), p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr)), not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr, p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr), p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr)))), p_ff90.curr.slice<5>().val()));
 	// [irq.g.sf] gime_irq.v:57   assign pin_n = ~(any & master); // the driver (type 158) is drawn as a plain buffer; its sense is taken from the pin
 	// [irq.g.sf] gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
 	// [irq.g.sf] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
 	// [irq.g.sf] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
-	// GAP 11 INFERRED: IRQ and FIRQ are active low at the pin
+	// GAP 10 INFERRED: IRQ and FIRQ are active low at the pin
 	p_firq__n = not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_0_5d__2e_b_2e_q.curr, p_irq_2e_src_5b_1_5d__2e_b_2e_q.curr), p_irq_2e_src_5b_2_5d__2e_b_2e_q.curr)), not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_3_5d__2e_b_2e_q.curr, p_irq_2e_src_5b_4_5d__2e_b_2e_q.curr), p_irq_2e_src_5b_5_5d__2e_b_2e_q.curr)))), p_ff90.curr.slice<4>().val()));
 	// gime86_chip.v:83   assign d_out = o, d_oe = &oe;
 	// [port[0].p] gime_cpuport.v:17   assign out_en = ~(hi & lo);
@@ -6878,12 +6878,12 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [is] gime_regsel.v:67   assign rd93 = ~(n3 | page_n | ~e);
 	// [is] gime_regsel.v:66   assign rd92 = ~(n2 | page_n | ~e);
 	// [arw] gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
-	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
+	// GAP 4 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
 	if (or_uu<1>(or_uu<1>(reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()), p_cr_2e_ram), or_uu<1>(or_uu<1>(or_uu<1>(p_pal__rd, not_u<1>(i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y)), not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y)), not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y))) == value<1> {1u}) {
 		p_low_2e_q.next = (reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()) ? p_port_5b_5_5d__2e_p_2e_p__on.concat(p_port_5b_4_5d__2e_p_2e_p__on).concat(p_port_5b_3_5d__2e_p_2e_p__on).concat(p_port_5b_2_5d__2e_p_2e_p__on).concat(p_port_5b_1_5d__2e_p_2e_p__on).concat(p_port_5b_0_5d__2e_p_2e_p__on).val() : (p_cr_2e_ram ? p_rq.curr.slice<5,0>().val() : (p_pal__rd ? shiftx_us<6>(p_cells_5b_15_5d__2e_p_2e_q.curr.concat(p_cells_5b_14_5d__2e_p_2e_q.curr).concat(p_cells_5b_13_5d__2e_p_2e_q.curr).concat(p_cells_5b_12_5d__2e_p_2e_q.curr).concat(p_cells_5b_11_5d__2e_p_2e_q.curr).concat(p_cells_5b_10_5d__2e_p_2e_q.curr).concat(p_cells_5b_9_5d__2e_p_2e_q.curr).concat(p_cells_5b_8_5d__2e_p_2e_q.curr).concat(p_cells_5b_7_5d__2e_p_2e_q.curr).concat(p_cells_5b_6_5d__2e_p_2e_q.curr).concat(p_cells_5b_5_5d__2e_p_2e_q.curr).concat(p_cells_5b_4_5d__2e_p_2e_q.curr).concat(p_cells_5b_3_5d__2e_p_2e_q.curr).concat(p_cells_5b_2_5d__2e_p_2e_q.curr).concat(p_cells_5b_1_5d__2e_p_2e_q.curr).concat(p_cells_5b_0_5d__2e_p_2e_q.curr).val(), add_uu<32>(mul_uu<32>(value<28>{0u}.concat(p_prow).val(), value<32>{0x6u}), value<32>{0u})) : (i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y ? (i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y ? p_irq_2e_src_5b_5_5d__2e_b_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_b_2e_q.curr).val() : p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr).val()) : p_mm_2e_d))));
 	}
 	// gime86_chip.v:88   gime86_hold #(2) high (.en(&ie | ram), .d(&ie ? in[7:6] : rq[7:6]), .q(bus[7:6]));
-	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
+	// GAP 4 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
 	if (or_uu<1>(reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()), p_cr_2e_ram) == value<1> {1u}) {
 		p_high_2e_q.next = (reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()) ? p_port_5b_7_5d__2e_p_2e_p__on.concat(p_port_5b_6_5d__2e_p_2e_p__on).val() : p_rq.curr.slice<7,6>().val());
 	}
@@ -7565,7 +7565,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_ad_5b_9_5d__2e_s_2e_q.next = p_top_2e_ad_5b_9_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_275__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<6>().val()) ? value<1>{0x1u} : value<1>{0u})));
 	p_top_2e_ad_5b_9_5d__2e_s_2e_q.next = p_top_2e_ad_5b_9_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_275__Y);
 	// gime_reset.v:23   always @(posedge c2) line_n <= first;
-	// GAP 8 INFERRED: the two flip-flops that pass reset on to the line logic act on the rising edge of their clock pin
+	// GAP 7 INFERRED: the two flip-flops that pass reset on to the line logic act on the rising edge of their clock pin
 	if (negedge_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y) {
 		p_top_2e_rln_2e_line__n.next = p_top_2e_rln_2e_first.curr;
 	}
@@ -7645,7 +7645,7 @@ bool p_gime86__chip::eval(performer *performer) {
 		p_top_2e_gs_2e_q.next = value<8>{0u};
 	}
 	// gime86_top.v:14   always @* if (open) q = d;
-	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+	// GAP 5 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
 	if (p_ck == value<1> {0u}) {
 		p_top_2e_ph_5b_7_5d__2e_p_2e_q.next = p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr;
 	}
@@ -7654,7 +7654,7 @@ bool p_gime86__chip::eval(performer *performer) {
 		p_top_2e_dlow.next = (p_top_2e_div__n ? add_uu<5>(p_top_2e_dlow.curr, value<5>{0x1u}) : value<5>{0u});
 	}
 	// gime86_top.v:14   always @* if (open) q = d;
-	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+	// GAP 5 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
 	if (p_ck == value<1> {1u}) {
 		p_top_2e_ph_5b_0_5d__2e_p_2e_q.next = p_top_2e_dlow.curr.slice<2>().val();
 	}
@@ -7667,12 +7667,12 @@ bool p_gime86__chip::eval(performer *performer) {
 		p_top_2e_dhigh.next = value<2>{0u};
 	}
 	// gime86_top.v:14   always @* if (open) q = d;
-	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+	// GAP 5 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
 	if (p_ck == value<1> {0u}) {
 		p_top_2e_ph_5b_1_5d__2e_p_2e_q.next = p_top_2e_ph_5b_0_5d__2e_p_2e_q.curr;
 	}
 	// gime86_top.v:14   always @* if (open) q = d;
-	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+	// GAP 5 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
 	if (p_ck == value<1> {1u}) {
 		p_top_2e_ph_5b_2_5d__2e_p_2e_q.next = p_top_2e_ph_5b_1_5d__2e_p_2e_q.curr;
 	}
@@ -7680,12 +7680,12 @@ bool p_gime86__chip::eval(performer *performer) {
 		p_top_2e_hold.next = (p_top_2e_div__n ? p_top_2e_hold__next : value<1>{0u});
 	}
 	// gime86_top.v:14   always @* if (open) q = d;
-	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+	// GAP 5 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
 	if (p_ck == value<1> {0u}) {
 		p_top_2e_ph_5b_3_5d__2e_p_2e_q.next = p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr;
 	}
 	// gime86_top.v:14   always @* if (open) q = d;
-	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+	// GAP 5 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
 	if (p_ck == value<1> {1u}) {
 		p_top_2e_ph_5b_4_5d__2e_p_2e_q.next = p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr;
 	}
@@ -7696,12 +7696,12 @@ bool p_gime86__chip::eval(performer *performer) {
 		p_top_2e_h.next = (and_uu<1>(and_uu<1>(p_top_2e_rln_2e_line__n.curr, not_u<1>(p_top_2e_hq.curr)), and_uu<1>(p_top_2e_rln_2e_line__n.curr, not_u<1>(p_top_2e_hq__next))) ? add_uu<7>(p_top_2e_h.curr, value<7>{0x1u}) : value<7>{0u});
 	}
 	// gime86_top.v:14   always @* if (open) q = d;
-	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+	// GAP 5 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
 	if (p_ck == value<1> {0u}) {
 		p_top_2e_ph_5b_5_5d__2e_p_2e_q.next = p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr;
 	}
 	// gime86_top.v:14   always @* if (open) q = d;
-	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+	// GAP 5 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
 	if (p_ck == value<1> {1u}) {
 		p_top_2e_ph_5b_6_5d__2e_p_2e_q.next = p_top_2e_ph_5b_5_5d__2e_p_2e_q.curr;
 	}
@@ -7838,7 +7838,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.vl.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
 	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y = (p_ff98.curr.slice<3>().val() ? reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(p_top_2e_line.curr.slice<4>()).concat(p_top_2e_line.curr.slice<5>()).concat(p_top_2e_line.curr.slice<8>()).val()) : reduce_and<1>(p_top_2e_line.curr.slice<0>().concat(p_top_2e_line.curr.slice<2>()).concat(p_top_2e_line.curr.slice<8>()).val()));
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
-	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
+	// GAP 8 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
 	p_top_2e_vl_2e_w_2e_start = (p_ff98.curr.slice<3>().val() ? ge_uu<1>(p_top_2e_line.curr, value<32>{0x137u}) : ge_uu<1>(p_top_2e_line.curr, value<32>{0x104u}));
 	// [top.vl] gime_vcount.v:53   gime_vlatch v(vsync_prev, rst, g, ~last_n, ~line[8] & line[1], vsync);
 	p_top_2e_vl_2e_v_2e_stop = and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<1>().val());
@@ -7883,7 +7883,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.vl.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
 	p_top_2e_vl_2e_v_2e_start = i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y;
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
-	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
+	// GAP 8 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
 	p_top_2e_vl_2e_w_2e_stop = and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<2>().val()), p_top_2e_line.curr.slice<0>().val());
 	// [top.mode] gime_mode.v:47   wire h0_a = ~(~ff99[2] & coco3);
 	p_top_2e_mode_2e_h0__a = not_u<1>(and_uu<1>(not_u<1>(p_ff99.curr.slice<2>().val()), p_top_2e_coco3));
@@ -7940,7 +7940,7 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_hsl_2e_other__in = not_u<1>(i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1042__Y.curr);
 	// [top.vl.w] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
-	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
+	// GAP 8 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
 	p_top_2e_bd_2e_vblank = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, p_top_2e_vl_2e_w_2e_start)), i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.curr);
 	// [top.vl.v] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
@@ -8225,7 +8225,7 @@ void p_gime86__chip::debug_eval() {
 	// [mm] gime_mmu.v:34   wire sel = ~(mmuen & ena2);
 	// [mm] gime_mmu.v:33   wire ena2 = ~(mc3 & ~top_n);
 	// [mm] gime_mmu.v:32   wire top_n = ~(&cpu[15:9] & ~cpu[8]); // V 5413, low for FE00-FEFF. Eight inputs: 16263 = NOT A8 (first read as seven, FE00-FFFF)
-	// GAP 7 INFERRED: mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are). And a bit in the mapper array reads back as it was written, not inverted (the same is taken for the palette array)
+	// GAP 6 INFERRED: mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are). And a bit in the mapper array reads back as it was written, not inverted (the same is taken for the palette array)
 	p_m = (and_uu<1>(p_ff90.curr.slice<6>().val(), p_mm_2e_ena2) ? p_mm_2e_d : value<3>{0x7u}.concat(p_a.slice<15,13>()).val());
 	// gime86_chip.v:70   wire ram; gime_ramsel rsl (.nff(~&a[15:8]), .fe(&a[15:9] & ~a[8]), .m(m[18:15]), .ty(ty), .mc3(mc3), .ram(ram));
 	p_rsl_2e_fe = and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val()));
@@ -8459,7 +8459,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.tp] gime_textpixel.v:23   wire p3 = ~(pixel & attr_off); // column 4 NAND2, output 17133
 	// [top.tp] gime_textpixel.v:22   wire p2 = ~( attr7 & pixel & attr_en & blink_on); // column 4 NAND4, output 15877
 	// [top.tp] gime_textpixel.v:21   wire p1 = ~(~attr7 & pixel & attr_en); // column 3 NAND3, output 16890
-	// GAP 10 INFERRED: 1 = letter colour, 0 = background
+	// GAP 9 INFERRED: 1 = letter colour, 0 = background
 	p_top_2e_fg = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_tp_2e_p1, p_top_2e_tp_2e_p2), p_top_2e_tp_2e_p3), p_top_2e_tp_2e_u1), p_top_2e_tp_2e_u2));
 	// [top.of] gime_oldfont.v:29   assign invert = ~(i0 & i1 & i2 & i3); // column 5 NAND4, output 21392 -> V 20264 -> column 4 row 20765
 	// [top.of] gime_oldfont.v:28   wire i3 = ~(old & txt & ~gm[1] & r[6]); // column 5 NAND4, output 21568
@@ -9328,49 +9328,49 @@ void p_gime86__chip::debug_eval() {
 	// [port[7].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[7].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[7].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_7_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_7_5d__2e_p_2e_p__on, p_port_5b_7_5d__2e_p_2e_n__on);
 	// [port[5].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[5].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[5].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[5].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_5_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_5_5d__2e_p_2e_p__on, p_port_5b_5_5d__2e_p_2e_n__on);
 	// [port[4].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[4].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[4].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[4].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_4_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_4_5d__2e_p_2e_p__on, p_port_5b_4_5d__2e_p_2e_n__on);
 	// [port[3].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[3].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[3].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[3].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_3_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_3_5d__2e_p_2e_p__on, p_port_5b_3_5d__2e_p_2e_n__on);
 	// [port[2].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[2].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[2].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[2].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_2_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_2_5d__2e_p_2e_p__on, p_port_5b_2_5d__2e_p_2e_n__on);
 	// [port[1].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[1].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[1].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[1].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_1_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_1_5d__2e_p_2e_p__on, p_port_5b_1_5d__2e_p_2e_n__on);
 	// [port[0].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[0].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[0].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[0].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_0_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_0_5d__2e_p_2e_p__on, p_port_5b_0_5d__2e_p_2e_n__on);
 	// [port[6].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[6].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[6].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
 	// [port[6].p] gime_cpuport.v:23   wire sn = ~s; // 8940
-	// GAP 12 INFERRED: which of the two pad wires pulls the data pin high
+	// GAP 11 INFERRED: which of the two pad wires pulls the data pin high
 	p_port_5b_6_5d__2e_p_2e_in__en = or_uu<1>(p_port_5b_6_5d__2e_p_2e_p__on, p_port_5b_6_5d__2e_p_2e_n__on);
 	// gime86_chip.v:66   wire [5:0] pout = palette[{2'b0, prow} * 6 +: 6], mout = mapper[{2'b0, mrow} * 6 +: 6];
 	p_pout = shiftx_us<6>(p_cells_5b_15_5d__2e_p_2e_q.curr.concat(p_cells_5b_14_5d__2e_p_2e_q.curr).concat(p_cells_5b_13_5d__2e_p_2e_q.curr).concat(p_cells_5b_12_5d__2e_p_2e_q.curr).concat(p_cells_5b_11_5d__2e_p_2e_q.curr).concat(p_cells_5b_10_5d__2e_p_2e_q.curr).concat(p_cells_5b_9_5d__2e_p_2e_q.curr).concat(p_cells_5b_8_5d__2e_p_2e_q.curr).concat(p_cells_5b_7_5d__2e_p_2e_q.curr).concat(p_cells_5b_6_5d__2e_p_2e_q.curr).concat(p_cells_5b_5_5d__2e_p_2e_q.curr).concat(p_cells_5b_4_5d__2e_p_2e_q.curr).concat(p_cells_5b_3_5d__2e_p_2e_q.curr).concat(p_cells_5b_2_5d__2e_p_2e_q.curr).concat(p_cells_5b_1_5d__2e_p_2e_q.curr).concat(p_cells_5b_0_5d__2e_p_2e_q.curr).val(), add_uu<32>(mul_uu<32>(value<28>{0u}.concat(p_prow).val(), value<32>{0x6u}), value<32>{0u}));
@@ -9844,17 +9844,17 @@ void p_gime86__chip::debug_eval() {
 	// [is] gime_regsel.v:67   assign rd93 = ~(n3 | page_n | ~e);
 	// [is] gime_regsel.v:66   assign rd92 = ~(n2 | page_n | ~e);
 	// [arw] gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
-	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
+	// GAP 4 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
 	p_low_2e_en = or_uu<1>(or_uu<1>(reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()), p_cr_2e_ram), p_six);
 	// gime86_chip.v:87   gime86_hold #(6) low (.en(&ie | ram | six), .d(&ie ? in[5:0] : ram ? rq[5:0] : pal_rd ? pout : mmu_rd ? mout : rd92 ? fi : ff), .q(bus[5:0]));
 	// gime86_chip.v:66   wire [5:0] pout = palette[{2'b0, prow} * 6 +: 6], mout = mapper[{2'b0, mrow} * 6 +: 6];
-	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
+	// GAP 4 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
 	p_low_2e_d = (reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()) ? p_port_5b_5_5d__2e_p_2e_p__on.concat(p_port_5b_4_5d__2e_p_2e_p__on).concat(p_port_5b_3_5d__2e_p_2e_p__on).concat(p_port_5b_2_5d__2e_p_2e_p__on).concat(p_port_5b_1_5d__2e_p_2e_p__on).concat(p_port_5b_0_5d__2e_p_2e_p__on).val() : (p_cr_2e_ram ? p_rq.curr.slice<5,0>().val() : (p_pal__rd ? p_pout : (i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y ? (i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y ? p_irq_2e_src_5b_5_5d__2e_b_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_b_2e_q.curr).val() : p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr).val()) : p_mm_2e_d))));
 	// gime86_chip.v:88   gime86_hold #(2) high (.en(&ie | ram), .d(&ie ? in[7:6] : rq[7:6]), .q(bus[7:6]));
-	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
+	// GAP 4 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
 	p_high_2e_en = or_uu<1>(reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()), p_cr_2e_ram);
 	// gime86_chip.v:88   gime86_hold #(2) high (.en(&ie | ram), .d(&ie ? in[7:6] : rq[7:6]), .q(bus[7:6]));
-	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
+	// GAP 4 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
 	p_high_2e_d = (reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()) ? p_port_5b_7_5d__2e_p_2e_p__on.concat(p_port_5b_6_5d__2e_p_2e_p__on).val() : p_rq.curr.slice<7,6>().val());
 	// gime86_chip.v:63   gime86_hold p (.en(pal_wr & prow == i), .d(bus[5:0]), .q(palette[i*6 +: 6]));
 	p_cells_5b_0_5d__2e_p_2e_en = and_uu<1>(p_pal__wr, logic_not<1>(p_prow));
