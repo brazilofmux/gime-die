@@ -4938,7 +4938,7 @@ Closes two inferred items of the model.
 ## THE CELLS OF THE 1986 NOBODY NAMED: THE START OF A CELL-BY-CELL NETLIST (2026-12-25)
 "Nothing left to read" meant only that the list of known gaps was empty. It is not a netlist. First step towards one: which cells do the notes and the Verilog never name?
 - **Tool and list:** `tools/unnamed86.py maps/cells86.csv`. Every logic cell of the 1986 (1631; memories, font ROM, pads and taps left out) with column, y range, type and `named`: 2 = named as a part, 1 = a row of it is mentioned, 0 = nothing found.
-- **Counts:** 1069 named (66%), 235 only mentioned, 327 not found at all (20%). 249 of the 327 are under 100 px tall: inverters, buffers and small gates. It is a text search: "named" does not mean proved, and cells known only by their job in a group, or whose top the notes put more than a few px away, are counted as not found.
+- **Counts, first run:** 1069 named (66%), 235 only mentioned, 327 not found at all (20%). (Since then: 1069 / 284 / 278, see the next entry.) 249 of the 327 are under 100 px tall: inverters, buffers and small gates. It is a text search: "named" does not mean proved, and cells known only by their job in a group, or whose top the notes put more than a few px away, are counted as not found.
 - **No storage the model does not have was found among them.** The large cells of the storage and selector shapes that the strict count did not find named were matched by hand to parts already read:
 
 | Cells in the map | What they are |
@@ -4960,4 +4960,30 @@ Closes two inferred items of the model.
 | 16 17248, 8 19817 | not storage: wide gates of the line counter and of the semigraphics |
 
 - **What this does not show:** that each of those cells is wired as the Verilog says. That needs the connections of every cell, extracted without looking at the Verilog, and then an automatic comparison.
-- **Next:** the 78 larger cells with `named` = 0 (some of them are in the table above), then the inverters and small gates by type, then pins and nets per cell.
+- **Next:** the 78 larger cells with `named` = 0 (done, next entry), then the inverters and small gates by type, then pins and nets per cell.
+
+## THE 78 LARGER UNNAMED CELLS OF THE 1986, LOOKED AT ONE BY ONE (2026-12-25)
+Transistor photo of each, and its wires with `tools/cellnets86.py`. No Verilog was changed.
+- **24 were in the notes after all,** with a top edge about 10 px above the map's. `tools/unnamed86.py` now allows 16 px: 278 cells not found instead of 327, 54 of them 100 px or taller. (The script reads these notes, so the table below lowers its count to 258 by itself.)
+- **Three are not cells:** 8 21759, 12 21814, 19 21806. The photo shows no transistors there. They come from the automatic cell map.
+- **Matched, by the shape and by wires already named:**
+
+| Cells | What they are |
+|---|---|
+| 0 10236, 0 10482 | pad drivers of E (input 10403) and Q (10648) |
+| 0 15752 | the AND-OR-INVERT that clocks the screen byte register, p 15755, this 15790, strobe 15824, first 15895, output 15860 |
+| 0 17895, 0 18301, 0 20395 | receivers of the pin type, three inverters in a row. 0 20395 is RAM data bit 1 (20425 = the known row 20423); the bits of the other two were not followed |
+| 17 3597, 19 20978, 19 21221 | the same type for A2 (V 6825), A6 (V 4213), A4 (21248) |
+| 4 18446, 4 18816, 5 15793, 5 17782, 5 19840, 6 18080 | the switchable output ends of the RAM data latches: D6, D5, D7, D2, D1, D4, by their bus rows in the read path table |
+| 17 4452, 10 16410 | switchable drivers of the flag reads: FF92 D1 (select V 5201), FF93 (select V 13519) |
+| 18 16300, 12 12163, 12 13070 | NAND of three NANDs with an inverter = NOT carry of the address adder: A3, A7 (output 12331), A6 (inputs 13170, 13204, 13240) |
+| 12 12966, 12 13314 | two of A6's three NAND2: V 10904 and V 12565; V 11139 and V 12565 |
+| 13 18933 | NAND3 in A4's full adder (y = V 11190, z = V 10038) |
+| 6 17864 | latch 39, bit 2 of the character byte |
+| 18 7993, 18 8237, 18 8482 | load gates of the row counter, shared input V 4664 |
+| 17 11660, 17 12952, 17 13080, 18 15847, 13 21097, 13 21410 | clear gates of address counter stages: all of one shape, with the reset line and the load line. By their wires and shape, not pin by pin |
+
+- **Not matched yet:** 2 21475, 3 21506, 16 21472 (pin-receiver shape, pin not followed), 14 17499, 12 12618, 6 13834, 13 14463, 15 14842, 15 20272, 16 12489, 17 4854, 18 14697, 19 15321. All are gates or buffers by their transistors; none is storage.
+- **Still by pattern, not read: four of the six FIRQ event gates** (cartridge, keyboard, vertical and horizontal border; `gime_irq.v`). Tried here and not found.
+  - **Traps:** IL1's wire (12508) passes over AND2 12 12479, which is the mapper gate with output 12471 and inputs 12542 and 12577. IL0's wire (17415) passes over 14 17359, which is x5's inverter chain. A row over a cell is not a pin: look for the contact.
+  - Start for next time: the flags 10 15935, 9 17224, 10 18162, 11 18670, 11 19402 and the gates beside them (10 15694, 10 17089, 10 17194, 9 17824).

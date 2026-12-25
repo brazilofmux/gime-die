@@ -15,7 +15,7 @@ for l in N['text']('NOTES.md').split('\n') + [l for f in glob.glob(f'{G}/verilog
     for m in re.finditer(r'(?<![\d.,(])\b(\d{4,5})\b(?! ?px)', l):
         pre = l[max(0, m.start() - 60):m.start()]; k = re.findall(r'\bcolumns? (\d{1,2})\b|(?:^|[ (|;,])(\d{1,2}) (?=\d{4,5})', pre)
         if k and not re.search(r'(?:\bV|\bx|over|across)[^|;]{0,25}$', pre): near[int(k[-1][0] or k[-1][1])].add(int(m[1]))
-rows = [(c, y0, y1, t, 2 if n else int(any(y0 - 3 <= y <= y1 + 3 for y in near[c]))) for c, y0, y1, t, n in rows]
+rows = [(c, y0, y1, t, 2 if n else int(any(y0 - 16 <= y <= y1 + 3 for y in near[c]))) for c, y0, y1, t, n in rows]
 T = collections.defaultdict(lambda: [0, 0, []])
 for c, y0, y1, t, n in rows: T[t][0] += 1; T[t][1] += n > 0; T[t][2].append(y1 - y0)
 if a:
