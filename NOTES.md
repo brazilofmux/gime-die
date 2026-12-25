@@ -5026,7 +5026,7 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 | 18 14697 | clock inverter of A4's flip-flop, input 14758 = V 5216 = its clock gate | wires |
 | 6 13834 | clock inverter beside a flip-flop, input 13852 <- V 18706 | shape |
 | 16 12489 | NAND5 of the register decoders: A5 (V 4157), NOT A6 (V 6765), NOT A7 (V 7292), two more | output not followed |
-| 14 17499 | two inverters; one is on V 9056 (h1) -> 17523. V 8899 (17627, the IRQ read select) and the reset wire (17590) cross it | half read |
+| 14 17499 | two inverters; one is on V 9056 (h1) -> 17523. V 8899 (17627, the IRQ read select) and the reset wire (17590) cross it | **READ since: input buffer of address pin A12**, see "ELEVENTH BLOCK" |
 | 13 14463 | three-input gate beside the set and clear gates 13 14597, on V 10148 and V 9965 | not read |
 | 19 15321 | NAND2 on V 3791 (the clock gate of A6's flip-flop), output 15383 -> x 4791 | not read |
 
@@ -5134,3 +5134,24 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **Wires the tracer had run together:** NOT E with number 0 (V 7244 / 11208) and with FF90's inverse phase (V 7664, V 8458); FF23's clock with A2 (V 9064 / 9063); number 4 with V2's inverse output (V 7947 at 9918/9951); number 8 with A7 (V 11374); FF9A's phase with FF95's (x 12054 at 6225/6260).
 - **Put in, not proved:** FF23's latch (14 12789) has a shape of its own; its polarity is by use. It has no reset, so its first value is open (random in the run).
 - **Outside still:** what is behind the other register bits: the memory mapper, interrupts and timer, palette, border and character fetch; the RAM address selectors.
+
+## ELEVENTH BLOCK OF THE NETLIST, 1986: THE RAM ADDRESS PINS, RAS, CAS AND WRITE (2026-12-25)
+`netlist/ram86.*`, 55 cells: the nine address selectors Z0-Z8 with their pin drivers, "row or column", who gets the RAM, RAS, CAS and the write enables with their drivers, and the input buffers of the address pins A0-A15.
+- **`check_ram86.py`:** equal to `gime_zmux.v`, `gime_ramctl.v` and `gime_colsel` for all inputs; 9 broken copies fail. Nothing in the hand-read logic had to change.
+- **`check_joined86.py`: eleven blocks, 762 cells.** While the picture runs, each of the 64 cases gets 243 random processor addresses (read or write, RAM or not). At the pins: the row at RAS and the column all through CAS are right, for the picture (row start + counter, blanking included) and for the processor. RAS is low for 5 crystal clocks, CAS falls 2 clocks after RAS and is low for 3.5: the table of "THE 1986'S RAM CYCLE" comes out of the wires. The picture takes one access every 16 clocks, the processor one every 32, or every 16 with SAM R1 set, and none if the address is not RAM. A write enable goes low only in a processor write, the odd or the even one by A0. 21 broken copies fail.
+- **NEW: the cell 14 17499 is A12's input buffer.** It was the last larger cell without a job. With 14 17671 beside it: in 17698, out 17521 -> x 9056.
+- **NEW: every address pin has the same buffer,** four inverters in a row (one, then three in the cell beside it), in and out 175-178 rows apart, no inversion:
+
+| Pin | Column: in -> out | Pin | Column: in -> out | Pin | Column: in -> out | Pin | Column: in -> out |
+|---|---|---|---|---|---|---|---|
+| A0 | 18: 3835 -> 4012 | A4 | 19: 21423 -> 21248 | A8 | 16: 21674 -> 21499 | A12 | 14: 17698 -> 17521 |
+| A1 | 19: 3553 -> 3728 | A5 | 19: 20935 -> 20760 | A9 | 15: 21260 -> 21084 | A13 | 9: 20893 -> 20718 |
+| A2 | 17: 3523 -> 3698 | A6 | 19: 21181 -> 21004 | A10 | 14: 20038 -> 19861 | A14 | 9: 21452 -> 21277 |
+| A3 | 19: 3308 -> 3484 | A7 | 19: 21669 -> 21493 | A11 | 14: 20283 -> 20107 | A15 | 9: 21697 -> 21521 |
+
+- **NEW: A9 and A10 followed from pin to selector.** A9: x 8811 -> 21088 over column 15 -> x 7374 -> 15458 over 16 -> x 6218 -> Z0. A10: x 8840 -> 16437 over 15 -> x 7676 -> 16223 -> Z1. (Z0's and Z1's high processor inputs were "expected" before.)
+- **Pin drivers:** one strong inverter each, and the output pad inverts again. For Z2 it is 17 12430 and for Z8 12 21517; their wires only pass column 19.
+- **CAS's hold loop changes nothing in steady running.** With NAND 2 12917 cut off from CAS, every edge stays where it is: the ring tap that starts CAS (3.0) is still high when the first latch ends it (6.5).
+- **Wires the tracer had run together:** x 20939 is three wires (output of NOR 4 15215 ends at x 20960; "RAM"; "NOT RAM" below 15800); Z3's wire (16364, 15628) and a piece of the reset (row 17098) with NOT crystal/16; Z2's driver output with NOT A4 (x 8746); Z0's with a row counter wire (x 5169).
+- **By eye:** 17 joints and 11 pins in the cells file, and 14 wires to the other blocks, among them most of the video address (A2, A4, A6-A8, A10, A12-A14, A16-A18). The run uses all of these, so a wrong one would show.
+- **Outside still:** the mapper. The run gives mapped A13-A18 and "not RAM" at random. Some branches of the processor's address to the register decoders are also still given from outside. The mapper block comes next.

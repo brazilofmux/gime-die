@@ -1,0 +1,94 @@
+# The RAM side of the 1986: the nine address selectors behind pins Z0-Z8 with their pin drivers, row or column, RAS, CAS and the write enables with their drivers, and the input buffers of the address pins A0-A15.
+# Rows from the transistor photo; wires from chip86_wires (the whole chip). See hcount86.cells for the format. The output pads (two transistors, one more inversion) are not cells and not here.
+# --- selectors: out S1 S2, data for S1 S2 = 11 (processor, high half), 01 (processor, low), 10 (video, high), 00 (video, low)
+MUX4  17 14900 15214 14829 15179 15109 15074 15041   # Z0: A9 A1 A9 A1
+MUX4  16 15945 16259 15873 16223 16153 16118 16092   # Z1: A10 A2
+MUX4  16 15491 15804 15420 15768 15699 15664 15628   # Z2: A11 A3
+MUX4  16 16364 16678 16293 16642 16572 16537 16503   # Z3: A12 A4
+MUX4  17 16540 16226 16610 16252 16331 16365 16399   # Z4: A13 A5
+MUX4  15 21608 21293 21678 21321 21399 21431 21467   # Z5: A14 A6
+MUX4  17 18775 19089 18703 19053 18984 18948 18913   # Z6: A15 A7
+MUX4  14 19723 19410 19793 19442 19514 19547 19581   # Z7: A16 A8
+MUX4  12 21412 21090 21482 21130 21202 21235 21270   # Z8: A18 A17
+# --- one strong inverter each (four fingers, types 154, 156, 184, 198)
+INV   19  8232  8337
+INV   19 12660 12765
+INV   17 12491 12596                    # Z2: row 12387 only passes column 19
+INV   19 15523 15628
+INV   19 16116 16012
+INV   19 19748 19852
+INV   19 19572 19467
+INV   19 20620 20516
+INV   12 21620 21515                    # Z8: row 21356 only passes column 19
+# --- who gets the RAM, RAS, CAS, write
+INV    4 15773 15808                    # RAM wanted
+AND    5 15109 15144 15214              # RAM wanted, and the processor's turn at 0.89 MHz
+MUX    4 14204 14379 14238 14344        # double speed: every turn
+OR     3 12916 12845 12880              # picture's half, or processor
+NAND   2 13092 13057 13127              # RAS
+OAI21  2 13754 13719 13790 13824        # CAS: start
+NAND   2 12953 12917 12988              # held
+NAND   2 12848 12743 12777 12813        # CAS
+NAND   3 12984 12950 13020              # processor's half
+AOI211 3 12670 12600 12635 12705 12740  # write: RAS or CAS low, not read
+INV    1 11975 12011
+NAND   1 11520 11485 11555              # odd bytes, WE1
+NAND   1 11870 11835 11905              # even bytes, WE0
+NAND   2 14452 14417 14488              # row or column
+INV    2 14661 14557
+INV    1 11065 11170
+INV    1 11310 11415
+BUF    1 11624 11765                    # two stages
+BUF    1 10121 10262
+INV    0 10090 10193                    # RAS
+INV    0  9845  9950                    # CAS
+# --- address pins: four inverters in a row (one, then three in the cell beside it)
+BUF   18  4012  3835                    # A0
+BUF   19  3728  3553
+BUF   17  3698  3523                    # A2
+BUF   19  3484  3308
+BUF   19 21248 21423                    # A4
+BUF   19 20760 20935
+BUF   19 21004 21181                    # A6
+BUF   19 21493 21669
+BUF   16 21499 21674                    # A8
+BUF   15 21084 21260
+BUF   14 19861 20038                    # A10
+BUF   14 20107 20283
+BUF   14 17521 17698                    # A12
+BUF    9 20718 20893
+BUF    9 21277 21452                    # A14
+BUF    9 21521 21697
+# --- joints by eye: selects (routes in NOTES.md, "The RAM address selectors")
+join V22696 V10752 H19410_3 V7406        # S1
+join V11584 V9832 V7507 V5542 V5537      # S2 = the buffered NOT crystal/16
+pin 16 16364 W16364                      # Z3: V 6857 -> 15874 -> V 5362 -> 15665; the tracer has it on S2
+pin 19 15628 W16364
+# --- selector to pin driver
+join H21609 H19853_3                     # Z5: V 7247 -> 20661 -> V 5176 -> 19786 -> V 4215
+join H19723_2 V4249                      # Z7: V 7860 -> 19685 -> V 6725 -> 19577 -> V 5206 -> 19822 -> V 4249 (lower piece)
+# --- pin buffer to selector
+join V5411 H15107                        # A1: V 6337 -> jog x 6548 -> V 7476 -> 15600 over 16 -> V 6335
+join H3484 V6874                         # A3: x 4249 -> 3784 -> ... -> 4154 -> x 6875
+join V4704 V5183                         # A4: row 19680 over 18
+join V5388 V7925                         # A6: row 13643 over 17
+join H21533_4 V6360                      # A7: row 21531 over 18 -> x 5148
+join H21502_3 V9182                      # A8: row 21504 over 15
+join V8811 V7374 H15461 H15462_2         # A9: row 21088 over 15 -> x 7374 -> 15458 over 16 -> 15460 -> x 6218
+join V8840 H16223_4                      # A10: 16437 over 15 -> x 7676 -> 16223
+join H20107 V8867 H16365                 # A11: 20073 -> x 8873 -> 16369 over 15 -> x 7318
+join V9056 H16643                        # A12: x 9056 -> 17695 -> x 8548 -> 16995 over 15 / 16507 over 15 -> x 7740
+# --- control
+join H12848 V22673                       # crystal/16, row 12846 -> via (22679,12848)
+join H10123 H9950                        # CAS: 10121 -> x 24680 .. bend at x 24950 -> 9950
+join H14417 V22708                       # over V 22770
+pin 4 15808 W19715                       # NOT RAM: V 20939 below 15809 -> 16640 -> V 19715. The tracer has this wire, its inverse above and NOR 4 15215's output on one net; the photo shows gaps at (20939,15791) and x 20960
+pin 4 15773 W20939
+pin 4 14344 W20939
+pin 5 15214 W20939
+pin 17 14900 W5169                       # not row counter's V 6353
+pin 19 8337 W5169
+pin 17 18775 W6068
+pin 19 19467 W6068
+pin 17 12491 W8746                       # Z2, not on the NOT A4 wire that ends at the same x
+pin 0 9845 W9845                         # CAS driver to V 25050; the tracer has no long wire on its row
