@@ -8,7 +8,7 @@ assert len(st) == 4 and st[0][4] == 'V5345' and all(b[4] == a[0] for a, b in zip
 assert step[1:] == ['V6463', 'H9706', 'V7433', 'V7307'] and dff[0][2] == 'V9596' and dff[1][2] == dff[0][1] and dff[1][3] == dff[0][3] and dff[1][1] == 'V9888', (step, dff)
 print('ok: four stages in a chain; row end -> step flip-flop, clocked by the picture start; sync -> two flip-flops on one clock')
 I, O = (x.split(', ') for x in re.search(r'\(input (.*?), output (.*?)\)', src).groups()); drv = {o[2:] for o in O}
-G = {q: f'row[{i}]' for i, (_, q, *_r) in enumerate(st)} | {s[0]: f'~row[{i}]' for i, s in enumerate(st)} | dict(V6463='step', V11530='vborder', V9021='rst_n', V6725='coco3', V7569='ag', V7860='v[0]', V9112='v[1]', V7339='v[2]',
+G = {q: f'row[{i}]' for i, (_, q, *_r) in enumerate(st)} | {s[0]: f'~row[{i}]' for i, s in enumerate(st)} | dict(V6463='step', V11530='vborder', V9021='rst_n', V6725='coco3', V7569='ag', V7894='~ag', V7860='v[0]', V9112='v[1]', V7339='v[2]',
      V7250='lpr[0]', H5061='lpr[1]', H5549_2='lpr[2]', V4479='f[0]', V4186='f[1]', V4730='f[2]', V3811='f[3]', V9888='sync', H10510='test', H10718='other')
 assert not set(I) - drv - set(G), set(I) - drv - set(G)
 used = [o for o in O]; un = lambda t: ''.join(f'  wire {o}; wire {o[2:]} = {G.get(o[2:], o)};\n' for o in used)
@@ -17,7 +17,7 @@ top = f'''module t(input [3:0] row, f, input [2:0] v, lpr, input step, vborder, 
 {un(0)}{extra}  row86 u({", ".join(f".{i}({i})" for i in I + O)});
   wire [2:0] code; wire e, c11, ul, load, clear; gime_lines m(coco3, ag, v, lpr, code); gime_rowdecode d(code, row, e, c11, ul); gime_rowload r(~coco3, step, vborder, rst_n, load, clear);
   wire [3:0] set_n = {{{", ".join("o_" + s[2] for s in st[::-1])}}}, clr_n = {{{", ".join("o_" + s[3] for s in st[::-1])}}};
-  assign ok = {{o_V6266, o_V6817, o_H7402}} == code & o_V7433 == e & o_H8625 == c11 & o_H9325 == ul & o_V4669 == load & o_V4796 == clear & o_H9706 == ~(o_V5497 | ~rst_n) & o_V5345 == ~o_V5497 & o_V5497 == (test ? sync : other)
+  assign ok = o_V7569 == ag & {{o_V6266, o_V6817, o_H7402}} == code & o_V7433 == e & o_H8625 == c11 & o_H9325 == ul & o_V4669 == load & o_V4796 == clear & o_H9706 == ~(o_V5497 | ~rst_n) & o_V5345 == ~o_V5497 & o_V5497 == (test ? sync : other)
     & set_n == ~({{4{{load}}}} & f) & clr_n == ~(({{4{{load}}}} & ~f) | {{4{{clear}}}}); endmodule'''
 def run(j):
     k, text = j; p = f'{here}/.r{os.getpid()}_{k}.v'; open(p, 'w').write(text + '\n' + top)

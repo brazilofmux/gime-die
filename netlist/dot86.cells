@@ -1,0 +1,148 @@
+# The dot clock of the 1986 and the mode gates in front of it: from the bits of FF90, FF98, FF99, the chip's copy of FF22 and SAM V0 to the gated clock.
+# Kinds and pin rows from the transistor photo; wires from netlist86.py (command in chip86_wires.cmd, the whole chip). See hcount86.cells for the format.
+# --- mode gates (gime_mode.v)
+INV    14  6530 6567                     # FF98 bit 7
+NAND   15  5305 5270 5341
+NAND   14  4889 4854 4925
+NAND   14  4994 4959 5029
+BUF    14  5938 5867                     # graphics
+INV    2   18813 18849                   # NOT graphics (text colour gates)
+INV    4   16435 16401                   # NOT graphics (dot rate gates)
+NAND   15  9008 9043 9079 9114
+INV    15  8974 8939                     # GM1
+INV    15  8870 8834                     # GM2
+INV    15  9603 9638                     # GM0
+NAND   15  9289 9148 9183 9219 9252
+NAND   15  9568 9357 9392 9427 9462 9497 9532
+INV    11  12648 12683                   # FF99 bit 0
+NAND   11  12578 12544 12614
+NAND   14  10025 9920 9955 9990
+BUF    13  10761 10691                   # attributes on / CRES0
+NAND   14  12086 12050 12121
+NAND   14  11492 11456 11527
+NAND   15  10930 10965 11001 11036
+NAND   14  11561 11596 11632 11667
+NAND   11  13836 13800 13871
+INV    11  13695 13766                   # CRES1
+# --- which dot rate (gime_dotrate)
+INV    1   18292 18327                   # NOT CRES0
+INV    1   18397 18432                   # NOT HRES2
+INV    1   20075 20111                   # NOT HRES1
+INV    1   20145 20180                   # NOT CRES1
+NAND   0   18713 18538 18572 18608 18643 18678
+NAND   0   19935 19972 20007 20041 20076 20111
+NAND   0   18958 18923 18993
+NAND   0   18889 18783 18819 18854
+NAND   0   19239 19063 19098 19132 19168 19204
+NAND   0   20146 20181 20217 20251 20286 20321
+NAND   2   20278 20313 20349 20383 20418
+NAND   1   19866 19831 19900
+NAND   0   19412 19307 19343 19378 19272
+NAND   0   19867 19692 19726 19761 19796 19832
+NAND   0   19657 19483 19517 19552 19587 19623
+NAND   1   20354 20215 20249 20286 20319
+NAND   1   20389 20424 20459 20494
+# --- the dot clock (gime_dotclock)
+BUF    3   14205 14346                   # crystal / 2
+BUF    1   19656 19726                   # crystal / 4
+BUF    4   12809 12669                   # crystal / 8
+NOR    1   19936 19970 20007 20040
+INV    1   19760 19796
+NAND   1   19586 19551 19621
+NAND   1   19411 19446 19481 19516
+NAND   1   19235 19270 19306 19342 19376
+NAND   2   19057 19092 19127 19162 19197
+NAND   6   14689 14655 14725
+INV    6   14132 14236                   # the dot clock
+# --- wires found by eye
+# graphics / text
+join V9206 V6725        # CoCo 3 mode: over column 15, row 11315
+join H5340 V7311        # CoCo 1/2 mode: via (7312,6456), as in row86.cells
+join H5940 H5942        # graphics: over column 13
+join H5942 H5945        # over column 12
+join H5945 H6015        # upper metal step near x 12400
+join H6015 H6017        # over column 11
+join H6017 V14286       # V 13744, 6368, V 14301, 18554, 18521, V 16972, 20822, V 18665, 20616, V 19461, 18735 over column 5
+join V14286 V20543
+join V20543 V23501      # V 20543, over column 4 row 16400, V 21345, 17240, V 22608, 17452
+join V21666 V22638      # NOT graphics: over column 3, row 19999
+join V22638 V23629      # over column 2, row 18709
+# CRES0 (attributes on)
+join V23629 V24638      # over column 1, row 21579
+join H12615 H12649      # FF99 bit 0: right end of both rows
+join H12546 V13156      # CoCo 3 mode
+join V13156 V9206       # rows 3922, 4478, 18606, 13573: "G = CoCo 3 mode: driver found" in NOTES.md
+join V12544 H10169      # over column 12 row 10271, V 10933, over column 13 row 10167
+join H9288 H9954        # V 8444
+cut V 7950 9096         # vias (7947,9079) and (7947,9114): GM2 above, GM0 below
+pin 14 10025 W10025     # vias (9850,10025) and (9850,9991): the upper wire on V 9856 is the clock of four latches
+pin 13 10691 W10025
+join H10483 V12689      # over column 12, row 10481
+join V12689 H9544       # over column 11, row 9367
+join H9544 H9756        # over column 10, row 9545
+join H9756 V15393       # over column 9
+join V15393 V18610      # over columns 8 and 7, row 15803
+join V18610 V20512      # V 19655, over column 5 row 16015
+join V20512 V21368      # over column 4, row 20976
+join V21368 H20769_2    # V 21368, via (21369,20767)
+join H20769_2 H20770    # over column 3
+join H20770 V22551      # via (22547,20767)
+join V24574 V23740      # NOT CRES0
+# HRES1
+join H11561 H11708      # over columns 13 and 12
+join H11708 H11811      # over column 11
+join H11811 H11847      # over column 10
+join H11847 H11954      # V 14325
+join H11954 H11959      # over columns 9, 8 and 7
+join H11959 H12035      # V 18221, over column 6
+join H12035 H12071
+join H12071 V21316      # over column 5
+# HRES2
+join H18645 V23413      # via (24606,18643)
+# CRES1
+join V12749 V16359      # 13695 -> V 13279 -> 13906 over column 10 -> V 15034 -> 14051 over column 9
+join V16359 V17567      # over column 8, row 16813
+join V17567 H18733      # over column 7
+join H18733 H18879      # over column 6, V 19216
+join H18879 H19056      # over column 5
+join H19056 H19162      # over column 4
+join H19162 V23376      # V 21307, over column 3 row 19160, via (22276,19269)
+join V24669 H20146      # one wire, V 24665
+# --- dot rate gates
+join V23557 V24335      # over column 1, row 20879
+pin 0 18819 V25046      # upper metal bend at x 25040
+pin 0 18958 H18854      # upper metal bend at x 25045
+pin 0 19239 W19239      # upper metal bend at x 25045
+pin 0 19272 W19239
+pin 0 20146 V25045      # upper metal: 19307 bends down to it. The wire that meets the row from the west ends at x 24665
+pin 0 18889 W18889      # 14 MHz: V 24183 (18889-19796) and V 24172, one track beside NOT HRES2 (V 24239)
+pin 1 19796 W18889
+pin 1 19970 W18889
+pin 1 20354 W20354      # V 24103
+pin 1 20424 W20354
+pin 1 20459 V24544
+pin 1 20494 V24302
+# --- dot clock
+join V23452 H14346_2    # crystal / 2: over column 2, row 14313
+join V23692 V23684      # crystal / 4: one straight wire over the edge of two photos
+pin 1 19376 W19656      # crystal / 4 buffered: V 24144 (19376-19656), ends in a bend; below 19691 another wire begins
+pin 1 19481 W19656
+pin 1 19551 W19656
+pin 1 19656 W19656
+join H12670 V24621      # crystal / 8: over columns 3 and 2, V 23639
+join V20319 H12811      # over column 4
+pin 1 19306 V20319      # crystal / 8 buffered: 12810 over column 3, V 22292, 12882 over column 2, via (23660,12882), V 23660
+pin 1 19446 V20319
+join V24269 H19344      # via (24269,19342)
+join H19235 H19095      # upper metal bend at x 23360
+pin 1 19760 H19760
+pin 2 19057 W19057      # V 22285, 14905 over columns 3 and 4 in one piece (it crosses V 20845 and V 21883 without a via), step up to 14868, over column 5, V 19261
+pin 6 14725 W19057
+join H14557_2 H14654    # over column 5
+join V18616 V17139      # the dot clock: 12275 over column 7, step (17230,12275)-(17230,12310), via (17148,12310)
+join V17139 V15988      # over column 8
+join V15988 H8677       
+join H8677 V13804       # over column 9
+join V13804 H9960       # over column 11
+join H9960 H10066_3     # upper metal bend (12520,9960)-(12520,10062)
+join H10066_3 V11453    # over column 12

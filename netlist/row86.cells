@@ -52,7 +52,7 @@ MUX    16  10683 10509 10649 10544      # select = TEST
 INV    18  11063 11098
 # --- lines-per-row code: FF98 D2-D0 in CoCo 3 mode, else from A/G and the SAM's V2-V0
 INV    16  5582 5618
-INV    15  5026 5061
+INV    15  5061 5026                     # NOT A/G (V 8362, from the FF22 latch) -> A/G
 INV    15  7052 7087
 INV    15  6179 6144
 INV    16  6840 6876
