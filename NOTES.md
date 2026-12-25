@@ -2926,7 +2926,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **FF93's write gate:** 0011 -> V 10268 -> row 13542 over columns 13 and 12 -> V 12677 -> column 11 13485 -> V 13490 -> NOR3 column 10 14920 (strobe V 13254 at 14990, write wire at 14954) -> V 13488 -> column 11 15164 -> V 13252 / V 13352.
 - **Enables:** latches 70, 53, 54, 61, 72, 60 = D0-D5.
 - Flags: columns 10 14064, 10 15935, 9 17224, 10 18162, 11 18670, 11 19402. NOR3s: column 10 15270 -> V 13674 (inputs V 14726, V 14315, 15304), column 11 18143 -> V 12644 (V 13846, V 12667, V 12640).
-- Event gates read: timer, column 11 17968 (V 13785, V 12175 -> V 12730); IL2, column 10 14794 (V 14598, V 4221 -> V 13790). The other four are by pattern.
+- Event gates read: timer, column 11 17968 (V 13785, V 12175 -> V 12730); IL2, column 10 14794 (V 14598, V 4221 -> V 13790). The other four are read since, see "THE SIX FIRQ EVENT GATES OF THE 1986, ALL READ" (2026-12-25).
 
 **Reading a register clears its flags:**
 - (V 5201 and V 13519 are the READ SELECTS, not the clears. See "THE 1986 CLEARS ITS INTERRUPT FLAGS THE SAME WAY".) V 5201 = V 8899 = clear of all six IRQ flags = NOR3 column 17 11478 of number 2 (V 5492) and V 5493.
@@ -4984,6 +4984,20 @@ Transistor photo of each, and its wires with `tools/cellnets86.py`. No Verilog w
 | 17 11660, 17 12952, 17 13080, 18 15847, 13 21097, 13 21410 | clear gates of address counter stages: all of one shape, with the reset line and the load line. By their wires and shape, not pin by pin |
 
 - **Not matched yet:** 2 21475, 3 21506, 16 21472 (pin-receiver shape, pin not followed), 14 17499, 12 12618, 6 13834, 13 14463, 15 14842, 15 20272, 16 12489, 17 4854, 18 14697, 19 15321. All are gates or buffers by their transistors; none is storage.
-- **Still by pattern, not read: four of the six FIRQ event gates** (cartridge, keyboard, vertical and horizontal border; `gime_irq.v`). Tried here and not found.
-  - **Traps:** IL1's wire (12508) passes over AND2 12 12479, which is the mapper gate with output 12471 and inputs 12542 and 12577. IL0's wire (17415) passes over 14 17359, which is x5's inverter chain. A row over a cell is not a pin: look for the contact.
-  - Start for next time: the flags 10 15935, 9 17224, 10 18162, 11 18670, 11 19402 and the gates beside them (10 15694, 10 17089, 10 17194, 9 17824).
+- **(The first version of this entry said here that IL1's wire only passes over AND2 12 12479. WRONG, it is IL1's FIRQ gate. See the next entry.)**
+
+## THE SIX FIRQ EVENT GATES OF THE 1986, ALL READ (2026-12-25)
+Followed on the metal photo from the event and the enable latch to the clock pin of the flag. Nothing changes in the logic: `gime_irq.v` had it right.
+
+| Bit | Event | Enable latch | AND2 | Output to the flag's clock |
+|---|---|---|---|---|
+| 0 cartridge | IL0: 5377 -> V 9800 -> 5485 -> V 11332 -> 5593 over column 12 -> V 12427 / V 12412 -> 15864 | 70, 15966 -> V 13167 -> 15931 | **11 15820** | 15827 -> V 13556 -> 15968, flag 10 15935 |
+| 1 keyboard | IL1: V 7287 ... V 11377 -> 12508 | 53, 16179 -> V 14379 -> 15758 -> V 13196 -> 15232 -> V 12207 -> 12577 | **12 12479** | 12471 -> V 12235 -> 16908 over column 11 -> V 13379 -> 17608 -> V 13546 -> 17681 over column 10 -> V 14632 -> 17158, flag 9 17224 |
+| 2 serial | V 4221 | 54 | 10 14794 | V 13790 -> 14675, flag 10 14064 |
+| 3 vertical border | V 13674 (lower) -> 17644 | 61, 18029 -> V 13847 -> 17715 | **10 17608** | 17608 -> V 13718 -> 18098, flag 10 18162 |
+| 4 horizontal border | 10552 -> V 12600 / V 12587 -> 18341 | 72, 17607 -> V 12759 (upper) -> 18270 | **11 18260** | 18375 -> V 12609 -> 20016, flag 11 19402 |
+| 5 timer | V 12175 | 60, V 13785 | 11 17968 | 18060 -> V 12730 -> 19283, flag 11 18670 |
+
+- **Pins of this AND2 (types 260, 266):** four rows 35 px apart: input, passing wire, input, output, or the mirror image. Checked on 14 19070, already known. The two input contacts are to be looked for beside the first and third rows.
+- **Read by use, not seen:** row 16908 crosses the inverter 11 16877 with a gap in the upper metal, x 13012-13080. The same cell type at 9 17020 has the same gap in row 17055, which is one wire by its known users. So a wire crosses this cell type on a lower layer. Without that, flag 9 17224's clock would have no driver.
+- **THE CELL MAP GLUES CELLS TOGETHER.** Both cells of map type 50 (10 17613 and 11 15519) are a latch and an AND2, and that hid two of these gates. The map has 81 cells of 300 px or more whose type occurs once or twice; some of them may be glued pairs too. They must be split before the pins of every cell can be listed by a program.

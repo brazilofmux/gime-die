@@ -9,8 +9,7 @@
 // 4 = horizontal border, 5 = timer. Both borders are the levels that switch the border colour: 3 = the picture/border
 // latch, 4 = the picture window latch. The flag takes their rising edge, so the end of the picture.
 //
-// Read: all six IRQ sources; on the FIRQ side the enables, the write gate, and the event gates of bits 2 and 5.
-// By pattern: the other four FIRQ event gates.
+// Read: all six IRQ sources; on the FIRQ side the enables, the write gate and all six event gates.
 // 1987 chip: the same gates, found cell by cell (NOTES.md, THE INTERRUPT LOGIC OF THE 1987). There both sides group
 // the flags as 0-2 and 3-5. The clear circuit is the same too.
 // `ev` is the wire at the AND2. The three input pins are inverted on the way (three inverters in a row, both chips):
@@ -41,7 +40,7 @@ module gime_irq_gates (
     output [5:0] clk_irq, clk_firq, output irq_n, firq_n
 );
     assign clk_irq  = ev & en_irq;      // bits 5..0: column 12 15486, 13 17263, 11 16397, 19 3842, 16 5339, 18 5577
-    assign clk_firq = ev & en_firq;     // bit 5: column 11 17968, bit 2: column 10 14794
+    assign clk_firq = ev & en_firq;     // bits 5..0: column 11 17968, 11 18260, 10 17608, 10 14794, 12 12479, 11 15820
     gime_isum si (.f(irq_f),  .master(ien), .pin_n(irq_n));     // column 14 3892, driver 3121
     gime_isum sf (.f(firq_f), .master(fen), .pin_n(firq_n));    // column 14 7570, driver 3330
 endmodule
