@@ -4358,7 +4358,7 @@ Row step, column 19 (terms as in "The bytes-per-row adder"):
   - **The scan-line counter and the end-of-frame flip-flop do not run on sync but on NOT the picture start strobe.** V 17501 -> 11093 -> inverter column 6 11093 -> 11127 -> V 19250 -> 11336 (clock of b0); 11233 -> inverter -> 11196 -> V 19513 -> 10987 (clock of the flip-flop). So the line number steps when the strobe ends, just after the three frame latches have used the old one. This closes "not traced: that the flip-flop and the counter step together".
 - **A RACE at the first picture line, and which side must win.** In CoCo 1/2 modes with BASIC's $0F in FF9C the row counter stands at 15 above the picture, and count 15 also counts as a row end. So the first picture line makes a row step, at the very strobe that ends the border and with it the load of the start address. The load must let go last, or the first row of the screen is skipped (`LATE = 0` fails in exactly these modes). Real machines show the first row, so the load does win. The 1987 has a switch in front of its row step flip-flop that takes the race away. The delays on the 1986 are not measured here: this order is by use.
 - **The side border needs exactly two stages on the dot clock** between the picture latch and the RGB switch to fit the pixels in every mode. One is read (column 12 10232); the second is by this fit.
-- **Still taken from the 1987:** the seven cells of the text shift register, the lines-per-row code of the old modes. From use: the old red border wire. The ring is its table (`ring_taps.v`, proved against the gates), not the gates.
+- **Still taken from the 1987:** (nothing any more: both READ 2026-12-25, see "1986: THE OLD-MODE LINES PER ROW AND THE TEXT SHIFT REGISTER ARE READ") the seven cells of the text shift register, the lines-per-row code of the old modes. From use: the old red border wire. The ring is its table (`ring_taps.v`, proved against the gates), not the gates.
 - **Tool trap:** the C++ that yosys writes misses the edges of clocks made inside the design and drops the clocked value of flip-flops with set and clear. `tools/cxxfix.py` repairs both; without it the model stands still.
 
 ## 1986: THE PROCESSOR HALF IS JOINED; THE CHIP RUNS FROM ITS PINS (2026-12-24)
@@ -4571,3 +4571,46 @@ Video and the memory mapper working together: NitrOS-9 boots, `startup` opens tw
 Craig asked for one. `cpp/`: `make_cpp.py` writes `model86/top.cc` and `model87/top.cc` from the Verilog (yosys, `tools/cxxfix.py`), adds the Verilog text to each statement and `GAP n` at every place not read from that die (16 for the 1986, 12 for the 1987, plus three things not modelled at all). `gime.h` = pins in, pins out. `gimerun` = script tool. `check_cpp.py`: 16 random pictures with palette and border writes in the frame equal the old bench in every dot, and the model files are what the Verilog gives.
 
 **When a register write shows** (`cpp/examples/split.txt`, simulated, both chips): palette in the picture and FF9A in the border both change the RGB pins 9 or 10 dots (14.3 MHz) after the write cycle begins (E falls). Two writes in a row are 16 dots apart at 0.89 MHz and 8 at 1.79 MHz. So neither 16 nor 32 dots is a fine enough grid for an emulator: use the dot.
+
+## 1986: THE OLD-MODE LINES PER ROW AND THE TEXT SHIFT REGISTER ARE READ (2026-12-25)
+
+These were the last two circuits of the 1986 model that came from the 1987's die. Both are now read on the 1986, and both have the same logic as on the 1987. `verilog/gime_lines.v`, `gime_textshift.v`, `check_lines86.py` (proved; four broken copies fail). Metal coordinates of the 1986; columns 15, 16, 17 at x 8145, 7044, 5897.
+
+**Lines per row in the CoCo 1/2 modes.**
+
+- **Wires:** V0 = V 7860, NOT V0 = V 7460 (inverter 15 7086 -> 7051). V1 = V 8987 / 9097 / 9108, NOT V1 = V 7502 (15 6144 -> 6180). V2 = V 7336, NOT V2 = V 7534. A/G = V 7569, NOT A/G = V 7894 (inverter 15 5025 / 5060). CoCo 3 = V 6723, COCO = V 7312 = V 7311 (inverter 16 5618 -> 5582; one wire past the via at (7312, 6456), by eye).
+
+| Term | Cell | Inputs | Output |
+|---|---|---|---|
+| V = 3 | 15 NAND5 | 7122 V0, 7157 V1, 7192 NOT V2, 7227 A/G, 7262 COCO | 7297 -> V 7528 -> 7470 |
+| V = 4 | 16 NAND5 | 6597 NOT V0, 6632 NOT V1, 6666 V2, 6701 A/G, 6736 COCO | 6772 -> V 7633 -> 7435 |
+| V = 0, 1 | 15 NAND4 | 6563 COCO, 6598 A/G, 6634 NOT V2, 6667 NOT V1 | 6529 -> V 7736 -> 6002 |
+| V = 0, 2 | 16 NAND4 | 6456 COCO, 6492 A/G, 6529 NOT V2, 6562 NOT V0 | 6420 -> V 7252 -> 6037 |
+| text | 16 NAND2 | 5794 COCO, 5864 NOT A/G | 5828 -> 5757 and V 7254 -> 5969 |
+| FF98 D0 | 16 NAND2 | 7399 CoCo 3, 7330 D0 | 7365 -> V 7500 -> 7503 |
+| FF98 D1 | 17 NAND2 | 4990 CoCo 3, 5060 <- inverter 5130 -> 5095 <- V 5533 <- latch 116 | 5025 -> V 6120 -> 5932 |
+| FF98 D2 | 16 NAND2 | 5478 CoCo 3, 5548 <- V 7922 <- inverter 15 6074 -> 6038 <- latch 95 | 5513 -> V 7279 -> 5688 |
+| code 0 | 16 NAND3 | 7435, 7470, 7503 | 7540 = V 7249 |
+| code 1 | 16 NAND4 | 5932, 5969, 6002, 6037 | 5897 = V 6809 |
+| code 2 | 16 NAND2 | 5688, 5757 | 5723 = V 6266 |
+
+(This closes the open end "L1's driver and its link to latch 116 are not traced".)
+
+**Text shift register,** seven flip-flops in a row, from the empty first cell to the dot shown:
+
+| Cell | Mux: load, shift -> out | Flip-flop: data -> out |
+|---|---|---|
+| empty | none, data = ground | 8 9307 -> 9727 |
+| p5 | 8 10041, 10146 -> 10181 | 8 10215 -> 10635 |
+| p4 | 6 10220, 10325 -> 10361 | 7 10218 -> 9800 |
+| p3 | 6 9832, 9730 -> 9696 | 7 9589 -> 9174 |
+| p2 | 6 9972, 10078 -> 10113 | 7 11509 -> 11929 |
+| p1 | 7 10671, 10777 -> 10812 | 8 10879 -> 11298 |
+| last | 8 11752 = ground, 11646 -> 11612 | 7 11440 -> 11022 = the dot |
+
+- **The ground is a tie cell:** V 16344 -> 9445, 9307, 11752 and row 9935 of column 8, which lies on a supply strip with ONE contact on its left side where its neighbour 9969 has two, and a via onto the left rail. Left = N side there: in the NOR2 8 11820 the left transistors are in parallel.
+- So the letter is empty, five dots, empty, with zeros behind it, as on the 1987. High = load: the select V 17108 is the OR2 8 12134, which also takes the load signal.
+- Tracks holding two wires, split by eye: x 18342 at 9696 / 9730, x 18167 at 10078 / 10113.
+- The three FF91 test drivers in column 8 (enable E1) sit on the outputs of the empty cell, p5 and p1.
+
+**The interrupt clear** counted as taken from the 1987 in `cpp/`. It had been read on the 1986 on 23 December ("THE 1986 CLEARS ITS INTERRUPT FLAGS THE SAME WAY"); the label is gone. So no circuit in the 1986 model comes from the 1987 any more. What stays open there is assumed or inferred, listed by `cpp/gimerun gaps`. The numbers of the gaps have shifted.

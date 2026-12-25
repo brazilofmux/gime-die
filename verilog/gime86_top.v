@@ -4,9 +4,7 @@
 // With all cpu_ inputs at 0 the processor asks for nothing and the picture runs alone.
 // check_frame86.py runs whole frames with a model of the RAM chips and compares every dot with the documented picture.
 //
-// NOT READ ON THE 1986, taken over so that it can run (each is marked "TAKEN" below):
-//  - the text shift register's seven cells and their constant ends (read on the 1987);
-//  - the lines-per-row code of the CoCo 1/2 modes (gime87_lines.v, read on the 1987);
+// No circuit here is taken from the 1987 any more. NOT READ, filled in so that it can run:
 //  - `late`: the order of two events at the first picture line, see `load_a`.
 module gime86_cell (input ck, set_n, clr_n, d, output reg q);          // flip-flop with set and clear
     always @(posedge ck or negedge clr_n or negedge set_n) if (!clr_n) q <= 1'b0; else if (!set_n) q <= 1'b1; else q <= d;
@@ -44,7 +42,7 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
     wire coco3, text, attr_en, graphics, cres1, x5; wire [2:1] hres;
     gime_mode mode (.coco(coco), .bp(bp), .ff99(ff99[4:0]), .ag(ag), .gm(gm), .v0(v[0]), .coco3(coco3), .text(text), .attr_en(attr_en),
                     .graphics(graphics), .hres(hres), .cres1(cres1), .x5(x5));
-    wire [2:0] code; gime87_lines lines (.coco(coco), .ag(ag), .v(v), .gm(gm), .lpr(lpr), .code(code), .old1_n(), .old2_n());   // TAKEN
+    wire [2:0] code; gime_lines lines (.coco3(coco3), .ag(ag), .v(v), .lpr(lpr), .code(code));
     wire sel14, sel7, sel3;
     gime_dotrate rate (.hres(hres), .cres({cres1, attr_en}), .gfx(graphics), .txt(text), .sel14(sel14), .sel7(sel7), .sel3(sel3));
     gime_dotclock dck (.f2(f2), .f1(f1), .t(t), .n1(n1), .sel14(sel14), .sel7(sel7), .sel3(sel3), .dot(dot));
@@ -136,8 +134,9 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
     // ---- letters
     wire font6, font5, invert; gime_oldfont of (.coco3(coco3), .ag(ag), .gm(gm[1:0]), .s(third[6:5]), .r(rb[6:5]), .font6(font6), .font5(font5), .invert(invert));
     wire [4:0] glyph = font[{font6, font5, third[4:0], row[2:0]} * 5 +: 5];
-    wire clr_n, fg; reg [6:0] sr;                                      // TAKEN: empty cell, five dots, empty cell; zeros behind
-    always @(posedge dot or negedge clr_n) if (!clr_n) sr <= 0; else sr <= load ? {1'b0, glyph, 1'b0} : {sr[5:0], 1'b0};
+    wire clr_n, fg; reg [6:0] sr; wire [6:0] sr_d;
+    gime_textshift ts (.load(load), .p(glyph), .q(sr), .d(sr_d));      // empty cell, five dots, empty cell; zeros behind
+    always @(posedge dot or negedge clr_n) if (!clr_n) sr <= 0; else sr <= sr_d;
     gime_textpixel tp (.row3(row[3]), .reset_n(~rst), .pixel(sr[6]), .underline(underline), .attr6(at[6]), .attr7(at[7]), .attr_en(attr_en),
                        .blink_on(blink_on), .shift_clr_n(clr_n), .fg(fg));
 

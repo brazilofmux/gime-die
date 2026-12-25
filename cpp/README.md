@@ -18,8 +18,9 @@ Every statement has the lines of Verilog it comes from above it, with the compon
 Places that were not read from that chip's die are marked in the source with `GAP n` and a kind:
 
 - **ASSUMED**: filled in so that the model can run;
-- **TAKEN**: read on the other chip's die, not on this one;
 - **INFERRED**: the circuit is read, but a level, a name or one connection is decided by what the chip does.
+
+No circuit is borrowed from the other chip's die any more (the first version had three such places in the 1986, marked TAKEN; the numbers of the gaps have changed since).
 
 The list is at the head of each model file, and `./gimerun gaps` prints it. The heads of the Verilog files hold smaller doubts.
 

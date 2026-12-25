@@ -1,5 +1,7 @@
 // How the GIME clears its interrupt flags. Read from both dies (NOTES: "WHEN THE 1987 CLEARS AN INTERRUPT FLAG" and
-// "THE 1986 CLEARS ITS INTERRUPT FLAGS THE SAME WAY"). Same gates; only ck differs. The cell numbers here are the 1987's.
+// "THE 1986 CLEARS ITS INTERRUPT FLAGS THE SAME WAY"). Same gates; only ck differs. The cell numbers below are the 1987's.
+// On the 1986, FF92 / FF93: select NOR3 17 11478 / 17 11350; flip-flop 9 14048 / 9 14954; NOR2 "ended" 9 14553 / 10 13398;
+// NOR2 clear 9 14658 / 10 13491.
 // One copy for FF92 (IRQ), one for FF93 (FIRQ). sel puts the six flags on the CPU data bus while E is high. The flags
 // are cleared by a short pulse after sel has fallen, so after the read, until the next rising edge of ck.
 // num_n = low for this register's number. s1_n, s2_n = the two terms both copies share; not named yet (page and R/W by use).

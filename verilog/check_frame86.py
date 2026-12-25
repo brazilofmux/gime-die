@@ -10,7 +10,7 @@ import numpy as np
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 yosys = os.environ.get('YOSYS', 'yosys'); cxx = os.environ.get('CXX', 'clang++')
 keep = next((a[5:] for a in sys.argv[1:] if a.startswith('keep=')), None)
-FILES = ['gime86_top.v'] + sorted(f for f in os.listdir(here) if f.startswith('gime_') and f.endswith('.v')) + ['gime87_lines.v', 'ring_taps.v']   # check_chip86.py uses build() too
+FILES = ['gime86_top.v'] + sorted(f for f in os.listdir(here) if f.startswith('gime_') and f.endswith('.v')) + ['ring_taps.v']   # check_chip86.py uses build() too
 
 def include():
     for base in (os.environ.get('CXXRTL_INCLUDE'), os.path.join(os.path.dirname(os.path.dirname(yosys)), 'lib'), os.path.join(os.path.dirname(os.path.dirname(yosys)), 'share')):

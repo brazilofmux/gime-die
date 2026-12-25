@@ -7,7 +7,7 @@
 //    whatever they hold (here they start at 0);
 //  - a data wire that nothing drives keeps its level. That is a property of the wires, not a gate (NOTES: "EMPTY REGISTERS"). See `bus`;
 //  - who wins on D0-D7 when the processor writes to RAM and the RAM latches drive too: here the pins. It changes nothing outside;
-//  - what is marked TAKEN in gime86_top.v.
+//  - what is listed as NOT READ in gime86_top.v.
 // test_pin is high on the CoCo 3 board. Low: S0-S2 carry the composite level, and FF91 bits 1 and 2 can be set.
 module gime86_hold #(parameter W = 6) (input en, input [W-1:0] d, output reg [W-1:0] q);   // open while en is high
     initial q = 0; always @* if (en) q = d;

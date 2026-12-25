@@ -6,14 +6,11 @@
 import importlib, os, re, subprocess, sys, tempfile
 here = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(here, '..', 'verilog'); yosys = os.environ.get('YOSYS', 'yosys')
 # kind: ASSUMED  = filled in so that the model can run, no reading behind it
-#       TAKEN    = read on the other chip's die, not on this one
+#       TAKEN    = read on the other chip's die, not on this one (none left)
 #       INFERRED = the circuit is read, but a level, a name or one connection is decided by what the chip does
 # (chips, kind, file, pattern of the lines or '' for the whole file, text)
 GAPS = [
- ('86', 'TAKEN', 'gime87_lines.v', '', 'lines per row in the CoCo 1/2 modes: gates read on the 1987 only. Luc Dion measured the same heights on both chips'),
- ('86', 'TAKEN', 'gime86_top.v', r'always .*sr <= load', 'text shift register, seven cells: read on the 1987 only'),
  ('86', 'ASSUMED', 'gime86_top.v', r'reg late;|LATE != 0', 'first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read'),
- ('86', 'TAKEN', 'gime87_irqclr.v', '', 'clear of FF92/FF93: the gate-by-gate description is the 1987\'s copy; the 1986 has the same circuit on another clock'),
  ('87', 'ASSUMED', 'gime87_top.v', r'strobe_d', 'the frame latches open one crystal clock after the flip-flops on the same strobe. The delay is not read'),
  ('86 87', 'ASSUMED', 'gime%s_chip.v', r'always @\* if \(rst\) (ff9|ddr)|reg ddr;|reg \[7:2\] vdg;', 'reset clears this register. The latch has a clear pin; the wire on it is not followed for every register'),
  ('86 87', 'ASSUMED', 'gime86_chip.v', r'output reg \[W-1:0\] q', 'starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them'),
