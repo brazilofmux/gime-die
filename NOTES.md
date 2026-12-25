@@ -3105,7 +3105,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - Latch 80 is the task bit FF91 D0: right data bit, right place. Its clock group also holds latch 101 = D5 (FF91 D5 is the timer source bit). Inferred, not decoded.
 - V 8872 = A1: column 15 15738 -> V 7476 -> column 16 15600 -> jog x 6548 -> V 6335 -> column 17 15107, the low processor input of the Z0 selector. The same input of Z1 is A2 and of Z2 is A3, both now traced from the pads, so the "low processor half = A(pin+1)" pattern is confirmed for them.
 - **(SOLVED, see the section above: wrong starting pads.)** OPEN CONFLICT. The pad labelled A1 (pin 26, Sopko schematic) goes to column 18 3835, buffer out 4012 = V 5381 -> column 17 12182 -> V 6495 -> column 16 11346 -> V 7550 -> column 15 13256 -> V 8422 -> column 14 14655 -> V 9746 -> column 13 14834 -> V 10861 -> column 12 14915 = **V 13196**, which by use must be A0. V 5381 was checked over its whole length: one wire. The A0 pad's wire goes to V 4221, which ends at column 16 13648 and column 10 14816 and not at V 8872. Either one step in these chains is wrong or the two pins are the other way round. V 8872's driver is not found.
-- **Not read:** the select's driver and sense. (V 6117 and row 20940: read, see above.)
+- **Not read (both READ since: V 7481 above, and "WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE"):** the select's driver and sense. (V 6117 and row 20940: read, see above.)
 
 ## THE MEMORY MAPPER'S OUTPUTS ARE READ; right array = MMU, left = palette (the working guess was backwards) (2026-12-22)
 `verilog/gime_mmu.v`, `check_mmu.py` (proved through to the pins with `gime_zmux.v`; three broken copies fail).
@@ -3131,7 +3131,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Left array = palette:** its address wire V 17006 comes from a two-way selector (type 186, column 8 15243) whose input V 17253 = row 15248 of column 6 = the inverse output of colour bit 0's flip-flop (D 15736). The other three selectors of that type in columns 7 and 8 (17162, 17842, 18855) share its select wire V 17313. (Corrected 2026-12-23: V 17123 was listed as a second select wire; it is processor A0, the other data input of the bit 0 selector.)
 - **Traps:** V 12555 is two wires, broken between rings at 16838 and 16873 (upper = processor A15, lower = mapped A16). V 13194 is two wires, broken between 16735 and 16771. V 15017 breaks between 16112 and 16145. Row 11315 left of column 14 is two wires (V 9192 stops short of the cell). Row 8781 over column 6 drops to lower metal at x 19257 and runs under another wire to x 19306.
 - **Processor A15:** pad -> 21696 -> column 9 21520 -> V 14919 -> 17470 over column 10 -> V 13280 -> 16838 -> V 12555 (upper) -> 16348 -> V 11046 -> 16231 over column 13 -> V 9742.
-- **Senses not read:** select, and the array outputs (true or inverse). By use FF90 D6 = 1 picks the array.
+- **Senses:** select READ since, see "WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE". Array outputs (true or inverse) not read.
 - **Next:** the right array's address wires (V 19552 -> column 9 10489 and column 8 11227; V 19581 -> column 6 10882; V 19609 -> 10845; V 19638; V 19702 -> column 8 14098): A13-A15, the task bit and the write address. Then the inputs of the three off-value gates.
 
 ## The video address is a sum: row start + FF9F counter; Z0-Z7 = A1-A8 / A9-A16, Z8 = A17 / A18 (2026-12-22)
@@ -4424,7 +4424,7 @@ In `gime86_top.v`: burst window, composite sync, the phase line as eight latches
 - **Their select:** row 13529 -> V 9407 / V 11377 -> 14227 = output of NAND2 25 14174. Inputs: 14261 = 14298 of latch 25 14288 (FF90 D6), and 14194 <- V 11926 <- 17510 (left) = output of NAND2 26 17420. Its inputs: 17475 = FF90 D3 (V 12949 -> 17615, the wire of 27 17594, 29 17104 and 29 17866, the gates that take MC3) and 17545 = page FE (via (13095,17650)).
 - **False joins:** row 14996 is NAND6 24 14768's output and not on V 9970; row 15275 is NOT(NOT GM2) and not on V 9947; row 13599 ends at x 10865, the via (10893,13599) is another wire; rows 13355 and 14054 / 14053 are cut at the columns.
 - **Map errors:** 24 13532 (type 313) and 22 13554 are supply strips. 26 17420 starts at about 17460 and has its output in the middle.
-- INFERRED: sense of the selects and of the arrays' outputs, by use, as on the 1986.
+- INFERRED: sense of the arrays' outputs, by use, as on the 1986. (Selects: READ since, "WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE".)
 
 ## THE 1987 REGISTER WRITES ARE READ: ONE GATE TIMES THE WHOLE PAGE (2026-12-24)
 `verilog/gime87_regsel.v`, proved equal to the 1986's gates and to the documented addresses for every address, E and R/W (`check_regsel87.py`, five broken copies fail); used in `gime87_chip.v`.
@@ -4653,3 +4653,27 @@ These were the last two circuits of the 1986 model that came from the 1987's die
 **Reset does not touch** the palette, the mapper registers, or (TEST high) the divider. What they hold at power-on cannot be read from a die.
 
 **Also closed:** the timer's slow clock was still marked as not followed in `cpp/`. It is followed (see "To the timer": V 9596 -> column 13 11685 -> V 10182 -> column 13 13999 -> V 7823). For the 1987, "every register is cleared" keeps its mark: its clear wires are followed in three trees, not latch by latch.
+
+## WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE (both chips, 2026-12-25)
+`tools/muxsim86.py`: both selector cells of the 1986 as transistor lists, every input state simulated. Output right, no float, no short.
+
+**Two-way switch (type 150), column 9 15745-15955, the mapper's A13 switch.** N strip from the select end: select inverter; series pair **select (15792) and pin +35 (15812)**; output node; series pair pin +140 (15846) and NOT select (15862); output inverter (15922). **Select 1 passes +35, the pin beside the select; select 0 passes +140.** The rule was used before from the notes on types 150 and 162; now it is on record for a named copy.
+
+**Four-way selector (type 56), column 17 16201-16633, pin offsets from the S1 end.**
+- First stage, two inverting switches: S1 = 1 passes +35 and +140, S1 = 0 passes +105 and +175.
+- Second stage: P gates 16490, 16510, 16545, 16565, N gates 16477, 16493, 16530, 16568, then the S2 inverter (16597). S2's poly runs up to the P gate 16565, so its partner 16545 passes at **S2 = 0**: that is the second switch, +140 / +175. The first switch (+35 / +105) goes over row 16292 to a via at x 6017, down x 6022 in metal 1, to the contact beside P gate 16490, and passes at **S2 = 1**.
+- The same metal in three more copies (17 15214 upside down, 15 21293, 14 19410). In 14 19410 the wire down x 9512 is in the open.
+
+**What it settles**
+
+| Switches | Select | Pin beside the select, passes at 1 | Was |
+|---|---|---|---|
+| 1986 RAM address, nine | S2 = NOT CK/16 | processor +35 / +105 | by use |
+| 1986 mapper on / off, six | 1 = off (NAND2 15 20981) | "off" inputs | by use |
+| 1986 mapper register number, four | 1 = FFA0-FFAF | A0-A3 | by use |
+| 1986 start address A9-A15, seven | NOT COCO | FF9D / FF9E latches | by use |
+| 1986 palette address (bit 0: 15383 beside 15418) | 1 = FFB0-FFBF | A0 | by use |
+| 1987 mapper, ten (24 14348: 14403 beside 14368; 23 13534: 13704 / 13739; 24 14032: 14192 / 14228; 23 16570: 16741 / 16776; 23 13324: 13495 / 13529 ...) | 1 = FFA0-FFAF, 1 = off | A0-A3, "off" inputs | by use |
+| 1987 palette address (4 9068: 9113 beside 9078; 0 9396, 0 9606, 0 9186) | 1 = processor | A0-A3 | by use |
+
+**All were as assumed; no model changed.** Left by use: that the arrays give back a bit as it was written, and one inversion before the 1987's palette address.

@@ -7,7 +7,9 @@
 // gime87_mmu: six two-way switches, one select wire. Off inputs: A13 (24 13626), A14 (23 13324), A15 (23 13882); the other three
 //   (22 13324, 22 13858, 24 13334) sit on tie cells: supply strips 13565, 17756 and 13599 with one contact in place of two.
 //   Select = NAND2 25 14174 of FF90 D6 (latch 25 14288) and NAND2 26 17420 of FF90 D3 (17475) and page FE (17545).
-// INFERRED: the sense of the two selects and of the arrays' outputs, by use.
+// Sense of the selects: in all ten switches the pin beside the select (A0-A3; the off inputs) passes at select 1 (type 162 read on this die,
+//   type 150 on the 1986: tools/muxsim86.py), and both select wires are high for that side.
+// INFERRED: the sense of the arrays' outputs, by use.
 module gime87_mmu_addr (input map, tr, input [15:13] cpu, input [3:0] a, output [3:0] r);
     assign r[0] = map ? a[0] : cpu[13];
     assign r[1] = map ? a[1] : cpu[14];

@@ -1,7 +1,8 @@
 // The top ten stages of the screen address counter, A9-A18 (1986 GIME), columns 10-14, and what they load. NOTES.md has the coordinates.
 // Stages A3-A8 are in gime_vaddr.v (gime_hven_clocks); the stages use the same flip-flop cell and the same load gates as gime_vaddr.
 // ff9d, ff9e = the register latches. sam_f = the SAM's display offset F0-F6, seven cross-coupled gate pairs. coco3 = 1 in CoCo 3 mode.
-// INFERRED: which way the select turns the two-way switches (from what the modes must do), the names F0-F6 (from the bit each one replaces),
+// The select is NOT COCO on the pin beside the register latch, and that pin passes at select 1: tools/muxsim86.py.
+// INFERRED: the names F0-F6 (from the bit each one replaces; their addresses agree),
 //           and the flip-flop's own behaviour (from the row counter, which uses the same cell).
 
 // What each stage loads. Seven two-way switches on A9-A15; A16-A18 come straight from FF9D bits 5-7 in every mode.

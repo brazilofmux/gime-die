@@ -3,7 +3,8 @@
 // READ:     which selector drives which pin; the shared s1 and s2; the order of the data inputs in the cell;
 //           processor A5 -> Z4 (low), A11 -> Z2 (high), pad to selector; A8 -> Z7 (low), A12 -> Z3 (high) but for the pad end;
 //           video A3 -> Z2, A4 -> Z3 (low); A9, A10, A11, A13, A14 -> Z0, Z1, Z2, Z4, Z5 (high); A17 on Z8.
-// INFERRED: the other bits, from the pattern. s2 = 1 for the processor: the sense is NOT read.
+//           s2 = 1 for the processor: read from the cell's transistors (tools/muxsim86.py).
+// INFERRED: the other bits, from the pattern.
 module gime_zmux(
     input  wire        s1,       // column 2 14660, gime_colsel in gime_ramctl.v: 0 = row, first; 1 = column, 1 clock after RAS falls
     input  wire        s2,       // column 3 15355: NOT CK/16

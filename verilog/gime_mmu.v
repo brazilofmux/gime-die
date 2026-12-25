@@ -3,7 +3,8 @@
 // gime_mmu_addr: four two-way selectors pick the register number (array address wires V 19581, 19737, 19638, 19609).
 // READ:     one shared select wire (V 10729 / 13792 / 13789 / 14869); normal side = processor A13, A14, A15 (from the pads)
 //           and the output of latch 80, a D0 latch, for the top bit; other side = A0-A3, all four traced from their pads.
-// INFERRED: latch 80 = the task bit FF91 D0 (by data bit and use). The sense of the select, and what drives it.
+//           Latch 80 = FF91 D0 (written by the gate for FF91). The select is high for FFA0-FFAF (NOTES, V 7481 -> inverter column 13 13285), and
+//           select 1 passes the pin beside it, A0-A3: read from the cell's transistors (tools/muxsim86.py).
 module gime_mmu_addr(
     input  wire         regsel,  // 1 = the processor addresses the registers themselves (FFA0-FFAF)
     input  wire         tr,      // FF91 D0, latch 80
@@ -21,7 +22,7 @@ endmodule
 //           (column 14 NAND8 16250-16562, A9-A15 and NOT A8 -> V 5413 -> column 18 inverter 21331-21413 -> V 5532 = V 6117);
 //           mapper off: A13-A15 = the processor's own pins, A16 and A17 = wires tied to the supply rail, a constant 1.
 // INFERRED: A18 = 1 as well (V 16111 reaches only inputs, no driver; the tie itself is not found);
-//           the sense of the select and of the array's outputs.
+//           the sense of the array's outputs (a bit reads back as written). The sense of the select is read: tools/muxsim86.py.
 module gime_mmu(
     input  wire         mmuen,   // FF90 D6, latch 113
     input  wire         mc3,     // FF90 D3
