@@ -170,7 +170,7 @@ module gime87_top (
     gime87_border bd (.border(outside), .coco(coco), .blank(blank), .palette(pal), .ff9a(ff9a), .ag(ag), .gm2(gm[2]), .gm1(gm[1]), .css(css), .rgb(rgb));
     assign inside = ~outside, r = {rgb[5], rgb[2]}, g = {rgb[4], rgb[1]}, b = {rgb[3], rgb[0]};
 
-    // ---- composite video. As on the 1986 it is not read which half of the crystal opens the first phase latch. level = {c, a, b}
+    // ---- composite video. As on the 1986 the first phase latch is open while the crystal is high (read). level = {c, a, b}
     wire open_n, close_n, shut, win, csync; wire [7:0] line8; wire [8:0] tap = {line8, t};
     gime87_burst_gates bg (.h(h), .b_idle(hblank), .open_n(open_n), .close_n(close_n));
     gime_burst bu (.ck_n(sb_n), .open_n(open_n), .close_n(close_n), .reset_n(~rst), .shut_in(shut), .win_in(win), .shut(shut), .win(win));   // 8 7138 + 6928

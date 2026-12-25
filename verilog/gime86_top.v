@@ -10,7 +10,7 @@ module gime86_cell (input ck, set_n, clr_n, d, output reg q);          // flip-f
     always @(posedge ck or negedge clr_n or negedge set_n) if (!clr_n) q <= 1'b0; else if (!set_n) q <= 1'b1; else q <= d;
 endmodule
 
-module gime86_phase (input open, d, output reg q);                     // one latch of the colour phase line. No clear: its clear pin is tied to the supply
+module gime86_phase (input open, d, output reg q);                     // one latch of the colour phase line. No clear: its clear pin is tied to the supply. The first one opens while ck is high, read on both chips
     always @* if (open) q = d;
 endmodule
 
@@ -166,7 +166,7 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
                     .hblank(hblank), .vblank(vblank), .hborder(hborder), .vborder(border), .colour(bcol), .inside(inside), .blank(blank));
     gime_rgbout ro (.clk(dot), .rst(rst), .inside(inside), .pal(pal), .border(bcol), .r(r), .g(g), .b(b), .all_same());
 
-    // ---- composite video. The eight latches of the phase line are open on alternate halves of the crystal; which half comes first is not read
+    // ---- composite video. The eight latches of the phase line are open on alternate halves of the crystal, the first one while it is high
     // (it would move burst and picture together). level = {c, a, b}, weights 4 2 1; the drivers and the pad are left out.
     wire open_n, close_n, shut, win, csync; wire [7:0] line8; wire [8:0] tap = {line8, t};
     gime_burst_gates bg (.h(h), .b_idle(hblank), .open_n(open_n), .close_n(close_n));

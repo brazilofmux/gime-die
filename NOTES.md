@@ -152,7 +152,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
           - **"REGISTER BITS" IS WITHDRAWN: THE LATCHES ARE A DELAY LINE OF EIGHT.** Cell (offsets from its top): data +33, enable for N +68, enable for P +102, output +207 and +277. Neighbours have the two enables swapped, and each one's output is the next one's data, so the signal moves on by half a clock per latch:
             - T1 = 8 8687 -> T2 = 8 8938 -> T3 = 7 7466 -> T4 = 7 7752 -> T5 = 9 8031 -> T6 = 9 8310 -> T7 = 9 8589 -> T8 = 8 8408. All seven links seen: 8693 -> 8972; 9215 -> 7820 -> 7714; 7471 -> V 14887 -> 7785; 8026 -> 7959 -> V 16597 -> 8063; 8308 = 8343 (one piece of metal); 8586 = 8622 (same); 8866 -> V 16163 -> 8656.
             - Enables: V 16597 joins 8098, 8412, 8657 and 8900, i.e. T5 N, T6 P, T7 N and the driver, as an alternating chain needs.
-            - Clock: **column 9 8894-9250 is ONE large two-phase driver,** not three type 365 cells. Outputs rows 8900 and 9250, input row 9111 -> over column 10 (9112) -> column 11 3560, output side of a type 117 clock driver. Which clock is not read; the crystal clock uses drivers of this type.
+            - Clock: **column 9 8894-9250 is ONE large two-phase driver,** not three type 365 cells. Outputs rows 8900 and 9250, input row 9111 -> over column 10 (9112) -> column 11 3560, output side of a type 117 clock driver. Which clock is not read; the crystal clock uses drivers of this type. **(READ since: the crystal's input buffer, see "THE FIRST LATCH OF THE COLOUR PHASE LINE".)**
             - Input: T1's data 8936 -> jog -> row 8964 over column 9 -> V 17230. Source not read.
             - **(WRONG: n77667 = NOT h1, see "THE 1987 LINE ENDS AT 113". The metal between the two is a dead stub.)** So **n77667 = T6**, a timing signal and not a mode. The picture end gates 102 and 94 are then open only in a part of their count. To be used when the sync count is taken up again.
             - The ninth copy, column 25 14787, is not part of the chain as far as seen.
@@ -4390,7 +4390,7 @@ In `gime86_top.v`: burst window, composite sync, the phase line as eight latches
 - **SENSE OF THE BURST SETTLED BY USE, both chips: FF98 D5 = 0 puts the burst on hue 3.** The other sense turns every colour by half a circle against the photo. BASIC leaves the bit at 0 and sets it when F1 is held at power-up (ROM C193). On the 1987 the gates say the same by themselves: its XOR takes NOT T5. `gime_composite.v`, `gime87_composite.v` corrected; until now both had it the other way, marked as not read.
 - **Artifact colours:** white 640-dot patterns CC 66 33 99 give orange, magenta, blue, green, the four colours of the photo from top to bottom (which byte Luc used for which bar is by this fit). AA, 55 and FF give no colour. A line has 228 colour cycles and the divider is never restarted, so the phase is the same on every line, frame and start of the machine.
 - **Times:** end of the 640-dot picture to sync 6.15 us, sync 5.59 us, as on Luc's scope. Burst 10 cycles. 4 lines of field sync.
-- **Not read:** which half of the crystal opens the first latch (moves burst and picture together, so it cannot be seen); the pad's weights stay by measurement.
+- **Not read:** which half of the crystal opens the first latch (moves burst and picture together, so it cannot be seen) **(READ since: the high half, see "THE FIRST LATCH OF THE COLOUR PHASE LINE")**; the pad's weights stay by measurement.
 
 ## THE 1987 MODULES ARE JOINED: THE WHOLE CHIP RUNS, BOOTS BASIC, AND HAS ITS OWN FAULTS (2026-12-24)
 `gime87_top.v` (picture half) and `gime87_chip.v` (whole chip), same ports as the 1986 files, so the same benches run them. `check_frame87.py`, `check_chip87.py`, `check_video87.py`; 20 broken copies fail.
@@ -4869,3 +4869,18 @@ All vias below seen in the metal photo.
 - V 17029 goes to row 20229 of column 7, a tap strip with ONE contact on the right side where the strip beside it (20195) has two, and a via onto the supply rail in its place. Metal and transistor photo; the same picture as the A17 tie, column 14 row 11422, side by side. (That row was already on the list of supply ties, as the source of V 17029; the link to V 16111 was missing.)
 - So with the mapper off, A16, A17 and A18 are all three tied to the supply, read. The same as on the 1987.
 - The wire also holds spare inputs of the wide gates on: three in column 8 and row 21590 of column 7.
+
+## THE 1986's TWO RESET FLIP-FLOPS TAKE THEIR DATA ON THE RISING EDGE (2026-12-25)
+Column 2 9390-9840 and column 2 11130-11590, transistor and metal photo side by side (`tools/look86.py`). They are the same cell, one the mirror image of the other.
+- The clock pin (9804, 11169) is the gate of an inverter at the end of the cell. Its two outer contacts are its output.
+- The output runs in metal 1 down the left side (x 22888) to the gate contact at (22888,9728) / (22888,11250). That gate and the data gate beside it are the two N transistors in series that write the first latch.
+- So the first latch follows while the clock pin is LOW: data taken on the rising edge. The same picture as column 9 9914. `gime_reset.v` had it right, by likeness only.
+
+## THE FIRST LATCH OF THE COLOUR PHASE LINE OPENS WHILE THE CRYSTAL CLOCK IS HIGH, ON BOTH CHIPS (2026-12-25)
+Until now the model assumed it (`gime86_phase`, `open(ck ^ i[0])`). It was right.
+- **1986.** Two-phase buffer column 11 6250-6615: input 6473 = the crystal clock, on the gates of the lower five transistor pairs. Their output 6610 = V 13510 is therefore NOT the crystal clock, and it goes up in metal to the gates of the upper five, whose output 6262 = V 13375 is the crystal clock again.
+  - First latch column 11 6025: data 6189. The N transistor in series with the data gate has its contact at (12940,6147), the CB pad, joined to row 6122 = V 13375 by its right-hand contact (13112,6148) and the via above it. Its P partner (contact (12830,6128)) is on row 6155.
+- **1987.** First latch 8 8687: N enable on row 8900 (contact (15752,8922), via at row 8900), P enable on row 8867. Row 8900 = the upper output of the driver 9 8894-9250, which is the 1986's cell, stage for stage: input 9111 -> lower group -> upper group.
+  - Input 9111 -> V 18124 -> 3560 = output of the crystal's input buffer 11 3378 -> V 19311 -> row 9704, where V 20307 arrives as well. So it is the wire that clocks the divider and the ring.
+- **On both chips the divider moves when this wire falls** (read before). So a new value of crystal/8 stands for half a clock before the first latch passes it on.
+- Burst and picture take the same line, so no colour depended on this.

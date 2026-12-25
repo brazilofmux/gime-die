@@ -10,7 +10,7 @@
 //   line_n  two flip-flops, column 2 9390-9840 (data 9769 = reset, clock 9804 = NOT CK/16) and column 2 11130-11590 (data 11203 = the first one's
 //           output, clock 11169), output 11549 = V 22835 -> V 8515, V 5599: the position in the line, sync, burst, picture and blanking latches.
 //           The second one's clock is NOR2 column 2 10993 (10993 = CK/32, 11028 = NOT CK/16, output 11065).
-// INFERRED: that both flip-flops act on the rising edge of the clock pin, like the flip-flop column 3 14725 on the same wire.
+// Both flip-flops take their data on the rising edge of the clock pin: read from the transistors, the clock inverter's output opens the first latch.
 module gime_reset_div (input rst_n, test_pin, output div_n);
   assign div_n = ~(~(test_pin | rst_n));
 endmodule
