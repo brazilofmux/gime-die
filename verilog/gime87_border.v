@@ -21,29 +21,30 @@ endmodule
 // border = OR2 column 8 11396, high outside the picture in any direction.
 // coco = FF90 D7, followed from its latch 27 13686 to the select pins (NOTES: "S1 IS THE COCO MODE BIT").
 // blank = OR2 column 7 10420 (gime87_blank.v), a third wire shared by the six cells. (First taken for a clock: wrong.)
-// rgb = the inputs of the R, G and B pads. High bits go to the pads' double wire, low bits to the single one.
+// rgb = the colour as it leaves the cells, upright. Each strong driver (types 156 and 154) inverts it once on the way to its pad. High bits go to
+// the pads' double wire, low bits to the single one.
 //
-// End of one border cell, read from the mean transistor picture of the six copies: an AND-OR-INVERT gate, then an inverter.
-// a_n, b_n = the two halves of the selector. Their sense (active low) is INFERRED from the colours; the joints in metal 1 are too.
-module gime87_rgbcell (input a_n, b_n, blank, output pad);
-    wire z   = ~((a_n & b_n) | blank);               // local 405-515
-    wire out = ~z;                                   // local 525-585, leaves on row +575
-    assign pad = ~out;                               // the strong driver near the top edge (types 156 and 154)
+// One border cell, read transistor by transistor from the mean of the six copies and simulated for every input: tools/bordercell87.py.
+module gime87_rgbcell (input border, coco, blank, old, ff9a, pal, output out);
+    wire m1 = ~(coco ? old : ff9a);                  // rows 49-128
+    wire m2 = ~pal;                                  // rows 158-235, the same switch again with palette on both inputs
+    wire z  = ~(border ? m1 : m2);                   // rows 265-350
+    wire nb = ~blank;                                // rows 485-507
+    wire nn = ~(z & nb);                             // rows 434-472
+    assign out = ~nn;                                // rows 544-581, leaves on row +575
 endmodule
 
 module gime87_border (input border, coco, blank, input [5:0] palette, ff9a, input ag, gm2, gm1, css, output [5:0] rgb);
     wire r, gh, gl, b;
     gime87_oldborder o (ag, gm2, gm1, css, r, gh, gl, b);
     wire [5:0] old = {r, gh, b, r, gl, b};
-    wire [5:0] a_n = ~({6{border}} & (coco ? old : ff9a));   // border half
-    wire [5:0] b_n = ~({6{~border}} & palette);              // palette half
     // cell, its output wire's first piece, driver:
-    gime87_rgbcell c5 (a_n[5], b_n[5], blank, rgb[5]);   // R high: 5 9237,  V 13552, driver 5 5858
-    gime87_rgbcell c4 (a_n[4], b_n[4], blank, rgb[4]);   // G high: 5 10004, V 13504, driver 8 3124
-    gime87_rgbcell c3 (a_n[3], b_n[3], blank, rgb[3]);   // B high: 7 9406,  V 15342, driver 8 3346
-    gime87_rgbcell c2 (a_n[2], b_n[2], blank, rgb[2]);   // R low:  6 10772, V 14776, driver 8 4474
-    gime87_rgbcell c1 (a_n[1], b_n[1], blank, rgb[1]);   // G low:  5 8224,  V 13582, driver 7 3100
-    gime87_rgbcell c0 (a_n[0], b_n[0], blank, rgb[0]);   // B low:  6 8114,  V 14551, driver 9 7640
+    gime87_rgbcell c5 (border, coco, blank, old[5], ff9a[5], palette[5], rgb[5]);   // R high: 5 9237,  V 13552, driver 5 5858
+    gime87_rgbcell c4 (border, coco, blank, old[4], ff9a[4], palette[4], rgb[4]);   // G high: 5 10004, V 13504, driver 8 3124
+    gime87_rgbcell c3 (border, coco, blank, old[3], ff9a[3], palette[3], rgb[3]);   // B high: 7 9406,  V 15342, driver 8 3346
+    gime87_rgbcell c2 (border, coco, blank, old[2], ff9a[2], palette[2], rgb[2]);   // R low:  6 10772, V 14776, driver 8 4474
+    gime87_rgbcell c1 (border, coco, blank, old[1], ff9a[1], palette[1], rgb[1]);   // G low:  5 8224,  V 13582, driver 7 3100
+    gime87_rgbcell c0 (border, coco, blank, old[0], ff9a[0], palette[0], rgb[0]);   // B low:  6 8114,  V 14551, driver 9 7640
 endmodule
 
 // One flip-flop per palette bit between the palette and the border cells, as on the 1986 (gime_rgbout.v). Found because the joined chip (gime87_top.v)

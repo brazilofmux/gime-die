@@ -14,7 +14,6 @@
 {1987, 4, "ASSUMED", "gime87_chip.v", 78, "inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win"},
 {1987, 5, "ASSUMED", "gime86_top.v", 14, "colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it"},
 {1987, 11, "INFERRED", "gime_cpuport.v", 18, "which of the two pad wires pulls the data pin high"},
-{1987, 12, "INFERRED", "gime87_border.v", 29, "end of a border colour cell: the metal joints inside it, and that its two selector halves are active low"},
 {0, 0, "NOT MODELLED", "", 0, "gate delays inside the chip: none. Everything settles at once, twice per crystal clock (every 17.5 ns)"},
 {0, 0, "NOT MODELLED", "", 0, "the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1 inferred)"},
 {0, 0, "NOT MODELLED", "", 0, "the 1987 has a weak pull-up on each address pin; where its gate connects is not read. The model needs all its inputs driven"},
