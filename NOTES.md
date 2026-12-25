@@ -4934,3 +4934,30 @@ Closes two inferred items of the model.
 - **Overlay:** opens over the bars; after it closes the screen equals the one before it in every dot.
 - **1986 against 1987:** same number of instructions at 33.8 s (9,410,754); pictures equal after the 8 dots of later sync but for the same 32 border dots as before.
 - No change to the chip logic. Still not covered: mouse, floppy writes.
+
+## THE CELLS OF THE 1986 NOBODY NAMED: THE START OF A CELL-BY-CELL NETLIST (2026-12-25)
+"Nothing left to read" meant only that the list of known gaps was empty. It is not a netlist. First step towards one: which cells do the notes and the Verilog never name?
+- **Tool and list:** `tools/unnamed86.py maps/cells86.csv`. Every logic cell of the 1986 (1631; memories, font ROM, pads and taps left out) with column, y range, type and `named`: 2 = named as a part, 1 = a row of it is mentioned, 0 = nothing found.
+- **Counts:** 1069 named (66%), 235 only mentioned, 327 not found at all (20%). 249 of the 327 are under 100 px tall: inverters, buffers and small gates. It is a text search: "named" does not mean proved, and cells known only by their job in a group, or whose top the notes put more than a few px away, are counted as not found.
+- **No storage the model does not have was found among them.** The large cells of the storage and selector shapes that the strict count did not find named were matched by hand to parts already read:
+
+| Cells in the map | What they are |
+|---|---|
+| 0 12104, 2 11817, 3 13216 | E, Q and the speed flip-flop (named from 90 px higher: 0 12012, 2 11728, 3 13125) |
+| 2 15014 | divider stage CK/128 |
+| 6 15319, 6 19335 | text colour register, bits 0 and 3 |
+| 17 7542, 17 9490, 18 8849 | row counter flip-flops (y 8098, 9566, 9317 in the notes) |
+| 9 4735 | end-of-line flip-flop 9 4696 |
+| 17 15921 | end-of-frame flip-flop |
+| 9 11751, 9 13043, 10 11817, 10 12273 | four of the eight 4-to-1 selectors that load the pixel register, by height and by the data wires that enter them (D4-D7: V 14735, 14321, 14607, 14702) |
+| 8 10218, 7 11060 | text shifter stages, clocks V 17135 / V 17328 side as their neighbours |
+| 11 18851 | a FIRQ flag (11 18670), clear row 19036 = V 13621 = V 13611 |
+| 16 18784, 16 19553 | latches D0 and D1 of the 8-bit register in column 16 (18810, 19580) |
+| 0 10691, 1 10907 | not storage: the strong driver of the Q pin (input 10648, 11102) and a RAM strobe driver (input 11169) |
+| 16 6116 | FF90 D5, the IRQ enable (16 6108) |
+| 14 9493, 17 13266, 5 14865 | latches 102, 121 (HVEN), 23 |
+| 6 19021, 7 19507 | latches 41 and 46, bits 5 and 1 of the character byte |
+| 16 17248, 8 19817 | not storage: wide gates of the line counter and of the semigraphics |
+
+- **What this does not show:** that each of those cells is wired as the Verilog says. That needs the connections of every cell, extracted without looking at the Verilog, and then an automatic comparison.
+- **Next:** the 78 larger cells with `named` = 0 (some of them are in the table above), then the inverters and small gates by type, then pins and nets per cell.
