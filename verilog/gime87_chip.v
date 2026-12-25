@@ -1,8 +1,8 @@
 // 1987 GIME, both halves joined: the same pins as gime86_chip.v, so the same benches run it (check_chip87.py, boot87.py).
 // The logic is in the modules, each read from the die on its own. This file holds only the wires and the storage between them.
 //
-// TAKEN from the 1986, because on this chip only the function or a part of it is read: the register write strobes (gime_regsel, gime_irqsel) and
-// the FF91 test bits' gates (gime_ff91test). The notes list what is read of each.
+// TAKEN from the 1986, because on this chip only the function or a part of it is read: the FF91 test bits' gates
+// (gime_ff91test). The notes list what is read of each.
 // NOT READ on either chip: see the head of gime86_chip.v. Also marked TAKEN in gime87_top.v.
 module gime87_chip (
     input ck, rst, test_pin, input [15:0] a, input rw, input [7:0] d_in, input [2:0] il,     // il: the pins, high at rest
@@ -15,8 +15,7 @@ module gime87_chip (
 
     // ---- register writes: latches open while E is high
     wire [15:0] wr9; wire wr22, wr23, rd92, rd93; wire [7:0] bus;
-    gime_regsel rs (.a(a), .e(e), .rw(rw), .wr9x(wr9), .wr22(wr22), .wr23(wr23), .mmu_sel(), .pal_sel());
-    gime_irqsel is (.a(a), .e(e), .rw(rw), .rd92(rd92), .rd93(rd93));
+    gime87_regsel rs (.a(a), .e(e), .rw(rw), .wr9x(wr9), .wr22(wr22), .wr23(wr23), .rd92(rd92), .rd93(rd93));
     wire wr95 = wr9[5];                                                // one strobe for all eight bits
     reg [7:0] ff90, ff98, ff99, ff9d, ff9e, ff9f, ff95; reg [5:0] ff91, ff92, ff93, ff9a; reg [3:0] ff94, ff9c;
     always @* if (rst) ff90 = 0; else if (wr9[0])  ff90 = bus;
