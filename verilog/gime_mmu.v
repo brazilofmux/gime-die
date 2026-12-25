@@ -20,9 +20,9 @@ endmodule
 //           latch 113 = FF90 D6, the documented mapper enable, and column 16 NAND2 20975 of
 //           the column 16 latch at 19265 = FF90 D3 (documented: FExx is constant RAM) and "page FE"
 //           (column 14 NAND8 16250-16562, A9-A15 and NOT A8 -> V 5413 -> column 18 inverter 21331-21413 -> V 5532 = V 6117);
-//           mapper off: A13-A15 = the processor's own pins, A16 and A17 = wires tied to the supply rail, a constant 1.
-// INFERRED: A18 = 1 as well (V 16111 reaches only inputs, no driver; the tie itself is not found);
-//           the rest is read. A bit comes out of the array as it was written: tools/arraysim.py. The sense of the select is read: tools/muxsim86.py.
+//           mapper off: A13-A15 = the processor's own pins, A16, A17 and A18 = wires tied to the supply rail, a constant 1
+//           (tie cells: column 9 row 17820, column 14 row 11422, column 7 row 20229).
+//           A bit comes out of the array as it was written: tools/arraysim.py. The sense of the select is read: tools/muxsim86.py.
 module gime_mmu(
     input  wire         mmuen,   // FF90 D6, latch 113
     input  wire         mc3,     // FF90 D3

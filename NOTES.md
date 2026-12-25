@@ -3076,7 +3076,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 **CORRECTION to the section below (published for a short time).** It says three gates supply A16-A18 with the mapper off. Wrong:
 - A17: V 9605 is two wires, with a gap between the via rings at 11422 and 11493. The NAND2 at 11493 belongs to the lower one. The upper one ends on row 11422 of column 14, a supply strip with ONE contact on the right side instead of two and an extra via onto the right-hand rail. That is a **tie-high cell**.
 - A16: V 14790 crosses the same kind of strip at column 9 row 17820. It also feeds first inputs of wide NANDs (column 9 19321, 19776, 20335): spare inputs tied high. It is not "NOT V 14632".
-- A18: V 16111 reaches the selector and inputs of three NAND8s in column 8 (19845, 20403, 20717) and no output. Row 20717 is an input, not the output. So it is a constant 1 too; the tie itself is not found (inferred).
+- A18: V 16111 reaches the selector and inputs of three NAND8s in column 8 (19845, 20403, 20717) and no output. Row 20717 is an input, not the output. So it is a constant 1 too; the tie itself is not found (inferred). **(FOUND since, 2026-12-25, see "THE 1986's A18 TIE".)**
 - This is the documented behaviour: mapper off = blocks 38-3F.
 - **(Settled, see the section above.)** Doubt raised: the outer rows of the two-gate cells 342, 337 and 290 (column 9 17191, column 10 18133, 14642, 16003) sit on this tied net, so in those copies an outer row is not an output. The rule "input middle, outputs outer rows" for types 342 / 337 needs rechecking wherever it was used.
 
@@ -4863,3 +4863,9 @@ All vias below seen in the metal photo.
 - **The model, by search over the write's time:** 453 with the old state, 339 with the new one. (Its zero is known to a few cycles only; a line is 114.) **So the step sees the old state.** Decided by what a real chip does, not read from the die.
 - `check_chip87.py` has the other order as a broken copy; it fails the start address test.
 - **Left:** by how much the latch is later. In the model it is one crystal clock.
+
+## THE 1986's A18 TIE: FOUND, THE SAME CELL AS A16 AND A17 (2026-12-25)
+- V 16111 does leave column 8. Its row 20403 runs on over the NAND8 to the right and ends in a via at (17029,20403) on V 17029. The tracer had stopped it inside the column.
+- V 17029 goes to row 20229 of column 7, a tap strip with ONE contact on the right side where the strip beside it (20195) has two, and a via onto the supply rail in its place. Metal and transistor photo; the same picture as the A17 tie, column 14 row 11422, side by side. (That row was already on the list of supply ties, as the source of V 17029; the link to V 16111 was missing.)
+- So with the mapper off, A16, A17 and A18 are all three tied to the supply, read. The same as on the 1987.
+- The wire also holds spare inputs of the wide gates on: three in column 8 and row 21590 of column 7.

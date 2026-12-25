@@ -15,7 +15,6 @@ GAPS = [
  ('86 87', 'ASSUMED', 'gime86_chip.v', r'output reg \[W-1:0\] q', 'starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them'),
  ('86 87', 'ASSUMED', 'gime%s_chip.v', r'gime86_hold #\([62]\)', 'inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win'),
  ('86 87', 'ASSUMED', 'gime86_top.v', r'if \(open\) q = d', 'colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it'),
- ('86', 'INFERRED', 'gime_mmu.v', r"3'b111, cpu", 'mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are).'),
  ('86', 'INFERRED', 'gime_reset.v', r'always @\(posedge', 'the two flip-flops that pass reset on to the line logic act on the rising edge of their clock pin'),
  ('86', 'INFERRED', 'gime_vcount.v', r'h50 \? line >=', 'vertical blanking: its start is written by the lines it covers, not gate by gate'),
  ('86', 'INFERRED', 'gime_textpixel.v', r'assign fg =', '1 = letter colour, 0 = background'),
