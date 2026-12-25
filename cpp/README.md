@@ -40,6 +40,8 @@ line 240 dot 309  RGB 0 -> 300
 line 240 dot 325  RGB 300 -> 30
 ```
 
+`examples/ruler.txt` shows the mark that a palette access leaves in the picture, on a ruler of 2-dot stripes.
+
 `./gimerun 86 wires` lists all wires that can be watched.
 
 ## Inside your own program

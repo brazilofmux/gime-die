@@ -1,0 +1,33 @@
+# The mark a palette access leaves in the picture, on a ruler: Daniel Spears' test GPALGAP5 (coco-workshop/gime-data) done by hand.
+# 256 pixels, 2 colours, every byte AA: 2 dots white (palette 1), 2 dots black (palette 0). Palette 15 is green.
+W ff90 4c
+W ff98 80
+W ff99 08
+W ff9d c0 00
+W ff9a 00
+W ffb0 00
+W ffb1 3f
+W ffbf 12
+FILL 60000 30720 aa
+UNTIL 0 40             # the frame begins
+UNTIL 60 40
+UNTIL 100 300
+WATCH RGB
+BEAM
+W ffb1 36              # slow write: solid white 6 dots (2 of them the white stripe beside the mark), then solid yellow 8
+UNTIL 101 40
+W ffb1 3f
+UNTIL 101 300
+BEAM
+R ffbf                 # slow read: green 12 dots
+UNTIL 102 40
+FAST
+UNTIL 103 300
+BEAM
+W ffb1 36              # fast write: white 2, yellow 4
+UNTIL 104 40
+W ffb1 3f
+UNTIL 104 300
+BEAM
+R ffbf                 # fast read: green 6
+UNTIL 105 40

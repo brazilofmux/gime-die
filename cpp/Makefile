@@ -19,5 +19,6 @@ coco86 coco87: coco%: ../verilog/sim86_coco.cc ../verilog/sim86_chip.cc model%/t
 examples: gimerun
 	./gimerun 86 examples/colours.txt
 	./gimerun 87 examples/split.txt
+	./gimerun 87 examples/ruler.txt
 clean:
 	rm -f *.o gimerun resetcheck coco86 coco87 *.ppm

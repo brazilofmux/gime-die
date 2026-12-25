@@ -682,7 +682,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - **Twin for the mapper, mirror image:** NOR2 19 13614 (13671, R/W 13706; output 13636) -> V 6238 -> 13460 -> the same buffer 19 13338-13468 -> 13357 -> V 6808 -> 12361 -> toward V 7927 -> lower array. Its NAND3 24 17386 has E (17440), Q (17475 = 17300 through V 10529) and the twin term (17510).
             - **Read control** NOR2 17 13858 uses the same M, so it too is active only while E and Q are both high. The CPU reads at the end of E, so the value must be held somewhere on the way: not looked at.
             - **What the screen shows, from the gates:** the mark starts when Q rises (select E OR Q); the write starts a quarter cycle later, when E rises. So the old colour shows for one quarter (2 dots at 1.79 MHz, 4 at 0.89 MHz), the new one for two quarters.
-            - **Against Daniel Spears' numbers:** order right at both speeds. 1.79 MHz: 2.4 dots (+-1) measured, 2 expected: fits. **0.89 MHz: 5.8 to 6.7 measured, 4 expected: about 2 dots (140 ns) late, NOT explained.** Late CPU data alone would not do it (data should be out before E rises at 0.89 MHz).
+            - **Against Daniel Spears' numbers:** order right at both speeds. 1.79 MHz: 2.4 dots (+-1) measured, 2 expected: fits. **0.89 MHz: 5.8 to 6.7 measured, 4 expected: about 2 dots (140 ns) late, NOT explained.** **(EXPLAINED since: the ruler's white stripe beside the mark, see "THE PALETTE MARK ON THE RULER".)** Late CPU data alone would not do it (data should be out before E rises at 0.89 MHz).
             - **(SOLVED in the next entry: FFA0-FFAF.)** **OPEN, and a contradiction:** the twin term was read as NOT A9 alone. With this strobe the mapper would then be written by every CPU write with A9 low, which cannot be. That route has a wrong joint; expected FFA0-FFAF.
           - **1987: THE MMU REGISTERS' PAGE IS FFA0-FFAF; THE TWIN TERM WAS NEVER A9 (2026-12-23).** `gime87_arraysel` and `gime87_mapctl` in `verilog/gime87_palctl.v`, proved.
             - **Source of the twin term:** V 18142 -> via (18142,19566) -> row 19566 = OUTPUT (+18) of the five-input gate **33 19548** -> the strong inverter 31 18746 -> NAND3 24 17386. Row 19566 right of column 33 (via 18598, the A9 route) is another wire: the pin's right end is a rounded end at x 18545. FALSE JOIN across the cell.
@@ -3917,7 +3917,7 @@ The block right of the font ROM, columns 0-4. Each data input was followed back 
 - (Numbers = the crystal clock at which the edge comes; delays of the pads not included.) Both speeds: half the period high, Q a quarter ahead, **E always falls at clock 10 of the processor's half**, 3 to 5 clocks (105 to 175 ns) after the byte is taken.
 - **The leftover byte at 0.89 MHz never matters:** the latches take it at 21 or 23, after E has fallen at 10. This was predicted in the section before.
 - **Changing speed is safe:** proved for any sequence of speed changes at the rise of E: every other cycle still ends with its own RAM byte in the latches, and no E level is shorter than 8 clocks. A change gives one E level of 24 clocks (0.84 us) in the cases simulated.
-- Not explained by it: Daniel Spears' 0.89 MHz palette mark, about 2 dots longer than expected; the quarter there is 8 clocks = 4 dots, as assumed before.
+- (Explained since, see "THE PALETTE MARK ON THE RULER".) Not explained by it: Daniel Spears' 0.89 MHz palette mark, about 2 dots longer than expected; the quarter there is 8 clocks = 4 dots, as assumed before.
 - The same circuit on the 1986: READ, next section.
 
 ## E AND Q ON THE 1986: THE SAME CIRCUIT (2026-12-24)
@@ -4752,3 +4752,22 @@ Closes the inferred senses in `gime87_step.v` and `gime87_xcount.v`, and correct
 - **Metal joints:** m1 leaves by row 92 to a via at the right edge and comes down there to the gates 285 / 296. The first border gate (265, left) and the last (344, right) are joined by row 299. z goes from its contact 354 down the left edge to 432. The bar 387 joins the two halves of NOT border, which goes up to gate 350. Seen in the mean metal picture. Of the short links in the middle (NOT blank up to its NAND gate 458, nn down to the output gates 548 / 557) only the ends are clear.
   - No other way round works: with blank on 458 and nn on 490 the cell would show colour only while blanked.
 - **So the cell's output is the colour UPRIGHT, 0 when blanked.** Agrees with the composite circuit, which takes the same six wires as D0-D5 and finds hue 0 when all four low ones are 0. The strong drivers (156, 154) invert once, so the pads get the inverted colour; the pads must turn it round again (RGB pad circuit not read).
+
+## THE PALETTE MARK ON THE RULER: THE TWO EXTRA DOTS ARE THE STRIPE BESIDE IT (2026-12-25)
+- **Open point closed:** Daniel Spears (gime-data, GPALGAP5, 1987) saw the old colour for 5.8-6.7 dots on a slow palette write; the gates give 4. The write is not late.
+- **Why:** his picture is a ruler, 2 dots white (palette 1), 2 dots black. The write goes to palette 1, still white. The mark starts right after a white stripe, so stripe and mark are one solid white piece: 2 + 4 = 6 dots. The mark moves in steps of 16 dots and the ruler repeats every 4, so it is the same on every line.
+- **At 1.79 MHz it does not happen:** there the mark starts right after a black stripe. Q rises at clock 14 of the count when fast and at 18 when slow, 4 clocks = 2 dots apart = half a ruler period.
+- **The model** (`cpp/examples/ruler.txt`), in dots:
+
+| Access | Seen, left to right | Dark stripe to dark stripe, model | Same, photo |
+|---|---|---|---|
+| write, 0.89 MHz | white 2 + 4, yellow 8 | 16 | 15.8 (median) |
+| read, 0.89 MHz | white stripe 2, green 12 | 16 | 15.8, white sliver on the left, none on the right |
+| write, 1.79 MHz | white 2, yellow 4 | 8 | 8.0 |
+| read, 1.79 MHz | green 6 | 8 | 8, dark on both sides |
+
+- **Where the colour changes, from his photos** (`tools/palmark87.py`; blur fitted, counted from the middle of the last dark stripe):
+  - Slow: fits best at 7 to 8, model 7. A write 2 dots late would be 9: clearly worse.
+  - Fast: 3 to 5 fit about equally, model 3. The photo smears colour over about 5 dots, so this one is weak. A delay of up to a dot is not excluded at either speed.
+- His figure for the whole slow write mark is 12-13; by this it is 14 with the stripe, 12 without.
+- **Bonus:** the start and end of all four marks fall on the right side of the right stripe. That is a check of E and Q against the picture dots on a real chip, at both speeds.
