@@ -1,6 +1,6 @@
 // Lines per row and "four colours" in the CoCo 1/2 modes on the 1987 GIME, columns 20-24 y 13880-15780.
 // Read from the die (NOTES: "THE OLD-MODE LINES PER ROW ARE READ"). v = SAM V2-V0, ag and gm = the copy of FF22.
-// lpr = FF98 D2-D0, named by use here (their latches are not matched to data bits on this chip).
+// lpr = FF98 D2-D0: latches 25 13756, 19 14756, 21 13476 on data wires D2, D1, D0.
 // code is the FF98 lines-per-row code. CoCo 3 mode, as documented: 0, 1 = 1 line, 2 = 2, 3 = 8, 4 = 9, 5 = 10, 6 = 11.
 // In CoCo 1/2 mode the codes 1, 2, 6 must give 2, 3, 12 lines to match the old SAM, one more than above. Row heights
 // MEASURED by Luc Dion on both chips (gime-measurements 1.2, section 9). The row counter starts AT FF9C (BASIC sets $0F) and the

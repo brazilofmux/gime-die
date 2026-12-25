@@ -25,7 +25,7 @@ endmodule
 // All that happens at one rising edge of tck.
 module gime87_timer_next (input wr94, input [11:0] n, q, output [11:0] q_next, output event_next);
     wire [12:0] c;
-    assign c[0] = 1'b1;                     // tied at column 14 16952; the level is by use
+    assign c[0] = 1'b1;                     // tie-high cell, column 14 row 17027 (one contact on the supply side, acid photo)
     wire load = c[12] | wr94;               // OR2 16 17698
     genvar i;
     generate for (i = 0; i < 12; i = i + 1) begin : st

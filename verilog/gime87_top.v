@@ -7,7 +7,7 @@
 //  - field, border and row step follow signal E, the visible part of the line (`vis`), not the picture start;
 //  - the screen address and the FF9F offset are synchronous counters. The start address is taken by the row step during vertical sync.
 //
-// The mode gates (gime_mode) are the 1986 module, but every output is read here and equal; HRES1's two old-mode terms are named by use.
+// The mode gates (gime_mode) are the 1986 module, but every output is read here and equal, HRES1's two old-mode terms too.
 // No circuit here is TAKEN from the 1986 unread any more. Files named gime_*.v used here are the same gates on both chips.
 // Some wires are still named or given their sense BY USE; the head of each file says which. The pad circuits are not read.
 // ASSUMED, on both chips: `strobe_d`, the frame latches open a moment after the flip-flops on the same strobe have taken their data.

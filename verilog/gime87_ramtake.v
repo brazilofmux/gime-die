@@ -1,7 +1,7 @@
 // 1987 GIME: when the eight latches between RAM and processor (gime87_ramread.v) take a byte. Read from the die; see NOTES.md "WHEN THE CPU'S BYTE IS TAKEN".
 module gime87_ramtake (
     input  wire c2, c4, c8, c16,    // crystal / 2, / 4, / 8, / 16
-    input  wire late,               // select 7679 of switch 12 7488 (V 19055, V 19050). Also picks WE0 or WE1 (gime87_we.v), so LIKELY address bit A0; wire not followed to the pad here. On the 1986 the same select is A0 (gime_cpurd.v)
+    input  wire late,               // select 7679 of switch 12 7488 (V 19055, V 19050). Also picks WE0 or WE1 (gime87_we.v), and is address bit A0, followed to the pad. The same on the 1986 (gime_cpurd.v)
     output wire strobe_n            // V 17306 / V 16193 / V 15314: LOW = the eight latches are open
 );
     wire slot = ~(~c2 | c16 | ~c8);         // NOR3 13 6918: 6982 = NOT c2, 7016 = c16, 7051 = NOT c8; output 6946 -> V 20056 -> 6422

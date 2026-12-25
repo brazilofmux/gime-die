@@ -1,12 +1,12 @@
 // 1987 GIME: the two write enables of the RAM banks, WE0 and WE1. Read from the die; see NOTES.md "THE WRITE ENABLES WE0 AND WE1".
-// s, t and u come from gime87_ramctl.v; check_ramctl87.v proves the clocks. Not followed to its source: the select.
+// s, t and u come from gime87_ramctl.v; check_ramctl87.v proves the clocks. The select is followed to the A0 pad (NOTES.md "THE 1987 BANK SELECT IS A0").
 module gime87_we (
     input  wire rw,          // R/W pin, high = read (6317 <- V 19229)
     input  wire c16,         // crystal / 16; its inverse is row 6807 <- V 20967 / V 20966
     input  wire s,           // 6213 = RAS
     input  wire t,           // 6248 = CAS
     input  wire u,           // 6876 <- V 20225 <- 7575 <- V 19241: the processor gets this slot
-    input  wire sel,         // V 19050 / 19055, the "late" of gime87_ramtake.v. LIKELY processor address bit A0
+    input  wire sel,         // V 19050 / 19055, the "late" of gime87_ramtake.v = processor address bit A0
     output wire we0_n,       // pad WE0
     output wire we1_n        // pad WE1
 );

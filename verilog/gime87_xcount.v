@@ -13,7 +13,7 @@
 // All that happens at one rising edge of step.
 module gime87_xcount_next (input load, input [6:0] ff9f, q, output [6:0] q_next);
     wire [7:0] c;
-    assign c[0] = 1'b1;                     // ends on the tie cell 24 20096; the level is by use
+    assign c[0] = 1'b1;                     // tie-high cell, column 24 row 20129 (one contact on the supply side, acid photo)
     genvar i;
     generate for (i = 0; i < 7; i = i + 1) begin : st
         gime87_count s (.ci(c[i]), .sel(load), .dat(ff9f[i]), .q(q[i]), .co(c[i+1]), .d(q_next[i]));

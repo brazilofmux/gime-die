@@ -1,7 +1,7 @@
 // First and end line of the picture on the 1987 GIME: columns 20-25, y 15360-17520. Same gates as the 1986's gime_vcount.v.
 // Followed wire by wire: all twelve NOR2s, all twelve NAND2s, both NAND6s, the six setting wires, and from the decodes a2, a3, a4, a14, a15, a17,
 // b0, b3, b4, b7, b9, b14 to their NOR2s. b8 leaves its cell over a stub that is partly hidden.
-// NOT followed: a1's wire at its own gate, and a16's to its second NOR2 (22 15082); both by what is left over.
+// a16's wire to its second NOR2 (22 15082) goes 16184 -> V 9054, a hidden sidestep under row 15312, V 9038 -> 15103.
 // The bits each decode takes: read at some pins of a2, a3, a4, a14, a15, a16, b8, b9, b14; the rest, and all of a1, a17, b0, b3, b4, b7, are the 1986's
 // numbers, given to the gate by the setting and the partner it is wired to. h50 = FF98 bit 3 as on the 1986.
 module gime87_vcount(input [8:0] line, input h50, input [1:0] lpf, output first, end_, output [7:0] sel_n);

@@ -2,7 +2,7 @@
 // rom_int and rom_ext feed gime87_devsel, together with rom_en = the E pin.
 // a = processor address. m = address after the MMU, bits 18 to 14.
 // rw = R/W pin, high for a read. ty = all-RAM bit (FFDE clears it, FFDF sets it); the die carries NOT ty (V 13241).
-// mc3, mc1, mc0 = FF90 bits 3, 1, 0. mc3 and mc0 are named by use; mc1 also by its data wire.
+// mc3, mc1, mc0 = FF90 bits 3, 1, 0. all three by their data wires D3, D1, D0.
 module gime87_romsel (input [15:0] a, input [18:14] m, input rw, ty, mc3, mc1, mc0, output rom_int, rom_ext);
     wire nff = ~(&a[15:8]);                                          // 28 16338
     wire nfe = ~(&a[15:9] & ~a[8]);                                  // 28 16000
