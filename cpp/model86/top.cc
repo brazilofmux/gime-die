@@ -351,7 +351,7 @@ struct p_gime86__chip : public module {
 	// gime86_top.v:13
 	wire<1> p_top_2e_ph_5b_7_5d__2e_p_2e_q;
 	// \hdlname: irq ci
-	// gime_irq.v:28   wire [5:0] ci, cf;
+	// gime_irq.v:27   wire [5:0] ci, cf;
 	value<6> p_irq_2e_ci;
 	value<6> prev_p_irq_2e_ci;
 	bool posedge_p_irq_2e_ci_5() const {
@@ -373,7 +373,7 @@ struct p_gime86__chip : public module {
 		return !prev_p_irq_2e_ci.slice<0>().val() && p_irq_2e_ci.slice<0>().val();
 	}
 	// \hdlname: irq cf
-	// gime_irq.v:28   wire [5:0] ci, cf;
+	// gime_irq.v:27   wire [5:0] ci, cf;
 	value<6> p_irq_2e_cf;
 	value<6> prev_p_irq_2e_cf;
 	bool posedge_p_irq_2e_cf_5() const {
@@ -411,16 +411,16 @@ struct p_gime86__chip : public module {
 	// gime86_top.v:28   reg hq; // the end-of-line flip-flop, column 3 14725
 	wire<1> p_top_2e_hq;
 	// \hdlname: irq src[0].a q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_0_5d__2e_a_2e_q;
 	// \hdlname: irq src[0].b q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_0_5d__2e_b_2e_q;
 	// \hdlname: irq src[1].a q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_1_5d__2e_a_2e_q;
 	// \hdlname: irq src[1].b q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_1_5d__2e_b_2e_q;
 	// \hdlname: top dot
 	// gime86_top.v:25   output [2:0] level, output [1:0] r, g, b, output dot, hs, vs, border, hborder, inside,
@@ -430,28 +430,28 @@ struct p_gime86__chip : public module {
 		return !prev_p_top_2e_dot.slice<0>().val() && p_top_2e_dot.slice<0>().val();
 	}
 	// \hdlname: irq src[2].a q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_2_5d__2e_a_2e_q;
 	// \hdlname: irq src[2].b q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_2_5d__2e_b_2e_q;
 	// \hdlname: irq src[3].a q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_3_5d__2e_a_2e_q;
 	// \hdlname: irq src[3].b q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_3_5d__2e_b_2e_q;
 	// \hdlname: irq src[4].a q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_4_5d__2e_a_2e_q;
 	// \hdlname: irq src[4].b q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_4_5d__2e_b_2e_q;
 	// \hdlname: irq src[5].a q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_5_5d__2e_a_2e_q;
 	// \hdlname: irq src[5].b q
-	// gime_irq.v:49
+	// gime_irq.v:48
 	wire<1> p_irq_2e_src_5b_5_5d__2e_b_2e_q;
 	// \hdlname: c3 sd
 	// gime87_irqclr.v:14   reg sd; // flip-flop 16 20142, 14 20282 (type 40); its inverse output is the one used
@@ -2007,7 +2007,7 @@ struct p_gime86__chip : public module {
 	// gime_border.v:30   input hborder, vborder, // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
 	/*outline*/ value<1> p_top_2e_bd_2e_hborder;
 	// \hdlname: top bd vblank
-	// gime_border.v:29   input vblank, // V 16316 = V 12695: the 7 lines around field sync
+	// gime_border.v:29   input vblank, // V 16316 = V 12695: the 8 lines around field sync (line 0 comes twice)
 	/*outline*/ value<1> p_top_2e_bd_2e_vblank;
 	// \hdlname: top bd hblank
 	// gime_border.v:28   input hblank, // V 6186: on from count 109 to 16
@@ -2650,40 +2650,40 @@ struct p_gime86__chip : public module {
 	// gime86_top.v:13
 	/*outline*/ value<1> p_top_2e_ph_5b_7_5d__2e_p_2e_open;
 	// \hdlname: irq ev
-	// gime_irq.v:21   input [5:0] ev, // V 12175, V 11469, V 12408, V 4221, V 7287, V 7608 = bits 5..0
+	// gime_irq.v:20   input [5:0] ev, // V 12175, V 11469, V 12408, V 4221, V 7287, V 7608 = bits 5..0
 	/*outline*/ value<6> p_irq_2e_ev;
 	// \hdlname: irq ien
-	// gime_irq.v:23   input ien, fen, // FF90 bits 5 and 4: column 16 6108, latch 110
+	// gime_irq.v:22   input ien, fen, // FF90 bits 5 and 4: column 16 6108, latch 110
 	/*outline*/ value<1> p_irq_2e_ien;
 	// \hdlname: irq fen
-	// gime_irq.v:23   input ien, fen, // FF90 bits 5 and 4: column 16 6108, latch 110
+	// gime_irq.v:22   input ien, fen, // FF90 bits 5 and 4: column 16 6108, latch 110
 	/*outline*/ value<1> p_irq_2e_fen;
 	// \hdlname: irq clr92
-	// gime_irq.v:24   input clr92, clr93, // high clears; on the chip active low: V 7973 / V 9867 (IRQ), V 13611 (FIRQ)
+	// gime_irq.v:23   input clr92, clr93, // high clears; on the chip active low: V 7973 / V 9867 (IRQ), V 13611 (FIRQ)
 	/*outline*/ value<1> p_irq_2e_clr92;
 	// \hdlname: irq clr93
-	// gime_irq.v:24   input clr92, clr93, // high clears; on the chip active low: V 7973 / V 9867 (IRQ), V 13611 (FIRQ)
+	// gime_irq.v:23   input clr92, clr93, // high clears; on the chip active low: V 7973 / V 9867 (IRQ), V 13611 (FIRQ)
 	/*outline*/ value<1> p_irq_2e_clr93;
 	// \hdlname: irq irq_f
-	// gime_irq.v:25   output [5:0] irq_f, firq_f, // the flags
+	// gime_irq.v:24   output [5:0] irq_f, firq_f, // the flags
 	/*outline*/ value<6> p_irq_2e_irq__f;
 	// \hdlname: irq firq_f
-	// gime_irq.v:25   output [5:0] irq_f, firq_f, // the flags
+	// gime_irq.v:24   output [5:0] irq_f, firq_f, // the flags
 	/*outline*/ value<6> p_irq_2e_firq__f;
 	// \hdlname: irq g sf f
-	// gime_irq.v:53
+	// gime_irq.v:52
 	/*outline*/ value<6> p_irq_2e_g_2e_sf_2e_f;
 	// \hdlname: irq g sf master
-	// gime_irq.v:53
+	// gime_irq.v:52
 	/*outline*/ value<1> p_irq_2e_g_2e_sf_2e_master;
 	// \hdlname: irq g sf a
-	// gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
+	// gime_irq.v:53   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
 	/*outline*/ value<1> p_irq_2e_g_2e_sf_2e_a;
 	// \hdlname: irq g sf b
-	// gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
+	// gime_irq.v:54   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
 	/*outline*/ value<1> p_irq_2e_g_2e_sf_2e_b;
 	// \hdlname: irq g sf any
-	// gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
+	// gime_irq.v:55   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
 	/*outline*/ value<1> p_irq_2e_g_2e_sf_2e_any;
 	// \hdlname: top f2
 	// gime86_top.v:37   wire f2 = div[0], f1 = div[1], t = div[2], n1 = div[3], h0 = div[4], h1 = div[5], h2 = div[6];
@@ -2695,19 +2695,19 @@ struct p_gime86__chip : public module {
 	// gime86_top.v:35   reg [1:0] dhigh; wire line_end = rst_div | hq; always @(negedge ck or posedge line_end) if (line_end) dhigh <= 0; else if (&dlow) dhigh <= dhigh + 2'd1;
 	/*outline*/ value<1> p_top_2e_line__end;
 	// \hdlname: irq g si f
-	// gime_irq.v:53
+	// gime_irq.v:52
 	/*outline*/ value<6> p_irq_2e_g_2e_si_2e_f;
 	// \hdlname: irq g si master
-	// gime_irq.v:53
+	// gime_irq.v:52
 	/*outline*/ value<1> p_irq_2e_g_2e_si_2e_master;
 	// \hdlname: irq g si a
-	// gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
+	// gime_irq.v:53   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
 	/*outline*/ value<1> p_irq_2e_g_2e_si_2e_a;
 	// \hdlname: irq g si b
-	// gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
+	// gime_irq.v:54   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
 	/*outline*/ value<1> p_irq_2e_g_2e_si_2e_b;
 	// \hdlname: irq g si any
-	// gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
+	// gime_irq.v:55   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
 	/*outline*/ value<1> p_irq_2e_g_2e_si_2e_any;
 	// \hdlname: top rst_div
 	// gime86_top.v:31   wire div_n, line_rn; gime_reset_div rdv (.rst_n(~rst), .test_pin(test_pin), .div_n(div_n)); wire rst_div = ~div_n;
@@ -2719,19 +2719,19 @@ struct p_gime86__chip : public module {
 	// gime86_top.v:26   output [6:0] h_o, output [8:0] line_o, output [3:0] row_o, output [18:3] start_o, output [18:1] vid_o
 	/*outline*/ value<18> p_top_2e_vid__o;
 	// \hdlname: irq g firq_f
-	// gime_irq.v:40   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
+	// gime_irq.v:39   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
 	/*outline*/ value<6> p_irq_2e_g_2e_firq__f;
 	// \hdlname: irq g irq_f
-	// gime_irq.v:40   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
+	// gime_irq.v:39   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
 	/*outline*/ value<6> p_irq_2e_g_2e_irq__f;
 	// \hdlname: irq g fen
-	// gime_irq.v:40   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
+	// gime_irq.v:39   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
 	/*outline*/ value<1> p_irq_2e_g_2e_fen;
 	// \hdlname: irq g ien
-	// gime_irq.v:40   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
+	// gime_irq.v:39   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
 	/*outline*/ value<1> p_irq_2e_g_2e_ien;
 	// \hdlname: irq g ev
-	// gime_irq.v:40   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
+	// gime_irq.v:39   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
 	/*outline*/ value<6> p_irq_2e_g_2e_ev;
 	// \hdlname: top start_o
 	// gime86_top.v:26   output [6:0] h_o, output [8:0] line_o, output [3:0] row_o, output [18:3] start_o, output [18:1] vid_o
@@ -2740,22 +2740,22 @@ struct p_gime86__chip : public module {
 	// gime86_top.v:26   output [6:0] h_o, output [8:0] line_o, output [3:0] row_o, output [18:3] start_o, output [18:1] vid_o
 	/*outline*/ value<4> p_top_2e_row__o;
 	// \hdlname: irq src[0].a clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_0_5d__2e_a_2e_clk;
 	// \hdlname: irq src[0].b clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_0_5d__2e_b_2e_clk;
 	// \hdlname: top hborder
 	// gime86_top.v:25   output [2:0] level, output [1:0] r, g, b, output dot, hs, vs, border, hborder, inside,
 	/*outline*/ value<1> p_top_2e_hborder;
 	// \hdlname: irq src[1].a clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_1_5d__2e_a_2e_clk;
 	// \hdlname: irq src[1].b clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_1_5d__2e_b_2e_clk;
 	// \hdlname: irq src[2].a clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_2_5d__2e_a_2e_clk;
 	// \hdlname: top b
 	// gime86_top.v:25   output [2:0] level, output [1:0] r, g, b, output dot, hs, vs, border, hborder, inside,
@@ -2764,7 +2764,7 @@ struct p_gime86__chip : public module {
 	// gime86_top.v:25   output [2:0] level, output [1:0] r, g, b, output dot, hs, vs, border, hborder, inside,
 	/*outline*/ value<2> p_top_2e_g;
 	// \hdlname: irq src[2].b clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_2_5d__2e_b_2e_clk;
 	// \hdlname: top r
 	// gime86_top.v:25   output [2:0] level, output [1:0] r, g, b, output dot, hs, vs, border, hborder, inside,
@@ -2773,22 +2773,22 @@ struct p_gime86__chip : public module {
 	// gime86_top.v:25   output [2:0] level, output [1:0] r, g, b, output dot, hs, vs, border, hborder, inside,
 	/*outline*/ value<3> p_top_2e_level;
 	// \hdlname: irq src[3].a clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_3_5d__2e_a_2e_clk;
 	// \hdlname: irq src[3].b clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_3_5d__2e_b_2e_clk;
 	// \hdlname: irq src[4].a clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_4_5d__2e_a_2e_clk;
 	// \hdlname: irq src[4].b clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_4_5d__2e_b_2e_clk;
 	// \hdlname: top pal_a
 	// gime86_top.v:23   input pal_cpu, input [3:0] pal_a, // 1 = the palette is addressed by the processor (FFB0-FFBF)
 	/*outline*/ value<4> p_top_2e_pal__a;
 	// \hdlname: irq src[5].a clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_5_5d__2e_a_2e_clk;
 	// \hdlname: top pal_cpu
 	// gime86_top.v:23   input pal_cpu, input [3:0] pal_a, // 1 = the palette is addressed by the processor (FFB0-FFBF)
@@ -2797,7 +2797,7 @@ struct p_gime86__chip : public module {
 	// gime86_top.v:22   input cpu_ram, cpu_fast, cpu_rw, cpu_a0, input [18:1] cpu_a, // the processor's RAM access: gime86_chip.v
 	/*outline*/ value<18> p_top_2e_cpu__a;
 	// \hdlname: irq src[5].b clk
-	// gime_irq.v:49
+	// gime_irq.v:48
 	/*outline*/ value<1> p_irq_2e_src_5b_5_5d__2e_b_2e_clk;
 	// \hdlname: c3 ck
 	// gime87_irqclr.v:9   input ck, // 1987: crystal/8 = 3.58 MHz, driver 10 9650, V 2804. 1986: F2 = crystal/2 = 14.3 MHz
@@ -5127,7 +5127,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime_border.v:30   input hborder, vborder, // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
 	value<1> p_top_2e_bd_2e_vborder;
 	// \hdlname: top bd vblank
-	// gime_border.v:29   input vblank, // V 16316 = V 12695: the 7 lines around field sync
+	// gime_border.v:29   input vblank, // V 16316 = V 12695: the 8 lines around field sync (line 0 comes twice)
 	value<1> p_top_2e_bd_2e_vblank;
 	// \hdlname: top bd hblank
 	// gime_border.v:28   input hblank, // V 6186: on from count 109 to 16
@@ -5250,7 +5250,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime86_top.v:31   wire div_n, line_rn; gime_reset_div rdv (.rst_n(~rst), .test_pin(test_pin), .div_n(div_n)); wire rst_div = ~div_n;
 	value<1> p_top_2e_div__n;
 	// \hdlname: irq g ev
-	// gime_irq.v:40   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
+	// gime_irq.v:39   input [5:0] ev, en_irq, en_firq, input ien, fen, input [5:0] irq_f, firq_f,
 	value<6> p_irq_2e_g_2e_ev;
 	// \hdlname: c3 sel
 	// gime87_irqclr.v:11   output sel, // NOR3 24 17808 (FF92), 24 18610 (FF93)
@@ -6749,11 +6749,11 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime_timer.v:51   assign ck[3:1] = ~q[2:0]; // inside a group each stage clocks the next
 	// [tm.g] gime_timer.v:51   assign ck[3:1] = ~q[2:0]; // inside a group each stage clocks the next
 	p_tm_2e_st_5b_3_5d__2e_s_2e_ck.concat(p_tm_2e_st_5b_2_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_1_5d__2e_s_2e_ck) = not_u<3>(p_tm_2e_st_5b_2_5d__2e_s_2e_q.curr.concat(p_tm_2e_st_5b_1_5d__2e_s_2e_q.curr).concat(p_tm_2e_st_5b_0_5d__2e_s_2e_q.curr).val());
-	// gime_irq.v:44   assign clk_firq = ev & en_firq; // bit 5: column 11 17968, bit 2: column 10 14794
-	// [irq.g] gime_irq.v:44   assign clk_firq = ev & en_firq; // bit 5: column 11 17968, bit 2: column 10 14794
+	// gime_irq.v:43   assign clk_firq = ev & en_firq; // bits 5..0: column 11 17968, 11 18260, 10 17608, 10 14794, 12 12479, 11 15820
+	// [irq.g] gime_irq.v:43   assign clk_firq = ev & en_firq; // bits 5..0: column 11 17968, 11 18260, 10 17608, 10 14794, 12 12479, 11 15820
 	p_irq_2e_cf = and_uu<6>(p_tm_2e_event__q.curr.concat(p_top_2e_hb.curr.slice<1>()).concat(p_top_2e_bd_2e_vborder).concat(p_irq_2e_g_2e_ev.slice<2,0>()).val(), p_ff93.curr);
-	// gime_irq.v:43   assign clk_irq = ev & en_irq; // bits 5..0: column 12 15486, 13 17263, 11 16397, 19 3842, 16 5339, 18 5577
-	// [irq.g] gime_irq.v:43   assign clk_irq = ev & en_irq; // bits 5..0: column 12 15486, 13 17263, 11 16397, 19 3842, 16 5339, 18 5577
+	// gime_irq.v:42   assign clk_irq = ev & en_irq; // bits 5..0: column 12 15486, 13 17263, 11 16397, 19 3842, 16 5339, 18 5577
+	// [irq.g] gime_irq.v:42   assign clk_irq = ev & en_irq; // bits 5..0: column 12 15486, 13 17263, 11 16397, 19 3842, 16 5339, 18 5577
 	p_irq_2e_ci = and_uu<6>(p_tm_2e_event__q.curr.concat(p_top_2e_hb.curr.slice<1>()).concat(p_top_2e_bd_2e_vborder).concat(p_irq_2e_g_2e_ev.slice<2,0>()).val(), p_ff92.curr);
 	// [top.dck] gime_dotclock.v:49   assign dot = f2 & gate; // column 6 NAND2 (14689) and the inverter after it
 	// [top.dck] gime_dotclock.v:48   wire gate = ~(g14 & g7 & g3 & g1); // column 2 NAND4, output 19061
@@ -6815,15 +6815,15 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_wea__n = not_u<1>(and_uu<1>(p_top_2e_ram_2e_w, p_a.slice<0>().val()));
 	// [top.ram] gime_ramctl.v:26   assign web_n = ~(w & ~sel); // NAND2 1 11836 (11836, 11904), output 11870 -> 11415; 11904 = inverter 11974 <- 12011
 	p_web__n = not_u<1>(and_uu<1>(p_top_2e_ram_2e_w, not_u<1>(p_a.slice<0>().val())));
-	// [irq.g.si] gime_irq.v:57   assign pin_n = ~(any & master); // the driver (type 158) inverts once and works the pad's pull-down; the pull-up's gate is tied to the supply (open drain)
-	// [irq.g.si] gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
-	// [irq.g.si] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
-	// [irq.g.si] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
+	// [irq.g.si] gime_irq.v:56   assign pin_n = ~(any & master); // the driver (type 158) inverts once and works the pad's pull-down; the pull-up's gate is tied to the supply (open drain)
+	// [irq.g.si] gime_irq.v:55   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
+	// [irq.g.si] gime_irq.v:54   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
+	// [irq.g.si] gime_irq.v:53   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
 	p_irq__n = not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr, p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr), p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr)), not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr, p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr), p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr)))), p_ff90.curr.slice<5>().val()));
-	// [irq.g.sf] gime_irq.v:57   assign pin_n = ~(any & master); // the driver (type 158) inverts once and works the pad's pull-down; the pull-up's gate is tied to the supply (open drain)
-	// [irq.g.sf] gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
-	// [irq.g.sf] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
-	// [irq.g.sf] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
+	// [irq.g.sf] gime_irq.v:56   assign pin_n = ~(any & master); // the driver (type 158) inverts once and works the pad's pull-down; the pull-up's gate is tied to the supply (open drain)
+	// [irq.g.sf] gime_irq.v:55   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
+	// [irq.g.sf] gime_irq.v:54   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
+	// [irq.g.sf] gime_irq.v:53   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
 	p_firq__n = not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_0_5d__2e_b_2e_q.curr, p_irq_2e_src_5b_1_5d__2e_b_2e_q.curr), p_irq_2e_src_5b_2_5d__2e_b_2e_q.curr)), not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_3_5d__2e_b_2e_q.curr, p_irq_2e_src_5b_4_5d__2e_b_2e_q.curr), p_irq_2e_src_5b_5_5d__2e_b_2e_q.curr)))), p_ff90.curr.slice<4>().val()));
 	// gime86_chip.v:83   assign d_out = o, d_oe = &oe;
 	// [port[0].p] gime_cpuport.v:17   assign out_en = ~(hi & lo);
@@ -7260,84 +7260,84 @@ bool p_gime86__chip::eval(performer *performer) {
 	if (p_rst == value<1> {1u}) {
 		p_c3_2e_sd.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_cf_5) {
 		p_irq_2e_src_5b_5_5d__2e_b_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c3_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_5_5d__2e_b_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_ci_5) {
 		p_irq_2e_src_5b_5_5d__2e_a_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c2_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_5_5d__2e_a_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_cf_4) {
 		p_irq_2e_src_5b_4_5d__2e_b_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c3_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_4_5d__2e_b_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_ci_4) {
 		p_irq_2e_src_5b_4_5d__2e_a_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c2_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_4_5d__2e_a_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_cf_3) {
 		p_irq_2e_src_5b_3_5d__2e_b_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c3_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_3_5d__2e_b_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_ci_3) {
 		p_irq_2e_src_5b_3_5d__2e_a_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c2_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_3_5d__2e_a_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_cf_2) {
 		p_irq_2e_src_5b_2_5d__2e_b_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c3_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_2_5d__2e_b_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_ci_2) {
 		p_irq_2e_src_5b_2_5d__2e_a_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c2_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_2_5d__2e_a_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_cf_1) {
 		p_irq_2e_src_5b_1_5d__2e_b_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c3_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_1_5d__2e_b_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_ci_1) {
 		p_irq_2e_src_5b_1_5d__2e_a_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c2_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_1_5d__2e_a_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_cf_0) {
 		p_irq_2e_src_5b_0_5d__2e_b_2e_q.next = value<1>{0x1u};
 	}
 	if (i_flatten_5c_c3_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_0_5d__2e_b_2e_q.next = value<1>{0u};
 	}
-	// gime_irq.v:50   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
+	// gime_irq.v:49   always @(posedge clk or posedge clr) if (clr) q <= 1'b0; else q <= 1'b1;
 	if (posedge_p_irq_2e_ci_0) {
 		p_irq_2e_src_5b_0_5d__2e_a_2e_q.next = value<1>{0x1u};
 	}
@@ -9270,13 +9270,13 @@ void p_gime86__chip::debug_eval() {
 	p_c3_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y, not_u<1>(p_e)));
 	// [top.ram] gime_ramctl.v:23   wire g = ~(u & ~c16); // NAND2 3 12947 (12947, 13019), output 12985
 	p_top_2e_ram_2e_g = not_u<1>(and_uu<1>(p_top_2e_cs_2e_u, not_u<1>(p_top_2e_dlow.curr.slice<3>().val())));
-	// [irq.g.si] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
+	// [irq.g.si] gime_irq.v:54   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
 	p_irq_2e_g_2e_si_2e_b = not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr, p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr), p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr));
-	// [irq.g.si] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
+	// [irq.g.si] gime_irq.v:53   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
 	p_irq_2e_g_2e_si_2e_a = not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr, p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr), p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr));
-	// [irq.g.sf] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
+	// [irq.g.sf] gime_irq.v:54   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
 	p_irq_2e_g_2e_sf_2e_b = not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_3_5d__2e_b_2e_q.curr, p_irq_2e_src_5b_4_5d__2e_b_2e_q.curr), p_irq_2e_src_5b_5_5d__2e_b_2e_q.curr));
-	// [irq.g.sf] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
+	// [irq.g.sf] gime_irq.v:53   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
 	p_irq_2e_g_2e_sf_2e_a = not_u<1>(or_uu<1>(or_uu<1>(p_irq_2e_src_5b_0_5d__2e_b_2e_q.curr, p_irq_2e_src_5b_1_5d__2e_b_2e_q.curr), p_irq_2e_src_5b_2_5d__2e_b_2e_q.curr));
 	// gime_cpuport.v:14   wire hi = ~(s & bus); // NAND2 8866, 8897 / 8888: 0 = pull the pin high
 	// [port[7].p] gime_cpuport.v:14   wire hi = ~(s & bus); // NAND2 8866, 8897 / 8888: 0 = pull the pin high
@@ -9683,13 +9683,13 @@ void p_gime86__chip::debug_eval() {
 	// [top.ram] gime_ramctl.v:24   wire w = ~((ras_n & cas_n) | rw | g); // AND-OR-INVERT 3 12600 (12600, 12635, 12707, 12739), output 12670
 	// [top.ram] gime_ramctl.v:23   wire g = ~(u & ~c16); // NAND2 3 12947 (12947, 13019), output 12985
 	p_top_2e_ram_2e_w = not_u<1>(or_uu<1>(or_uu<1>(and_uu<1>(p_top_2e_ram_2e_ras__n, p_top_2e_ram_2e_cas__n), p_rw), p_top_2e_ram_2e_g));
-	// [irq.g.si] gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
-	// [irq.g.si] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
-	// [irq.g.si] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
+	// [irq.g.si] gime_irq.v:55   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
+	// [irq.g.si] gime_irq.v:54   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
+	// [irq.g.si] gime_irq.v:53   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
 	p_irq_2e_g_2e_si_2e_any = not_u<1>(and_uu<1>(p_irq_2e_g_2e_si_2e_a, p_irq_2e_g_2e_si_2e_b));
-	// [irq.g.sf] gime_irq.v:56   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
-	// [irq.g.sf] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
-	// [irq.g.sf] gime_irq.v:54   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
+	// [irq.g.sf] gime_irq.v:55   wire any = ~(a & b); // IRQ: column 15 8215. FIRQ: column 11 14687
+	// [irq.g.sf] gime_irq.v:54   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
+	// [irq.g.sf] gime_irq.v:53   wire a = ~(f[0] | f[1] | f[2]); // IRQ: column 17 4753
 	p_irq_2e_g_2e_sf_2e_any = not_u<1>(and_uu<1>(p_irq_2e_g_2e_sf_2e_a, p_irq_2e_g_2e_sf_2e_b));
 	// gime86_chip.v:86   wire six = pal_rd | mmu_rd | rd92 | rd93;
 	// [is] gime_regsel.v:67   assign rd93 = ~(n3 | page_n | ~e);
@@ -11284,22 +11284,22 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "top ph[5].p", "gime86_phase", "src\000sgime86_top.v:13.1-15.10\000", "src\000sgime86_top.v:175.68-175.114\000");
 		scopes->add(path, "top ph[6].p", "gime86_phase", "src\000sgime86_top.v:13.1-15.10\000", "src\000sgime86_top.v:175.68-175.114\000");
 		scopes->add(path, "top ph[7].p", "gime86_phase", "src\000sgime86_top.v:13.1-15.10\000", "src\000sgime86_top.v:175.68-175.114\000");
-		scopes->add(path, "irq", "gime_irq", "src\000sgime_irq.v:20.1-36.10\000", "src\000sgime86_chip.v:98.14-99.107\000");
-		scopes->add(path, "irq g sf", "gime_isum", "src\000sgime_irq.v:53.1-58.10\000", "src\000sgime_irq.v:46.15-46.60\000");
-		scopes->add(path, "irq g si", "gime_isum", "src\000sgime_irq.v:53.1-58.10\000", "src\000sgime_irq.v:45.15-45.59\000");
-		scopes->add(path, "irq g", "gime_irq_gates", "src\000sgime_irq.v:39.1-47.10\000", "src\000sgime_irq.v:29.20-30.83\000");
-		scopes->add(path, "irq src[0].a", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:33.20-33.62\000");
-		scopes->add(path, "irq src[0].b", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:34.20-34.63\000");
-		scopes->add(path, "irq src[1].a", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:33.20-33.62\000");
-		scopes->add(path, "irq src[1].b", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:34.20-34.63\000");
-		scopes->add(path, "irq src[2].a", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:33.20-33.62\000");
-		scopes->add(path, "irq src[2].b", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:34.20-34.63\000");
-		scopes->add(path, "irq src[3].a", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:33.20-33.62\000");
-		scopes->add(path, "irq src[3].b", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:34.20-34.63\000");
-		scopes->add(path, "irq src[4].a", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:33.20-33.62\000");
-		scopes->add(path, "irq src[4].b", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:34.20-34.63\000");
-		scopes->add(path, "irq src[5].a", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:33.20-33.62\000");
-		scopes->add(path, "irq src[5].b", "gime_iflag", "src\000sgime_irq.v:49.1-51.10\000", "src\000sgime_irq.v:34.20-34.63\000");
+		scopes->add(path, "irq", "gime_irq", "src\000sgime_irq.v:19.1-35.10\000", "src\000sgime86_chip.v:98.14-99.107\000");
+		scopes->add(path, "irq g sf", "gime_isum", "src\000sgime_irq.v:52.1-57.10\000", "src\000sgime_irq.v:45.15-45.60\000");
+		scopes->add(path, "irq g si", "gime_isum", "src\000sgime_irq.v:52.1-57.10\000", "src\000sgime_irq.v:44.15-44.59\000");
+		scopes->add(path, "irq g", "gime_irq_gates", "src\000sgime_irq.v:38.1-46.10\000", "src\000sgime_irq.v:28.20-29.83\000");
+		scopes->add(path, "irq src[0].a", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:32.20-32.62\000");
+		scopes->add(path, "irq src[0].b", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:33.20-33.63\000");
+		scopes->add(path, "irq src[1].a", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:32.20-32.62\000");
+		scopes->add(path, "irq src[1].b", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:33.20-33.63\000");
+		scopes->add(path, "irq src[2].a", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:32.20-32.62\000");
+		scopes->add(path, "irq src[2].b", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:33.20-33.63\000");
+		scopes->add(path, "irq src[3].a", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:32.20-32.62\000");
+		scopes->add(path, "irq src[3].b", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:33.20-33.63\000");
+		scopes->add(path, "irq src[4].a", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:32.20-32.62\000");
+		scopes->add(path, "irq src[4].b", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:33.20-33.63\000");
+		scopes->add(path, "irq src[5].a", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:32.20-32.62\000");
+		scopes->add(path, "irq src[5].b", "gime_iflag", "src\000sgime_irq.v:48.1-50.10\000", "src\000sgime_irq.v:33.20-33.63\000");
 		scopes->add(path, "c3", "gime87_irqclr", "src\000sgime87_irqclr.v:8.1-19.10\000", "src\000sgime86_chip.v:97.19-97.117\000");
 		scopes->add(path, "c2", "gime87_irqclr", "src\000sgime87_irqclr.v:8.1-19.10\000", "src\000sgime86_chip.v:96.19-96.117\000");
 		scopes->add(path, "bk", "gime_blink", "src\000sgime_blink.v:7.1-12.10\000", "src\000sgime86_chip.v:94.16-94.69\000");
@@ -12302,112 +12302,112 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top ph[7].p q", "src\000sgime86_top.v:13.48-13.49\000", p_top_2e_ph_5b_7_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top ph[7].p d", "src\000sgime86_top.v:13.34-13.35\000", debug_alias(), p_top_2e_ph_5b_6_5d__2e_p_2e_q);
 		items->add(path, "top ph[7].p open", "src\000sgime86_top.v:13.28-13.32\000", debug_eval_outline, p_top_2e_ph_5b_7_5d__2e_p_2e_open);
-		items->add(path, "irq ev", "src\000sgime_irq.v:21.18-21.20\000", debug_eval_outline, p_irq_2e_ev);
-		items->add(path, "irq en_irq", "src\000sgime_irq.v:22.18-22.24\000", debug_alias(), p_ff92);
-		items->add(path, "irq en_firq", "src\000sgime_irq.v:22.26-22.33\000", debug_alias(), p_ff93);
-		items->add(path, "irq ien", "src\000sgime_irq.v:23.12-23.15\000", debug_eval_outline, p_irq_2e_ien);
-		items->add(path, "irq fen", "src\000sgime_irq.v:23.17-23.20\000", debug_eval_outline, p_irq_2e_fen);
-		items->add(path, "irq clr92", "src\000sgime_irq.v:24.12-24.17\000", debug_eval_outline, p_irq_2e_clr92);
-		items->add(path, "irq clr93", "src\000sgime_irq.v:24.19-24.24\000", debug_eval_outline, p_irq_2e_clr93);
-		items->add(path, "irq irq_f", "src\000sgime_irq.v:25.18-25.23\000", debug_eval_outline, p_irq_2e_irq__f);
-		items->add(path, "irq firq_f", "src\000sgime_irq.v:25.25-25.31\000", debug_eval_outline, p_irq_2e_firq__f);
-		items->add(path, "irq irq_n", "src\000sgime_irq.v:26.12-26.17\000", debug_alias(), p_irq__n);
-		items->add(path, "irq firq_n", "src\000sgime_irq.v:26.19-26.25\000", debug_alias(), p_firq__n);
-		items->add(path, "irq ci", "src\000sgime_irq.v:28.16-28.18\000", p_irq_2e_ci, 0, debug_item::DRIVEN_COMB);
-		items->add(path, "irq cf", "src\000sgime_irq.v:28.20-28.22\000", p_irq_2e_cf, 0, debug_item::DRIVEN_COMB);
-		items->add(path, "irq g sf f", "src\000sgime_irq.v:53.31-53.32\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_f);
-		items->add(path, "irq g sf master", "src\000sgime_irq.v:53.40-53.46\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_master);
-		items->add(path, "irq g sf pin_n", "src\000sgime_irq.v:53.55-53.60\000", debug_alias(), p_firq__n);
-		items->add(path, "irq g sf a", "src\000sgime_irq.v:54.10-54.11\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_a);
-		items->add(path, "irq g sf b", "src\000sgime_irq.v:55.10-55.11\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_b);
-		items->add(path, "irq g sf any", "src\000sgime_irq.v:56.10-56.13\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_any);
+		items->add(path, "irq ev", "src\000sgime_irq.v:20.18-20.20\000", debug_eval_outline, p_irq_2e_ev);
+		items->add(path, "irq en_irq", "src\000sgime_irq.v:21.18-21.24\000", debug_alias(), p_ff92);
+		items->add(path, "irq en_firq", "src\000sgime_irq.v:21.26-21.33\000", debug_alias(), p_ff93);
+		items->add(path, "irq ien", "src\000sgime_irq.v:22.12-22.15\000", debug_eval_outline, p_irq_2e_ien);
+		items->add(path, "irq fen", "src\000sgime_irq.v:22.17-22.20\000", debug_eval_outline, p_irq_2e_fen);
+		items->add(path, "irq clr92", "src\000sgime_irq.v:23.12-23.17\000", debug_eval_outline, p_irq_2e_clr92);
+		items->add(path, "irq clr93", "src\000sgime_irq.v:23.19-23.24\000", debug_eval_outline, p_irq_2e_clr93);
+		items->add(path, "irq irq_f", "src\000sgime_irq.v:24.18-24.23\000", debug_eval_outline, p_irq_2e_irq__f);
+		items->add(path, "irq firq_f", "src\000sgime_irq.v:24.25-24.31\000", debug_eval_outline, p_irq_2e_firq__f);
+		items->add(path, "irq irq_n", "src\000sgime_irq.v:25.12-25.17\000", debug_alias(), p_irq__n);
+		items->add(path, "irq firq_n", "src\000sgime_irq.v:25.19-25.25\000", debug_alias(), p_firq__n);
+		items->add(path, "irq ci", "src\000sgime_irq.v:27.16-27.18\000", p_irq_2e_ci, 0, debug_item::DRIVEN_COMB);
+		items->add(path, "irq cf", "src\000sgime_irq.v:27.20-27.22\000", p_irq_2e_cf, 0, debug_item::DRIVEN_COMB);
+		items->add(path, "irq g sf f", "src\000sgime_irq.v:52.31-52.32\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_f);
+		items->add(path, "irq g sf master", "src\000sgime_irq.v:52.40-52.46\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_master);
+		items->add(path, "irq g sf pin_n", "src\000sgime_irq.v:52.55-52.60\000", debug_alias(), p_firq__n);
+		items->add(path, "irq g sf a", "src\000sgime_irq.v:53.10-53.11\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_a);
+		items->add(path, "irq g sf b", "src\000sgime_irq.v:54.10-54.11\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_b);
+		items->add(path, "irq g sf any", "src\000sgime_irq.v:55.10-55.13\000", debug_eval_outline, p_irq_2e_g_2e_sf_2e_any);
 		items->add(path, "top f2", "src\000sgime86_top.v:37.10-37.12\000", debug_eval_outline, p_top_2e_f2);
 		items->add(path, "top div", "src\000sgime86_top.v:36.16-36.19\000", debug_eval_outline, p_top_2e_div);
 		items->add(path, "top line_end", "src\000sgime86_top.v:35.27-35.35\000", debug_eval_outline, p_top_2e_line__end);
 		items->add(path, "top dhigh", "src\000sgime86_top.v:35.15-35.20\000", p_top_2e_dhigh, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq g si f", "src\000sgime_irq.v:53.31-53.32\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_f);
-		items->add(path, "irq g si master", "src\000sgime_irq.v:53.40-53.46\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_master);
-		items->add(path, "irq g si pin_n", "src\000sgime_irq.v:53.55-53.60\000", debug_alias(), p_irq__n);
-		items->add(path, "irq g si a", "src\000sgime_irq.v:54.10-54.11\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_a);
-		items->add(path, "irq g si b", "src\000sgime_irq.v:55.10-55.11\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_b);
-		items->add(path, "irq g si any", "src\000sgime_irq.v:56.10-56.13\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_any);
+		items->add(path, "irq g si f", "src\000sgime_irq.v:52.31-52.32\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_f);
+		items->add(path, "irq g si master", "src\000sgime_irq.v:52.40-52.46\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_master);
+		items->add(path, "irq g si pin_n", "src\000sgime_irq.v:52.55-52.60\000", debug_alias(), p_irq__n);
+		items->add(path, "irq g si a", "src\000sgime_irq.v:53.10-53.11\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_a);
+		items->add(path, "irq g si b", "src\000sgime_irq.v:54.10-54.11\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_b);
+		items->add(path, "irq g si any", "src\000sgime_irq.v:55.10-55.13\000", debug_eval_outline, p_irq_2e_g_2e_si_2e_any);
 		items->add(path, "top dlow", "src\000sgime86_top.v:32.15-32.19\000", p_top_2e_dlow, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top rst_div", "src\000sgime86_top.v:31.102-31.109\000", debug_eval_outline, p_top_2e_rst__div);
 		items->add(path, "top line_rn", "src\000sgime86_top.v:31.17-31.24\000", debug_alias(), p_top_2e_rln_2e_line__n);
 		items->add(path, "top div_n", "src\000sgime86_top.v:31.10-31.15\000", debug_eval_outline, p_top_2e_div__n);
 		items->add(path, "top hq", "src\000sgime86_top.v:28.9-28.11\000", p_top_2e_hq, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top vid_o", "src\000sgime86_top.v:26.101-26.106\000", debug_eval_outline, p_top_2e_vid__o, 1);
-		items->add(path, "irq g firq_n", "src\000sgime_irq.v:41.51-41.57\000", debug_alias(), p_firq__n);
-		items->add(path, "irq g irq_n", "src\000sgime_irq.v:41.44-41.49\000", debug_alias(), p_irq__n);
-		items->add(path, "irq g clk_firq", "src\000sgime_irq.v:41.27-41.35\000", debug_alias(), p_irq_2e_cf);
-		items->add(path, "irq g clk_irq", "src\000sgime_irq.v:41.18-41.25\000", debug_alias(), p_irq_2e_ci);
-		items->add(path, "irq g firq_f", "src\000sgime_irq.v:40.74-40.80\000", debug_eval_outline, p_irq_2e_g_2e_firq__f);
-		items->add(path, "irq g irq_f", "src\000sgime_irq.v:40.67-40.72\000", debug_eval_outline, p_irq_2e_g_2e_irq__f);
-		items->add(path, "irq g fen", "src\000sgime_irq.v:40.50-40.53\000", debug_eval_outline, p_irq_2e_g_2e_fen);
-		items->add(path, "irq g ien", "src\000sgime_irq.v:40.45-40.48\000", debug_eval_outline, p_irq_2e_g_2e_ien);
-		items->add(path, "irq g en_firq", "src\000sgime_irq.v:40.30-40.37\000", debug_alias(), p_ff93);
-		items->add(path, "irq g en_irq", "src\000sgime_irq.v:40.22-40.28\000", debug_alias(), p_ff92);
-		items->add(path, "irq g ev", "src\000sgime_irq.v:40.18-40.20\000", debug_eval_outline, p_irq_2e_g_2e_ev);
+		items->add(path, "irq g firq_n", "src\000sgime_irq.v:40.51-40.57\000", debug_alias(), p_firq__n);
+		items->add(path, "irq g irq_n", "src\000sgime_irq.v:40.44-40.49\000", debug_alias(), p_irq__n);
+		items->add(path, "irq g clk_firq", "src\000sgime_irq.v:40.27-40.35\000", debug_alias(), p_irq_2e_cf);
+		items->add(path, "irq g clk_irq", "src\000sgime_irq.v:40.18-40.25\000", debug_alias(), p_irq_2e_ci);
+		items->add(path, "irq g firq_f", "src\000sgime_irq.v:39.74-39.80\000", debug_eval_outline, p_irq_2e_g_2e_firq__f);
+		items->add(path, "irq g irq_f", "src\000sgime_irq.v:39.67-39.72\000", debug_eval_outline, p_irq_2e_g_2e_irq__f);
+		items->add(path, "irq g fen", "src\000sgime_irq.v:39.50-39.53\000", debug_eval_outline, p_irq_2e_g_2e_fen);
+		items->add(path, "irq g ien", "src\000sgime_irq.v:39.45-39.48\000", debug_eval_outline, p_irq_2e_g_2e_ien);
+		items->add(path, "irq g en_firq", "src\000sgime_irq.v:39.30-39.37\000", debug_alias(), p_ff93);
+		items->add(path, "irq g en_irq", "src\000sgime_irq.v:39.22-39.28\000", debug_alias(), p_ff92);
+		items->add(path, "irq g ev", "src\000sgime_irq.v:39.18-39.20\000", debug_eval_outline, p_irq_2e_g_2e_ev);
 		items->add(path, "top start_o", "src\000sgime86_top.v:26.78-26.85\000", debug_eval_outline, p_top_2e_start__o, 3);
 		items->add(path, "top row_o", "src\000sgime86_top.v:26.57-26.62\000", debug_eval_outline, p_top_2e_row__o);
-		items->add(path, "irq src[0].a q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_0_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[0].a clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr92);
-		items->add(path, "irq src[0].a clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_0_5d__2e_a_2e_clk);
+		items->add(path, "irq src[0].a q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_0_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[0].a clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr92);
+		items->add(path, "irq src[0].a clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_0_5d__2e_a_2e_clk);
 		items->add(path, "top line_o", "src\000sgime86_top.v:26.36-26.42\000", debug_alias(), p_top_2e_line);
 		items->add(path, "top h_o", "src\000sgime86_top.v:26.18-26.21\000", debug_alias(), p_top_2e_h);
-		items->add(path, "irq src[0].b q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_0_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[0].b clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr93);
-		items->add(path, "irq src[0].b clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_0_5d__2e_b_2e_clk);
+		items->add(path, "irq src[0].b q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_0_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[0].b clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr93);
+		items->add(path, "irq src[0].b clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_0_5d__2e_b_2e_clk);
 		items->add(path, "top inside", "src\000sgime86_top.v:25.84-25.90\000", debug_eval_outline, p_top_2e_ro_2e_inside);
 		items->add(path, "top hborder", "src\000sgime86_top.v:25.75-25.82\000", debug_eval_outline, p_top_2e_hborder);
-		items->add(path, "irq src[1].a q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_1_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[1].a clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr92);
-		items->add(path, "irq src[1].a clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_1_5d__2e_a_2e_clk);
+		items->add(path, "irq src[1].a q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_1_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[1].a clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr92);
+		items->add(path, "irq src[1].a clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_1_5d__2e_a_2e_clk);
 		items->add(path, "top border", "src\000sgime86_top.v:25.67-25.73\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
 		items->add(path, "top vs", "src\000sgime86_top.v:25.63-25.65\000", debug_eval_outline, p_so_2e_vs__drv);
-		items->add(path, "irq src[1].b q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_1_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[1].b clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr93);
-		items->add(path, "irq src[1].b clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_1_5d__2e_b_2e_clk);
+		items->add(path, "irq src[1].b q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_1_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[1].b clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr93);
+		items->add(path, "irq src[1].b clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_1_5d__2e_b_2e_clk);
 		items->add(path, "top hs", "src\000sgime86_top.v:25.59-25.61\000", debug_alias(), p_top_2e_hs2);
 		items->add(path, "top dot", "src\000sgime86_top.v:25.54-25.57\000", p_top_2e_dot, 0, debug_item::DRIVEN_COMB);
-		items->add(path, "irq src[2].a q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_2_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[2].a clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr92);
-		items->add(path, "irq src[2].a clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_2_5d__2e_a_2e_clk);
+		items->add(path, "irq src[2].a q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_2_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[2].a clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr92);
+		items->add(path, "irq src[2].a clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_2_5d__2e_a_2e_clk);
 		items->add(path, "top b", "src\000sgime86_top.v:25.44-25.45\000", debug_eval_outline, p_top_2e_b);
 		items->add(path, "top g", "src\000sgime86_top.v:25.41-25.42\000", debug_eval_outline, p_top_2e_g);
-		items->add(path, "irq src[2].b q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_2_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[2].b clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr93);
-		items->add(path, "irq src[2].b clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_2_5d__2e_b_2e_clk);
+		items->add(path, "irq src[2].b q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_2_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[2].b clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr93);
+		items->add(path, "irq src[2].b clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_2_5d__2e_b_2e_clk);
 		items->add(path, "top r", "src\000sgime86_top.v:25.38-25.39\000", debug_eval_outline, p_top_2e_r);
 		items->add(path, "top level", "src\000sgime86_top.v:25.18-25.23\000", debug_eval_outline, p_top_2e_level);
-		items->add(path, "irq src[3].a q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_3_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[3].a clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr92);
-		items->add(path, "irq src[3].a clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_3_5d__2e_a_2e_clk);
+		items->add(path, "irq src[3].a q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_3_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[3].a clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr92);
+		items->add(path, "irq src[3].a clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_3_5d__2e_a_2e_clk);
 		items->add(path, "top pal_row", "src\000sgime86_top.v:24.89-24.96\000", debug_eval_outline, p_prow);
 		items->add(path, "top div_o", "src\000sgime86_top.v:24.69-24.74\000", debug_alias(), p_top_2e_dlow);
-		items->add(path, "irq src[3].b q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_3_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[3].b clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr93);
-		items->add(path, "irq src[3].b clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_3_5d__2e_b_2e_clk);
+		items->add(path, "irq src[3].b q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_3_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[3].b clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr93);
+		items->add(path, "irq src[3].b clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_3_5d__2e_b_2e_clk);
 		items->add(path, "top web_n", "src\000sgime86_top.v:24.49-24.54\000", debug_alias(), p_web__n);
 		items->add(path, "top wea_n", "src\000sgime86_top.v:24.42-24.47\000", debug_alias(), p_wea__n);
-		items->add(path, "irq src[4].a q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_4_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[4].a clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr92);
-		items->add(path, "irq src[4].a clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_4_5d__2e_a_2e_clk);
+		items->add(path, "irq src[4].a q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_4_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[4].a clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr92);
+		items->add(path, "irq src[4].a clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_4_5d__2e_a_2e_clk);
 		items->add(path, "top cas_n", "src\000sgime86_top.v:24.35-24.40\000", debug_eval_outline, p_top_2e_ram_2e_cas__n);
 		items->add(path, "top ras_n", "src\000sgime86_top.v:24.28-24.33\000", debug_eval_outline, p_top_2e_ram_2e_ras__n);
-		items->add(path, "irq src[4].b q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_4_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[4].b clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr93);
-		items->add(path, "irq src[4].b clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_4_5d__2e_b_2e_clk);
+		items->add(path, "irq src[4].b q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_4_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[4].b clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr93);
+		items->add(path, "irq src[4].b clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_4_5d__2e_b_2e_clk);
 		items->add(path, "top z", "src\000sgime86_top.v:24.18-24.19\000", debug_alias(), p_z);
 		items->add(path, "top pal_a", "src\000sgime86_top.v:23.32-23.37\000", debug_eval_outline, p_top_2e_pal__a);
-		items->add(path, "irq src[5].a q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_5_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[5].a clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr92);
-		items->add(path, "irq src[5].a clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_5_5d__2e_a_2e_clk);
+		items->add(path, "irq src[5].a q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_5_5d__2e_a_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[5].a clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr92);
+		items->add(path, "irq src[5].a clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_5_5d__2e_a_2e_clk);
 		items->add(path, "top pal_cpu", "src\000sgime86_top.v:23.11-23.18\000", debug_eval_outline, p_top_2e_pal__cpu);
 		items->add(path, "top cpu_a", "src\000sgime86_top.v:22.59-22.64\000", debug_eval_outline, p_top_2e_cpu__a, 1);
-		items->add(path, "irq src[5].b q", "src\000sgime_irq.v:49.47-49.48\000", p_irq_2e_src_5b_5_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "irq src[5].b clr", "src\000sgime_irq.v:49.31-49.34\000", debug_eval_outline, p_irq_2e_clr93);
-		items->add(path, "irq src[5].b clk", "src\000sgime_irq.v:49.26-49.29\000", debug_eval_outline, p_irq_2e_src_5b_5_5d__2e_b_2e_clk);
+		items->add(path, "irq src[5].b q", "src\000sgime_irq.v:48.47-48.48\000", p_irq_2e_src_5b_5_5d__2e_b_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "irq src[5].b clr", "src\000sgime_irq.v:48.31-48.34\000", debug_eval_outline, p_irq_2e_clr93);
+		items->add(path, "irq src[5].b clk", "src\000sgime_irq.v:48.26-48.29\000", debug_eval_outline, p_irq_2e_src_5b_5_5d__2e_b_2e_clk);
 		items->add(path, "c3 ck", "src\000sgime87_irqclr.v:9.12-9.14\000", debug_eval_outline, p_c3_2e_ck);
 		items->add(path, "c3 rst_n", "src\000sgime87_irqclr.v:10.12-10.17\000", debug_eval_outline, p_c2_2e_rst__n);
 		items->add(path, "c3 e", "src\000sgime87_irqclr.v:10.19-10.20\000", debug_alias(), p_e);

@@ -26,7 +26,7 @@ module gime_border(
   input        coco,                                      // FF90 D7, by V 9683 (one select for all six)
   input        ag, gm2, gm1, css,
   input        hblank,                                    // V 6186: on from count 109 to 16
-  input        vblank,                                    // V 16316 = V 12695: the 7 lines around field sync
+  input        vblank,                                    // V 16316 = V 12695: the 8 lines around field sync (line 0 comes twice)
   input        hborder, vborder,                          // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
   output [5:0] colour,                                    // to the RGB selectors
   output       inside,                                    // their select, V 12164 = V 13434

@@ -75,3 +75,4 @@ join H16892 H16713      # upper metal bend (8748,16892)-(8748,16925)
 join V8451b H17347      # upper metal steps (8678,17274)-(8678,17312) and (8768,17312)-(8768,17347)
 join V8451b H17798      # over column 15, row 17800
 join H17798 V6821       # upper metal step (7898,17800)-(7898,17833)
+pin 18 19922 V5687        # west of the cell another wire ends: via (4773,19923) = clock of h4

@@ -2714,7 +2714,7 @@ Luc's own 1986 CoCo 3, at the composite jack, so after the motherboard's video a
 
 - **The bit order is an independent check.** The latches' bits were labelled long before, from the data bus. All six arrive at the right colour, the documented R1 G1 B1 R0 G0 B0.
 - **Horizontal blanking** = V 6186, the outer window latch: on outside counts 16-109 (corrected 2026-12-23, was 10-109). V 6186 -> 16923 over column 16 -> 16890 -> V 8713 -> 16752 -> V 11310 -> V 12022 -> 8039 over column 11 -> V 13639.
-- **Vertical blanking** = V 16316, the vertical counter's third latch: 7 lines around field sync. 9028 -> x 16318 up through the bends (counted on the photo: leaves at x 16117) -> V 16124 -> 6336 over column 9 -> V 15006 -> 6193 over column 10 -> V 13709 -> column 11 5597 -> V 12695.
+- **Vertical blanking** = V 16316, the vertical counter's third latch: 8 lines around field sync (first written as 7, before line 0 was known to come twice). 9028 -> x 16318 up through the bends (counted on the photo: leaves at x 16117) -> V 16124 -> 6336 over column 9 -> V 15006 -> 6193 over column 10 -> V 13709 -> column 11 5597 -> V 12695.
 - **So the border is forced to black in both**, before the switch. V 12754 (to the composite logic) = the two wires ORed, column 11 7426.
 - **The switch's select** (V 12164 = V 13434) = NOR2 column 12 9225 of horizontal border (V 11482) and vertical border: 1 inside the picture.
 - **Vertical border is one wire with three jobs.** V 18177 -> 20439 -> V 16597 -> 21203 over column 9 -> V 14245 -> 19600 over column 10 -> V 13674 (lower) -> 16456 over column 11 -> V 12408 -> 17186 over column 12 -> V 11530. It is (1) this select, (2) the vertical border interrupt, FF92/FF93 D3, (3) **the load of the start address counter, all stages, both bytes**: V 11530 -> 17045 over column 13 -> V 10178 -> 14202 -> 14163 -> V 7589 -> 13748 over column 16 -> V 5330 -> 15874 -> V 4618.
@@ -3363,7 +3363,7 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
 |---|---|---|---|---|
 | column 6 9328-9654 | V 18177 -> V 13674 | end line | first line | everything outside the picture |
 | column 7 10302-10591 | V 17633 | end of frame (V 18277) | line 2 (NOR of a4, NOT b1) | 4 lines: last, 0, 0, 1 |
-| column 6 8945-9270 | V 16316 | V 19451, lines 260-261 or from 311 | line 5 (NOR of a4, NOT b0, NOT b2) | 7 lines around it |
+| column 6 8945-9270 | V 16316 | V 19451, lines 260-261 or from 311 | line 5 (NOR of a4, NOT b0, NOT b2) | 8 lines around it (CORRECTED from 7: line 0 comes twice) |
 
 - **With 10** neither pulse comes, so the first latch keeps the state it had: change FF99 to 10 inside the picture and the picture never ends; change it in the border and the border never ends. A reset gives border. That fits the "zero/infinite lines" usually documented for this setting, and Marentes' report. **Prediction, not tested:** which of the two you get depends on the line where FF99 is written.
 - **(Partly SOLVED, and the list below mixes two wires: see "BORDER COLOUR AND BLANKING".)** what V 18177 switches further on (12 gates in columns 9-11: 14673, 15271, 15303, 16415, 17644, 19530, 19600, 20331, 21203, 21239, 21379) and column 8 20785. V 17633 looks like vertical sync (3 lines) but goes to column 8 15071 and a NOR in column 5 (16431 -> V 19743 -> column 6 19989); not followed to the VSYNC pin. V 16316 goes up from (16310, 9028). When in the line the strobe V 17501 comes is not read (READ: the picture start, see "THE 1986 TIMES THE VERTICAL BORDER").
@@ -3391,7 +3391,7 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
 - **What 10 does:** see "The three frame latches".
 - 201 at 50 Hz (not 199) was rechecked on the photo: row 10360 is the B = 9 decode. Hardware could confirm it.
 - **Traps:** two wires in one track end to end (V 22347 at 11376 / 11411, V 22289 at 11516 / 11551 and 11658 / 11691, V 20879, V 20496): a NAND2 whose input and output seem to share a wire is this.
-- Not read: V 21914 (line 39), which goes to many places in columns 1-3.
+- V 21914 (line 39), "which goes to many places in columns 1-3": SOLVED 2026-12-25, two wires. See "FOURTH BLOCK OF THE NETLIST".
 
 ## FF99 bits 5 and 6 found: latches 23 and 22; bit 7 is stored and unused (2026-12-22)
 - **Register, all eight bits:** 67, 58, 52, 68, 49 = D0-D4, **23 = D5, 22 = D6, 36 = D7**. D5 and D6 are the lines-per-field bits (LPF).
@@ -5063,5 +5063,24 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **By eye:** 21 joints and 44 pins, listed in the cells file with their places. The untraced photo above y 9509 accounts for many of the pins; most of the rest are two wires ending end to end on one track or on both sides of a cell, which the tracer had made one.
 - **Not followed inside:** the lines-per-field decoder (4 12984) is ONE cell here, `dec8`. Which setting drives which output is taken from the hand-read model, so the proof does not test it; the measured line counts do. Its inputs D6 (13506) and D5 (13995) are from the earlier trace of the FF99 latches.
 - **Seen again:** the decoder's outputs for LPF = 10 (13297 and 13856) have no user, at 60 Hz and at 50 Hz.
-- **Outside wires, not joined to the first two blocks yet:** strobe V 17515, reset V 18674, latch reset V 18816, 50 Hz V 20948, the two size bits.
+- **Outside wires (joined since, see "FOURTH BLOCK"):** strobe V 17515, reset V 18674, latch reset V 18816, 50 Hz V 20948, the two size bits.
 - **Tools:** `netlist86.py` also uses photos that show only part of a tall cell; `extract86.py` writes NOR, AOI21, AOI211 and `dec8`. `hline86_wires` was made again with it, the Verilog of the first two blocks comes out identical.
+
+## FOURTH BLOCK OF THE NETLIST, 1986: THE CLOCK DIVIDER, AND ALL FOUR BLOCKS RUN AS ONE CIRCUIT (2026-12-25)
+`netlist/clock86.*`, 39 cells: the divider from crystal/2 to crystal/128 with its gates, the start-up ring (four flip-flops, two latches, the set/reset pair), the load pulse, the reset gate with TEST, the two reset flip-flops, and the way of the picture start strobe to the vertical counter.
+- **`check_joined86.py` joins the four blocks (150 cells) and runs them.** Outside there are only the crystal, RESET, TEST, 60/50 Hz, the two size bits and the picture width. Every wire has one driver. 20 wires are named in more than one block; each is checked to be the same metal in both, and no other metal is shared.
+- **Run:** 64 cases at once, all 16 settings with 4 random power-on states and moments of RESET, TEST high as on the board, about four frames of half crystal clocks each. All 64 give:
+  - 114 counts of 16 crystal clocks per line, sync 10 counts, 263 or 314 lines per frame, field sync 4 lines (these are the measured values);
+  - picture heights 192, 199, 225 at 60 Hz and 192, 201, 225 at 50 Hz; with size 10 the border never changes;
+  - one load pulse in 8 crystal clocks; CK/64 and CK/128 start again at the same place of every line;
+  - the picture starts 28.5 counts after sync, 20.5 in the wide modes (sync begins at count 112.5, the picture at 27 or 19);
+  - the picture start falls at one fixed place of crystal/32, whatever the power-on state and the moment of RESET. That is what the two reset flip-flops are for.
+  - Four broken copies fail.
+- **Not proved by it:** how each kind of cell behaves (which edge a flip-flop takes, which phase opens a ring latch) and the order inside the lines-per-field decoder are put in as read before. All gates have the same delay in the run, so it says nothing about speed.
+- **Corrects: vertical blanking lasts 8 lines, not 7.** 260, 261, 0, 0, 1, 2, 3, 4; at 50 Hz from 311. The gates were right in the model, only the notes counted line 0 once.
+- **Three places where two wires end face to face on one pin row, found by the shared-metal check:**
+  - Row 9836: V 21914 (via (21917,9843)) is the divider's reset from 4 9836. The first-line decode of 3 9836 has its own via at (22415,9845) and goes to 9634. So the open question about V 21914 is gone.
+  - Row 9426, column 2: via (22850,9426) = stage a0 of the vertical counter; the reset flip-flop's output leaves by (23225,9426).
+  - Row 19923, column 18: via (4773,19923) = clock of h4; the start flip-flop's output runs right to V 5687.
+- **By eye:** 30 joints and 10 pins, listed in the cells file. The strobe's way (columns 18 to 6) and the reset's (columns 2 to 9) are followed the whole way.
+- **Tools:** `extract86.py` knows OR, a two-way switch, and flip-flops without data pin, without clear, and with outside clock phases.

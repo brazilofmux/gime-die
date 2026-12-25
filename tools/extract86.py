@@ -53,7 +53,8 @@ for k, c, *rows in cells:
         pins.append((n[0], max(q.values())) if n else (None, 0))
     P.append((k, int(c), rows, pins))
 root = collections.defaultdict(set); [root[fd(n)].add(n) for n in list(par)]
-NO = lambda k: range(2) if k == 'FF' else range(3, 11) if k == 'DEC8' else range(1)      # which pins drive
+SEQ = ('FF', 'TFF', 'DFF', 'RFF', 'LAT')            # TFF inverse Q clear clock (toggles) / DFF inverse Q D clock / RFF inverse Q clear CK NOT-CK D / LAT Q inverse clear two phases D
+NO = lambda k: range(2) if k in SEQ else range(3, 11) if k == 'DEC8' else range(1)      # which pins drive
 name = {k: max(v, key=lambda n: LEN[n]) for k, v in root.items()}; nm = lambda n: name[fd(n)] if n else '?'
 if __name__ == '__main__':
     print('joined by a pin:', *(f'{c}:{y} {a}={b}' for c, y, a, b in J))
@@ -67,15 +68,15 @@ if __name__ == '__main__':
     many = collections.Counter(fd(p[0]) for k, c, rows, pins in P for p in (pins[i] for i in NO(k)))
     print('wires with two drivers (must be none):', *(name[f] for f, n in many.items() if n > 1)); print(len(P), 'cells,', nj, 'joints by eye')
     if len(sys.argv) > 3:                          # structural Verilog: gates only, the flip-flops' outputs and all outside wires are inputs
-        o, mod = sys.argv[3:5]; gd = [nm(p[i][0]) for k, c, r, p in P if k != 'FF' for i in NO(k)]; op = 'o_' if len(sys.argv) > 5 else ''; ins = sorted({nm(n) for k, c, r, p in P if k != 'FF' for i, (n, v) in enumerate(p) if i not in NO(k)} - (set() if op else set(gd))); F = [(c, r, [nm(n) for n, v in p]) for k, c, r, p in P if k == 'FF']
+        o, mod = sys.argv[3:5]; gd = [nm(p[i][0]) for k, c, r, p in P if k not in SEQ for i in NO(k)]; op = 'o_' if len(sys.argv) > 5 else ''; ins = sorted({nm(n) for k, c, r, p in P if k not in SEQ for i, (n, v) in enumerate(p) if i not in NO(k)} - (set() if op else set(gd))); F = [(k, c, r, [nm(n) for n, v in p]) for k, c, r, p in P if k in SEQ]
         with open(o, 'w') as f:
             print(f'// Made by tools/extract86.py from {os.path.basename(SP)}: the wires as traced on the photos of the 1986 chip. Do not edit.\n// Flip-flops (column first row: inverse Q clear D clock):', file=f)
-            for c, r, p in F: print('//  ', c, r[0] + ':', *p, file=f)
+            for k, c, r, p in F: print('//  ', *[k][:k != 'FF'], c, r[0] + ':', *p, file=f)
             print(f'module {mod}(input {", ".join(ins)}, output {", ".join(op + g for g in gd)});', file=f)
             for k, c, r, p in P:
-                if k == 'FF': continue
+                if k in SEQ: continue
                 a = [nm(n) for n, v in p]
                 if k == 'DEC8': print(f'  dec8 d{c}_{r[0]}({", ".join(a[:3] + [op + x for x in a[3:]])});', file=f); continue
-                e = {'NAND': f'~&{{{", ".join(a[1:])}}}', 'AND': f'&{{{", ".join(a[1:])}}}', 'INV': f'~{a[1]}', 'BUF': a[1], 'NOR': f'~|{{{", ".join(a[1:])}}}', 'AOI21': f'~({a[1]} | ({" & ".join(a[2:])}))', 'AOI211': f'~(({" & ".join(a[1:3])}) | {" | ".join(a[3:])})', 'OAI211': f'~(({" | ".join(a[1:3])}) & {" & ".join(a[3:])})', 'OAI21': f'~({a[1]} & ({" | ".join(a[2:])}))'}[k]
+                e = {'NAND': f'~&{{{", ".join(a[1:])}}}', 'AND': f'&{{{", ".join(a[1:])}}}', 'INV': f'~{a[1]}', 'BUF': a[1], 'OR': '|{' + ', '.join(a[1:]) + '}', 'MUX': f'{a[1]} ? {a[-1]} : {a[-2]}', 'NOR': f'~|{{{", ".join(a[1:])}}}', 'AOI21': f'~({a[1]} | ({" & ".join(a[2:])}))', 'AOI211': f'~(({" & ".join(a[1:3])}) | {" | ".join(a[3:])})', 'OAI211': f'~(({" | ".join(a[1:3])}) & {" & ".join(a[3:])})', 'OAI21': f'~({a[1]} & ({" | ".join(a[2:])}))'}[k]
                 print(f'  assign {op}{a[0]} = {e};  // {c} {r[0]}', file=f)
             print('endmodule', file=f)

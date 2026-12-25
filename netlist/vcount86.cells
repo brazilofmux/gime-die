@@ -146,3 +146,5 @@ join V19251 H9000       # vias (19250,9175) and (19247,8998)
 join V19278 V21535      # over column 5, row 10358
 join H9346 V18177       # upper metal bend (18410,9346)-(18410,9382)
 join H9384 H9556        # vias (18874,9382) and (18874,9556)
+pin 3 9836 W9836         # V 22415, vias (22415,9845) and (22415,9634). West of the cell another wire ends: via (21917,9843) = reset of the clock divider
+pin 3 9629 W9836

@@ -1,0 +1,92 @@
+# The clock divider of the 1986 with its start-up ring, the resets, and the way of the picture start strobe to the vertical counter.
+# Kinds and pin rows from the transistor photo; wires from netlist86.py (command in clock86_wires.cmd). See hcount86.cells for the format.
+# TFF: inverse, Q, clear, clock (data tied to the inverse inside the cell).  DFF: inverse, Q, data, clock.
+# RFF (ring flip-flop, clock phases from outside): inverse, Q, clear, crystal clock, NOT crystal clock, data.  LAT: Q, inverse, clear, the two phases, data.
+# --- crystal clock
+BUF    3  13788 13717                    # clock driver, two inverters in a row
+INV    3  13754 13717
+INV    1  13060 13024
+# --- divider: crystal / 2, 4, 8, 16, 32, 64, 128
+TFF    1  13688 13618 13409 13163
+NAND   1  12919 12884 12955
+TFF    1  12779 12708 12500 12255
+NOR    4  15215 15146 15181
+NAND   4  15320 15285 15355
+TFF    0  13586 13657 13865 14111
+NOR    0  14321 14355 14391 14426
+NAND   0  14215 14181 14250
+TFF    0  14496 14566 14774 15021
+NOR    4  14937 14971 15006 15042 15076
+NAND   3  12391 12356 12427
+TFF    0  11907 11837 11627 11382
+NOR    4  14867 14692 14727 14762 14797 14832
+NAND   4  15668 15634 15704
+TFF    3  16260 16191 15986 15741
+NAND   3  15531 15566 15602 15637
+TFF    2  15569 15497 15289 15045
+BUF    3  14066 14137                    # NOT crystal/16
+BUF    3  12567 12496                    # crystal/32
+AND    3  14380 14415 14486              # clear of the last two stages: reset, end of line
+# --- start-up ring
+NAND   0  12922 12887 12956
+NAND   1  14179 14143 14214
+RFF    1  14773 14703 14494 14422 14352 14283
+LAT    2  13894 13964 14069 14104 14137 14173
+LAT    2  13370 13441 13546 13581 13615 13650
+RFF    0  12993 13062 13271 13341 13411 13481
+RFF    1  16125 16055 15858 15787 15717 15647
+RFF    1  14843 14914 15124 15194 15269 15333
+NAND   2  14906 14871 14941              # load pulse (low): once in 8 crystal clocks
+# --- resets
+OR     4  9836 9765 9800
+DFF    2  9392 9426 9770 9804
+NOR    2  11064 10993 11029
+DFF    2  11591 11549 11203 11168
+INV    8  11506 11541
+# --- picture start strobe
+BUF    18 18981 19121
+MUX    16 10264 10089 10230 10124        # select, input at 0, input at 1
+# --- wires found by eye
+pin 1 13688 H14978       # NOT crystal/2: via (23720,13688)
+pin 1 14283 V24222
+pin 0 14391 V24349
+pin 0 14426 H13969
+pin 0 14355 V24250
+pin 4 14762 H14941       # via (21672,14762), V 21672: NOT crystal/8
+pin 4 14797 H14978       # via (21906,14797), V 21906: NOT crystal/2
+pin 4 15146 H14978       # via (21906,15146)
+pin 1 13060 V24162
+join V21590 V22778       # over column 2: NOT crystal/4
+join V23606 V24250       # via (23610,14038); the wire that comes from the left on the same row ends at x 23575
+join V24682 H11908       # over column 0
+join H13969 H14978       # over column 1
+join V24617 H15263       # over column 1
+join V22837 V22841       # one straight wire, dips under row 13200
+join V24498 V21354       # NOT crystal/16, over column 1
+join H12394 H12395       # over column 1: crystal/32
+join V24445 V21919       # over column 1: the divider's reset
+join H12954 V23452       # via (23452,12954): crystal/2
+join H14941 V23606       # over column 2: NOT crystal/8
+join H15328 H15263       # over column 2: clock of crystal/8
+join H12147 H12047       # over column 2: clock of crystal/32
+# ring
+join V24558 V23325       # over column 1, row 14108
+join V23752 V24412       # over column 1, row 15473
+join V24124 H16055_2     # via (24115,16055)
+# strobe
+join V4362 V6323         # over column 17, row 15806
+join H10308 H9650        # over column 11, row 10240
+join H9650 V14239        # over column 10, row 9650
+join V7307 H10309        # over columns 15, 14, 13
+join H10309 H10308       # over column 12
+join V14239 V15489       # over column 9
+join V15489 V15477
+join V15477 V17515       # over column 8
+# reset
+join V22470 V20591       # over column 4, clear of latch 14
+join V20591 V18674       # clear of latch 35
+join V18674 H13678       # over column 7, row 13676
+join H13678 H13640_2     # upper metal bend (17222,13676)-(17222,13640)
+join H13640_2 H13640     # over column 8
+join H13640 V15637       # upper metal bend (15747,13640)-(15747,13603)
+pin 2 9426 V23212        # west of the cell another wire ends: via (22850,9426) = stage a0 of the vertical counter
