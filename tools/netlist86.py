@@ -48,7 +48,7 @@ if __name__ == '__main__':
     name, used = {}, collections.Counter()
     def nm(k):
         if k not in name:
-            c, a, b, d = max(SG[k], key=lambda s: s[2] - s[1]); q = f'{d}{round(c)}'; used[q] += 1; name[k] = q + ('' if used[q] == 1 else '_%d' % used[q])
+            c, a, b, d = max(sorted(SG[k]), key=lambda s: s[2] - s[1]); q = f'{d}{round(c)}'; used[q] += 1; name[k] = q + ('' if used[q] == 1 else '_%d' % used[q])
         return name[k]
     bt = collections.defaultdict(list); [bt[t].append((c, y0, y1)) for c, y0, y1, t in A]; W = []
     for (job, R, _), (c, y0, y1, t) in zip(J, C):

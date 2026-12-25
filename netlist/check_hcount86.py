@@ -6,7 +6,7 @@ ff = [l.split()[3:] for l in src.splitlines() if re.match(r'//   \d+ \d+:', l)];
 for i, (inv, q, clr, d, ck) in enumerate(ff):
     assert d == inv and clr == ff[0][2] and (i == 0 or ck == ff[i - 1][0]), ('stage', i, ff[i])
 print('ok: 7 stages, each D = its own inverse, each clocked by the inverse of the one before, one clear', ff[0][2], 'clock', ff[0][4])
-known = {}; [known.update({f[1]: f'h[{i}]', f[0]: f'~h[{i}]'}) for i, f in enumerate(ff)]; known.update(V6821='x5', H17625='idle', V6186='blank')
+known = {}; [known.update({f[1]: f'h[{i}]', f[0]: f'~h[{i}]'}) for i, f in enumerate(ff)]; known.update(V6821='x5', H17275_2='idle', V6186='blank')
 ins = re.search(r'\(input (.*?), output (.*?)\)', src); I, O = (x.split(', ') for x in ins.groups()); assert set(I) <= set(known), set(I) - set(known)
 out = dict(V5324='p_start', V5628b='p_end', V5205='~b_start', V6758='~b_end', H18320='eol_n', H16713='open_n', H16717='close_n', V9150='eight_n', V5628='~p_end'); inner = {'V6302', 'V6331', 'H18183', 'H18461', 'V6792'}
 assert set(O) == set(out) | inner, set(O) ^ (set(out) | inner)

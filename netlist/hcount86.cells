@@ -33,7 +33,7 @@ join H19644_2 H19923    # via (4773,19644): h3 inverse clocks h4
 join H19956 V4188       # via (4188,19956)
 join V4188 H19054       # through 18 18989 on row 19050
 join H19054 H18879      # through 17 18675 on row 18879 ...
-join H18879 H18879_2
+join H18879 H18879_2    
 join H18879_2 V6213     # ... to via (6207,18880)
 join H18631 H18392_3    # through the flip-flop 18 18144 on row 18632, bend (5150,18632)-(5150,18392)
 join H18773_3 H19330    # via (4219,18773): h5 inverse clocks h6
@@ -52,5 +52,5 @@ join H18292_2 H19403    # V 7437: row 19054 to row 19405
 join H19403 H19610      # through 17 19117 (its clear pin), V 5626
 join H19610 V4160       # through 18 19529 on row 19610
 join H19152 V4160       # via (4160,19152)
-join H20141 V6852      # via (7573,20141), V 7575
+join H20141 V6852       # via (7573,20141), V 7575
 cut V 5628 18267        # two wires on one track: 18250 (the inverse) ends in a via, 18285 (the end pulse) begins in one

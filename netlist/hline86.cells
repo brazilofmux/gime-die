@@ -1,0 +1,77 @@
+# Line logic of the 1986: the latches behind the counter's gates, the end-of-line flip-flop with the counter's clear, the driver of x5.
+# Kinds and pin rows from the transistor photo; wires from netlist86.py (command in hline86_wires.cmd). See hcount86.cells for the format.
+# OAI21: output, the input alone, the pair.  OAI211: output, the pair, the two alone.
+FF     18  19994 19922 19714 19504 19470
+FF     17  17309 17381 17589 17797 17832
+OAI211 17  17168 17099 17133 17204 17239
+OAI21  17  17971 17936 18006 18042
+OAI211 16  17131 17167 17201 17098 17063
+OAI21  17  18111 18076 18146 18181
+OAI211 14  16997 16927 16963 17032 17068
+OAI21  14  17136 17102 17172 17207
+OAI211 14  16648 16682 16718 16613 16578
+OAI21  14  16823 16788 16857 16892
+INV    14  17347 17451
+FF      3  14730 14802 15007 15218 15252
+AND     3  14660 14554 14624
+INV     4  16328 16364
+BUF     3  15355 15498
+# two wires on one track, or two the tracer ran together
+cut V 8451 17260        # via (8447,17240) above, via (8443,17274) = x5 below
+cut H 17100 6462        # vias (6446,17100) = clock and (6481,17100) = reset: the two swap tracks here
+cut V 5628 18267        # as in hcount86.cells
+pin 17 18146 V5537      # via (5535,18146); the wire is too short for the script
+# the clock (NOT CK/16)
+join V21908 H20034      # over column 4 ...
+join H20034 H20032      
+join H20032 H20303      # over column 5
+join H20303 H20305      # over column 6
+join H20305 H21029      
+join H21029 H21067_2    # over column 9
+join H21067_2 H21064_3  # over column 10
+join H21064_3 V11584    # over column 11
+join V11584 H19794      # over column 13
+join H19794 V9832       
+join V9832 V8327        # via (8327,19793)
+join V8327 V7507        # clock pin of 15 18777, row 19300
+join V7507 V5537        # V 6446, row 17171, bend (6513,17171)-(6513,17206)
+# end of line, from column 17 to column 4
+join H18320 V8712       # via (6701,17554)
+join V8712 H16963       # over column 14, pin
+join H16963 H16652      # over column 13; via (10822,16790), via (10824,16650)
+join H16652 H16281      # over column 12
+join H16281 H16040      # over column 10
+join H16040 V17536      # over column 9
+join V17536 H16887      # upper metal jog (18750,16920)-(18750,16885)
+join H16887 H16468      # over column 5
+# the counter's clear, from column 3 to column 14
+join H13404 H13400      # over column 5
+join H13400 H13398_3    # over column 6
+join H13398_3 H13398_2  
+join H13398_2 V16985    # over column 7
+join V16985 H14756      # over column 8
+join H14756 V15720      
+join V15720 H15831      # over column 9
+join H15831 V13554      
+join V13554 H17500      # over column 11
+join H17500 H17675      # over column 12
+join H17675 H18189      
+join H18189 H18190      # over column 13
+join H18190 H18187      
+join H18187 H18292_2    # upper metal jog (10140,18187)-(10140,18292)
+# reset of the line logic
+join V22837 H15735      # over column 6; upper metal jog (18797,15701)-(18797,15735)
+join H15735 H15974      # over column 8
+join H15974 H16249      # over column 9
+join H16249 H16389      # upper metal bend (14381,16249), via (14381,16282), via (14381,16387)
+join H16389 H16614      # over column 11
+join H16614 V5537b      # over column 15
+join V5537b V5599       # vias (6481,17100) and (6481,17205)
+# latches
+join H16997 V9596       # via (9596,16998)
+join H17068_2 H17138    # vias (9565,17068) and (9565,17136), lower metal under row 17102
+join H16892 H16713      # upper metal bend (8748,16892)-(8748,16925)
+# x5
+join V8451b H17347      # upper metal steps (8678,17274)-(8678,17312) and (8768,17312)-(8768,17347)
+join V8451b H17798      # over column 15, row 17800
+join H17798 V6821       # upper metal step (7898,17800)-(7898,17833)

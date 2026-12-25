@@ -4647,7 +4647,7 @@ These were the last two circuits of the 1986 model that came from the 1987's die
   - It clears the ring latches 0 and 1, the start-up ring, the divider, and holds the CAS loop.
   - **TEST rests high on the board, so on a CoCo 3 the RESET pin never stops the clocks.** The 1987 has the same gate (OR2 9 11258). E and Q and RAM refresh go on through a reset.
 - **The position in the line: reset through two flip-flops.** Column 2 9390-9840 (upside down): data 9769 = reset, clock 9804 = V 22522 = NOT CK/16, output 9426 -> V 23206 -> column 2 11130-11590: data 11203, clock 11169 = NOR2 column 2 10993 (CK/32, NOT CK/16), output 11549 -> V 22835 -> 14554 -> V 21730 -> 15247 -> V 19812 -> 15701 -> V 18797 -> 15733 -> V 17632 -> 15977 -> 15970 over column 8 -> V 15389 -> 16319 over column 9 -> V 14896 -> 16249 -> V 14381 -> 16387 -> 16420 over column 11 -> V 12117 -> 16480 -> V 10824 -> 16614 -> V 9562 -> 17031 -> V 8515; V 5599.
-  - It holds the line counter (column 3 14560, input 14554), the sync latch, the burst window, the picture latch and its two start flip-flops. The blanking latch is the same circuit beside it; its clear pin was not followed separately.
+  - It holds the line counter (column 3 14560, input 14554), the sync latch, the burst window, the picture latch and its two start flip-flops. The blanking latch is the same circuit beside it; its clear pin was not followed separately (READ since, 2026-12-25: 17098, the same reset wire; see "SECOND BLOCK OF THE NETLIST").
   - **Why:** the divider runs on, but the picture must start on the right half of CK/32 (video and processor take turns). The second flip-flop steps only when CK/16 rises while CK/32 is low, once in 32 crystal clocks. Proved: the line logic is let go at one fixed point of the divider, whenever RESET is released.
   - The 1987 has no such circuit in its line logic as read: there the position in the line is made of the divider's own last stages.
   - INFERRED: the edge of the clock pin (rising, like column 3 14725 on the same wire).
@@ -5043,3 +5043,16 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **A useful check:** "no wire may have two drivers". It caught V 5628 (two wires on one track, cut at 18267) and an inverter entered upside down (17 18246: input 18286, output 18251).
 - **No unnamed users in the block:** every other via the script sees on a counter wire in columns 13-19, y 16700-20500, is at a cell already in the notes (nine cells). Pins it misses (weak vias, flip-flop edges) could still hide one.
 - **Not in this block's netlist:** the latches after the decoders (picture, outer window, sync, burst), the clear's source, x5's source.
+
+## SECOND BLOCK OF THE NETLIST, 1986: THE LATCHES BEHIND THE COUNTER, ITS CLEAR AND x5'S DRIVER (2026-12-25)
+**15 more cells, compared with the hand-read Verilog: equal.** No Verilog changed. With `hcount86` this is the whole horizontal timing, 36 cells.
+
+- **Files:** `netlist/hline86.cells`, `hline86_wires.csv/.json/.cmd`, `hline86.v`, `check_hline86.py`.
+- **In it:** the picture latch and its two start flip-flops, the blanking latch, the sync latch, the burst latch (each latch two cross-coupled gates), the end-of-line flip-flop (column 3 14725) with its inverter and the AND2 that makes the counter's clear, the clock buffer 3 15327, the x5 inverter 14 17359.
+- **Proved:** each gate equal to its line in `gime_hlatch`, `gime_hsync`, `gime_burst` (yosys, all inputs, feedback wires cut open). The flip-flops' data, clock and reset pins by script. The 13 wires shared with `hcount86` are the same metal in both blocks. Three broken copies fail.
+- **NEW, the reset pin of the blanking latch is read:** column 16 row 17098 = the line reset, as the model had assumed. The clock and the reset swap tracks just left of column 16: clock row 17100 -> via (6446,17100) -> via (6440,17171) -> row 17171 -> bend at x 6513 -> 17206 -> pin 17201. Reset row 17205 -> via (6481,17205) -> via (6481,17100) -> row 17100 -> pin 17098.
+- **Corrects:** the step in x5's wire called hidden is in plain sight: 17274 -> (8678) -> 17312 -> (8768) -> 17347.
+- **Trap:** V 8451 is two wires on one track: 17240 and up, and 17274 down (= V 8442, x5).
+- **By eye:** 48 joints and one pin, all listed in the cells file with their places. Most are where one of the four long wires (clock, end of line, clear, reset) crosses a column; there the tracer shows a wire on the same row on both sides. The bends and jogs were looked at.
+- **Fixed in `netlist86.py`:** wire names could change from run to run (equal lengths). They are stable now; a few names in `hcount86` changed with it.
+- **Not in it:** the two reset flip-flops in column 2, the gates of HRES0 before 14 17359, and where the latches' outputs go.
