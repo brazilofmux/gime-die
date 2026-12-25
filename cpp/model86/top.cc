@@ -35,13 +35,13 @@ namespace cxxrtl_design {
 // gime86_chip.v:16
 struct p_gime86__chip : public module {
 	// gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
-	wire<1> i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y;
+	wire<1> i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y;
+	// gime_hcount.v:22   assign qn = ~((ck | ~stop) & clear_n & q_in); // column 17, 17168 (V 6208): 1 = idle
+	wire<1> i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1019__Y;
 	// gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
-	wire<1> i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y;
+	wire<1> i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y;
 	// gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
-	wire<1> i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y;
-	// gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
-	wire<1> i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y;
+	wire<1> i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y;
 	// \hdlname: top rln line_n
 	// gime_reset.v:18
 	wire<1> p_top_2e_rln_2e_line__n;
@@ -49,34 +49,27 @@ struct p_gime86__chip : public module {
 	// gime_reset.v:21   reg first;
 	wire<1> p_top_2e_rln_2e_first;
 	// gime_reset.v:20   wire c2 = ~(ck32 | ck_n); // rises once in 32 crystal clocks
-	value<1> i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y;
-	value<1> prev_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y;
-	bool negedge_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y() const {
-		return prev_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y.slice<0>().val();
+	value<1> i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y;
+	value<1> prev_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y;
+	bool negedge_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y() const {
+		return prev_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y.slice<0>().val();
 	}
 	// \hdlname: top gs q
 	// gime_gfx.v:51   output reg [7:0] q
 	wire<8> p_top_2e_gs_2e_q;
 	// gime_semiside.v:14   assign z_clk = ~(pulse_n | ring); // NOR2, 1987 11 10600
-	value<1> i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y;
-	value<1> prev_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y;
-	bool negedge_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y() const {
-		return prev_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y.slice<0>().val();
+	value<1> i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y;
+	value<1> prev_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y;
+	bool negedge_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y() const {
+		return prev_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y.slice<0>().val();
 	}
+	// gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
+	wire<1> i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y;
 	// \hdlname: top ro q
 	// gime_rgbout.v:20   reg [5:0] q; // D0 c9 6734, D1 c9 5932, D2 c9 7293, D3 c9 8650, D4 c9 8058, D5 c11 6763
 	wire<6> p_top_2e_ro_2e_q;
 	// gime_hline.v:54   assign shut = ~((ck_n | close_n) & reset_n & win_in);
-	wire<1> i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1059__Y;
-	// gime_hcount.v:10   assign p_start = ~&{c, d}; // column 17, 18634. Also loads the FF9F counter
-	wire<1> i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y;
-	value<1> prev_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y;
-	bool posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y() const {
-		return !prev_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y.slice<0>().val() && i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y.curr.slice<0>().val();
-	}
-	bool negedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y() const {
-		return prev_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y.curr.slice<0>().val();
-	}
+	wire<1> i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1065__Y;
 	// \hdlname: top rc[0].s q
 	// gime86_top.v:9
 	wire<1> p_top_2e_rc_5b_0_5d__2e_s_2e_q;
@@ -130,6 +123,15 @@ struct p_gime86__chip : public module {
 	value<1> prev_p_top_2e_ad_5b_5_5d__2e_s_2e_ck;
 	bool posedge_p_top_2e_ad_5b_5_5d__2e_s_2e_ck() const {
 		return !prev_p_top_2e_ad_5b_5_5d__2e_s_2e_ck.slice<0>().val() && p_top_2e_ad_5b_5_5d__2e_s_2e_ck.slice<0>().val();
+	}
+	// gime_hcount.v:10   assign p_start = ~&{c, d}; // column 17, 18634. Also loads the FF9F counter
+	wire<1> i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y;
+	value<1> prev_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y;
+	bool posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y() const {
+		return !prev_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y.slice<0>().val() && i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y.curr.slice<0>().val();
+	}
+	bool negedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y() const {
+		return prev_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y.curr.slice<0>().val();
 	}
 	// \hdlname: top ad[6].s q
 	// gime86_top.v:9
@@ -599,8 +601,6 @@ struct p_gime86__chip : public module {
 	bool posedge_p_tm_2e_st_5b_8_5d__2e_s_2e_ck() const {
 		return !prev_p_tm_2e_st_5b_8_5d__2e_s_2e_ck.slice<0>().val() && p_tm_2e_st_5b_8_5d__2e_s_2e_ck.slice<0>().val();
 	}
-	// gime_hline.v:26   assign other = ~((ck_n | eight_n) & sync_in);
-	wire<1> i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1036__Y;
 	// \init: 0
 	// \hdlname: tm st[9].s q
 	// gime_timer.v:56
@@ -645,10 +645,10 @@ struct p_gime86__chip : public module {
 		return !prev_p_tm_2e_st_5b_11_5d__2e_s_2e_ck.slice<0>().val() && p_tm_2e_st_5b_11_5d__2e_s_2e_ck.slice<0>().val();
 	}
 	// gime_timer.v:70   assign tck = ~(fast_n & slow_n);
-	value<1> i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y;
-	value<1> prev_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y;
-	bool negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y() const {
-		return prev_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y.slice<0>().val() && !i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y.slice<0>().val();
+	value<1> i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y;
+	value<1> prev_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y;
+	bool negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y() const {
+		return prev_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y.slice<0>().val() && !i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y.slice<0>().val();
 	}
 	// \init: 0
 	// \hdlname: high q
@@ -670,6 +670,8 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_4_5d__2e_p_2e_q;
+	// gime_hline.v:26   assign other = ~((ck_n | eight_n) & sync_in);
+	wire<1> i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1042__Y;
 	// \init: 0
 	// \hdlname: cells[4].m q
 	// gime86_chip.v:12
@@ -735,95 +737,95 @@ struct p_gime86__chip : public module {
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_8_5d__2e_p_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[8].m q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_8_5d__2e_m_2e_q;
 	// gime_regsel.v:90   wire c_n = ~(pg & ~a[4]); // column 15 13823, NAND8 (NOT A4 on two inputs)
-	wire<1> i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1746__Y;
+	wire<1> i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1752__Y;
 	// gime_regsel.v:91   wire d_n = ~(pg & a[4]); // V 8204, column 15 14987, NAND8 (A4 on two inputs)
-	wire<1> i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1748__Y;
+	wire<1> i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1754__Y;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[9].p q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_9_5d__2e_p_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[9].m q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_9_5d__2e_m_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[10].p q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_10_5d__2e_p_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[10].m q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_10_5d__2e_m_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[11].p q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_11_5d__2e_p_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[11].m q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_11_5d__2e_m_2e_q;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	wire<1> i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y;
+	wire<1> i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y;
 	// \init: 0
 	// \hdlname: cells[12].p q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_12_5d__2e_p_2e_q;
+	// gime_vrow.v:26   assign ck[8] = ~(t[8] & row_n); // NAND2: HVEN does not stop it, it turns t[8] on
+	value<1> i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y;
+	value<1> prev_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y;
+	bool negedge_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y() const {
+		return prev_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y.slice<0>().val();
+	}
 	// \init: 0
 	// \hdlname: cells[12].m q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_12_5d__2e_m_2e_q;
-	// gime_vrow.v:26   assign ck[8] = ~(t[8] & row_n); // NAND2: HVEN does not stop it, it turns t[8] on
-	value<1> i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y;
-	value<1> prev_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y;
-	bool negedge_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y() const {
-		return prev_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y.slice<0>().val();
+	// gime_refresh.v:29   assign step_clk = ~(s2 ? a : b);
+	value<1> i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y;
+	value<1> prev_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y;
+	bool negedge_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y() const {
+		return prev_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y.slice<0>().val();
 	}
 	// \init: 0
 	// \hdlname: cells[13].p q
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_13_5d__2e_p_2e_q;
-	// gime_refresh.v:29   assign step_clk = ~(s2 ? a : b);
-	value<1> i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y;
-	value<1> prev_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y;
-	bool negedge_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y() const {
-		return prev_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y.slice<0>().val() && !i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y.slice<0>().val();
-	}
 	// \init: 0
 	// \hdlname: cells[13].m q
 	// gime86_chip.v:12
@@ -849,8 +851,6 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_15_5d__2e_m_2e_q;
-	// gime_hcount.v:22   assign qn = ~((ck | ~stop) & clear_n & q_in); // column 17, 17168 (V 6208): 1 = idle
-	wire<1> i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1013__Y;
 	// gime86_chip.v:78   reg [7:0] rq; always @* if (rst) rq = 0; else if (open) rq = ramd; // gime_ramread, its three-state drivers moved into `bus`
 	wire<8> p_rq;
 	// gime86_chip.v:51   wire ty, ffd = (a[15:4] == 12'hFFD) & e & ~rw;
@@ -972,9 +972,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top add lo[5].f cb
 	// gime_vsum.v:11   wire cb = ~co;
 	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_cb;
-	// \hdlname: top pl q_in
-	// gime_hcount.v:20
-	/*outline*/ value<1> p_top_2e_pl_2e_q__in;
+	// \hdlname: top vstep h50
+	// gime_vcount.v:63
+	/*outline*/ value<1> p_top_2e_vstep_2e_h50;
 	// \hdlname: top add lo[4].f x
 	// gime_vsum.v:8
 	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_x;
@@ -996,9 +996,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top add lo[4].f cb
 	// gime_vsum.v:11   wire cb = ~co;
 	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_cb;
-	// \hdlname: top vstep last_n
-	// gime_vcount.v:64   wire last_n, first, final_; wire [7:0] sel_n;
-	/*outline*/ value<1> p_top_2e_vstep_2e_last__n;
+	// \hdlname: top vl w start
+	// gime_vcount.v:42
+	/*outline*/ value<1> p_top_2e_vl_2e_w_2e_start;
 	// \hdlname: top add lo[3].f x
 	// gime_vsum.v:8
 	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_x;
@@ -1008,21 +1008,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top add lo[3].f nxy
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_nxy;
-	// \hdlname: top vstep lpf
-	// gime_vcount.v:63
-	/*outline*/ value<2> p_top_2e_vstep_2e_lpf;
-	// \hdlname: top vstep h50
-	// gime_vcount.v:63
-	/*outline*/ value<1> p_top_2e_vstep_2e_h50;
-	// \hdlname: top lines ag
-	// gime_lines.v:5
-	/*outline*/ value<1> p_top_2e_lines_2e_ag;
-	// \hdlname: top lines v
-	// gime_lines.v:5
-	/*outline*/ value<3> p_top_2e_lines_2e_v;
-	// \hdlname: top lines lpr
-	// gime_lines.v:5
-	/*outline*/ value<3> p_top_2e_lines_2e_lpr;
+	// \hdlname: top vl w stop
+	// gime_vcount.v:42
+	/*outline*/ value<1> p_top_2e_vl_2e_w_2e_stop;
 	// \hdlname: top add c
 	// gime_vsum.v:19   wire [19:3] c;
 	/*outline*/ value<17> p_top_2e_add_2e_c;
@@ -1047,15 +1035,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder c
 	// gime_vsum.v:19   wire [19:3] c;
 	/*outline*/ value<17> p_top_2e_vlow_2e_adder_2e_c;
-	// \hdlname: top lines coco
-	// gime_lines.v:6   wire coco = ~coco3; // 16 5618 -> 5582 = V 7312 / V 7311
-	/*outline*/ value<1> p_top_2e_lines_2e_coco;
-	// \hdlname: top lines ag_n
-	// gime_lines.v:8   wire ag_n = ~ag; // V 7894
-	/*outline*/ value<1> p_top_2e_lines_2e_ag__n;
-	// \hdlname: top lines txt_n
-	// gime_lines.v:9   wire txt_n = ~(coco & ag_n); // 16 NAND2 5794, 5864 -> 5828
-	/*outline*/ value<1> p_top_2e_lines_2e_txt__n;
 	// \hdlname: top vlow adder lo[3].f nxy
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_nxy;
@@ -1065,27 +1044,18 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder lo[3].f x
 	// gime_vsum.v:8
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x;
-	// \hdlname: top lines a_n
-	// gime_lines.v:10   wire a_n = ~(v[0] & v[1] & nv2 & ag & coco); // 15 NAND5 7122, 7157, 7192, 7227, 7262 -> 7297: V = 3
-	/*outline*/ value<1> p_top_2e_lines_2e_a__n;
-	// \hdlname: top lines b_n
-	// gime_lines.v:11   wire b_n = ~(nv0 & nv1 & v[2] & ag & coco); // 16 NAND5 6597, 6632, 6666, 6701, 6736 -> 6772: V = 4
-	/*outline*/ value<1> p_top_2e_lines_2e_b__n;
-	// \hdlname: top lines c_n
-	// gime_lines.v:12   wire c_n = ~(coco & ag & nv2 & nv1); // 15 NAND4 6563, 6598, 6634, 6667 -> 6529: V = 0, 1
-	/*outline*/ value<1> p_top_2e_lines_2e_c__n;
-	// \hdlname: top lines d_n
-	// gime_lines.v:13   wire d_n = ~(coco & ag & nv2 & nv0); // 16 NAND4 6456, 6492, 6529, 6562 -> 6420: V = 0, 2
-	/*outline*/ value<1> p_top_2e_lines_2e_d__n;
-	// \hdlname: top lines l0_n
-	// gime_lines.v:14   wire l0_n = ~(coco3 & lpr[0]); // 16 NAND2 7399, 7330 -> 7365
-	/*outline*/ value<1> p_top_2e_lines_2e_l0__n;
-	// \hdlname: top lines l1_n
-	// gime_lines.v:15   wire l1_n = ~(coco3 & lpr[1]); // 17 NAND2 4990, 5060 -> 5025 = V 6120
-	/*outline*/ value<1> p_top_2e_lines_2e_l1__n;
-	// \hdlname: top lines l2_n
-	// gime_lines.v:16   wire l2_n = ~(coco3 & lpr[2]); // 16 NAND2 5478, 5548 -> 5513
-	/*outline*/ value<1> p_top_2e_lines_2e_l2__n;
+	// \hdlname: top lines ag
+	// gime_lines.v:5
+	/*outline*/ value<1> p_top_2e_lines_2e_ag;
+	// \hdlname: top lines v
+	// gime_lines.v:5
+	/*outline*/ value<3> p_top_2e_lines_2e_v;
+	// \hdlname: top lines lpr
+	// gime_lines.v:5
+	/*outline*/ value<3> p_top_2e_lines_2e_lpr;
+	// \hdlname: top lines coco
+	// gime_lines.v:6   wire coco = ~coco3; // 16 5618 -> 5582 = V 7312 / V 7311
+	/*outline*/ value<1> p_top_2e_lines_2e_coco;
 	// \hdlname: top vlow adder lo[4].f cb
 	// gime_vsum.v:11   wire cb = ~co;
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_cb;
@@ -1107,12 +1077,24 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder lo[4].f x
 	// gime_vsum.v:8
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_x;
-	// \hdlname: top vl w start
-	// gime_vcount.v:42
-	/*outline*/ value<1> p_top_2e_vl_2e_w_2e_start;
-	// \hdlname: top vl w stop
-	// gime_vcount.v:42
-	/*outline*/ value<1> p_top_2e_vl_2e_w_2e_stop;
+	// \hdlname: top lines ag_n
+	// gime_lines.v:8   wire ag_n = ~ag; // V 7894
+	/*outline*/ value<1> p_top_2e_lines_2e_ag__n;
+	// \hdlname: top lines txt_n
+	// gime_lines.v:9   wire txt_n = ~(coco & ag_n); // 16 NAND2 5794, 5864 -> 5828
+	/*outline*/ value<1> p_top_2e_lines_2e_txt__n;
+	// \hdlname: top lines a_n
+	// gime_lines.v:10   wire a_n = ~(v[0] & v[1] & nv2 & ag & coco); // 15 NAND5 7122, 7157, 7192, 7227, 7262 -> 7297: V = 3
+	/*outline*/ value<1> p_top_2e_lines_2e_a__n;
+	// \hdlname: top lines b_n
+	// gime_lines.v:11   wire b_n = ~(nv0 & nv1 & v[2] & ag & coco); // 16 NAND5 6597, 6632, 6666, 6701, 6736 -> 6772: V = 4
+	/*outline*/ value<1> p_top_2e_lines_2e_b__n;
+	// \hdlname: top lines c_n
+	// gime_lines.v:12   wire c_n = ~(coco & ag & nv2 & nv1); // 15 NAND4 6563, 6598, 6634, 6667 -> 6529: V = 0, 1
+	/*outline*/ value<1> p_top_2e_lines_2e_c__n;
+	// \hdlname: top lines d_n
+	// gime_lines.v:13   wire d_n = ~(coco & ag & nv2 & nv0); // 16 NAND4 6456, 6492, 6529, 6562 -> 6420: V = 0, 2
+	/*outline*/ value<1> p_top_2e_lines_2e_d__n;
 	// \hdlname: top vlow adder lo[5].f cb
 	// gime_vsum.v:11   wire cb = ~co;
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb;
@@ -1131,6 +1113,15 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder lo[5].f z
 	// gime_vsum.v:8
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z;
+	// \hdlname: top lines l0_n
+	// gime_lines.v:14   wire l0_n = ~(coco3 & lpr[0]); // 16 NAND2 7399, 7330 -> 7365
+	/*outline*/ value<1> p_top_2e_lines_2e_l0__n;
+	// \hdlname: top lines l1_n
+	// gime_lines.v:15   wire l1_n = ~(coco3 & lpr[1]); // 17 NAND2 4990, 5060 -> 5025 = V 6120
+	/*outline*/ value<1> p_top_2e_lines_2e_l1__n;
+	// \hdlname: top lines l2_n
+	// gime_lines.v:16   wire l2_n = ~(coco3 & lpr[2]); // 16 NAND2 5478, 5548 -> 5513
+	/*outline*/ value<1> p_top_2e_lines_2e_l2__n;
 	// \hdlname: top vlow adder lo[6].f cb
 	// gime_vsum.v:11   wire cb = ~co;
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_cb;
@@ -1167,6 +1158,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder lo[7].f z
 	// gime_vsum.v:8
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z;
+	// \hdlname: top vl v start
+	// gime_vcount.v:42
+	/*outline*/ value<1> p_top_2e_vl_2e_v_2e_start;
 	// \hdlname: top vlow adder hi[8].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_co;
@@ -1176,6 +1170,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder hi[8].h c
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_c;
+	// \hdlname: top vl v stop
+	// gime_vcount.v:42
+	/*outline*/ value<1> p_top_2e_vl_2e_v_2e_stop;
 	// \hdlname: top vlow adder hi[9].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_9_5d__2e_h_2e_co;
@@ -1200,15 +1197,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder hi[11].h c
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_11_5d__2e_h_2e_c;
-	// \hdlname: top mode coco
-	// gime_mode.v:6   input wire coco, // latch 112: D7 of an 8-bit register, taken as FF90 bit 7 (1 = CoCo 1/2 mode)
-	/*outline*/ value<1> p_top_2e_mode_2e_coco;
-	// \hdlname: top mode bp
-	// gime_mode.v:7   input wire bp, // latch 91: FF98 bit 7 (1 = graphics)
-	/*outline*/ value<1> p_top_2e_mode_2e_bp;
-	// \hdlname: top mode ff99
-	// gime_mode.v:8   input wire [4:0] ff99, // latches 49, 68, 52, 58, 67 = D4-D0: HRES2-0, CRES1-0. Bit 2 (HRES0) makes x5
-	/*outline*/ value<5> p_top_2e_mode_2e_ff99;
 	// \hdlname: top vlow adder hi[12].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_12_5d__2e_h_2e_co;
@@ -1218,12 +1206,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder hi[12].h c
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_12_5d__2e_h_2e_c;
-	// \hdlname: top mode ag
-	// gime_mode.v:9   input wire ag, // latch 99: D7 of the chip's copy of FF22 (1 = graphics)
-	/*outline*/ value<1> p_top_2e_mode_2e_ag;
-	// \hdlname: top mode gm
-	// gime_mode.v:10   input wire [2:0] gm, // latches 111, 100, 103 = D6-D4 of the same register, GM2-0
-	/*outline*/ value<3> p_top_2e_mode_2e_gm;
 	// \hdlname: top vlow adder hi[13].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_co;
@@ -1233,9 +1215,15 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder hi[13].h c
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_c;
-	// \hdlname: top mode hres
-	// gime_mode.v:18   output wire [2:1] hres, // to gime_dotrate
-	/*outline*/ value<2> p_top_2e_mode_2e_hres;
+	// \hdlname: top mode coco
+	// gime_mode.v:6   input wire coco, // latch 112: D7 of an 8-bit register, taken as FF90 bit 7 (1 = CoCo 1/2 mode)
+	/*outline*/ value<1> p_top_2e_mode_2e_coco;
+	// \hdlname: top mode bp
+	// gime_mode.v:7   input wire bp, // latch 91: FF98 bit 7 (1 = graphics)
+	/*outline*/ value<1> p_top_2e_mode_2e_bp;
+	// \hdlname: top mode ff99
+	// gime_mode.v:8   input wire [4:0] ff99, // latches 49, 68, 52, 58, 67 = D4-D0: HRES2-0, CRES1-0. Bit 2 (HRES0) makes x5
+	/*outline*/ value<5> p_top_2e_mode_2e_ff99;
 	// \hdlname: top vlow adder hi[14].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_co;
@@ -1245,6 +1233,33 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder hi[14].h c
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_c;
+	// \hdlname: top mode ag
+	// gime_mode.v:9   input wire ag, // latch 99: D7 of the chip's copy of FF22 (1 = graphics)
+	/*outline*/ value<1> p_top_2e_mode_2e_ag;
+	// \hdlname: top mode gm
+	// gime_mode.v:10   input wire [2:0] gm, // latches 111, 100, 103 = D6-D4 of the same register, GM2-0
+	/*outline*/ value<3> p_top_2e_mode_2e_gm;
+	// \hdlname: top vlow adder hi[15].h co
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_co;
+	// \hdlname: top vlow adder hi[15].h s
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_s;
+	// \hdlname: top vlow adder hi[15].h c
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_c;
+	// \hdlname: top mode hres
+	// gime_mode.v:18   output wire [2:1] hres, // to gime_dotrate
+	/*outline*/ value<2> p_top_2e_mode_2e_hres;
+	// \hdlname: top vlow adder hi[16].h co
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_co;
+	// \hdlname: top vlow adder hi[16].h s
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_s;
+	// \hdlname: top vlow adder hi[16].h c
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_c;
 	// \hdlname: top mode g3
 	// gime_mode.v:25   wire g3 = ~(coco3 & bp);
 	/*outline*/ value<1> p_top_2e_mode_2e_g3;
@@ -1260,15 +1275,15 @@ struct p_gime86__chip : public module {
 	// \hdlname: top mode old1_n
 	// gime_mode.v:33   wire old1_n = ~(not7 & ag & ~v0 & coco); // column 15 NAND4, output 9290
 	/*outline*/ value<1> p_top_2e_mode_2e_old1__n;
-	// \hdlname: top vlow adder hi[15].h co
+	// \hdlname: top vlow adder hi[17].h co
 	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_co;
-	// \hdlname: top vlow adder hi[15].h s
+	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_co;
+	// \hdlname: top vlow adder hi[17].h s
 	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_s;
-	// \hdlname: top vlow adder hi[15].h c
+	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_s;
+	// \hdlname: top vlow adder hi[17].h c
 	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_c;
+	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_c;
 	// \hdlname: top mode old2_n
 	// gime_mode.v:34   wire old2_n = ~(coco & ~gm[2] & ag & ~gm[1] & v0 & ~gm[0]); // column 15 NAND6, output 9568
 	/*outline*/ value<1> p_top_2e_mode_2e_old2__n;
@@ -1284,30 +1299,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: top mode h0_a
 	// gime_mode.v:47   wire h0_a = ~(~ff99[2] & coco3);
 	/*outline*/ value<1> p_top_2e_mode_2e_h0__a;
-	// \hdlname: top vlow adder hi[16].h co
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_co;
-	// \hdlname: top vlow adder hi[16].h s
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_s;
-	// \hdlname: top vlow adder hi[16].h c
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_c;
-	// \hdlname: top vl v start
-	// gime_vcount.v:42
-	/*outline*/ value<1> p_top_2e_vl_2e_v_2e_start;
-	// \hdlname: top vl v stop
-	// gime_vcount.v:42
-	/*outline*/ value<1> p_top_2e_vl_2e_v_2e_stop;
-	// \hdlname: top vlow adder hi[17].h co
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_co;
-	// \hdlname: top vlow adder hi[17].h s
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_s;
-	// \hdlname: top vlow adder hi[17].h c
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_c;
 	// \hdlname: top vlow adder hi[18].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_18_5d__2e_h_2e_co;
@@ -1317,6 +1308,12 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vlow adder hi[18].h c
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_18_5d__2e_h_2e_c;
+	// \hdlname: top vl b start
+	// gime_vcount.v:42
+	/*outline*/ value<1> p_top_2e_vl_2e_b_2e_start;
+	// \hdlname: top vl b stop
+	// gime_vcount.v:42
+	/*outline*/ value<1> p_top_2e_vl_2e_b_2e_stop;
 	// \hdlname: top vlow st
 	// gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	/*outline*/ value<16> p_top_2e_vlow_2e_st;
@@ -1386,9 +1383,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: top cs c16
 	// gime_ramctl.v:32   input wire c16, u, // need = OR2 3 12810, as above: 12917 -> V 22702 -> via (22705,14385) -> 14417. It crosses OVER V 22770, another wire
 	/*outline*/ value<1> p_top_2e_cs_2e_c16;
-	// \hdlname: top vl b start
-	// gime_vcount.v:42
-	/*outline*/ value<1> p_top_2e_vl_2e_b_2e_start;
 	// \hdlname: top zm v
 	// gime_zmux.v:15   wire [8:0] v = s1 ? {vid[18], vid[16:9]} : {vid[17], vid[8:1]}; // inputs at +140 and +175
 	/*outline*/ value<9> p_top_2e_zm_2e_v;
@@ -1404,9 +1398,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top zm s1
 	// gime_zmux.v:9   input wire s1, // column 2 14660, gime_colsel in gime_ramctl.v: 0 = row, first; 1 = column, 1 clock after RAS falls
 	/*outline*/ value<1> p_top_2e_zm_2e_s1;
-	// \hdlname: top vl b stop
-	// gime_vcount.v:42
-	/*outline*/ value<1> p_top_2e_vl_2e_b_2e_stop;
+	// \hdlname: top vl u h50
+	// gime_vcount.v:6
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_h50;
 	// \hdlname: top fa t64a
 	// gime_fetch.v:22   wire t64a = ~(txt & hres[2] & attr); // column 3 NAND3, output 17032: every slot
 	/*outline*/ value<1> p_top_2e_fa_2e_t64a;
@@ -1449,15 +1443,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top fa c32
 	// gime_fetch.v:6   input wire c32, c64, c128, // crystal / 32, / 64, / 128. c64 is the INVERSE output (V 23258 from 16261), c128 the true one (15499)
 	/*outline*/ value<1> p_top_2e_fa_2e_c32;
-	// \hdlname: top rln rst_n
-	// gime_reset.v:18
-	/*outline*/ value<1> p_top_2e_rln_2e_rst__n;
-	// \hdlname: top rln ck16
-	// gime_reset.v:18
-	/*outline*/ value<1> p_top_2e_rln_2e_ck16;
-	// \hdlname: top rln ck32
-	// gime_reset.v:18
-	/*outline*/ value<1> p_top_2e_rln_2e_ck32;
+	// \hdlname: top vl u lpf
+	// gime_vcount.v:6
+	/*outline*/ value<2> p_top_2e_vl_2e_u_2e_lpf;
 	// \hdlname: top fb t64b
 	// gime_fetch.v:45   wire t64b = ~(txt & hres[2] & ~attr & ~c32); // column 2 NAND4, output 16090 -> V 23264 -> 16195
 	/*outline*/ value<1> p_top_2e_fb_2e_t64b;
@@ -1494,18 +1482,21 @@ struct p_gime86__chip : public module {
 	// \hdlname: top fb c32
 	// gime_fetch.v:30   input wire c32, c64, c128, // same wires and senses as above
 	/*outline*/ value<1> p_top_2e_fb_2e_c32;
-	// \hdlname: top rln ck_n
-	// gime_reset.v:19   wire ck_n = ~ck16;
-	/*outline*/ value<1> p_top_2e_rln_2e_ck__n;
-	// \hdlname: top vl u h50
-	// gime_vcount.v:6
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_h50;
-	// \hdlname: top vl u lpf
-	// gime_vcount.v:6
-	/*outline*/ value<2> p_top_2e_vl_2e_u_2e_lpf;
-	// \hdlname: top ring h
-	// ring_taps.v:5
-	/*outline*/ value<4> p_top_2e_ring_2e_h;
+	// \hdlname: top vl u b
+	// gime_vcount.v:8   wire [3:0] b = line[3:0]; wire [4:0] a = line[8:4];
+	/*outline*/ value<4> p_top_2e_vl_2e_u_2e_b;
+	// \hdlname: top vl u a
+	// gime_vcount.v:8   wire [3:0] b = line[3:0]; wire [4:0] a = line[8:4];
+	/*outline*/ value<5> p_top_2e_vl_2e_u_2e_a;
+	// \hdlname: top rln rst_n
+	// gime_reset.v:18
+	/*outline*/ value<1> p_top_2e_rln_2e_rst__n;
+	// \hdlname: top rln ck16
+	// gime_reset.v:18
+	/*outline*/ value<1> p_top_2e_rln_2e_ck16;
+	// \hdlname: top rln ck32
+	// gime_reset.v:18
+	/*outline*/ value<1> p_top_2e_rln_2e_ck32;
 	// \hdlname: top ld en_n
 	// gime_load.v:22   wire en_n = ~(a | b); // column 1 NOR2, output 18744
 	/*outline*/ value<1> p_top_2e_ld_2e_en__n;
@@ -1548,6 +1539,24 @@ struct p_gime86__chip : public module {
 	// \hdlname: top ld pulse_n
 	// gime_load.v:4   input wire pulse_n, // column 2 NAND2, output 14904 (V 22583): low in counts 6 and 7 of every 8 crystal clocks (ring_taps.v); the dot clock edge in count 7 loads
 	/*outline*/ value<1> p_top_2e_ld_2e_pulse__n;
+	// \hdlname: top rln ck_n
+	// gime_reset.v:19   wire ck_n = ~ck16;
+	/*outline*/ value<1> p_top_2e_rln_2e_ck__n;
+	// \hdlname: top vl u b0
+	// gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b0;
+	// \hdlname: top vl u b3
+	// gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b3;
+	// \hdlname: top vl u b4
+	// gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b4;
+	// \hdlname: top vl u b7
+	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b7;
+	// \hdlname: top ring h
+	// ring_taps.v:5
+	/*outline*/ value<4> p_top_2e_ring_2e_h;
 	// \hdlname: top of i3
 	// gime_oldfont.v:28   wire i3 = ~(old & txt & ~gm[1] & r[6]); // column 5 NAND4, output 21568
 	/*outline*/ value<1> p_top_2e_of_2e_i3;
@@ -1590,24 +1599,24 @@ struct p_gime86__chip : public module {
 	// \hdlname: top of ag
 	// gime_oldfont.v:7   input wire ag, // FF22 bit 7. Its inverse is V 17057 / V 19701
 	/*outline*/ value<1> p_top_2e_of_2e_ag;
-	// \hdlname: top vl u b
-	// gime_vcount.v:8   wire [3:0] b = line[3:0]; wire [4:0] a = line[8:4];
-	/*outline*/ value<4> p_top_2e_vl_2e_u_2e_b;
-	// \hdlname: top vl u a
-	// gime_vcount.v:8   wire [3:0] b = line[3:0]; wire [4:0] a = line[8:4];
-	/*outline*/ value<5> p_top_2e_vl_2e_u_2e_a;
+	// \hdlname: top vl u b8
+	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b8;
 	// \hdlname: top ts d
 	// gime_textshift.v:6
 	/*outline*/ value<7> p_top_2e_ts_2e_d;
 	// \hdlname: top ts p
 	// gime_textshift.v:6
 	/*outline*/ value<5> p_top_2e_ts_2e_p;
-	// \hdlname: top vl u b0
-	// gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b0;
-	// \hdlname: top rdv rst_n
-	// gime_reset.v:14
-	/*outline*/ value<1> p_top_2e_rdv_2e_rst__n;
+	// \hdlname: top vl u b9
+	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b9;
+	// \hdlname: top vl u b14
+	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b14;
+	// \hdlname: top vl u a1
+	// gime_vcount.v:23   wire a1 = ~&{~a[3],~a[2],~a[1],a[0]}, a2 = ~&{~a[3],~a[2],a[1],~a[0]}, a3 = ~&{~a[4],~a[3],~a[2],a[1],a[0]};
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_a1;
 	// \hdlname: top tp u2
 	// gime_textpixel.v:25   wire u2 = ~( attr7 & attr6 & underline & attr_en & blink_on); // column 4 NAND5, output 16293
 	/*outline*/ value<1> p_top_2e_tp_2e_u2;
@@ -1641,15 +1650,12 @@ struct p_gime86__chip : public module {
 	// \hdlname: top tp reset_n
 	// gime_textpixel.v:7   input wire reset_n, // regional reset, column 8 row 12448
 	/*outline*/ value<1> p_top_2e_tp_2e_reset__n;
-	// \hdlname: top vl u b3
-	// gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b3;
+	// \hdlname: top vl u a2
+	// gime_vcount.v:23   wire a1 = ~&{~a[3],~a[2],~a[1],a[0]}, a2 = ~&{~a[3],~a[2],a[1],~a[0]}, a3 = ~&{~a[4],~a[3],~a[2],a[1],a[0]};
+	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_a2;
 	// \hdlname: top bs d
 	// gime_fetch.v:57   output wire [7:0] d // to gime_gfxnext
 	/*outline*/ value<8> p_top_2e_bs_2e_d;
-	// \hdlname: top vl u b4
-	// gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b4;
 	// \hdlname: top bs gfx
 	// gime_fetch.v:53   input wire gfx,
 	/*outline*/ value<1> p_top_2e_bs_2e_gfx;
@@ -1689,30 +1695,15 @@ struct p_gime86__chip : public module {
 	// \hdlname: top gs n by1
 	// gime_gfx.v:40   wire [7:0] by1 = {d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7]};
 	/*outline*/ value<8> p_top_2e_gs_2e_n_2e_by1;
-	// \hdlname: top vl u b7
-	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b7;
-	// \hdlname: top vl u b8
-	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b8;
-	// \hdlname: top vl u b9
-	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b9;
-	// \hdlname: top vl u b14
-	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_b14;
-	// \hdlname: top vl u a1
-	// gime_vcount.v:23   wire a1 = ~&{~a[3],~a[2],~a[1],a[0]}, a2 = ~&{~a[3],~a[2],a[1],~a[0]}, a3 = ~&{~a[4],~a[3],~a[2],a[1],a[0]};
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_a1;
-	// \hdlname: top vl u a2
-	// gime_vcount.v:23   wire a1 = ~&{~a[3],~a[2],~a[1],a[0]}, a2 = ~&{~a[3],~a[2],a[1],~a[0]}, a3 = ~&{~a[4],~a[3],~a[2],a[1],a[0]};
-	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_a2;
 	// \hdlname: top vl u a3
 	// gime_vcount.v:23   wire a1 = ~&{~a[3],~a[2],~a[1],a[0]}, a2 = ~&{~a[3],~a[2],a[1],~a[0]}, a3 = ~&{~a[4],~a[3],~a[2],a[1],a[0]};
 	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_a3;
 	// \hdlname: top vl u a4
 	// gime_vcount.v:24   wire a4 = ~&{~a[3],a[2],~a[1],~a[0]}, a14 = ~&{a[3:1],~a[0]}, a15 = ~&a[3:0];
 	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_a4;
+	// \hdlname: top rdv rst_n
+	// gime_reset.v:14
+	/*outline*/ value<1> p_top_2e_rdv_2e_rst__n;
 	// \hdlname: top vl u a14
 	// gime_vcount.v:24   wire a4 = ~&{~a[3],a[2],~a[1],~a[0]}, a14 = ~&{a[3:1],~a[0]}, a15 = ~&a[3:0];
 	/*outline*/ value<1> p_top_2e_vl_2e_u_2e_a14;
@@ -1731,24 +1722,24 @@ struct p_gime86__chip : public module {
 	// \hdlname: top gs clear_n
 	// gime_gfx.v:48   input wire clear_n, // V 13633, one clear for all eight; its source is not traced
 	/*outline*/ value<1> p_top_2e_gs_2e_clear__n;
+	// \hdlname: top pl stop
+	// gime_hcount.v:20
+	/*outline*/ value<1> p_top_2e_pl_2e_stop;
 	// \hdlname: top gc cres1
 	// gime_gfx.v:61   input wire graphics, coco3, cres1, attr_en, // all from gime_mode
 	/*outline*/ value<1> p_top_2e_gc_2e_cres1;
 	// \hdlname: top gc q
 	// gime_gfx.v:60   input wire [3:0] q,
 	/*outline*/ value<4> p_top_2e_gc_2e_q;
+	// \hdlname: top pl q_in
+	// gime_hcount.v:20
+	/*outline*/ value<1> p_top_2e_pl_2e_q__in;
 	// \hdlname: top ss hres2
 	// gime_semiside.v:10   input wire text, hres2, z,
 	/*outline*/ value<1> p_top_2e_ss_2e_hres2;
 	// \hdlname: top ss c32
 	// gime_semiside.v:9   input wire c32, // crystal / 32
 	/*outline*/ value<1> p_top_2e_ss_2e_c32;
-	// \hdlname: top hgt x5
-	// gime_hcount.v:7
-	/*outline*/ value<1> p_top_2e_hgt_2e_x5;
-	// \hdlname: top hgt p_idle
-	// gime_hcount.v:7
-	/*outline*/ value<1> p_top_2e_hgt_2e_p__idle;
 	// \hdlname: top ot d1
 	// gime_oldtext.v:39   wire d1 = ~(n_oldtxt & text & old); // column 8 NAND3, output 16218 (joins at column 8 row 16150)
 	/*outline*/ value<1> p_top_2e_ot_2e_d1;
@@ -1797,18 +1788,12 @@ struct p_gime86__chip : public module {
 	// \hdlname: top ot ag
 	// gime_oldtext.v:10   input wire ag, // latch 99, FF22 bit 7
 	/*outline*/ value<1> p_top_2e_ot_2e_ag;
-	// \hdlname: top hgt c
-	// gime_hcount.v:8   wire c = ~&{p_idle, h[3], ~h[2], h[4], h[1], h[0], ~x5, ~h[6]}; // column 16, output 17237 (V 6302)
-	/*outline*/ value<1> p_top_2e_hgt_2e_c;
-	// \hdlname: top hgt d
-	// gime_hcount.v:9   wire d = ~&{p_idle, ~h[3], ~h[2], h[4], h[1], h[0], x5, ~h[6]}; // column 16, output 17588 (V 6331)
-	/*outline*/ value<1> p_top_2e_hgt_2e_d;
-	// \hdlname: top hgt a
-	// gime_hcount.v:11   wire a = ~&{x5, ~h[1], h[2], h[5], ~h[3], ~h[4], h[6]}; // column 16, output 18183 (V 6182)
-	/*outline*/ value<1> p_top_2e_hgt_2e_a;
-	// \hdlname: top hgt b
-	// gime_hcount.v:12   wire b = ~&{~x5, h[0], ~h[1], h[2], ~h[5], h[3], h[4], h[6]}; // column 16, output 18495 (V 6609)
-	/*outline*/ value<1> p_top_2e_hgt_2e_b;
+	// \hdlname: top rate c3
+	// gime_dotclock.v:28   wire c3 = ~(gfx & hres[2] & ~hres[1] & cres[1]); // column 1 NAND4, output 20354
+	/*outline*/ value<1> p_top_2e_rate_2e_c3;
+	// \hdlname: top hgt x5
+	// gime_hcount.v:7
+	/*outline*/ value<1> p_top_2e_hgt_2e_x5;
 	// \hdlname: top os d_lr
 	// gime_oldsemi.v:40   wire d_lr = ~(semi & lower & right & ~r[0]); // column 8 NAND6, output 17123
 	/*outline*/ value<1> p_top_2e_os_2e_d__lr;
@@ -1872,6 +1857,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top os ag
 	// gime_oldsemi.v:8   input wire ag, // latch 99, FF22 bit 7
 	/*outline*/ value<1> p_top_2e_os_2e_ag;
+	// \hdlname: top hgt p_idle
+	// gime_hcount.v:7
+	/*outline*/ value<1> p_top_2e_hgt_2e_p__idle;
 	// \hdlname: top og0 s1
 	// gime_oldgfx.v:15   wire s1 = ~(css & two & graphics & old); // column 6 NAND4, output 20685
 	/*outline*/ value<1> p_top_2e_og0_2e_s1;
@@ -1969,67 +1957,82 @@ struct p_gime86__chip : public module {
 	// gime_textcolor.v:10   input wire [5:0] attr, // attribute byte: 2-0 background (latches 5, 14, 9), 5-3 foreground (latches 13, 6, 8)
 	/*outline*/ value<6> p_top_2e_tc_2e_attr;
 	// \hdlname: top bd o ag
-	// gime_border.v:13
+	// gime_border.v:12
 	/*outline*/ value<1> p_top_2e_bd_2e_o_2e_ag;
 	// \hdlname: top bd o gm2
-	// gime_border.v:13
+	// gime_border.v:12
 	/*outline*/ value<1> p_top_2e_bd_2e_o_2e_gm2;
 	// \hdlname: top bd o gm1
-	// gime_border.v:13
+	// gime_border.v:12
 	/*outline*/ value<1> p_top_2e_bd_2e_o_2e_gm1;
 	// \hdlname: top bd o css
-	// gime_border.v:13
+	// gime_border.v:12
 	/*outline*/ value<1> p_top_2e_bd_2e_o_2e_css;
+	// \hdlname: top bd o red_n
+	// gime_border.v:12
+	/*outline*/ value<1> p_top_2e_bd_2e_o_2e_red__n;
 	// \hdlname: top bd o lo
-	// gime_border.v:16   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
+	// gime_border.v:15   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
 	/*outline*/ value<1> p_top_2e_bd_2e_o_2e_lo;
 	// \hdlname: top bd o hi
-	// gime_border.v:18   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
+	// gime_border.v:17   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
 	/*outline*/ value<1> p_top_2e_bd_2e_o_2e_hi;
+	// \hdlname: top bd o r1
+	// gime_border.v:19   wire r1 = ~(ag & css); // column 7 NAND2 19846 (19812, 19882)
+	/*outline*/ value<1> p_top_2e_bd_2e_o_2e_r1;
+	// \hdlname: top bd o r2
+	// gime_border.v:20   wire r2 = ~(css & ~gm1 & gm2 & ~ag); // column 8 NAND4 19635 (19496, 19531, 19566, 19600)
+	/*outline*/ value<1> p_top_2e_bd_2e_o_2e_r2;
+	// \hdlname: top hgt c
+	// gime_hcount.v:8   wire c = ~&{p_idle, h[3], ~h[2], h[4], h[1], h[0], ~x5, ~h[6]}; // column 16, output 17237 (V 6302)
+	/*outline*/ value<1> p_top_2e_hgt_2e_c;
+	// \hdlname: top hgt d
+	// gime_hcount.v:9   wire d = ~&{p_idle, ~h[3], ~h[2], h[4], h[1], h[0], x5, ~h[6]}; // column 16, output 17588 (V 6331)
+	/*outline*/ value<1> p_top_2e_hgt_2e_d;
+	// \hdlname: top hgt a
+	// gime_hcount.v:11   wire a = ~&{x5, ~h[1], h[2], h[5], ~h[3], ~h[4], h[6]}; // column 16, output 18183 (V 6182)
+	/*outline*/ value<1> p_top_2e_hgt_2e_a;
 	// \hdlname: top bd sel_n
-	// gime_border.v:37   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
+	// gime_border.v:39   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
 	/*outline*/ value<6> p_top_2e_bd_2e_sel__n;
 	// \hdlname: top bd old_n
-	// gime_border.v:36   wire [5:0] old_n = {old_red_n, ghn, bn, old_red_n, gln, bn};
+	// gime_border.v:38   wire [5:0] old_n = {rn, ghn, bn, rn, gln, bn};
 	/*outline*/ value<6> p_top_2e_bd_2e_old__n;
 	// \hdlname: top bd ghn
-	// gime_border.v:33   wire bn, gln, ghn;
+	// gime_border.v:35   wire bn, gln, ghn, rn;
 	/*outline*/ value<1> p_top_2e_bd_2e_ghn;
 	// \hdlname: top bd gln
-	// gime_border.v:33   wire bn, gln, ghn;
+	// gime_border.v:35   wire bn, gln, ghn, rn;
 	/*outline*/ value<1> p_top_2e_bd_2e_gln;
 	// \hdlname: top bd bn
-	// gime_border.v:33   wire bn, gln, ghn;
+	// gime_border.v:35   wire bn, gln, ghn, rn;
 	/*outline*/ value<1> p_top_2e_bd_2e_bn;
 	// \hdlname: top bd vborder
-	// gime_border.v:28   input hborder, vborder, // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
+	// gime_border.v:30   input hborder, vborder, // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
 	/*outline*/ value<1> p_top_2e_bd_2e_vborder;
 	// \hdlname: top bd hborder
-	// gime_border.v:28   input hborder, vborder, // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
+	// gime_border.v:30   input hborder, vborder, // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
 	/*outline*/ value<1> p_top_2e_bd_2e_hborder;
 	// \hdlname: top bd vblank
-	// gime_border.v:27   input vblank, // V 16316 = V 12695: the 7 lines around field sync
+	// gime_border.v:29   input vblank, // V 16316 = V 12695: the 7 lines around field sync
 	/*outline*/ value<1> p_top_2e_bd_2e_vblank;
 	// \hdlname: top bd hblank
-	// gime_border.v:26   input hblank, // V 6186: on from count 109 to 16
+	// gime_border.v:28   input hblank, // V 6186: on from count 109 to 16
 	/*outline*/ value<1> p_top_2e_bd_2e_hblank;
-	// \hdlname: top bd old_red_n
-	// gime_border.v:25   input ag, gm2, gm1, css, old_red_n,
-	/*outline*/ value<1> p_top_2e_bd_2e_old__red__n;
 	// \hdlname: top bd css
-	// gime_border.v:25   input ag, gm2, gm1, css, old_red_n,
+	// gime_border.v:27   input ag, gm2, gm1, css,
 	/*outline*/ value<1> p_top_2e_bd_2e_css;
 	// \hdlname: top bd gm1
-	// gime_border.v:25   input ag, gm2, gm1, css, old_red_n,
+	// gime_border.v:27   input ag, gm2, gm1, css,
 	/*outline*/ value<1> p_top_2e_bd_2e_gm1;
 	// \hdlname: top bd gm2
-	// gime_border.v:25   input ag, gm2, gm1, css, old_red_n,
+	// gime_border.v:27   input ag, gm2, gm1, css,
 	/*outline*/ value<1> p_top_2e_bd_2e_gm2;
 	// \hdlname: top bd ag
-	// gime_border.v:25   input ag, gm2, gm1, css, old_red_n,
+	// gime_border.v:27   input ag, gm2, gm1, css,
 	/*outline*/ value<1> p_top_2e_bd_2e_ag;
 	// \hdlname: top bd coco
-	// gime_border.v:24   input coco, // FF90 D7, by V 9683 (one select for all six)
+	// gime_border.v:26   input coco, // FF90 D7, by V 9683 (one select for all six)
 	/*outline*/ value<1> p_top_2e_bd_2e_coco;
 	// \hdlname: top ro b
 	// gime_rgbout.v:17   output [1:0] r, g, b, // to the pads. Bit 1 drives two of the pad's three inputs, bit 0 drives one
@@ -2049,6 +2052,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top ro inside
 	// gime_rgbout.v:14   input inside, // V 13434, shared by the selectors: gime_border.v
 	/*outline*/ value<1> p_top_2e_ro_2e_inside;
+	// \hdlname: top hgt b
+	// gime_hcount.v:12   wire b = ~&{~x5, h[0], ~h[1], h[2], ~h[5], h[3], h[4], h[6]}; // column 16, output 18495 (V 6609)
+	/*outline*/ value<1> p_top_2e_hgt_2e_b;
 	// \hdlname: top bu win_in
 	// gime_hline.v:53
 	/*outline*/ value<1> p_top_2e_bu_2e_win__in;
@@ -2064,9 +2070,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: top so both_n
 	// gime_hline.v:36   wire both_n = ~(hs & vs);
 	/*outline*/ value<1> p_top_2e_so_2e_both__n;
-	// \hdlname: top vstep u a
-	// gime_vcount.v:8   wire [3:0] b = line[3:0]; wire [4:0] a = line[8:4];
-	/*outline*/ value<5> p_top_2e_vstep_2e_u_2e_a;
 	// \hdlname: top cg burst
 	// gime_composite.v:71   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
 	/*outline*/ value<1> p_top_2e_cg_2e_burst;
@@ -2109,9 +2112,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: top cg line
 	// gime_composite.v:41
 	/*outline*/ value<8> p_top_2e_cg_2e_line;
-	// \hdlname: top vstep u b
-	// gime_vcount.v:8   wire [3:0] b = line[3:0]; wire [4:0] a = line[8:4];
-	/*outline*/ value<4> p_top_2e_vstep_2e_u_2e_b;
 	// \hdlname: top rc[0].s d
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_rc_5b_0_5d__2e_s_2e_d;
@@ -2136,6 +2136,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top rc[1].s ck
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_rc_5b_1_5d__2e_s_2e_ck;
+	// \hdlname: top rate c2
+	// gime_dotclock.v:27   wire c2 = ~(gfx & ~hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19656
+	/*outline*/ value<1> p_top_2e_rate_2e_c2;
 	// \hdlname: top rc[2].s d
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_rc_5b_2_5d__2e_s_2e_d;
@@ -2178,9 +2181,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top ad[4].s set_n
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_4_5d__2e_s_2e_set__n;
-	// \hdlname: top rate c3
-	// gime_dotclock.v:28   wire c3 = ~(gfx & hres[2] & ~hres[1] & cres[1]); // column 1 NAND4, output 20354
-	/*outline*/ value<1> p_top_2e_rate_2e_c3;
+	// \hdlname: top vstep u a
+	// gime_vcount.v:8   wire [3:0] b = line[3:0]; wire [4:0] a = line[8:4];
+	/*outline*/ value<5> p_top_2e_vstep_2e_u_2e_a;
 	// \hdlname: top ad[5].s d
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_5_5d__2e_s_2e_d;
@@ -2199,6 +2202,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top ad[6].s set_n
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_6_5d__2e_s_2e_set__n;
+	// \hdlname: top vstep u b
+	// gime_vcount.v:8   wire [3:0] b = line[3:0]; wire [4:0] a = line[8:4];
+	/*outline*/ value<4> p_top_2e_vstep_2e_u_2e_b;
 	// \hdlname: top ad[7].s d
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_7_5d__2e_s_2e_d;
@@ -2256,6 +2262,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top ad[11].s ck
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_11_5d__2e_s_2e_ck;
+	// \hdlname: top rate c1
+	// gime_dotclock.v:26   wire c1 = ~(gfx & ~hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 19866
+	/*outline*/ value<1> p_top_2e_rate_2e_c1;
 	// \hdlname: top ad[12].s d
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_12_5d__2e_s_2e_d;
@@ -2268,9 +2277,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top ad[12].s ck
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_12_5d__2e_s_2e_ck;
-	// \hdlname: top rate c2
-	// gime_dotclock.v:27   wire c2 = ~(gfx & ~hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19656
-	/*outline*/ value<1> p_top_2e_rate_2e_c2;
+	// \hdlname: top vl last_n
+	// gime_vcount.v:48   wire last_n, first, final_; wire [7:0] sel_n;
+	/*outline*/ value<1> p_top_2e_vl_2e_last__n;
 	// \hdlname: top ad[13].s d
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_13_5d__2e_s_2e_d;
@@ -2295,9 +2304,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: top ad[14].s ck
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_14_5d__2e_s_2e_ck;
-	// \hdlname: top vstep u lpf
-	// gime_vcount.v:6
-	/*outline*/ value<2> p_top_2e_vstep_2e_u_2e_lpf;
 	// \hdlname: top ad[15].s d
 	// gime86_top.v:9
 	/*outline*/ value<1> p_top_2e_ad_5b_15_5d__2e_s_2e_d;
@@ -2400,6 +2406,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: top g3
 	// gime86_top.v:149   wire g0; wire [1:0] g1; wire g2, g3;
 	/*outline*/ value<1> p_top_2e_g3;
+	// \hdlname: top rate b4
+	// gime_dotclock.v:23   wire b4 = ~(txt & ~hres[2]); // column 1 NAND2, output 19869
+	/*outline*/ value<1> p_top_2e_rate_2e_b4;
 	// \hdlname: top sr_d
 	// gime86_top.v:140   wire clr_n, fg; reg [6:0] sr; wire [6:0] sr_d;
 	/*outline*/ value<7> p_top_2e_sr__d;
@@ -2860,9 +2869,12 @@ struct p_gime86__chip : public module {
 	// \hdlname: top mono
 	// gime86_top.v:18   input ck, rst, test_pin, blink_on, mono, bpi, // FF98 D4, D5
 	/*outline*/ value<1> p_top_2e_mono;
-	// \hdlname: top vl last_n
-	// gime_vcount.v:48   wire last_n, first, final_; wire [7:0] sel_n;
-	/*outline*/ value<1> p_top_2e_vl_2e_last__n;
+	// \hdlname: top vl lpf
+	// gime_vcount.v:46
+	/*outline*/ value<2> p_top_2e_vl_2e_lpf;
+	// \hdlname: top vl h50
+	// gime_vcount.v:46
+	/*outline*/ value<1> p_top_2e_vl_2e_h50;
 	// \hdlname: tm g hi_n
 	// gime_timer.v:46   wire lo_n = ~&q[3:0], mid_n = ~&q[7:4], hi_n = ~&q[11:8];
 	/*outline*/ value<1> p_tm_2e_g_2e_hi__n;
@@ -2893,33 +2905,24 @@ struct p_gime86__chip : public module {
 	// \hdlname: tm g tck
 	// gime_timer.v:40   input tck, reset, wr94, event_q, input [11:0] n, q,
 	/*outline*/ value<1> p_tm_2e_g_2e_tck;
+	// \hdlname: top rate b3
+	// gime_dotclock.v:22   wire b3 = ~(gfx & hres[2] & hres[1] & cres[1]); // column 2 NAND4, output 20278
+	/*outline*/ value<1> p_top_2e_rate_2e_b3;
 	// \hdlname: so vs_drv
 	// gime_hline.v:40   wire vs_drv = ~~vs; // column 5 16451, the same type
 	/*outline*/ value<1> p_so_2e_vs__drv;
-	// \hdlname: top vl lpf
-	// gime_vcount.v:46
-	/*outline*/ value<2> p_top_2e_vl_2e_lpf;
 	// \hdlname: tm st[0].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_0_5d__2e_s_2e_clr__n;
 	// \hdlname: tm st[0].s set_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_0_5d__2e_s_2e_set__n;
-	// \hdlname: top vl h50
-	// gime_vcount.v:46
-	/*outline*/ value<1> p_top_2e_vl_2e_h50;
-	// \hdlname: top hsl eol_n
-	// gime_hline.v:24
-	/*outline*/ value<1> p_top_2e_hsl_2e_eol__n;
 	// \hdlname: tm st[1].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_1_5d__2e_s_2e_clr__n;
 	// \hdlname: tm st[1].s set_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_1_5d__2e_s_2e_set__n;
-	// \hdlname: top hsl eight_n
-	// gime_hline.v:24
-	/*outline*/ value<1> p_top_2e_hsl_2e_eight__n;
 	// \hdlname: tm st[2].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_2_5d__2e_s_2e_clr__n;
@@ -2930,9 +2933,9 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_0_5d__2e_p_2e_en;
-	// \hdlname: top hsl sync_in
-	// gime_hline.v:24
-	/*outline*/ value<1> p_top_2e_hsl_2e_sync__in;
+	// \hdlname: top rate b2
+	// gime_dotclock.v:21   wire b2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 20147
+	/*outline*/ value<1> p_top_2e_rate_2e_b2;
 	// \hdlname: tm st[3].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_3_5d__2e_s_2e_clr__n;
@@ -2943,9 +2946,6 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_0_5d__2e_m_2e_en;
-	// \hdlname: top hsl other_in
-	// gime_hline.v:24
-	/*outline*/ value<1> p_top_2e_hsl_2e_other__in;
 	// \hdlname: tm st[4].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_4_5d__2e_s_2e_clr__n;
@@ -2962,6 +2962,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: tm st[5].s set_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_5_5d__2e_s_2e_set__n;
+	// \hdlname: top vstep u lpf
+	// gime_vcount.v:6
+	/*outline*/ value<2> p_top_2e_vstep_2e_u_2e_lpf;
 	// \hdlname: tm st[6].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_6_5d__2e_s_2e_clr__n;
@@ -2972,25 +2975,52 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_1_5d__2e_m_2e_en;
+	// \hdlname: top hsl eol_n
+	// gime_hline.v:24
+	/*outline*/ value<1> p_top_2e_hsl_2e_eol__n;
 	// \hdlname: tm st[7].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_7_5d__2e_s_2e_clr__n;
 	// \hdlname: tm st[7].s set_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_7_5d__2e_s_2e_set__n;
+	// \hdlname: top hsl eight_n
+	// gime_hline.v:24
+	/*outline*/ value<1> p_top_2e_hsl_2e_eight__n;
 	// \hdlname: cells[2].p en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_2_5d__2e_p_2e_en;
-	// \hdlname: top vstep u h50
-	// gime_vcount.v:6
-	/*outline*/ value<1> p_top_2e_vstep_2e_u_2e_h50;
 	// \hdlname: tm st[8].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_8_5d__2e_s_2e_clr__n;
 	// \hdlname: tm st[8].s set_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_8_5d__2e_s_2e_set__n;
+	// \hdlname: top hsl sync_in
+	// gime_hline.v:24
+	/*outline*/ value<1> p_top_2e_hsl_2e_sync__in;
+	// \hdlname: top hsl other_in
+	// gime_hline.v:24
+	/*outline*/ value<1> p_top_2e_hsl_2e_other__in;
+	// \hdlname: top rd u011
+	// gime_rowdecode.v:30   wire u011 = ~(ln[2] & l[1] & l[0] & bn[3] & b[2] & b[1] & b[0]); // column 16, output 8726
+	/*outline*/ value<1> p_top_2e_rd_2e_u011;
+	// \hdlname: top rd u11x
+	// gime_rowdecode.v:29   wire u11x = ~( l[2] & l[1] & b[3] & bn[2] & bn[1] & b[0]); // column 17, output 7469
+	/*outline*/ value<1> p_top_2e_rd_2e_u11x;
+	// \hdlname: top rd u10x
+	// gime_rowdecode.v:28   wire u10x = ~( l[2] & ln[1] & b[3] & bn[2] & bn[1] & bn[0]); // column 17, output 7013
+	/*outline*/ value<1> p_top_2e_rd_2e_u10x;
+	// \hdlname: top rd code110
+	// gime_rowdecode.v:24   wire code110 = ~(ln[2] | ln[1] | l[0]); // column 16 NOR3, output 9147
+	/*outline*/ value<1> p_top_2e_rd_2e_code110;
+	// \hdlname: top rd e101
+	// gime_rowdecode.v:21   wire e101 = ~( l[2] & ln[1] & l[0] & b[3] & b[1]);
+	/*outline*/ value<1> p_top_2e_rd_2e_e101;
+	// \hdlname: top rd e100
+	// gime_rowdecode.v:20   wire e100 = ~( l[2] & ln[1] & ln[0] & b[3] & b[0]);
+	/*outline*/ value<1> p_top_2e_rd_2e_e100;
 	// \hdlname: tm st[9].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_9_5d__2e_s_2e_clr__n;
@@ -3001,43 +3031,46 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_2_5d__2e_m_2e_en;
-	// \hdlname: top rd u011
-	// gime_rowdecode.v:30   wire u011 = ~(ln[2] & l[1] & l[0] & bn[3] & b[2] & b[1] & b[0]); // column 16, output 8726
-	/*outline*/ value<1> p_top_2e_rd_2e_u011;
-	// \hdlname: top rd u11x
-	// gime_rowdecode.v:29   wire u11x = ~( l[2] & l[1] & b[3] & bn[2] & bn[1] & b[0]); // column 17, output 7469
-	/*outline*/ value<1> p_top_2e_rd_2e_u11x;
-	// \hdlname: top rd u10x
-	// gime_rowdecode.v:28   wire u10x = ~( l[2] & ln[1] & b[3] & bn[2] & bn[1] & bn[0]); // column 17, output 7013
-	/*outline*/ value<1> p_top_2e_rd_2e_u10x;
-	// \hdlname: tm st[10].s clr_n
-	// gime_timer.v:56
-	/*outline*/ value<1> p_tm_2e_st_5b_10_5d__2e_s_2e_clr__n;
-	// \hdlname: tm st[10].s set_n
-	// gime_timer.v:56
-	/*outline*/ value<1> p_tm_2e_st_5b_10_5d__2e_s_2e_set__n;
-	// \hdlname: top rd code110
-	// gime_rowdecode.v:24   wire code110 = ~(ln[2] | ln[1] | l[0]); // column 16 NOR3, output 9147
-	/*outline*/ value<1> p_top_2e_rd_2e_code110;
-	// \hdlname: top rd e101
-	// gime_rowdecode.v:21   wire e101 = ~( l[2] & ln[1] & l[0] & b[3] & b[1]);
-	/*outline*/ value<1> p_top_2e_rd_2e_e101;
-	// \hdlname: top rd e100
-	// gime_rowdecode.v:20   wire e100 = ~( l[2] & ln[1] & ln[0] & b[3] & b[0]);
-	/*outline*/ value<1> p_top_2e_rd_2e_e100;
 	// \hdlname: top rd e011
 	// gime_rowdecode.v:19   wire e011 = ~(ln[2] & l[1] & l[0] & b[3]);
 	/*outline*/ value<1> p_top_2e_rd_2e_e011;
-	// \hdlname: cells[3].p en
-	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-	/*outline*/ value<1> p_cells_5b_3_5d__2e_p_2e_en;
 	// \hdlname: top rd e010
 	// gime_rowdecode.v:18   wire e010 = ~(ln[2] & l[1] & ln[0] & b[1]);
 	/*outline*/ value<1> p_top_2e_rd_2e_e010;
 	// \hdlname: top rd e001
 	// gime_rowdecode.v:17   wire e001 = ~(ln[2] & ln[1] & l[0] & b[0]);
 	/*outline*/ value<1> p_top_2e_rd_2e_e001;
+	// \hdlname: top rd e000
+	// gime_rowdecode.v:16   wire e000 = ~(ln[2] & ln[1] & ln[0]);
+	/*outline*/ value<1> p_top_2e_rd_2e_e000;
+	// \hdlname: top rd bn
+	// gime_rowdecode.v:13   wire [3:0] b = row, bn = ~row;
+	/*outline*/ value<4> p_top_2e_rd_2e_bn;
+	// \hdlname: top rd b
+	// gime_rowdecode.v:13   wire [3:0] b = row, bn = ~row;
+	/*outline*/ value<4> p_top_2e_rd_2e_b;
+	// \hdlname: tm st[10].s clr_n
+	// gime_timer.v:56
+	/*outline*/ value<1> p_tm_2e_st_5b_10_5d__2e_s_2e_clr__n;
+	// \hdlname: tm st[10].s set_n
+	// gime_timer.v:56
+	/*outline*/ value<1> p_tm_2e_st_5b_10_5d__2e_s_2e_set__n;
+	// \hdlname: top rd ln
+	// gime_rowdecode.v:12   wire [2:0] l = lpr, ln = ~lpr;
+	/*outline*/ value<3> p_top_2e_rd_2e_ln;
+	// \hdlname: top rd l
+	// gime_rowdecode.v:12   wire [2:0] l = lpr, ln = ~lpr;
+	/*outline*/ value<3> p_top_2e_rd_2e_l;
+	// \hdlname: top rd count11_n
+	// gime_rowdecode.v:9   output wire count11_n, // column 15 NAND4, output 8659 = 8625: low at counts 11 and 15 in code 110
+	/*outline*/ value<1> p_top_2e_rd_2e_count11__n;
+	// \hdlname: cells[3].p en
+	// gime86_chip.v:12
+	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	/*outline*/ value<1> p_cells_5b_3_5d__2e_p_2e_en;
+	// \hdlname: top rd row
+	// gime_rowdecode.v:7   input wire [3:0] row, // row counter
+	/*outline*/ value<4> p_top_2e_rd_2e_row;
 	// \hdlname: tm st[11].s clr_n
 	// gime_timer.v:56
 	/*outline*/ value<1> p_tm_2e_st_5b_11_5d__2e_s_2e_clr__n;
@@ -3056,15 +3089,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: tc slow_n
 	// gime_timer.v:69   wire slow_n = ~(line_clk & ~tins);
 	/*outline*/ value<1> p_tc_2e_slow__n;
-	// \hdlname: top rd e000
-	// gime_rowdecode.v:16   wire e000 = ~(ln[2] & ln[1] & ln[0]);
-	/*outline*/ value<1> p_top_2e_rd_2e_e000;
-	// \hdlname: top rd bn
-	// gime_rowdecode.v:13   wire [3:0] b = row, bn = ~row;
-	/*outline*/ value<4> p_top_2e_rd_2e_bn;
-	// \hdlname: top rd b
-	// gime_rowdecode.v:13   wire [3:0] b = row, bn = ~row;
-	/*outline*/ value<4> p_top_2e_rd_2e_b;
 	// \hdlname: high en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
@@ -3073,22 +3097,13 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<2> p_high_2e_d;
-	// \hdlname: top rd ln
-	// gime_rowdecode.v:12   wire [2:0] l = lpr, ln = ~lpr;
-	/*outline*/ value<3> p_top_2e_rd_2e_ln;
-	// \hdlname: top rd l
-	// gime_rowdecode.v:12   wire [2:0] l = lpr, ln = ~lpr;
-	/*outline*/ value<3> p_top_2e_rd_2e_l;
-	// \hdlname: top rd count11_n
-	// gime_rowdecode.v:9   output wire count11_n, // column 15 NAND4, output 8659 = 8625: low at counts 11 and 15 in code 110
-	/*outline*/ value<1> p_top_2e_rd_2e_count11__n;
 	// \hdlname: cells[3].m en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_3_5d__2e_m_2e_en;
-	// \hdlname: top rd row
-	// gime_rowdecode.v:7   input wire [3:0] row, // row counter
-	/*outline*/ value<4> p_top_2e_rd_2e_row;
+	// \hdlname: top vstep u h50
+	// gime_vcount.v:6
+	/*outline*/ value<1> p_top_2e_vstep_2e_u_2e_h50;
 	// \hdlname: low en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
@@ -3097,9 +3112,21 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<6> p_low_2e_d;
-	// \hdlname: top bl ck
-	// gime_hcount.v:20
-	/*outline*/ value<1> p_top_2e_bl_2e_ck;
+	// \hdlname: top rl c
+	// gime_rowcount.v:12   wire c = ~(coco3 & step); // column 16 NAND2, output 9355 -> V 7248 -> 10021 over column 16
+	/*outline*/ value<1> p_top_2e_rl_2e_c;
+	// \hdlname: top rl coco3
+	// gime_rowcount.v:11   wire coco3 = ~coco; // V 6723
+	/*outline*/ value<1> p_top_2e_rl_2e_coco3;
+	// \hdlname: top rl b
+	// gime_rowcount.v:9   wire b = ~vborder; // column 18 inverter, 9595 -> 9633, V 4763
+	/*outline*/ value<1> p_top_2e_rl_2e_b;
+	// \hdlname: top rl a
+	// gime_rowcount.v:8   wire a = ~(coco & step); // column 16 NAND2, output 9250 -> V 6811 -> 9740 over column 17 -> column 18 9737
+	/*outline*/ value<1> p_top_2e_rl_2e_a;
+	// \hdlname: top rl reset_n
+	// gime_rowcount.v:7
+	/*outline*/ value<1> p_top_2e_rl_2e_reset__n;
 	// \hdlname: tk f1
 	// gime_cpurd.v:18   input wire f1, f2, t, n1, // crystal / 4, / 2, / 8, / 16 (the divider's names in NOTES.md)
 	/*outline*/ value<1> p_tk_2e_f1;
@@ -3125,15 +3152,9 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_4_5d__2e_p_2e_en;
-	// \hdlname: top rl c
-	// gime_rowcount.v:12   wire c = ~(coco3 & step); // column 16 NAND2, output 9355 -> V 7248 -> 10021 over column 16
-	/*outline*/ value<1> p_top_2e_rl_2e_c;
-	// \hdlname: top rl coco3
-	// gime_rowcount.v:11   wire coco3 = ~coco; // V 6723
-	/*outline*/ value<1> p_top_2e_rl_2e_coco3;
-	// \hdlname: top rl b
-	// gime_rowcount.v:9   wire b = ~vborder; // column 18 inverter, 9595 -> 9633, V 4763
-	/*outline*/ value<1> p_top_2e_rl_2e_b;
+	// \hdlname: top rl coco
+	// gime_rowcount.v:7
+	/*outline*/ value<1> p_top_2e_rl_2e_coco;
 	// \hdlname: cr ram
 	// gime_cpurd.v:5   input wire ram, // gime_ramsel.v
 	/*outline*/ value<1> p_cr_2e_ram;
@@ -3155,12 +3176,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: cr own
 	// gime_cpurd.v:13   wire own = ~&{i0, i1, ~ram}; // NAND3 13 17383-17488 (17421, 17383, 17454), out 17488 -> V 10291
 	/*outline*/ value<1> p_cr_2e_own;
-	// \hdlname: top rl a
-	// gime_rowcount.v:8   wire a = ~(coco & step); // column 16 NAND2, output 9250 -> V 6811 -> 9740 over column 17 -> column 18 9737
-	/*outline*/ value<1> p_top_2e_rl_2e_a;
-	// \hdlname: top rl reset_n
-	// gime_rowcount.v:7
-	/*outline*/ value<1> p_top_2e_rl_2e_reset__n;
 	// \hdlname: sp code
 	// gime_devsel.v:27
 	/*outline*/ value<3> p_sp_2e_code;
@@ -3234,16 +3249,25 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_4_5d__2e_m_2e_en;
-	// \hdlname: top rl coco
-	// gime_rowcount.v:7
-	/*outline*/ value<1> p_top_2e_rl_2e_coco;
-	// \hdlname: top bl start_dly
-	// gime_hcount.v:20
-	/*outline*/ value<1> p_top_2e_bl_2e_start__dly;
+	// \hdlname: top sh c
+	// gime_semihalf.v:14   wire c = ~(code110 & not15 & d_was); // 1986 column 8, 9235 / 1987 21 17490 NAND3: 17512, 17547, 17582 -> 17617
+	/*outline*/ value<1> p_top_2e_sh_2e_c;
 	// \hdlname: cells[5].p en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_5_5d__2e_p_2e_en;
+	// \hdlname: top sh a
+	// gime_semihalf.v:13   wire a = ~(row[0] & row[2] & code110 & not15); // 1986 column 8 / 1987 20 18850 NAND4: 18943, 18908, 18873, 18978 -> 19012
+	/*outline*/ value<1> p_top_2e_sh_2e_a;
+	// \hdlname: top sh not15
+	// gime_semihalf.v:12   wire not15 = ~&row; // 1986 column 11 / 1987 20 19618 NAND4: 19642, 19677, 19712, 19746 -> 19781
+	/*outline*/ value<1> p_top_2e_sh_2e_not15;
+	// \hdlname: top sh code110
+	// gime_semihalf.v:11   wire code110 = ~(~lpr[2] | ~lpr[1] | lpr[0]); // 1986 column 16, 9147 / 1987 22 18644 NOR3: 18767, 18732, 18698 -> 18663
+	/*outline*/ value<1> p_top_2e_sh_2e_code110;
+	// \hdlname: top sh row
+	// gime_semihalf.v:7   input wire [3:0] row, // row counter
+	/*outline*/ value<4> p_top_2e_sh_2e_row;
 	// \hdlname: ro m
 	// gime_romsel.v:5
 	/*outline*/ value<5> p_ro_2e_m;
@@ -3310,31 +3334,19 @@ struct p_gime86__chip : public module {
 	// \hdlname: ro x3
 	// gime_romsel.v:24   wire x3 = ~&{n, nff, nfe, mc3, b, ~mc1}; // 18 20070
 	/*outline*/ value<1> p_ro_2e_x3;
-	// \hdlname: top sh c
-	// gime_semihalf.v:14   wire c = ~(code110 & not15 & d_was); // 1986 column 8, 9235 / 1987 21 17490 NAND3: 17512, 17547, 17582 -> 17617
-	/*outline*/ value<1> p_top_2e_sh_2e_c;
-	// \hdlname: top sh a
-	// gime_semihalf.v:13   wire a = ~(row[0] & row[2] & code110 & not15); // 1986 column 8 / 1987 20 18850 NAND4: 18943, 18908, 18873, 18978 -> 19012
-	/*outline*/ value<1> p_top_2e_sh_2e_a;
-	// \hdlname: cells[5].m en
-	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-	/*outline*/ value<1> p_cells_5b_5_5d__2e_m_2e_en;
-	// \hdlname: top sh not15
-	// gime_semihalf.v:12   wire not15 = ~&row; // 1986 column 11 / 1987 20 19618 NAND4: 19642, 19677, 19712, 19746 -> 19781
-	/*outline*/ value<1> p_top_2e_sh_2e_not15;
-	// \hdlname: top sh code110
-	// gime_semihalf.v:11   wire code110 = ~(~lpr[2] | ~lpr[1] | lpr[0]); // 1986 column 16, 9147 / 1987 22 18644 NOR3: 18767, 18732, 18698 -> 18663
-	/*outline*/ value<1> p_top_2e_sh_2e_code110;
-	// \hdlname: top sh row
-	// gime_semihalf.v:7   input wire [3:0] row, // row counter
-	/*outline*/ value<4> p_top_2e_sh_2e_row;
 	// \hdlname: top vs0 start
 	// gime_vstart.v:9
 	/*outline*/ value<16> p_top_2e_vs0_2e_start;
 	// \hdlname: top vs0 sam_f
 	// gime_vstart.v:9
 	/*outline*/ value<7> p_top_2e_vs0_2e_sam__f;
+	// \hdlname: cells[5].m en
+	// gime86_chip.v:12
+	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	/*outline*/ value<1> p_cells_5b_5_5d__2e_m_2e_en;
+	// \hdlname: top bl ck
+	// gime_hcount.v:20
+	/*outline*/ value<1> p_top_2e_bl_2e_ck;
 	// \hdlname: cells[6].p en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
@@ -3381,22 +3393,13 @@ struct p_gime86__chip : public module {
 	// \hdlname: rsl b
 	// gime_ramsel.v:19   wire b = ~&{r3, r4, r5, r6}; // NAND4 18 20588 (20622, 20656, 20692, 20726)
 	/*outline*/ value<1> p_rsl_2e_b;
-	// \hdlname: top hstep eol_n
-	// gime_hline.v:13   wire eol_n, eight_n;
-	/*outline*/ value<1> p_top_2e_hstep_2e_eol__n;
-	// \hdlname: top bl stop
+	// \hdlname: top bl start_dly
 	// gime_hcount.v:20
-	/*outline*/ value<1> p_top_2e_bl_2e_stop;
+	/*outline*/ value<1> p_top_2e_bl_2e_start__dly;
 	// \hdlname: cells[6].m en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_6_5d__2e_m_2e_en;
-	// \hdlname: top hstep clear_n_before
-	// gime_hline.v:16   wire clear_n_before = reset_n & ~q; // still low at the edge itself
-	/*outline*/ value<1> p_top_2e_hstep_2e_clear__n__before;
-	// \hdlname: top hstep clear_n_after
-	// gime_hline.v:17   wire clear_n_after = reset_n & ~q_next; // low as soon as the flip-flop has changed
-	/*outline*/ value<1> p_top_2e_hstep_2e_clear__n__after;
 	// \hdlname: mm mmuen
 	// gime_mmu.v:27   input wire mmuen, // FF90 D6, latch 113
 	/*outline*/ value<1> p_mm_2e_mmuen;
@@ -3449,9 +3452,12 @@ struct p_gime86__chip : public module {
 	// \hdlname: arw pr
 	// gime_arrayrw.v:14   wire pr = ~(pal_n | rw_n); // NOR2 11 9262, 9298; out 9334
 	/*outline*/ value<1> p_arw_2e_pr;
-	// \hdlname: top bl q_in
-	// gime_hcount.v:20
-	/*outline*/ value<1> p_top_2e_bl_2e_q__in;
+	// \hdlname: top vsel q
+	// gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
+	/*outline*/ value<1> p_top_2e_vsel_2e_q;
+	// \hdlname: top vsel p
+	// gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
+	/*outline*/ value<1> p_top_2e_vsel_2e_p;
 	// \hdlname: eq f1
 	// gime_eq.v:5   input wire f1, t, n1, h0, // crystal / 4, / 8, / 16, / 32 (the divider's names in NOTES.md)
 	/*outline*/ value<1> p_eq_2e_f1;
@@ -3489,19 +3495,13 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_7_5d__2e_m_2e_en;
-	// \hdlname: top vsel q
-	// gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
-	/*outline*/ value<1> p_top_2e_vsel_2e_q;
-	// \hdlname: top vsel p
-	// gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
-	/*outline*/ value<1> p_top_2e_vsel_2e_p;
+	// \hdlname: top vsel hres
+	// gime_vsel.v:5
+	/*outline*/ value<2> p_top_2e_vsel_2e_hres;
 	// \hdlname: cells[8].p en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_8_5d__2e_p_2e_en;
-	// \hdlname: top vsel hres
-	// gime_vsel.v:5
-	/*outline*/ value<2> p_top_2e_vsel_2e_hres;
 	// \hdlname: tb n_even
 	// gime_regsel.v:80
 	/*outline*/ value<1> p_tb_2e_n__even;
@@ -3527,9 +3527,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: sb now
 	// gime_regsel.v:88
 	/*outline*/ value<11> p_sb_2e_now;
-	// \hdlname: top rate c1
-	// gime_dotclock.v:26   wire c1 = ~(gfx & ~hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 19866
-	/*outline*/ value<1> p_top_2e_rate_2e_c1;
+	// \hdlname: top rate b1
+	// gime_dotclock.v:20   wire b1 = ~(gfx & ~hres[2] & hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19238
+	/*outline*/ value<1> p_top_2e_rate_2e_b1;
 	// \hdlname: sb pg
 	// gime_regsel.v:89   wire pg = &a[15:8] & a[7] & a[6] & ~a[5] & ~rw & e; // both gates take R/W and E
 	/*outline*/ value<1> p_sb_2e_pg;
@@ -3561,6 +3561,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: sb v1 s0
 	// gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	/*outline*/ value<1> p_sb_2e_v1_2e_s0;
+	// \hdlname: top vstep lpf
+	// gime_vcount.v:63
+	/*outline*/ value<2> p_top_2e_vstep_2e_lpf;
 	// \hdlname: sb v1 was
 	// gime_regsel.v:80
 	/*outline*/ value<1> p_sb_2e_v1_2e_was;
@@ -3589,6 +3592,9 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_9_5d__2e_m_2e_en;
+	// \hdlname: top hstep eol_n
+	// gime_hline.v:13   wire eol_n, eight_n;
+	/*outline*/ value<1> p_top_2e_hstep_2e_eol__n;
 	// \hdlname: sb f0 c0
 	// gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	/*outline*/ value<1> p_sb_2e_f0_2e_c0;
@@ -3626,6 +3632,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: sb f1 n_even
 	// gime_regsel.v:80
 	/*outline*/ value<1> p_sb_2e_f1_2e_n__even;
+	// \hdlname: top bl stop
+	// gime_hcount.v:20
+	/*outline*/ value<1> p_top_2e_bl_2e_stop;
 	// \hdlname: sb f2 c0
 	// gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	/*outline*/ value<1> p_sb_2e_f2_2e_c0;
@@ -3679,6 +3688,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: sb f4 n_even
 	// gime_regsel.v:80
 	/*outline*/ value<1> p_sb_2e_f4_2e_n__even;
+	// \hdlname: top hstep clear_n_before
+	// gime_hline.v:16   wire clear_n_before = reset_n & ~q; // still low at the edge itself
+	/*outline*/ value<1> p_top_2e_hstep_2e_clear__n__before;
 	// \hdlname: sb f5 c0
 	// gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	/*outline*/ value<1> p_sb_2e_f5_2e_c0;
@@ -3701,12 +3713,18 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_11_5d__2e_m_2e_en;
+	// \hdlname: top hstep clear_n_after
+	// gime_hline.v:17   wire clear_n_after = reset_n & ~q_next; // low as soon as the flip-flop has changed
+	/*outline*/ value<1> p_top_2e_hstep_2e_clear__n__after;
 	// \hdlname: sb f6 c0
 	// gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	/*outline*/ value<1> p_sb_2e_f6_2e_c0;
 	// \hdlname: sb f6 s0
 	// gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	/*outline*/ value<1> p_sb_2e_f6_2e_s0;
+	// \hdlname: top vrow nx
+	// gime_vrow.v:10   wire nx = ~x5; // V 4195
+	/*outline*/ value<1> p_top_2e_vrow_2e_nx;
 	// \hdlname: sb f6 was
 	// gime_regsel.v:80
 	/*outline*/ value<1> p_sb_2e_f6_2e_was;
@@ -3716,6 +3734,12 @@ struct p_gime86__chip : public module {
 	// \hdlname: sb f6 n_even
 	// gime_regsel.v:80
 	/*outline*/ value<1> p_sb_2e_f6_2e_n__even;
+	// \hdlname: top vrow hven
+	// gime_vrow.v:9
+	/*outline*/ value<1> p_top_2e_vrow_2e_hven;
+	// \hdlname: top vrow m128
+	// gime_vrow.v:9
+	/*outline*/ value<1> p_top_2e_vrow_2e_m128;
 	// \hdlname: sb r1 c0
 	// gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	/*outline*/ value<1> p_sb_2e_r1_2e_c0;
@@ -3747,12 +3771,9 @@ struct p_gime86__chip : public module {
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	/*outline*/ value<1> p_cells_5b_12_5d__2e_p_2e_en;
-	// \hdlname: top vrow nx
-	// gime_vrow.v:10   wire nx = ~x5; // V 4195
-	/*outline*/ value<1> p_top_2e_vrow_2e_nx;
-	// \hdlname: top vrow hven
+	// \hdlname: top vrow a
 	// gime_vrow.v:9
-	/*outline*/ value<1> p_top_2e_vrow_2e_hven;
+	/*outline*/ value<6> p_top_2e_vrow_2e_a;
 	// \hdlname: rs wr9x
 	// gime_regsel.v:19   output [15:0] wr9x, // write clock for FF90 + n; bits not read are 0
 	/*outline*/ value<16> p_rs_2e_wr9x;
@@ -3816,16 +3837,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: rs n23
 	// gime_regsel.v:51   wire n23 = ~(~a[3] & ~a[2] & a[1] & a[0] & ph); // column 15 11985
 	/*outline*/ value<1> p_rs_2e_n23;
-	// \hdlname: top vrow m128
-	// gime_vrow.v:9
-	/*outline*/ value<1> p_top_2e_vrow_2e_m128;
-	// \hdlname: top vrow a
-	// gime_vrow.v:9
-	/*outline*/ value<6> p_top_2e_vrow_2e_a;
-	// \hdlname: cells[12].m en
-	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-	/*outline*/ value<1> p_cells_5b_12_5d__2e_m_2e_en;
+	// \hdlname: top bl q_in
+	// gime_hcount.v:20
+	/*outline*/ value<1> p_top_2e_bl_2e_q__in;
 	// \hdlname: top vck run
 	// gime_vrow.v:24   wire run = ~hven; // V 4554
 	/*outline*/ value<1> p_top_2e_vck_2e_run;
@@ -3835,26 +3849,26 @@ struct p_gime86__chip : public module {
 	// \hdlname: top vck row_n
 	// gime_vrow.v:23
 	/*outline*/ value<1> p_top_2e_vck_2e_row__n;
+	// \hdlname: cells[12].m en
+	// gime86_chip.v:12
+	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	/*outline*/ value<1> p_cells_5b_12_5d__2e_m_2e_en;
 	// \hdlname: top vck hven
 	// gime_vrow.v:23
 	/*outline*/ value<1> p_top_2e_vck_2e_hven;
-	// \hdlname: cells[13].p en
-	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-	/*outline*/ value<1> p_cells_5b_13_5d__2e_p_2e_en;
 	// \hdlname: top vck t
 	// gime_vrow.v:23
 	/*outline*/ value<6> p_top_2e_vck_2e_t;
 	// \hdlname: top xck b
 	// gime_refresh.v:28   wire b = s1 ? div[4] : div[3]; // pins +140 (V 22643), +175 (V 23257 = N1 through a buffer)
 	/*outline*/ value<1> p_top_2e_xck_2e_b;
+	// \hdlname: cells[13].p en
+	// gime86_chip.v:12
+	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	/*outline*/ value<1> p_cells_5b_13_5d__2e_p_2e_en;
 	// \hdlname: top xck a
 	// gime_refresh.v:27   wire a = s1 ? ~div[6] : div[5]; // pins +35 (V 23228), +105 (V 22612)
 	/*outline*/ value<1> p_top_2e_xck_2e_a;
-	// \hdlname: cells[13].m en
-	// gime86_chip.v:12
-	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-	/*outline*/ value<1> p_cells_5b_13_5d__2e_m_2e_en;
 	// \hdlname: top xck s2
 	// gime_refresh.v:26   wire s1 = q & vis, s2 = p & vis;
 	/*outline*/ value<1> p_top_2e_xck_2e_s2;
@@ -3870,19 +3884,10 @@ struct p_gime86__chip : public module {
 	// \hdlname: top xck p
 	// gime_refresh.v:25
 	/*outline*/ value<1> p_top_2e_xck_2e_p;
-	// \hdlname: top dck f2
-	// gime_dotclock.v:36   input wire f2, // crystal / 2, 14.3 MHz: toggle flip-flop, column 1 13122-13620
-	/*outline*/ value<1> p_top_2e_dck_2e_f2;
-	// \hdlname: cells[14].p en
+	// \hdlname: cells[13].m en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-	/*outline*/ value<1> p_cells_5b_14_5d__2e_p_2e_en;
-	// \hdlname: top dck f1
-	// gime_dotclock.v:37   input wire f1, // crystal / 4: toggles when f2 = 1; column 1 12222-12779
-	/*outline*/ value<1> p_top_2e_dck_2e_f1;
-	// \hdlname: top dck t
-	// gime_dotclock.v:38   input wire t, // crystal / 8: toggles when f2 = f1 = 1; column 0 13584-14141
-	/*outline*/ value<1> p_top_2e_dck_2e_t;
+	/*outline*/ value<1> p_cells_5b_13_5d__2e_m_2e_en;
 	// \hdlname: top xl dn
 	// gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
 	/*outline*/ value<7> p_top_2e_xl_2e_dn;
@@ -3892,60 +3897,61 @@ struct p_gime86__chip : public module {
 	// \hdlname: top xl d
 	// gime_vaddr.v:8
 	/*outline*/ value<7> p_top_2e_xl_2e_d;
-	// \hdlname: cells[14].m en
+	// \hdlname: cells[14].p en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-	/*outline*/ value<1> p_cells_5b_14_5d__2e_m_2e_en;
+	/*outline*/ value<1> p_cells_5b_14_5d__2e_p_2e_en;
 	// \hdlname: top add hi[18].h s
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_s;
 	// \hdlname: top add hi[18].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_co;
-	// \hdlname: top dck n1
-	// gime_dotclock.v:39   input wire n1, // crystal / 16: toggles when f2 = f1 = t = 1; column 0 14495-15057
-	/*outline*/ value<1> p_top_2e_dck_2e_n1;
-	// \hdlname: top dck sel14
-	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
-	/*outline*/ value<1> p_top_2e_dck_2e_sel14;
-	// \hdlname: cells[15].p en
+	// \hdlname: cells[14].m en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-	/*outline*/ value<1> p_cells_5b_15_5d__2e_p_2e_en;
+	/*outline*/ value<1> p_cells_5b_14_5d__2e_m_2e_en;
 	// \hdlname: top add hi[17].h s
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_s;
 	// \hdlname: top add hi[17].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_co;
-	// \hdlname: top dck sel7
-	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
-	/*outline*/ value<1> p_top_2e_dck_2e_sel7;
-	// \hdlname: top dck sel3
-	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
-	/*outline*/ value<1> p_top_2e_dck_2e_sel3;
-	// \hdlname: cells[15].m en
+	// \hdlname: cells[15].p en
 	// gime86_chip.v:12
 	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
-	/*outline*/ value<1> p_cells_5b_15_5d__2e_m_2e_en;
+	/*outline*/ value<1> p_cells_5b_15_5d__2e_p_2e_en;
 	// \hdlname: top add hi[16].h s
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_s;
 	// \hdlname: top add hi[16].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_co;
-	// \hdlname: top dck none
-	// gime_dotclock.v:43   wire none = ~(sel14 | sel7 | sel3); // column 1 NOR3, output 19936
-	/*outline*/ value<1> p_top_2e_dck_2e_none;
+	// \hdlname: top rate a3
+	// gime_dotclock.v:17   wire a3 = ~(txt & hres[2]); // column 0 NAND2, output 18957
+	/*outline*/ value<1> p_top_2e_rate_2e_a3;
+	// \hdlname: cells[15].m en
+	// gime86_chip.v:12
+	// GAP 4 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
+	/*outline*/ value<1> p_cells_5b_15_5d__2e_m_2e_en;
 	// \hdlname: top add hi[15].h s
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_s;
 	// \hdlname: top add hi[15].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_co;
-	// \hdlname: top dck g14
-	// gime_dotclock.v:44   wire g14 = ~sel14; // column 1 inverter, output 19760
-	/*outline*/ value<1> p_top_2e_dck_2e_g14;
+	// \hdlname: top dck f2
+	// gime_dotclock.v:36   input wire f2, // crystal / 2, 14.3 MHz: toggle flip-flop, column 1 13122-13620
+	/*outline*/ value<1> p_top_2e_dck_2e_f2;
+	// \hdlname: top add hi[14].h s
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_s;
+	// \hdlname: top add hi[14].h co
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co;
+	// \hdlname: top dck f1
+	// gime_dotclock.v:37   input wire f1, // crystal / 4: toggles when f2 = 1; column 1 12222-12779
+	/*outline*/ value<1> p_top_2e_dck_2e_f1;
 	// \hdlname: port[0].p n_on
 	// gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	/*outline*/ value<1> p_port_5b_0_5d__2e_p_2e_n__on;
@@ -3988,27 +3994,27 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[0].p s
 	// gime_cpuport.v:4   input wire s, // high = drive the pin (V 3613 on the 1987, row 3675 on the 1986; gime_cpurd.v)
 	/*outline*/ value<1> p_port_5b_0_5d__2e_p_2e_s;
-	// \hdlname: top dck g7
-	// gime_dotclock.v:45   wire g7 = ~(sel7 & f1); // column 1 NAND2, output 19583
-	/*outline*/ value<1> p_top_2e_dck_2e_g7;
-	// \hdlname: top add hi[14].h s
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_s;
-	// \hdlname: top add hi[14].h co
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co;
-	// \hdlname: top dck g3
-	// gime_dotclock.v:46   wire g3 = ~(sel3 & f1 & t); // column 1 NAND3, output 19408
-	/*outline*/ value<1> p_top_2e_dck_2e_g3;
-	// \hdlname: top dck g1
-	// gime_dotclock.v:47   wire g1 = ~(none & f1 & t & ~n1); // column 1 NAND4, output 19233
-	/*outline*/ value<1> p_top_2e_dck_2e_g1;
+	// \hdlname: top dck t
+	// gime_dotclock.v:38   input wire t, // crystal / 8: toggles when f2 = f1 = 1; column 0 13584-14141
+	/*outline*/ value<1> p_top_2e_dck_2e_t;
 	// \hdlname: top add hi[13].h s
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_s;
 	// \hdlname: top add hi[13].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_co;
+	// \hdlname: top dck n1
+	// gime_dotclock.v:39   input wire n1, // crystal / 16: toggles when f2 = f1 = t = 1; column 0 14495-15057
+	/*outline*/ value<1> p_top_2e_dck_2e_n1;
+	// \hdlname: top dck sel14
+	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
+	/*outline*/ value<1> p_top_2e_dck_2e_sel14;
+	// \hdlname: top add hi[12].h s
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_s;
+	// \hdlname: top add hi[12].h co
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_co;
 	// \hdlname: port[1].p n_on
 	// gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	/*outline*/ value<1> p_port_5b_1_5d__2e_p_2e_n__on;
@@ -4024,9 +4030,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[1].p i2
 	// gime_cpuport.v:21   wire i2 = ~i1; // 8757
 	/*outline*/ value<1> p_port_5b_1_5d__2e_p_2e_i2;
-	// \hdlname: top dck gate
-	// gime_dotclock.v:48   wire gate = ~(g14 & g7 & g3 & g1); // column 2 NAND4, output 19061
-	/*outline*/ value<1> p_top_2e_dck_2e_gate;
+	// \hdlname: top dck sel7
+	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
+	/*outline*/ value<1> p_top_2e_dck_2e_sel7;
 	// \hdlname: port[1].p lo
 	// gime_cpuport.v:15   wire lo = ~(s & dn); // NAND2 8740, 8771 / 8760: 0 = pull the pin low
 	/*outline*/ value<1> p_port_5b_1_5d__2e_p_2e_lo;
@@ -4051,12 +4057,18 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[1].p pin
 	// gime_cpuport.v:5   input wire pin, // what the processor or the board puts on the pin
 	/*outline*/ value<1> p_port_5b_1_5d__2e_p_2e_pin;
-	// \hdlname: top add hi[12].h s
+	// \hdlname: top dck sel3
+	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
+	/*outline*/ value<1> p_top_2e_dck_2e_sel3;
+	// \hdlname: top add hi[11].h s
 	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_s;
-	// \hdlname: top add hi[12].h co
+	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_s;
+	// \hdlname: top add hi[11].h co
 	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_co;
+	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_co;
+	// \hdlname: top dck none
+	// gime_dotclock.v:43   wire none = ~(sel14 | sel7 | sel3); // column 1 NOR3, output 19936
+	/*outline*/ value<1> p_top_2e_dck_2e_none;
 	// \hdlname: port[2].p n_on
 	// gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	/*outline*/ value<1> p_port_5b_2_5d__2e_p_2e_n__on;
@@ -4072,6 +4084,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[2].p i2
 	// gime_cpuport.v:21   wire i2 = ~i1; // 8757
 	/*outline*/ value<1> p_port_5b_2_5d__2e_p_2e_i2;
+	// \hdlname: top add hi[10].h c
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_c;
 	// \hdlname: port[2].p lo
 	// gime_cpuport.v:15   wire lo = ~(s & dn); // NAND2 8740, 8771 / 8760: 0 = pull the pin low
 	/*outline*/ value<1> p_port_5b_2_5d__2e_p_2e_lo;
@@ -4096,21 +4111,27 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[2].p pin
 	// gime_cpuport.v:5   input wire pin, // what the processor or the board puts on the pin
 	/*outline*/ value<1> p_port_5b_2_5d__2e_p_2e_pin;
-	// \hdlname: top add hi[11].h s
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_s;
-	// \hdlname: top add hi[11].h co
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_co;
-	// \hdlname: top add hi[10].h c
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_c;
 	// \hdlname: top add hi[10].h s
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_s;
 	// \hdlname: top add hi[10].h co
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_co;
+	// \hdlname: top dck g14
+	// gime_dotclock.v:44   wire g14 = ~sel14; // column 1 inverter, output 19760
+	/*outline*/ value<1> p_top_2e_dck_2e_g14;
+	// \hdlname: top dck g7
+	// gime_dotclock.v:45   wire g7 = ~(sel7 & f1); // column 1 NAND2, output 19583
+	/*outline*/ value<1> p_top_2e_dck_2e_g7;
+	// \hdlname: top add hi[9].h c
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_c;
+	// \hdlname: top add hi[9].h s
+	// gime_vsum.v:14
+	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_s;
+	// \hdlname: top dck g3
+	// gime_dotclock.v:46   wire g3 = ~(sel3 & f1 & t); // column 1 NAND3, output 19408
+	/*outline*/ value<1> p_top_2e_dck_2e_g3;
 	// \hdlname: port[3].p n_on
 	// gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	/*outline*/ value<1> p_port_5b_3_5d__2e_p_2e_n__on;
@@ -4150,18 +4171,24 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[3].p pin
 	// gime_cpuport.v:5   input wire pin, // what the processor or the board puts on the pin
 	/*outline*/ value<1> p_port_5b_3_5d__2e_p_2e_pin;
-	// \hdlname: top add hi[9].h c
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_c;
-	// \hdlname: top add hi[9].h s
-	// gime_vsum.v:14
-	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_s;
+	// \hdlname: top dck g1
+	// gime_dotclock.v:47   wire g1 = ~(none & f1 & t & ~n1); // column 1 NAND4, output 19233
+	/*outline*/ value<1> p_top_2e_dck_2e_g1;
 	// \hdlname: top add hi[8].h c
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_8_5d__2e_h_2e_c;
 	// \hdlname: top add hi[8].h s
 	// gime_vsum.v:14
 	/*outline*/ value<1> p_top_2e_add_2e_hi_5b_8_5d__2e_h_2e_s;
+	// \hdlname: top dck gate
+	// gime_dotclock.v:48   wire gate = ~(g14 & g7 & g3 & g1); // column 2 NAND4, output 19061
+	/*outline*/ value<1> p_top_2e_dck_2e_gate;
+	// \hdlname: top add lo[7].f z
+	// gime_vsum.v:8
+	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z;
+	// \hdlname: top add lo[7].f s
+	// gime_vsum.v:8
+	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_s;
 	// \hdlname: port[4].p n_on
 	// gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	/*outline*/ value<1> p_port_5b_4_5d__2e_p_2e_n__on;
@@ -4201,12 +4228,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[4].p pin
 	// gime_cpuport.v:5   input wire pin, // what the processor or the board puts on the pin
 	/*outline*/ value<1> p_port_5b_4_5d__2e_p_2e_pin;
-	// \hdlname: top add lo[7].f z
-	// gime_vsum.v:8
-	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z;
-	// \hdlname: top add lo[7].f s
-	// gime_vsum.v:8
-	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_s;
 	// \hdlname: top add lo[7].f nxy
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_nxy;
@@ -4258,9 +4279,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[5].p pin
 	// gime_cpuport.v:5   input wire pin, // what the processor or the board puts on the pin
 	/*outline*/ value<1> p_port_5b_5_5d__2e_p_2e_pin;
-	// \hdlname: top pl stop
-	// gime_hcount.v:20
-	/*outline*/ value<1> p_top_2e_pl_2e_stop;
+	// \hdlname: top vstep last_n
+	// gime_vcount.v:64   wire last_n, first, final_; wire [7:0] sel_n;
+	/*outline*/ value<1> p_top_2e_vstep_2e_last__n;
 	// \hdlname: top rate hres
 	// gime_dotclock.v:7   input wire [2:1] hres, // [2] V 24602, inverse V 24232; [1] V 24488, inverse V 24427. HRES0 is not used here.
 	/*outline*/ value<2> p_top_2e_rate_2e_hres;
@@ -4282,9 +4303,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[6].p i2
 	// gime_cpuport.v:21   wire i2 = ~i1; // 8757
 	/*outline*/ value<1> p_port_5b_6_5d__2e_p_2e_i2;
-	// \hdlname: top rate a1
-	// gime_dotclock.v:15   wire a1 = ~(gfx & hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 18713
-	/*outline*/ value<1> p_top_2e_rate_2e_a1;
+	// \hdlname: top add lo[6].f z
+	// gime_vsum.v:8
+	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z;
 	// \hdlname: port[6].p lo
 	// gime_cpuport.v:15   wire lo = ~(s & dn); // NAND2 8740, 8771 / 8760: 0 = pull the pin low
 	/*outline*/ value<1> p_port_5b_6_5d__2e_p_2e_lo;
@@ -4309,27 +4330,6 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[6].p pin
 	// gime_cpuport.v:5   input wire pin, // what the processor or the board puts on the pin
 	/*outline*/ value<1> p_port_5b_6_5d__2e_p_2e_pin;
-	// \hdlname: top rate a2
-	// gime_dotclock.v:16   wire a2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19935
-	/*outline*/ value<1> p_top_2e_rate_2e_a2;
-	// \hdlname: top rate a3
-	// gime_dotclock.v:17   wire a3 = ~(txt & hres[2]); // column 0 NAND2, output 18957
-	/*outline*/ value<1> p_top_2e_rate_2e_a3;
-	// \hdlname: top rate b1
-	// gime_dotclock.v:20   wire b1 = ~(gfx & ~hres[2] & hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19238
-	/*outline*/ value<1> p_top_2e_rate_2e_b1;
-	// \hdlname: top rate b2
-	// gime_dotclock.v:21   wire b2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 20147
-	/*outline*/ value<1> p_top_2e_rate_2e_b2;
-	// \hdlname: top rate b3
-	// gime_dotclock.v:22   wire b3 = ~(gfx & hres[2] & hres[1] & cres[1]); // column 2 NAND4, output 20278
-	/*outline*/ value<1> p_top_2e_rate_2e_b3;
-	// \hdlname: top rate b4
-	// gime_dotclock.v:23   wire b4 = ~(txt & ~hres[2]); // column 1 NAND2, output 19869
-	/*outline*/ value<1> p_top_2e_rate_2e_b4;
-	// \hdlname: top add lo[6].f z
-	// gime_vsum.v:8
-	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z;
 	// \hdlname: top add lo[6].f s
 	// gime_vsum.v:8
 	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_s;
@@ -4342,6 +4342,12 @@ struct p_gime86__chip : public module {
 	// \hdlname: top add lo[6].f nyz
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_nyz;
+	// \hdlname: top add lo[6].f cb
+	// gime_vsum.v:11   wire cb = ~co;
+	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_cb;
+	// \hdlname: top rate a1
+	// gime_dotclock.v:15   wire a1 = ~(gfx & hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 18713
+	/*outline*/ value<1> p_top_2e_rate_2e_a1;
 	// \hdlname: port[7].p n_on
 	// gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	/*outline*/ value<1> p_port_5b_7_5d__2e_p_2e_n__on;
@@ -4357,9 +4363,9 @@ struct p_gime86__chip : public module {
 	// \hdlname: port[7].p i2
 	// gime_cpuport.v:21   wire i2 = ~i1; // 8757
 	/*outline*/ value<1> p_port_5b_7_5d__2e_p_2e_i2;
-	// \hdlname: top add lo[6].f cb
-	// gime_vsum.v:11   wire cb = ~co;
-	/*outline*/ value<1> p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_cb;
+	// \hdlname: top rate a2
+	// gime_dotclock.v:16   wire a2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19935
+	/*outline*/ value<1> p_top_2e_rate_2e_a2;
 	// \hdlname: port[7].p lo
 	// gime_cpuport.v:15   wire lo = ~(s & dn); // NAND2 8740, 8771 / 8760: 0 = pull the pin low
 	/*outline*/ value<1> p_port_5b_7_5d__2e_p_2e_lo;
@@ -4472,18 +4478,18 @@ struct p_gime86__chip : public module {
 	template<class ObserverT>
 	bool commit(ObserverT &observer) {
 		bool changed = false;
-		if (i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1019__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.commit(observer)) changed = true;
 		if (p_top_2e_rln_2e_line__n.commit(observer)) changed = true;
 		if (p_top_2e_rln_2e_first.commit(observer)) changed = true;
-		if (!(prev_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y == i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y)) changed = true;
+		if (!(prev_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y == i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y)) changed = true;
 		if (p_top_2e_gs_2e_q.commit(observer)) changed = true;
-		if (!(prev_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y == i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y)) changed = true;
+		if (!(prev_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y == i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y)) changed = true;
+		if (i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y.commit(observer)) changed = true;
 		if (p_top_2e_ro_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1059__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1065__Y.commit(observer)) changed = true;
 		if (p_top_2e_rc_5b_0_5d__2e_s_2e_q.commit(observer)) changed = true;
 		if (p_top_2e_rc_5b_1_5d__2e_s_2e_q.commit(observer)) changed = true;
 		if (p_top_2e_rc_5b_2_5d__2e_s_2e_q.commit(observer)) changed = true;
@@ -4494,6 +4500,7 @@ struct p_gime86__chip : public module {
 		if (!(prev_p_top_2e_ad_5b_4_5d__2e_s_2e_ck == p_top_2e_ad_5b_4_5d__2e_s_2e_ck)) changed = true;
 		if (p_top_2e_ad_5b_5_5d__2e_s_2e_q.commit(observer)) changed = true;
 		if (!(prev_p_top_2e_ad_5b_5_5d__2e_s_2e_ck == p_top_2e_ad_5b_5_5d__2e_s_2e_ck)) changed = true;
+		if (i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y.commit(observer)) changed = true;
 		if (p_top_2e_ad_5b_6_5d__2e_s_2e_q.commit(observer)) changed = true;
 		if (!(prev_p_top_2e_ad_5b_6_5d__2e_s_2e_ck == p_top_2e_ad_5b_6_5d__2e_s_2e_ck)) changed = true;
 		if (p_top_2e_ad_5b_7_5d__2e_s_2e_q.commit(observer)) changed = true;
@@ -4588,7 +4595,6 @@ struct p_gime86__chip : public module {
 		if (p_cells_5b_2_5d__2e_p_2e_q.commit(observer)) changed = true;
 		if (p_tm_2e_st_5b_8_5d__2e_s_2e_q.commit(observer)) changed = true;
 		if (!(prev_p_tm_2e_st_5b_8_5d__2e_s_2e_ck == p_tm_2e_st_5b_8_5d__2e_s_2e_ck)) changed = true;
-		if (i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1036__Y.commit(observer)) changed = true;
 		if (p_tm_2e_st_5b_9_5d__2e_s_2e_q.commit(observer)) changed = true;
 		if (!(prev_p_tm_2e_st_5b_9_5d__2e_s_2e_ck == p_tm_2e_st_5b_9_5d__2e_s_2e_ck)) changed = true;
 		if (p_cells_5b_2_5d__2e_m_2e_q.commit(observer)) changed = true;
@@ -4597,11 +4603,12 @@ struct p_gime86__chip : public module {
 		if (p_cells_5b_3_5d__2e_p_2e_q.commit(observer)) changed = true;
 		if (p_tm_2e_st_5b_11_5d__2e_s_2e_q.commit(observer)) changed = true;
 		if (!(prev_p_tm_2e_st_5b_11_5d__2e_s_2e_ck == p_tm_2e_st_5b_11_5d__2e_s_2e_ck)) changed = true;
-		if (!(prev_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y == i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y)) changed = true;
+		if (!(prev_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y == i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y)) changed = true;
 		if (p_high_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_3_5d__2e_m_2e_q.commit(observer)) changed = true;
 		if (p_low_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_4_5d__2e_p_2e_q.commit(observer)) changed = true;
+		if (i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1042__Y.commit(observer)) changed = true;
 		if (p_cells_5b_4_5d__2e_m_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_5_5d__2e_p_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_5_5d__2e_m_2e_q.commit(observer)) changed = true;
@@ -4616,38 +4623,37 @@ struct p_gime86__chip : public module {
 		if (p_eq_2e_qr.commit(observer)) changed = true;
 		if (p_eq_2e_er.commit(observer)) changed = true;
 		if (p_cells_5b_8_5d__2e_p_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
 		if (p_cells_5b_8_5d__2e_m_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1746__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1748__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1752__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1754__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
 		if (p_cells_5b_9_5d__2e_p_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
 		if (p_cells_5b_9_5d__2e_m_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
 		if (p_cells_5b_10_5d__2e_p_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
 		if (p_cells_5b_10_5d__2e_m_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
 		if (p_cells_5b_11_5d__2e_p_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
 		if (p_cells_5b_11_5d__2e_m_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
-		if (i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.commit(observer)) changed = true;
 		if (p_cells_5b_12_5d__2e_p_2e_q.commit(observer)) changed = true;
+		if (!(prev_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y == i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y)) changed = true;
 		if (p_cells_5b_12_5d__2e_m_2e_q.commit(observer)) changed = true;
-		if (!(prev_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y == i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y)) changed = true;
+		if (!(prev_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y == i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y)) changed = true;
 		if (p_cells_5b_13_5d__2e_p_2e_q.commit(observer)) changed = true;
-		if (!(prev_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y == i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y)) changed = true;
 		if (p_cells_5b_13_5d__2e_m_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_14_5d__2e_p_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_14_5d__2e_m_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_15_5d__2e_p_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_15_5d__2e_m_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1013__Y.commit(observer)) changed = true;
 		if (p_rq.commit(observer)) changed = true;
 		if (p_ffd.commit(observer)) changed = true;
 		if (p_vdg.commit(observer)) changed = true;
@@ -4738,16 +4744,16 @@ void p_gime86__chip::reset() {
 
 bool p_gime86__chip::eval(performer *performer) {
 	bool converged = false;
-	bool negedge_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y = this->negedge_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y();
-	bool negedge_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y = this->negedge_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y();
-	bool posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y = this->posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y();
-	bool negedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y = this->negedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y();
+	bool negedge_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y = this->negedge_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y();
+	bool negedge_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y = this->negedge_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y();
 	bool negedge_p_top_2e_rc_5b_0_5d__2e_s_2e_q = this->negedge_p_top_2e_rc_5b_0_5d__2e_s_2e_q();
 	bool negedge_p_top_2e_rc_5b_1_5d__2e_s_2e_q = this->negedge_p_top_2e_rc_5b_1_5d__2e_s_2e_q();
 	bool negedge_p_top_2e_rc_5b_2_5d__2e_s_2e_q = this->negedge_p_top_2e_rc_5b_2_5d__2e_s_2e_q();
 	bool posedge_p_top_2e_ad_5b_3_5d__2e_s_2e_ck = this->posedge_p_top_2e_ad_5b_3_5d__2e_s_2e_ck();
 	bool posedge_p_top_2e_ad_5b_4_5d__2e_s_2e_ck = this->posedge_p_top_2e_ad_5b_4_5d__2e_s_2e_ck();
 	bool posedge_p_top_2e_ad_5b_5_5d__2e_s_2e_ck = this->posedge_p_top_2e_ad_5b_5_5d__2e_s_2e_ck();
+	bool posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y = this->posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y();
+	bool negedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y = this->negedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y();
 	bool posedge_p_top_2e_ad_5b_6_5d__2e_s_2e_ck = this->posedge_p_top_2e_ad_5b_6_5d__2e_s_2e_ck();
 	bool posedge_p_top_2e_ad_5b_7_5d__2e_s_2e_ck = this->posedge_p_top_2e_ad_5b_7_5d__2e_s_2e_ck();
 	bool negedge_p_top_2e_ad_5b_8_5d__2e_s_2e_q = this->negedge_p_top_2e_ad_5b_8_5d__2e_s_2e_q();
@@ -4795,17 +4801,17 @@ bool p_gime86__chip::eval(performer *performer) {
 	bool posedge_p_tm_2e_st_5b_9_5d__2e_s_2e_ck = this->posedge_p_tm_2e_st_5b_9_5d__2e_s_2e_ck();
 	bool posedge_p_tm_2e_st_5b_10_5d__2e_s_2e_ck = this->posedge_p_tm_2e_st_5b_10_5d__2e_s_2e_ck();
 	bool posedge_p_tm_2e_st_5b_11_5d__2e_s_2e_ck = this->posedge_p_tm_2e_st_5b_11_5d__2e_s_2e_ck();
-	bool negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y = this->negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y();
-	bool negedge_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y = this->negedge_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y();
-	bool negedge_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y = this->negedge_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y();
+	bool negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y = this->negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y();
+	bool negedge_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y = this->negedge_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y();
+	bool negedge_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y = this->negedge_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y();
 	bool posedge_p_ck = this->posedge_p_ck();
 	bool negedge_p_ck = this->negedge_p_ck();
-	prev_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y = i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y;
-	prev_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y = i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y.curr;
-	prev_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y = i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y;
-	prev_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y = i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y;
-	prev_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y = i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y;
-	prev_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y = i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y;
+	prev_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y = i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y;
+	prev_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y = i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y.curr;
+	prev_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y = i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y;
+	prev_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y = i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y;
+	prev_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y = i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y;
+	prev_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y = i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y;
 	prev_p_bk_2e_s0 = p_bk_2e_s0.curr;
 	prev_p_ck = p_ck;
 	prev_p_irq_2e_cf = p_irq_2e_cf;
@@ -4854,30 +4860,15 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime_vsum.v:8
 	value<1> p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_z;
 	// gime_dotclock.v:18   assign sel14 = ~(a1 & a2 & a3);
-	value<1> i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_677__Y;
+	value<1> i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_683__Y;
 	// \hdlname: top add lo[4].f x
 	// gime_vsum.v:8
 	value<1> p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_x;
 	// \hdlname: top add lo[4].f z
 	// gime_vsum.v:8
 	value<1> p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_z;
-	// \hdlname: top lines coco
-	// gime_lines.v:6   wire coco = ~coco3; // 16 5618 -> 5582 = V 7312 / V 7311
-	value<1> p_top_2e_lines_2e_coco;
-	// \hdlname: top lines nv0
-	// gime_lines.v:7   wire nv0 = ~v[0], nv1 = ~v[1], nv2 = ~v[2]; // V 7460 (15 7086 -> 7051), V 7502 (15 6144 -> 6180), V 7534
-	value<1> p_top_2e_lines_2e_nv0;
-	// \hdlname: top lines nv1
-	// gime_lines.v:7   wire nv0 = ~v[0], nv1 = ~v[1], nv2 = ~v[2]; // V 7460 (15 7086 -> 7051), V 7502 (15 6144 -> 6180), V 7534
-	value<1> p_top_2e_lines_2e_nv1;
-	// \hdlname: top lines nv2
-	// gime_lines.v:7   wire nv0 = ~v[0], nv1 = ~v[1], nv2 = ~v[2]; // V 7460 (15 7086 -> 7051), V 7502 (15 6144 -> 6180), V 7534
-	value<1> p_top_2e_lines_2e_nv2;
-	// \hdlname: top lines txt_n
-	// gime_lines.v:9   wire txt_n = ~(coco & ag_n); // 16 NAND2 5794, 5864 -> 5828
-	value<1> p_top_2e_lines_2e_txt__n;
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	value<1> i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y;
+	value<1> i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y;
 	// \hdlname: top vlow adder lo[3].f cb
 	// gime_vsum.v:11   wire cb = ~co;
 	value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_cb;
@@ -4887,6 +4878,15 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top vlow adder lo[3].f x
 	// gime_vsum.v:8
 	value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x;
+	// \hdlname: top lines coco
+	// gime_lines.v:6   wire coco = ~coco3; // 16 5618 -> 5582 = V 7312 / V 7311
+	value<1> p_top_2e_lines_2e_coco;
+	// \hdlname: top lines nv0
+	// gime_lines.v:7   wire nv0 = ~v[0], nv1 = ~v[1], nv2 = ~v[2]; // V 7460 (15 7086 -> 7051), V 7502 (15 6144 -> 6180), V 7534
+	value<1> p_top_2e_lines_2e_nv0;
+	// \hdlname: top lines nv1
+	// gime_lines.v:7   wire nv0 = ~v[0], nv1 = ~v[1], nv2 = ~v[2]; // V 7460 (15 7086 -> 7051), V 7502 (15 6144 -> 6180), V 7534
+	value<1> p_top_2e_lines_2e_nv1;
 	// \hdlname: top vlow adder lo[4].f cb
 	// gime_vsum.v:11   wire cb = ~co;
 	value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_cb;
@@ -4899,6 +4899,12 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top vlow adder lo[4].f x
 	// gime_vsum.v:8
 	value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_x;
+	// \hdlname: top lines nv2
+	// gime_lines.v:7   wire nv0 = ~v[0], nv1 = ~v[1], nv2 = ~v[2]; // V 7460 (15 7086 -> 7051), V 7502 (15 6144 -> 6180), V 7534
+	value<1> p_top_2e_lines_2e_nv2;
+	// \hdlname: top lines txt_n
+	// gime_lines.v:9   wire txt_n = ~(coco & ag_n); // 16 NAND2 5794, 5864 -> 5828
+	value<1> p_top_2e_lines_2e_txt__n;
 	// \hdlname: top vlow adder lo[5].f cb
 	// gime_vsum.v:11   wire cb = ~co;
 	value<1> p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb;
@@ -4921,9 +4927,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime_vsum.v:14
 	value<1> p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_c;
 	// gime_lines.v:18   assign code[1] = ~(l1_n & txt_n & c_n & d_n); // 16 NAND4 5932, 5969, 6002, 6037 -> 5897 = V 6809
-	value<1> i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1113__Y;
+	value<1> i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1119__Y;
 	// gime_lines.v:19   assign code[2] = ~(l2_n & txt_n); // 16 NAND2 5688, 5757 -> 5723 = V 6266
-	value<1> i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1115__Y;
+	value<1> i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1121__Y;
 	// \hdlname: top ram w
 	// gime_ramctl.v:24   wire w = ~((ras_n & cas_n) | rw | g); // AND-OR-INVERT 3 12600 (12600, 12635, 12707, 12739), output 12670
 	value<1> p_top_2e_ram_2e_w;
@@ -4942,8 +4948,6 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top ram t1
 	// gime_ramctl.v:5   input wire t1, l1, t2, // ring taps: V 23204 (FF3 14697), latch 2 13370 true output 13650, V 23750 (FF0)
 	value<1> p_top_2e_ram_2e_t1;
-	// gime_mode.v:35   assign attr_en = ~(old1_n & old2_n & cres_n);
-	value<1> i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y;
 	// \hdlname: top cs l2
 	// gime_ramctl.v:33   input wire l2, // second ring latch, 2 13370, true output -> V 23321 -> 14487
 	value<1> p_top_2e_cs_2e_l2;
@@ -4956,8 +4960,8 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top zm s1
 	// gime_zmux.v:9   input wire s1, // column 2 14660, gime_colsel in gime_ramctl.v: 0 = row, first; 1 = column, 1 clock after RAS falls
 	value<1> p_top_2e_zm_2e_s1;
-	// gime_mode.v:41   assign hres[1] = ~(h1 & h2 & h3);
-	value<1> i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y;
+	// gime_mode.v:35   assign attr_en = ~(old1_n & old2_n & cres_n);
+	value<1> i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y;
 	// \hdlname: top fa txt
 	// gime_fetch.v:9   input wire gfx, txt,
 	value<1> p_top_2e_fa_2e_txt;
@@ -4967,11 +4971,16 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top fa c64
 	// gime_fetch.v:6   input wire c32, c64, c128, // crystal / 32, / 64, / 128. c64 is the INVERSE output (V 23258 from 16261), c128 the true one (15499)
 	value<1> p_top_2e_fa_2e_c64;
+	// gime_mode.v:41   assign hres[1] = ~(h1 & h2 & h3);
+	value<1> i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y;
 	// gime_load.v:23   assign load = ~(en_n | pulse_n); // column 3 NOR2, output 18147, then the buffer
-	value<1> i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y;
+	value<1> i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y;
 	// \hdlname: top ld pulse_n
 	// gime_load.v:4   input wire pulse_n, // column 2 NAND2, output 14904 (V 22583): low in counts 6 and 7 of every 8 crystal clocks (ring_taps.v); the dot clock edge in count 7 loads
 	value<1> p_top_2e_ld_2e_pulse__n;
+	// \hdlname: top vl u b4
+	// gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
+	value<1> p_top_2e_vl_2e_u_2e_b4;
 	// \hdlname: top of txt
 	// gime_oldfont.v:15   wire old = ~coco3, txt = ~ag;
 	value<1> p_top_2e_of_2e_txt;
@@ -4981,15 +4990,18 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top ts p
 	// gime_textshift.v:6
 	value<5> p_top_2e_ts_2e_p;
+	// \hdlname: top vl u b9
+	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
+	value<1> p_top_2e_vl_2e_u_2e_b9;
 	// \hdlname: top tp underline
 	// gime_textpixel.v:9   input wire underline, // from gime_rowdecode
 	value<1> p_top_2e_tp_2e_underline;
+	// \hdlname: top vl u a2
+	// gime_vcount.v:23   wire a1 = ~&{~a[3],~a[2],~a[1],a[0]}, a2 = ~&{~a[3],~a[2],a[1],~a[0]}, a3 = ~&{~a[4],~a[3],~a[2],a[1],a[0]};
+	value<1> p_top_2e_vl_2e_u_2e_a2;
 	// \hdlname: top bs d
 	// gime_fetch.v:57   output wire [7:0] d // to gime_gfxnext
 	value<8> p_top_2e_bs_2e_d;
-	// \hdlname: top vl u b4
-	// gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
-	value<1> p_top_2e_vl_2e_u_2e_b4;
 	// \hdlname: top bs gfx
 	// gime_fetch.v:53   input wire gfx,
 	value<1> p_top_2e_bs_2e_gfx;
@@ -5014,12 +5026,6 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top gs n sh
 	// gime_gfx.v:26   wire [7:0] sh;
 	value<8> p_top_2e_gs_2e_n_2e_sh;
-	// \hdlname: top vl u b9
-	// gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	value<1> p_top_2e_vl_2e_u_2e_b9;
-	// \hdlname: top vl u a2
-	// gime_vcount.v:23   wire a1 = ~&{~a[3],~a[2],~a[1],a[0]}, a2 = ~&{~a[3],~a[2],a[1],~a[0]}, a3 = ~&{~a[4],~a[3],~a[2],a[1],a[0]};
-	value<1> p_top_2e_vl_2e_u_2e_a2;
 	// \hdlname: top vl u a4
 	// gime_vcount.v:24   wire a4 = ~&{~a[3],a[2],~a[1],~a[0]}, a14 = ~&{a[3:1],~a[0]}, a15 = ~&a[3:0];
 	value<1> p_top_2e_vl_2e_u_2e_a4;
@@ -5030,26 +5036,20 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime_vcount.v:25   wire a16 = ~&{a[4],~a[3:0]}, a17 = ~&{a[4],~a[3:1],a[0]};
 	value<1> p_top_2e_vl_2e_u_2e_a16;
 	// gime_vcount.v:10   assign sel_n[0] = ~&{~h50, ~lpf[1], ~lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2122__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2128__Y;
 	// gime_vcount.v:11   assign sel_n[1] = ~&{~h50, ~lpf[1], lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2126__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2132__Y;
 	// \hdlname: top gc cres1
 	// gime_gfx.v:61   input wire graphics, coco3, cres1, attr_en, // all from gime_mode
 	value<1> p_top_2e_gc_2e_cres1;
 	// gime_vcount.v:13   assign sel_n[3] = ~&{~h50, lpf[1], lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2133__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2139__Y;
 	// gime_vcount.v:14   assign sel_n[4] = ~&{ h50, ~lpf[1], ~lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2137__Y;
-	// \hdlname: top hgt x5
-	// gime_hcount.v:7
-	value<1> p_top_2e_hgt_2e_x5;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2143__Y;
 	// gime_vcount.v:15   assign sel_n[5] = ~&{ h50, ~lpf[1], lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2140__Y;
-	// \hdlname: top hgt p_idle
-	// gime_hcount.v:7
-	value<1> p_top_2e_hgt_2e_p__idle;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2146__Y;
 	// gime_vcount.v:17   assign sel_n[7] = ~&{ h50, lpf[1], lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2145__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2151__Y;
 	// \hdlname: top ot attr_n
 	// gime_oldtext.v:20   wire attr_n = ~attr_en; // column 6 inverter, output 15908
 	value<1> p_top_2e_ot_2e_attr__n;
@@ -5062,8 +5062,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top ot pix
 	// gime_oldtext.v:13   input wire pix, // foreground pixel, column 7 rows 15873 and 16397, column 6 row 16120
 	value<1> p_top_2e_ot_2e_pix;
-	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_352__Y;
+	// \hdlname: top hgt x5
+	// gime_hcount.v:7
+	value<1> p_top_2e_hgt_2e_x5;
 	// \hdlname: top os left
 	// gime_oldsemi.v:17   wire left = ~right; // V 18352 (column 7 inverter 19117 -> 19079 makes `right` from it). V 15912 is the same wire
 	value<1> p_top_2e_os_2e_left;
@@ -5076,10 +5077,11 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top os right
 	// gime_oldsemi.v:11   input wire right, // V 17706 / V 15649: 1 = right half. = text AND NOT HRES2 AND the half-character clock
 	value<1> p_top_2e_os_2e_right;
+	// \hdlname: top hgt p_idle
+	// gime_hcount.v:7
+	value<1> p_top_2e_hgt_2e_p__idle;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_344__Y;
-	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_336__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_347__Y;
 	// \hdlname: top og0 four
 	// gime_oldgfx.v:12   wire four = ~gm0; // latch 103's inverse output -> V 13180 (lower) -> V 14988 -> V 18568
 	value<1> p_top_2e_og0_2e_four;
@@ -5087,9 +5089,11 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime_oldgfx.v:11   wire old = ~coco3;
 	value<1> p_top_2e_og0_2e_old;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_328__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_339__Y;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_320__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_331__Y;
+	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_323__Y;
 	// \hdlname: top tc pix_n
 	// gime_textcolor.v:26   wire pix_n = ~pix; // column 4 inverter, output 20066
 	value<1> p_top_2e_tc_2e_pix__n;
@@ -5108,38 +5112,40 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top tc m
 	// gime_textcolor.v:11   input wire k, m, n, // enables of a second, identical pair of terms on bits 1 and 2: k = screen byte bit 7 (V 19830, column 6 row 21558),
 	value<1> p_top_2e_tc_2e_m;
+	// \hdlname: top bd o red_n
+	// gime_border.v:12
+	value<1> p_top_2e_bd_2e_o_2e_red__n;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_312__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_315__Y;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_304__Y;
-	// gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	value<1> i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_39_24_or_24_426__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_307__Y;
+	// gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	value<1> i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_41_24_or_24_432__Y;
 	// \hdlname: top bd bn
-	// gime_border.v:33   wire bn, gln, ghn;
+	// gime_border.v:35   wire bn, gln, ghn, rn;
 	value<1> p_top_2e_bd_2e_bn;
 	// \hdlname: top bd vborder
-	// gime_border.v:28   input hborder, vborder, // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
+	// gime_border.v:30   input hborder, vborder, // V 11469 = V 11482, and V 18177 = V 13674 = V 12408
 	value<1> p_top_2e_bd_2e_vborder;
 	// \hdlname: top bd vblank
-	// gime_border.v:27   input vblank, // V 16316 = V 12695: the 7 lines around field sync
+	// gime_border.v:29   input vblank, // V 16316 = V 12695: the 7 lines around field sync
 	value<1> p_top_2e_bd_2e_vblank;
 	// \hdlname: top bd hblank
-	// gime_border.v:26   input hblank, // V 6186: on from count 109 to 16
+	// gime_border.v:28   input hblank, // V 6186: on from count 109 to 16
 	value<1> p_top_2e_bd_2e_hblank;
-	// \hdlname: top bd old_red_n
-	// gime_border.v:25   input ag, gm2, gm1, css, old_red_n,
-	value<1> p_top_2e_bd_2e_old__red__n;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_296__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_299__Y;
+	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_291__Y;
 	// \hdlname: top bu win_in
 	// gime_hline.v:53
 	value<1> p_top_2e_bu_2e_win__in;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_288__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_283__Y;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_280__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_275__Y;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_272__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_267__Y;
 	// \hdlname: top cg burst_on
 	// gime_composite.v:70   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
 	value<1> p_top_2e_cg_2e_burst__on;
@@ -5162,15 +5168,15 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime_composite.v:41
 	value<6> p_top_2e_cg_2e_pal;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_265__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_260__Y;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_258__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_253__Y;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_251__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_246__Y;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_244__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_239__Y;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_237__Y;
+	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_232__Y;
 	// \hdlname: top og
 	// gime86_top.v:156   wire [3:0] let, blk, color, color_d; wire [3:1] og;
 	value<3> p_top_2e_og;
@@ -5290,9 +5296,6 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top rd l
 	// gime_rowdecode.v:12   wire [2:0] l = lpr, ln = ~lpr;
 	value<3> p_top_2e_rd_2e_l;
-	// \hdlname: top bl ck
-	// gime_hcount.v:20
-	value<1> p_top_2e_bl_2e_ck;
 	// \hdlname: cr ram
 	// gime_cpurd.v:5   input wire ram, // gime_ramsel.v
 	value<1> p_cr_2e_ram;
@@ -5329,6 +5332,12 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: ds cts
 	// gime_devsel.v:17   wire cts = ~(rom_ext & rom_en); // 15 17321
 	value<1> p_ds_2e_cts;
+	// \hdlname: top sh not15
+	// gime_semihalf.v:12   wire not15 = ~&row; // 1986 column 11 / 1987 20 19618 NAND4: 19642, 19677, 19712, 19746 -> 19781
+	value<1> p_top_2e_sh_2e_not15;
+	// \hdlname: top sh code110
+	// gime_semihalf.v:11   wire code110 = ~(~lpr[2] | ~lpr[1] | lpr[0]); // 1986 column 16, 9147 / 1987 22 18644 NOR3: 18767, 18732, 18698 -> 18663
+	value<1> p_top_2e_sh_2e_code110;
 	// \hdlname: ro ty
 	// gime_romsel.v:5
 	value<1> p_ro_2e_ty;
@@ -5359,12 +5368,13 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: ro y
 	// gime_romsel.v:14   wire y = ~m[14]; // 16 20634
 	value<1> p_ro_2e_y;
-	// \hdlname: top sh not15
-	// gime_semihalf.v:12   wire not15 = ~&row; // 1986 column 11 / 1987 20 19618 NAND4: 19642, 19677, 19712, 19746 -> 19781
-	value<1> p_top_2e_sh_2e_not15;
-	// \hdlname: top sh code110
-	// gime_semihalf.v:11   wire code110 = ~(~lpr[2] | ~lpr[1] | lpr[0]); // 1986 column 16, 9147 / 1987 22 18644 NOR3: 18767, 18732, 18698 -> 18663
-	value<1> p_top_2e_sh_2e_code110;
+	// \hdlname: top bl ck
+	// gime_hcount.v:20
+	value<1> p_top_2e_bl_2e_ck;
+	// gime_vsel.v:10   assign m64 = ~( p | ~q); // 21273
+	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y;
+	// gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
+	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y;
 	// \hdlname: rsl nff
 	// gime_ramsel.v:4   input wire nff, // V 7279 = 15947 / 16161: 0 for FF00-FFFF (column 14 NAND8)
 	value<1> p_rsl_2e_nff;
@@ -5374,13 +5384,11 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: rsl t
 	// gime_ramsel.v:10   wire t = ~(~&{nff, m[16], m[17], m[18]}); // NAND4 17 21531 (21531 nff), inverter 18 21634: top 64K, page FF excepted
 	value<1> p_rsl_2e_t;
-	// gime_vsel.v:10   assign m64 = ~( p | ~q); // 21273
-	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y;
-	// gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
-	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2400__Y;
 	// \hdlname: mm d
 	// gime_mmu.v:29   input wire [5:0] d, // the array's outputs, D0-D5
 	value<6> p_mm_2e_d;
+	// gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
+	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y;
 	// \hdlname: arw e2
 	// gime_arrayrw.v:6   input wire e2, // CPU read AND FF91 bit 2 (undocumented)
 	value<1> p_arw_2e_e2;
@@ -5393,13 +5401,14 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: arw mmu_n
 	// gime_arrayrw.v:13   wire mmu_n = ~(mmu & e); // NAND2 9 12654 (E), 12723 (select); out 12691 -> V 14968
 	value<1> p_arw_2e_mmu__n;
-	// \hdlname: top bl q_in
-	// gime_hcount.v:20
-	value<1> p_top_2e_bl_2e_q__in;
+	// \hdlname: top vsel q
+	// gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
+	value<1> p_top_2e_vsel_2e_q;
+	// \hdlname: top vsel p
 	// gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
-	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y;
+	value<1> p_top_2e_vsel_2e_p;
 	// gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
-	value<1> i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_388__Y;
+	value<1> i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y;
 	// \hdlname: eq fast
 	// gime_eq.v:7   output wire fast, q, e // e = pin E, q = pin Q
 	value<1> p_eq_2e_fast;
@@ -5409,12 +5418,6 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: eq eck
 	// gime_eq.v:16   wire eck = ~(eg | ~f1);
 	value<1> p_eq_2e_eck;
-	// \hdlname: top vsel q
-	// gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
-	value<1> p_top_2e_vsel_2e_q;
-	// \hdlname: top vsel p
-	// gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
-	value<1> p_top_2e_vsel_2e_p;
 	// \hdlname: tb n_odd
 	// gime_regsel.v:80
 	value<1> p_tb_2e_n__odd;
@@ -5436,16 +5439,19 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: sb f5 page_n
 	// gime_regsel.v:80
 	value<1> p_sb_2e_f5_2e_page__n;
-	// \hdlname: is page_n
-	// gime_regsel.v:63   wire page_n = ~(a[15:4] == 12'hFF9);
-	value<1> p_is_2e_page__n;
 	// \hdlname: top vrow nx
 	// gime_vrow.v:10   wire nx = ~x5; // V 4195
 	value<1> p_top_2e_vrow_2e_nx;
+	// \hdlname: top vrow m128
+	// gime_vrow.v:9
+	value<1> p_top_2e_vrow_2e_m128;
+	// \hdlname: is page_n
+	// gime_regsel.v:63   wire page_n = ~(a[15:4] == 12'hFF9);
+	value<1> p_is_2e_page__n;
 	// gime_regsel.v:66   assign rd92 = ~(n2 | page_n | ~e);
-	value<1> i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y;
+	value<1> i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y;
 	// gime_regsel.v:67   assign rd93 = ~(n3 | page_n | ~e);
-	value<1> i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1717__Y;
+	value<1> i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y;
 	// \hdlname: rs ff
 	// gime_regsel.v:24   wire ff = &a[15:8]; // V 6797
 	value<1> p_rs_2e_ff;
@@ -5461,11 +5467,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: rs page2x_n
 	// gime_regsel.v:28   wire page2x_n = ~(ff & ~a[7] & ~a[6] & a[5] & ~a[4]); // V 7873, column 16 12716, NAND5
 	value<1> p_rs_2e_page2x__n;
-	// \hdlname: top vrow m128
-	// gime_vrow.v:9
-	value<1> p_top_2e_vrow_2e_m128;
-	// gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
-	value<1> i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y;
+	// \hdlname: top bl q_in
+	// gime_hcount.v:20
+	value<1> p_top_2e_bl_2e_q__in;
 	// \hdlname: top vck run
 	// gime_vrow.v:24   wire run = ~hven; // V 4554
 	value<1> p_top_2e_vck_2e_run;
@@ -5475,11 +5479,11 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top vck t
 	// gime_vrow.v:23
 	value<6> p_top_2e_vck_2e_t;
-	// gime_regsel.v:47   2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
-	value<1> i_flatten_5c_rs_2e__24_gime__regsel_2e_v_3a_47_24_or_24_1638__Y;
 	// \hdlname: top xck s1
 	// gime_refresh.v:26   wire s1 = q & vis, s2 = p & vis;
 	value<1> p_top_2e_xck_2e_s1;
+	// gime_regsel.v:47   2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
+	value<1> i_flatten_5c_rs_2e__24_gime__regsel_2e_v_3a_47_24_or_24_1644__Y;
 	// \hdlname: top xl dn
 	// gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
 	value<7> p_top_2e_xl_2e_dn;
@@ -5489,18 +5493,14 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top add hi[18].h s
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_s;
+	// gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
+	value<1> i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y;
 	// \hdlname: top add hi[17].h s
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_s;
 	// \hdlname: top add hi[17].h co
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_co;
-	// \hdlname: top dck sel7
-	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
-	value<1> p_top_2e_dck_2e_sel7;
-	// \hdlname: top dck sel3
-	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
-	value<1> p_top_2e_dck_2e_sel3;
 	// \hdlname: top add hi[16].h s
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_s;
@@ -5513,6 +5513,12 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: top add hi[15].h co
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_co;
+	// \hdlname: top add hi[14].h s
+	// gime_vsum.v:14
+	value<1> p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_s;
+	// \hdlname: top add hi[14].h co
+	// gime_vsum.v:14
+	value<1> p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co;
 	// \hdlname: port[0].p p_on
 	// gime_cpuport.v:24   wire p_on = ~s & ~i3; // two transistors in line: S itself on 8878, data on 8858
 	value<1> p_port_5b_0_5d__2e_p_2e_p__on;
@@ -5525,57 +5531,63 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: port[0].p s
 	// gime_cpuport.v:4   input wire s, // high = drive the pin (V 3613 on the 1987, row 3675 on the 1986; gime_cpurd.v)
 	value<1> p_port_5b_0_5d__2e_p_2e_s;
-	// \hdlname: top add hi[14].h s
-	// gime_vsum.v:14
-	value<1> p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_s;
-	// \hdlname: top add hi[14].h co
-	// gime_vsum.v:14
-	value<1> p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co;
 	// \hdlname: top add hi[13].h s
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_s;
 	// \hdlname: top add hi[13].h co
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_co;
-	// \hdlname: port[1].p p_on
-	// gime_cpuport.v:24   wire p_on = ~s & ~i3; // two transistors in line: S itself on 8878, data on 8858
-	value<1> p_port_5b_1_5d__2e_p_2e_p__on;
-	// \hdlname: port[1].p in_en
-	// gime_cpuport.v:9   output wire in_en, // the slice drives the inner bus
-	value<1> p_port_5b_1_5d__2e_p_2e_in__en;
-	// \hdlname: port[1].p out
-	// gime_cpuport.v:8   output wire out, // and what it puts out
-	value<1> p_port_5b_1_5d__2e_p_2e_out;
 	// \hdlname: top add hi[12].h s
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_s;
 	// \hdlname: top add hi[12].h co
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_co;
-	// \hdlname: port[2].p p_on
+	// \hdlname: port[1].p p_on
 	// gime_cpuport.v:24   wire p_on = ~s & ~i3; // two transistors in line: S itself on 8878, data on 8858
-	value<1> p_port_5b_2_5d__2e_p_2e_p__on;
-	// \hdlname: port[2].p in_en
+	value<1> p_port_5b_1_5d__2e_p_2e_p__on;
+	// \hdlname: top dck sel7
+	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
+	value<1> p_top_2e_dck_2e_sel7;
+	// \hdlname: port[1].p in_en
 	// gime_cpuport.v:9   output wire in_en, // the slice drives the inner bus
-	value<1> p_port_5b_2_5d__2e_p_2e_in__en;
-	// \hdlname: port[2].p out
+	value<1> p_port_5b_1_5d__2e_p_2e_in__en;
+	// \hdlname: port[1].p out
 	// gime_cpuport.v:8   output wire out, // and what it puts out
-	value<1> p_port_5b_2_5d__2e_p_2e_out;
+	value<1> p_port_5b_1_5d__2e_p_2e_out;
+	// \hdlname: top dck sel3
+	// gime_dotclock.v:40   input wire sel14, sel7, sel3,
+	value<1> p_top_2e_dck_2e_sel3;
 	// \hdlname: top add hi[11].h s
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_s;
 	// \hdlname: top add hi[11].h co
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_co;
+	// \hdlname: port[2].p p_on
+	// gime_cpuport.v:24   wire p_on = ~s & ~i3; // two transistors in line: S itself on 8878, data on 8858
+	value<1> p_port_5b_2_5d__2e_p_2e_p__on;
 	// \hdlname: top add hi[10].h c
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_c;
+	// \hdlname: port[2].p in_en
+	// gime_cpuport.v:9   output wire in_en, // the slice drives the inner bus
+	value<1> p_port_5b_2_5d__2e_p_2e_in__en;
+	// \hdlname: port[2].p out
+	// gime_cpuport.v:8   output wire out, // and what it puts out
+	value<1> p_port_5b_2_5d__2e_p_2e_out;
 	// \hdlname: top add hi[10].h s
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_s;
 	// \hdlname: top add hi[10].h co
 	// gime_vsum.v:14
 	value<1> p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_co;
+	// \hdlname: top add hi[9].h c
+	// gime_vsum.v:14
+	value<1> p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_c;
+	// \hdlname: top add hi[9].h s
+	// gime_vsum.v:14
+	value<1> p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_s;
 	// \hdlname: port[3].p p_on
 	// gime_cpuport.v:24   wire p_on = ~s & ~i3; // two transistors in line: S itself on 8878, data on 8858
 	value<1> p_port_5b_3_5d__2e_p_2e_p__on;
@@ -5585,12 +5597,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: port[3].p out
 	// gime_cpuport.v:8   output wire out, // and what it puts out
 	value<1> p_port_5b_3_5d__2e_p_2e_out;
-	// \hdlname: top add hi[9].h c
-	// gime_vsum.v:14
-	value<1> p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_c;
-	// \hdlname: top add hi[9].h s
-	// gime_vsum.v:14
-	value<1> p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_s;
+	// \hdlname: top add lo[7].f z
+	// gime_vsum.v:8
+	value<1> p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z;
 	// \hdlname: port[4].p p_on
 	// gime_cpuport.v:24   wire p_on = ~s & ~i3; // two transistors in line: S itself on 8878, data on 8858
 	value<1> p_port_5b_4_5d__2e_p_2e_p__on;
@@ -5600,9 +5609,6 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: port[4].p out
 	// gime_cpuport.v:8   output wire out, // and what it puts out
 	value<1> p_port_5b_4_5d__2e_p_2e_out;
-	// \hdlname: top add lo[7].f z
-	// gime_vsum.v:8
-	value<1> p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z;
 	// \hdlname: port[5].p p_on
 	// gime_cpuport.v:24   wire p_on = ~s & ~i3; // two transistors in line: S itself on 8878, data on 8858
 	value<1> p_port_5b_5_5d__2e_p_2e_p__on;
@@ -5615,15 +5621,15 @@ bool p_gime86__chip::eval(performer *performer) {
 	// \hdlname: port[6].p p_on
 	// gime_cpuport.v:24   wire p_on = ~s & ~i3; // two transistors in line: S itself on 8878, data on 8858
 	value<1> p_port_5b_6_5d__2e_p_2e_p__on;
+	// \hdlname: top add lo[6].f z
+	// gime_vsum.v:8
+	value<1> p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z;
 	// \hdlname: port[6].p in_en
 	// gime_cpuport.v:9   output wire in_en, // the slice drives the inner bus
 	value<1> p_port_5b_6_5d__2e_p_2e_in__en;
 	// \hdlname: port[6].p out
 	// gime_cpuport.v:8   output wire out, // and what it puts out
 	value<1> p_port_5b_6_5d__2e_p_2e_out;
-	// \hdlname: top add lo[6].f z
-	// gime_vsum.v:8
-	value<1> p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z;
 	// gime86_chip.v:37   always @* if (rst) ff98 = 0; else if (wr9[8]) ff98 = bus;
 	value<8> i_0_5c_ff98_5b_7_3a_0_5d_;
 	// \hdlname: port[7].p p_on
@@ -5651,7 +5657,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	value<1> p_pal__rd;
 	// gime_vcount.v:17   assign sel_n[7] = ~&{ h50, lpf[1], lpf[0]};
 	// [top.vl.u] gime_vcount.v:17   assign sel_n[7] = ~&{ h50, lpf[1], lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2145__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(p_ff99.curr.slice<6,5>()).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2151__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(p_ff99.curr.slice<6,5>()).val());
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
 	p_tb_2e_n__odd = ne_uu<1>(p_a.slice<3,0>().val(), value<4>{0xfu});
@@ -5665,15 +5671,15 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.mode] gime_mode.v:22   assign coco3 = ~coco; // the latch's own inverse output
 	p_top_2e_coco3 = not_u<1>(p_ff90.curr.slice<7>().val());
 	// [top.vl.u] gime_vcount.v:11   assign sel_n[1] = ~&{~h50, ~lpf[1], lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2126__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(p_ff99.curr.slice<5>()).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2132__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(p_ff99.curr.slice<5>()).val());
 	// [top.vl.u] gime_vcount.v:13   assign sel_n[3] = ~&{~h50, lpf[1], lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2133__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(p_ff99.curr.slice<6,5>()).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2139__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(p_ff99.curr.slice<6,5>()).val());
 	// [top.vl.u] gime_vcount.v:14   assign sel_n[4] = ~&{ h50, ~lpf[1], ~lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2137__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(not_u<1>(p_ff99.curr.slice<5>().val())).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2143__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(not_u<1>(p_ff99.curr.slice<5>().val())).val());
 	// [top.vl.u] gime_vcount.v:15   assign sel_n[5] = ~&{ h50, ~lpf[1], lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2140__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(p_ff99.curr.slice<5>()).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2146__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(p_ff99.curr.slice<5>()).val());
 	// [top.vl.u] gime_vcount.v:10   assign sel_n[0] = ~&{~h50, ~lpf[1], ~lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2122__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(not_u<1>(p_ff99.curr.slice<5>().val())).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2128__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(not_u<1>(p_ff99.curr.slice<5>().val())).val());
 	// [sb] gime_regsel.v:92   wire [15:0] n = ~(16'd1 << a[3:0]); // the decoders of gime_regsel (6 and 7 not found)
 	p_sb_2e_n = not_u<16>(shl_uu<16>(value<16>{0x1u}, p_a.slice<3,0>().val()));
 	// [top.vl.u] gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
@@ -5693,26 +5699,26 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_hgt_2e_x5 = and_uu<1>(not_u<1>(and_uu<1>(not_u<1>(p_ff99.curr.slice<2>().val()), p_top_2e_coco3)), p_top_2e_coco3);
 	// gime_regsel.v:90   wire c_n = ~(pg & ~a[4]); // column 15 13823, NAND8 (NOT A4 on two inputs)
 	// [sb] gime_regsel.v:90   wire c_n = ~(pg & ~a[4]); // column 15 13823, NAND8 (NOT A4 on two inputs)
-	p_sb_2e_f0_2e_page__n = not_u<1>(i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1746__Y.curr);
+	p_sb_2e_f0_2e_page__n = not_u<1>(i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1752__Y.curr);
 	// gime_regsel.v:91   wire d_n = ~(pg & a[4]); // V 8204, column 15 14987, NAND8 (A4 on two inputs)
 	// [sb] gime_regsel.v:91   wire d_n = ~(pg & a[4]); // V 8204, column 15 14987, NAND8 (A4 on two inputs)
-	p_sb_2e_f5_2e_page__n = not_u<1>(i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1748__Y.curr);
+	p_sb_2e_f5_2e_page__n = not_u<1>(i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1754__Y.curr);
 	// gime_hcount.v:10   assign p_start = ~&{c, d}; // column 17, 18634. Also loads the FF9F counter
 	// [top.hgt] gime_hcount.v:10   assign p_start = ~&{c, d}; // column 17, 18634. Also loads the FF9F counter
-	p_top_2e_p__start = logic_not<1>(i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y.curr);
+	p_top_2e_p__start = logic_not<1>(i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y.curr);
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
 	p_tb_2e_page__n = not_u<1>(p_ffd.curr);
 	// gime_hcount.v:22   assign qn = ~((ck | ~stop) & clear_n & q_in); // column 17, 17168 (V 6208): 1 = idle
 	// [top.bl] gime_hcount.v:22   assign qn = ~((ck | ~stop) & clear_n & q_in); // column 17, 17168 (V 6208): 1 = idle
-	p_top_2e_bd_2e_hblank = not_u<1>(i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1013__Y.curr);
+	p_top_2e_bd_2e_hblank = not_u<1>(i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1019__Y.curr);
 	// [top.vl.w] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
 	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
-	p_top_2e_bd_2e_vblank = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, (p_ff98.curr.slice<3>().val() ? ge_uu<1>(p_top_2e_line.curr, value<32>{0x137u}) : ge_uu<1>(p_top_2e_line.curr, value<32>{0x104u})))), i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.curr);
+	p_top_2e_bd_2e_vblank = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, (p_ff98.curr.slice<3>().val() ? ge_uu<1>(p_top_2e_line.curr, value<32>{0x137u}) : ge_uu<1>(p_top_2e_line.curr, value<32>{0x104u})))), i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.curr);
 	// [top.vl.v] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	p_so_2e_vs__drv = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, (p_ff98.curr.slice<3>().val() ? reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(p_top_2e_line.curr.slice<4>()).concat(p_top_2e_line.curr.slice<5>()).concat(p_top_2e_line.curr.slice<8>()).val()) : reduce_and<1>(p_top_2e_line.curr.slice<0>().concat(p_top_2e_line.curr.slice<2>()).concat(p_top_2e_line.curr.slice<8>()).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.curr);
+	p_so_2e_vs__drv = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, (p_ff98.curr.slice<3>().val() ? reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(p_top_2e_line.curr.slice<4>()).concat(p_top_2e_line.curr.slice<5>()).concat(p_top_2e_line.curr.slice<8>()).val()) : reduce_and<1>(p_top_2e_line.curr.slice<0>().concat(p_top_2e_line.curr.slice<2>()).concat(p_top_2e_line.curr.slice<8>()).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.curr);
 	// [top.vl.b] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl.u] gime_vcount.v:33   assign final_ = ~&{
 	// [top.vl.u] gime_vcount.v:35   ~(~(a16|b4) & ~sel_n[4]), ~(~(a16|b9) & ~sel_n[5]), ~(~(a17|b4) & ~sel_n[7]) };
@@ -5720,7 +5726,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.vl.u] gime_vcount.v:34   ~(~(a14|b9) & ~sel_n[0]), ~(~(a14|b14) & ~sel_n[1]), ~(~(a15|b9) & ~sel_n[3]),
 	// [top.vl.u] gime_vcount.v:24   wire a4 = ~&{~a[3],a[2],~a[1],~a[0]}, a14 = ~&{a[3:1],~a[0]}, a15 = ~&a[3:0];
 	// [top.vl.u] gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	p_top_2e_bd_2e_vborder = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a14, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2122__Y)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a14, logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<3,1>().concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2126__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<7,4>().val())), p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2133__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a16, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2137__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a16, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2140__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<8>().concat(not_u<3>(p_top_2e_line.curr.slice<7,5>().val())).concat(p_top_2e_line.curr.slice<4>()).val())), p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2145__Y))).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.curr);
+	p_top_2e_bd_2e_vborder = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a14, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2128__Y)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a14, logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<3,1>().concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2132__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<7,4>().val())), p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2139__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a16, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2143__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a16, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2146__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<8>().concat(not_u<3>(p_top_2e_line.curr.slice<7,5>().val())).concat(p_top_2e_line.curr.slice<4>()).val())), p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2151__Y))).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.curr);
 	// [top.vl.b] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl.u] gime_vcount.v:29   assign first = ~&{
 	// [top.vl.u] gime_vcount.v:31   ~(~(a4|b4) & ~sel_n[4]), ~(~(a4|b0) & ~sel_n[5]), ~(~(a3|b3) & ~sel_n[7]) };
@@ -5728,97 +5734,97 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.vl.u] gime_vcount.v:23   wire a1 = ~&{~a[3],~a[2],~a[1],a[0]}, a2 = ~&{~a[3],~a[2],a[1],~a[0]}, a3 = ~&{~a[4],~a[3],~a[2],a[1],a[0]};
 	// [top.vl.u] gime_vcount.v:30   ~(~(a2|b9) & ~sel_n[0]), ~(~(a2|b7) & ~sel_n[1]), ~(~(a1|b8) & ~sel_n[3]),
 	// [top.vl.u] gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.next = and_uu<1>(p_top_2e_bd_2e_vborder, not_u<1>(and_uu<1>(p_top_2e_p__start, logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a2, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2122__Y)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a2, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(p_top_2e_line.curr.slice<2,0>()).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2126__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<7>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<5>().val())).concat(p_top_2e_line.curr.slice<4>()).val())), logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<1>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2133__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a4, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2137__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a4, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<1>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2140__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<7>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(p_top_2e_line.curr.slice<5,4>()).val())), logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(p_top_2e_line.curr.slice<1,0>()).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2145__Y))).val())))));
+	i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.next = and_uu<1>(p_top_2e_bd_2e_vborder, not_u<1>(and_uu<1>(p_top_2e_p__start, logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a2, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2128__Y)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a2, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(p_top_2e_line.curr.slice<2,0>()).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2132__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<7>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<5>().val())).concat(p_top_2e_line.curr.slice<4>()).val())), logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<1>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2139__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a4, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2143__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a4, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<1>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2146__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<7>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(p_top_2e_line.curr.slice<5,4>()).val())), logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(p_top_2e_line.curr.slice<1,0>()).val())))), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2151__Y))).val())))));
 	// [top.vl.v] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl] gime_vcount.v:53   gime_vlatch v(vsync_prev, rst, g, ~last_n, ~line[8] & line[1], vsync);
-	i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.next = and_uu<1>(p_so_2e_vs__drv, not_u<1>(and_uu<1>(p_top_2e_p__start, and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<1>().val()))));
+	i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.next = and_uu<1>(p_so_2e_vs__drv, not_u<1>(and_uu<1>(p_top_2e_p__start, and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<1>().val()))));
 	// [top.vl.w] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
 	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
-	i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.next = and_uu<1>(p_top_2e_bd_2e_vblank, not_u<1>(and_uu<1>(p_top_2e_p__start, and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<2>().val()), p_top_2e_line.curr.slice<0>().val()))));
+	i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.next = and_uu<1>(p_top_2e_bd_2e_vblank, not_u<1>(and_uu<1>(p_top_2e_p__start, and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<2>().val()), p_top_2e_line.curr.slice<0>().val()))));
 	// [top.hsl] gime_hline.v:25   assign sync = ~((ck_n | eol_n) & reset_n & other_in);
 	// [top.hsl] gime_hline.v:26   assign other = ~((ck_n | eight_n) & sync_in);
 	// [top.hg] gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
-	p_top_2e_hsl_2e_sync__in = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, logic_not<1>(reduce_and<1>(p_top_2e_h.curr.slice<6,4>().val()))), p_top_2e_rln_2e_line__n.curr), not_u<1>(i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1036__Y.curr)));
+	p_top_2e_hsl_2e_sync__in = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, logic_not<1>(reduce_and<1>(p_top_2e_h.curr.slice<6,4>().val()))), p_top_2e_rln_2e_line__n.curr), not_u<1>(i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1042__Y.curr)));
 	// [top.hsl] gime_hline.v:26   assign other = ~((ck_n | eight_n) & sync_in);
 	// [top.hg] gime_hline.v:8   assign eight_n = ~&{h[3], ~h[4], ~h[5], ~h[6]}; // low from 8 to 15
-	i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1036__Y.next = and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, logic_not<1>(reduce_and<1>(p_top_2e_h.curr.slice<3>().concat(not_u<1>(p_top_2e_h.curr.slice<4>().val())).concat(not_u<1>(p_top_2e_h.curr.slice<5>().val())).concat(not_u<1>(p_top_2e_h.curr.slice<6>().val())).val()))), p_top_2e_hsl_2e_sync__in);
+	i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1042__Y.next = and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, logic_not<1>(reduce_and<1>(p_top_2e_h.curr.slice<3>().concat(not_u<1>(p_top_2e_h.curr.slice<4>().val())).concat(not_u<1>(p_top_2e_h.curr.slice<5>().val())).concat(not_u<1>(p_top_2e_h.curr.slice<6>().val())).val()))), p_top_2e_hsl_2e_sync__in);
 	// [top.pl] gime_hcount.v:22   assign qn = ~((ck | ~stop) & clear_n & q_in); // column 17, 17168 (V 6208): 1 = idle
 	// [top.pl] gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
 	// [top.hgt] gime_hcount.v:13   assign p_end = ~(b & (a | ~h[0])); // column 17 OAI21, 18496
 	// [top.hgt] gime_hcount.v:11   wire a = ~&{x5, ~h[1], h[2], h[5], ~h[3], ~h[4], h[6]}; // column 16, output 18183 (V 6182)
 	// [top.hgt] gime_hcount.v:12   wire b = ~&{~x5, h[0], ~h[1], h[2], ~h[5], h[3], h[4], h[6]}; // column 16, output 18495 (V 6609)
-	p_top_2e_hgt_2e_p__idle = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, and_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_hgt_2e_x5).concat(p_top_2e_h.curr.slice<0>()).concat(not_u<1>(p_top_2e_h.curr.slice<1>().val())).concat(p_top_2e_h.curr.slice<2>()).concat(not_u<1>(p_top_2e_h.curr.slice<5>().val())).concat(p_top_2e_h.curr.slice<3>()).concat(p_top_2e_h.curr.slice<4>()).concat(p_top_2e_h.curr.slice<6>()).val())), or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_x5.concat(not_u<1>(p_top_2e_h.curr.slice<1>().val())).concat(p_top_2e_h.curr.slice<2>()).concat(p_top_2e_h.curr.slice<5>()).concat(not_u<1>(p_top_2e_h.curr.slice<3>().val())).concat(not_u<1>(p_top_2e_h.curr.slice<4>().val())).concat(p_top_2e_h.curr.slice<6>()).val())), not_u<1>(p_top_2e_h.curr.slice<0>().val())))), p_top_2e_rln_2e_line__n.curr), not_u<1>(i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y.curr)));
+	p_top_2e_hgt_2e_p__idle = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, and_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_hgt_2e_x5).concat(p_top_2e_h.curr.slice<0>()).concat(not_u<1>(p_top_2e_h.curr.slice<1>().val())).concat(p_top_2e_h.curr.slice<2>()).concat(not_u<1>(p_top_2e_h.curr.slice<5>().val())).concat(p_top_2e_h.curr.slice<3>()).concat(p_top_2e_h.curr.slice<4>()).concat(p_top_2e_h.curr.slice<6>()).val())), or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_x5.concat(not_u<1>(p_top_2e_h.curr.slice<1>().val())).concat(p_top_2e_h.curr.slice<2>()).concat(p_top_2e_h.curr.slice<5>()).concat(not_u<1>(p_top_2e_h.curr.slice<3>().val())).concat(not_u<1>(p_top_2e_h.curr.slice<4>().val())).concat(p_top_2e_h.curr.slice<6>()).val())), not_u<1>(p_top_2e_h.curr.slice<0>().val())))), p_top_2e_rln_2e_line__n.curr), not_u<1>(i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y.curr)));
 	// [top.pl] gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
-	i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y.next = and_uu<1>(p_top_2e_hgt_2e_p__idle, or_uu<1>(p_top_2e_bl_2e_ck, not_u<1>(p_top_2e_ps2.curr)));
+	i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y.next = and_uu<1>(p_top_2e_hgt_2e_p__idle, or_uu<1>(p_top_2e_bl_2e_ck, not_u<1>(p_top_2e_ps2.curr)));
 	// [top.bu] gime_hline.v:55   assign win = ~((ck_n | open_n) & shut_in);
 	// [top.bu] gime_hline.v:54   assign shut = ~((ck_n | close_n) & reset_n & win_in);
 	// [top.bg] gime_hline.v:50   assign open_n = ~&{~h[6], ~h[2], h[3], ~h[0], h[1], b_idle};
-	p_top_2e_bu_2e_win__in = not_u<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_h.curr.slice<6>().val()).concat(not_u<1>(p_top_2e_h.curr.slice<2>().val())).concat(p_top_2e_h.curr.slice<3>()).concat(not_u<1>(p_top_2e_h.curr.slice<0>().val())).concat(p_top_2e_h.curr.slice<1>()).concat(p_top_2e_bd_2e_hblank).val()))), not_u<1>(i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1059__Y.curr)));
+	p_top_2e_bu_2e_win__in = not_u<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_h.curr.slice<6>().val()).concat(not_u<1>(p_top_2e_h.curr.slice<2>().val())).concat(p_top_2e_h.curr.slice<3>()).concat(not_u<1>(p_top_2e_h.curr.slice<0>().val())).concat(p_top_2e_h.curr.slice<1>()).concat(p_top_2e_bd_2e_hblank).val()))), not_u<1>(i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1065__Y.curr)));
 	// [top.bu] gime_hline.v:54   assign shut = ~((ck_n | close_n) & reset_n & win_in);
 	// [top.bg] gime_hline.v:51   assign close_n = ~&h[3:0]; // low at every count that ends in 15
-	i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1059__Y.next = and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, logic_not<1>(reduce_and<1>(p_top_2e_h.curr.slice<3,0>().val()))), p_top_2e_rln_2e_line__n.curr), p_top_2e_bu_2e_win__in);
+	i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1065__Y.next = and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, logic_not<1>(reduce_and<1>(p_top_2e_h.curr.slice<3,0>().val()))), p_top_2e_rln_2e_line__n.curr), p_top_2e_bu_2e_win__in);
 	// [sb.v0] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.v0] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.v0] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<0>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<0>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.v1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.v1] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.v1] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<2>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<2>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.v2] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.v2] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.v2] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<5>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<4>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<5>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<5>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<4>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<5>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.f0] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f0] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f0] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<7>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<6>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<7>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<7>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<6>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<7>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.f1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f1] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f1] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<8>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<8>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.f2] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f2] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f2] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<11>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<10>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<11>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<11>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<10>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<11>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.f3] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f3] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f3] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<13>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<12>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<13>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<13>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<12>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<13>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.f4] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f4] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f4] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<15>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<14>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<15>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<15>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<14>().val(), p_sb_2e_f0_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<15>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.f5] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f5] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f5] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<0>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<0>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.f6] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f6] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f6] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<2>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<2>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [tb] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [tb] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [tb] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
-	i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_tb_2e_n__odd, p_tb_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(ne_uu<1>(p_a.slice<3,0>().val(), value<4>{0xeu}), p_tb_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_tb_2e_n__odd, p_tb_2e_page__n), i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_tb_2e_n__odd, p_tb_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(ne_uu<1>(p_a.slice<3,0>().val(), value<4>{0xeu}), p_tb_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_tb_2e_n__odd, p_tb_2e_page__n), i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [sb.r1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.r1] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.r1] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<8>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr))), p_c2_2e_rst__n)));
+	i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.next = and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<8>().val(), p_sb_2e_f5_2e_page__n), not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr))), p_c2_2e_rst__n)));
 	// [top.bl] gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
 	// [top.hgt] gime_hcount.v:14   assign b_start = &{~h[6], ~h[5], h[4]}; // column 18 NAND3 19310, output 19295 (V 5205): counts 16-31.
-	i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y = and_uu<1>(p_top_2e_bd_2e_hblank, or_uu<1>(p_top_2e_bl_2e_ck, not_u<1>(reduce_and<1>(not_u<1>(p_top_2e_h.curr.slice<6>().val()).concat(not_u<1>(p_top_2e_h.curr.slice<5>().val())).concat(p_top_2e_h.curr.slice<4>()).val()))));
+	i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y = and_uu<1>(p_top_2e_bd_2e_hblank, or_uu<1>(p_top_2e_bl_2e_ck, not_u<1>(reduce_and<1>(not_u<1>(p_top_2e_h.curr.slice<6>().val()).concat(not_u<1>(p_top_2e_h.curr.slice<5>().val())).concat(p_top_2e_h.curr.slice<4>()).val()))));
 	// gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
 	// [top.bl] gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
-	p_top_2e_bl_2e_q__in = not_u<1>(i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y);
+	p_top_2e_bl_2e_q__in = not_u<1>(i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y);
 	// [top.bl] gime_hcount.v:22   assign qn = ~((ck | ~stop) & clear_n & q_in); // column 17, 17168 (V 6208): 1 = idle
 	// [top.hgt] gime_hcount.v:16   assign b_end = &{h[6], h[5], h[3], h[2], h[0]}; // column 16 NAND5, output 18564 (V 6758)
-	i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1013__Y.next = and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, not_u<1>(reduce_and<1>(p_top_2e_h.curr.slice<6,5>().concat(p_top_2e_h.curr.slice<3,2>()).concat(p_top_2e_h.curr.slice<0>()).val()))), p_top_2e_rln_2e_line__n.curr), p_top_2e_bl_2e_q__in);
+	i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1019__Y.next = and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, not_u<1>(reduce_and<1>(p_top_2e_h.curr.slice<6,5>().concat(p_top_2e_h.curr.slice<3,2>()).concat(p_top_2e_h.curr.slice<0>()).val()))), p_top_2e_rln_2e_line__n.curr), p_top_2e_bl_2e_q__in);
 	// [eq] gime_eq.v:19   assign fast = (h0 & ~hp) ? r1 : fr; // 3 13125: data 13614, clock 13651 = h0, output 13196, inverse 13125
 	// [sb.r1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_eq_2e_fast = (and_uu<1>(p_top_2e_dlow.curr.slice<4>().val(), not_u<1>(p_eq_2e_hp.curr)) ? not_u<1>(i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr) : p_eq_2e_fr.curr);
+	p_eq_2e_fast = (and_uu<1>(p_top_2e_dlow.curr.slice<4>().val(), not_u<1>(p_eq_2e_hp.curr)) ? not_u<1>(i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr) : p_eq_2e_fr.curr);
 	// [eq] gime_eq.v:16   wire eck = ~(eg | ~f1);
 	// [eq] gime_eq.v:15   wire eg = ~(fast | ~t);
 	p_eq_2e_eck = not_u<1>(or_uu<1>(not_u<1>(or_uu<1>(p_eq_2e_fast, not_u<1>(p_top_2e_dlow.curr.slice<2>().val()))), not_u<1>(p_top_2e_dlow.curr.slice<1>().val())));
@@ -5829,21 +5835,21 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.hgt] gime_hcount.v:10   assign p_start = ~&{c, d}; // column 17, 18634. Also loads the FF9F counter
 	// [top.hgt] gime_hcount.v:9   wire d = ~&{p_idle, ~h[3], ~h[2], h[4], h[1], h[0], x5, ~h[6]}; // column 16, output 17588 (V 6331)
 	// [top.hgt] gime_hcount.v:8   wire c = ~&{p_idle, h[3], ~h[2], h[4], h[1], h[0], ~x5, ~h[6]}; // column 16, output 17237 (V 6302)
-	i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y.next = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_p__idle.concat(p_top_2e_h.curr.slice<3>()).concat(not_u<1>(p_top_2e_h.curr.slice<2>().val())).concat(p_top_2e_h.curr.slice<4>()).concat(p_top_2e_h.curr.slice<1,0>()).concat(not_u<1>(p_top_2e_hgt_2e_x5)).concat(not_u<1>(p_top_2e_h.curr.slice<6>().val())).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_p__idle.concat(not_u<1>(p_top_2e_h.curr.slice<3>().val())).concat(not_u<1>(p_top_2e_h.curr.slice<2>().val())).concat(p_top_2e_h.curr.slice<4>()).concat(p_top_2e_h.curr.slice<1,0>()).concat(p_top_2e_hgt_2e_x5).concat(not_u<1>(p_top_2e_h.curr.slice<6>().val())).val()))).val());
+	i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y.next = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_p__idle.concat(p_top_2e_h.curr.slice<3>()).concat(not_u<1>(p_top_2e_h.curr.slice<2>().val())).concat(p_top_2e_h.curr.slice<4>()).concat(p_top_2e_h.curr.slice<1,0>()).concat(not_u<1>(p_top_2e_hgt_2e_x5)).concat(not_u<1>(p_top_2e_h.curr.slice<6>().val())).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_p__idle.concat(not_u<1>(p_top_2e_h.curr.slice<3>().val())).concat(not_u<1>(p_top_2e_h.curr.slice<2>().val())).concat(p_top_2e_h.curr.slice<4>()).concat(p_top_2e_h.curr.slice<1,0>()).concat(p_top_2e_hgt_2e_x5).concat(not_u<1>(p_top_2e_h.curr.slice<6>().val())).val()))).val());
 	// [sb] gime_regsel.v:89   wire pg = &a[15:8] & a[7] & a[6] & ~a[5] & ~rw & e; // both gates take R/W and E
 	p_sb_2e_pg = and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(reduce_and<1>(p_a.slice<15,8>().val()), p_a.slice<7>().val()), p_a.slice<6>().val()), not_u<1>(p_a.slice<5>().val())), not_u<1>(p_rw)), p_e);
 	// gime_regsel.v:91   wire d_n = ~(pg & a[4]); // V 8204, column 15 14987, NAND8 (A4 on two inputs)
 	// [sb] gime_regsel.v:91   wire d_n = ~(pg & a[4]); // V 8204, column 15 14987, NAND8 (A4 on two inputs)
-	i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1748__Y.next = and_uu<1>(p_sb_2e_pg, p_a.slice<4>().val());
+	i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1754__Y.next = and_uu<1>(p_sb_2e_pg, p_a.slice<4>().val());
 	// [sb] gime_regsel.v:90   wire c_n = ~(pg & ~a[4]); // column 15 13823, NAND8 (NOT A4 on two inputs)
-	i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1746__Y.next = and_uu<1>(p_sb_2e_pg, not_u<1>(p_a.slice<4>().val()));
+	i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1752__Y.next = and_uu<1>(p_sb_2e_pg, not_u<1>(p_a.slice<4>().val()));
 	// connection
-	p_top_2e_lines_2e_nv1 = i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr;
+	p_top_2e_lines_2e_nv1 = i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr;
 	// connection
-	p_top_2e_lines_2e_nv0 = i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr;
+	p_top_2e_lines_2e_nv0 = i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.v0] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_v0_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_v0_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime86_top.v:113   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
 	// [top] gime86_top.v:113   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
 	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr, p_top_2e_bl_2e_q__in);
@@ -5851,7 +5857,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top] gime86_top.v:113   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
 	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_z = and_uu<1>(and_uu<1>(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr, p_top_2e_bl_2e_q__in), p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
 	// connection
-	p_top_2e_lines_2e_nv2 = i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr;
+	p_top_2e_lines_2e_nv2 = i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr;
 	// connection
 	p_top_2e_lines_2e_coco = p_ff90.curr.slice<7>().val();
 	// [top.lines] gime_lines.v:9   wire txt_n = ~(coco & ag_n); // 16 NAND2 5794, 5864 -> 5828
@@ -5867,10 +5873,10 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.lines] gime_lines.v:13   wire d_n = ~(coco & ag & nv2 & nv0); // 16 NAND4 6456, 6492, 6529, 6562 -> 6420: V = 0, 2
 	// [top.lines] gime_lines.v:12   wire c_n = ~(coco & ag & nv2 & nv1); // 15 NAND4 6563, 6598, 6634, 6667 -> 6529: V = 0, 1
 	// [top.lines] gime_lines.v:15   wire l1_n = ~(coco3 & lpr[1]); // 17 NAND2 4990, 5060 -> 5025 = V 6120
-	i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1113__Y = and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff98.curr.slice<1>().val())), p_top_2e_lines_2e_txt__n), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_coco, p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_nv2), p_top_2e_lines_2e_nv1))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_coco, p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_nv2), p_top_2e_lines_2e_nv0)));
+	i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1119__Y = and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff98.curr.slice<1>().val())), p_top_2e_lines_2e_txt__n), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_coco, p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_nv2), p_top_2e_lines_2e_nv1))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_coco, p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_nv2), p_top_2e_lines_2e_nv0)));
 	// [top.lines] gime_lines.v:19   assign code[2] = ~(l2_n & txt_n); // 16 NAND2 5688, 5757 -> 5723 = V 6266
 	// [top.lines] gime_lines.v:16   wire l2_n = ~(coco3 & lpr[2]); // 16 NAND2 5478, 5548 -> 5513
-	i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1115__Y = and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff98.curr.slice<2>().val())), p_top_2e_lines_2e_txt__n);
+	i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1121__Y = and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff98.curr.slice<2>().val())), p_top_2e_lines_2e_txt__n);
 	// gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	// [top.vlow] gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr, p_top_2e_bl_2e_q__in);
@@ -5880,16 +5886,16 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [sb.v1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [top.lines] gime_lines.v:11   wire b_n = ~(nv0 & nv1 & v[2] & ag & coco); // 16 NAND5 6597, 6632, 6666, 6701, 6736 -> 6772: V = 4
 	// [sb.v2] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_top_2e_rd_2e_l.slice<0>() = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_nv0, p_top_2e_lines_2e_nv1), not_u<1>(i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr)), p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_coco)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_sb_2e_v0_2e_was, not_u<1>(i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr)), p_top_2e_lines_2e_nv2), p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_coco))), not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff98.curr.slice<0>().val()))));
+	p_top_2e_rd_2e_l.slice<0>() = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_nv0, p_top_2e_lines_2e_nv1), not_u<1>(i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr)), p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_coco)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_sb_2e_v0_2e_was, not_u<1>(i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr)), p_top_2e_lines_2e_nv2), p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_coco))), not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff98.curr.slice<0>().val()))));
 	// gime_lines.v:18   assign code[1] = ~(l1_n & txt_n & c_n & d_n); // 16 NAND4 5932, 5969, 6002, 6037 -> 5897 = V 6809
 	// [top.lines] gime_lines.v:18   assign code[1] = ~(l1_n & txt_n & c_n & d_n); // 16 NAND4 5932, 5969, 6002, 6037 -> 5897 = V 6809
-	p_top_2e_rd_2e_l.slice<1>() = not_u<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1113__Y);
+	p_top_2e_rd_2e_l.slice<1>() = not_u<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1119__Y);
 	// gime_lines.v:19   assign code[2] = ~(l2_n & txt_n); // 16 NAND2 5688, 5757 -> 5723 = V 6266
 	// [top.lines] gime_lines.v:19   assign code[2] = ~(l2_n & txt_n); // 16 NAND2 5688, 5757 -> 5723 = V 6266
-	p_top_2e_rd_2e_l.slice<2>() = not_u<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1115__Y);
+	p_top_2e_rd_2e_l.slice<2>() = not_u<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1121__Y);
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top.vlow.adder.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y = and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y = and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
 	// gime_rowdecode.v:12   wire [2:0] l = lpr, ln = ~lpr;
 	// [top.rd] gime_rowdecode.v:12   wire [2:0] l = lpr, ln = ~lpr;
 	p_top_2e_rd_2e_ln = not_u<3>(p_top_2e_rd_2e_l);
@@ -5897,7 +5903,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.vlow] gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr, p_top_2e_bl_2e_q__in);
 	// connection
-	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y;
+	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y;
 	// [top.add.lo[5].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.add.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_z))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_z))));
@@ -5925,7 +5931,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.mode] gime_mode.v:34   wire old2_n = ~(coco & ~gm[2] & ag & ~gm[1] & v0 & ~gm[0]); // column 15 NAND6, output 9568
 	// [top.mode] gime_mode.v:33   wire old1_n = ~(not7 & ag & ~v0 & coco); // column 15 NAND4, output 9290
 	// [top.mode] gime_mode.v:32   wire not7 = ~(gm[2] & gm[1] & gm[0]); // column 15 NAND3, output 9008
-	i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y = and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_vdg.curr.slice<4>().val(), p_vdg.curr.slice<3>().val()), p_vdg.curr.slice<2>().val())), p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr), p_ff90.curr.slice<7>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), not_u<1>(p_vdg.curr.slice<4>().val())), p_vdg.curr.slice<5>().val()), not_u<1>(p_vdg.curr.slice<3>().val())), p_sb_2e_v0_2e_was), not_u<1>(p_vdg.curr.slice<2>().val())))), not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff99.curr.slice<0>().val())));
+	i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y = and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_vdg.curr.slice<4>().val(), p_vdg.curr.slice<3>().val()), p_vdg.curr.slice<2>().val())), p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr), p_ff90.curr.slice<7>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), not_u<1>(p_vdg.curr.slice<4>().val())), p_vdg.curr.slice<5>().val()), not_u<1>(p_vdg.curr.slice<3>().val())), p_sb_2e_v0_2e_was), not_u<1>(p_vdg.curr.slice<2>().val())))), not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff99.curr.slice<0>().val())));
 	// [top.add.lo[6].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.add.lo[6].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z))));
@@ -5941,13 +5947,13 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_rsl_2e_fe = and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val()));
 	// gime_mode.v:35   assign attr_en = ~(old1_n & old2_n & cres_n);
 	// [top.mode] gime_mode.v:35   assign attr_en = ~(old1_n & old2_n & cres_n);
-	p_top_2e_fa_2e_attr = not_u<1>(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y);
+	p_top_2e_fa_2e_attr = not_u<1>(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y);
 	// gime_ramsel.v:10   wire t = ~(~&{nff, m[16], m[17], m[18]}); // NAND4 17 21531 (21531 nff), inverter 18 21634: top 64K, page FF excepted
 	// [rsl] gime_ramsel.v:10   wire t = ~(~&{nff, m[16], m[17], m[18]}); // NAND4 17 21531 (21531 nff), inverter 18 21634: top 64K, page FF excepted
 	p_rsl_2e_t = reduce_and<1>(p_rsl_2e_nff.concat(p_m.slice<3>()).concat(p_m.slice<4>()).concat(p_m.slice<5>()).val());
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [tb] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_ro_2e_ty = not_u<1>(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_ro_2e_ty = not_u<1>(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// [top.mode] gime_mode.v:27   assign graphics = ~(g3 & g12);
 	// [top.mode] gime_mode.v:26   wire g12 = ~(coco & ag);
 	// [top.mode] gime_mode.v:25   wire g3 = ~(coco3 & bp);
@@ -5959,16 +5965,18 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.mode] gime_mode.v:40   wire h3 = ~(coco & ag & ~v0); // column 15 NAND3, output 10929
 	// [top.mode] gime_mode.v:39   wire h2 = ~(coco & ~ag); // column 14 NAND2, output 11493
 	// [top.mode] gime_mode.v:38   wire h1 = ~(coco3 & ff99[3]); // column 14 NAND2, output 12087
-	i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y = and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff99.curr.slice<3>().val())), not_u<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), not_u<1>(p_vdg.curr.slice<5>().val())))), not_u<1>(and_uu<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr)));
+	i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y = and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff99.curr.slice<3>().val())), not_u<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), not_u<1>(p_vdg.curr.slice<5>().val())))), not_u<1>(and_uu<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr)));
 	// [top.rd] gime_rowdecode.v:31   assign underline = ~(u10x & u11x & u011);
 	// [top.rd] gime_rowdecode.v:30   wire u011 = ~(ln[2] & l[1] & l[0] & bn[3] & b[2] & b[1] & b[0]); // column 16, output 8726
 	// [top.rd] gime_rowdecode.v:29   wire u11x = ~( l[2] & l[1] & b[3] & bn[2] & bn[1] & b[0]); // column 17, output 7469
 	// [top.rd] gime_rowdecode.v:28   wire u10x = ~( l[2] & ln[1] & b[3] & bn[2] & bn[1] & bn[0]); // column 17, output 7013
 	p_top_2e_tp_2e_underline = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_l.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr), p_top_2e_rd_2e_bn.slice<2>().val()), p_top_2e_rd_2e_bn.slice<1>().val()), p_top_2e_rd_2e_bn.slice<0>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_l.slice<2>().val(), p_top_2e_rd_2e_l.slice<1>().val()), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr), p_top_2e_rd_2e_bn.slice<2>().val()), p_top_2e_rd_2e_bn.slice<1>().val()), p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_l.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()), p_top_2e_rd_2e_bn.slice<3>().val()), p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr))));
-	// [top.bd.o] gime_border.v:14   wire v9681 = ~(~ag | ~css); // column 14 NOR2 4434 (4471, 4507)
+	// [top.bd.o] gime_border.v:21   assign red_n = ~(~(r1 & r2)); // column 8 NAND2 19743 (19775, 19706), inverter 19462 -> 19426 = V 16300 = V 13228
+	// [top.bd.o] gime_border.v:20   wire r2 = ~(css & ~gm1 & gm2 & ~ag); // column 8 NAND4 19635 (19496, 19531, 19566, 19600)
+	// [top.bd.o] gime_border.v:19   wire r1 = ~(ag & css); // column 7 NAND2 19846 (19812, 19882)
+	p_top_2e_bd_2e_o_2e_red__n = and_uu<1>(not_u<1>(and_uu<1>(p_vdg.curr.slice<5>().val(), p_vdg.curr.slice<1>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_vdg.curr.slice<1>().val(), not_u<1>(p_vdg.curr.slice<3>().val())), p_vdg.curr.slice<4>().val()), not_u<1>(p_vdg.curr.slice<5>().val()))));
+	// [top.bd.o] gime_border.v:13   wire v9681 = ~(~ag | ~css); // column 14 NOR2 4434 (4471, 4507)
 	p_top_2e_bd_2e_bn = or_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), not_u<1>(p_vdg.curr.slice<1>().val()));
-	// [top] gime86_top.v:165   gime_border bd (.ff9a(ff9a), .coco(coco), .ag(ag), .gm2(gm[2]), .gm1(gm[1]), .css(css), .old_red_n(~(css & (ag | gm[2] & ~gm[1]))),
-	p_top_2e_bd_2e_old__red__n = not_u<1>(and_uu<1>(p_vdg.curr.slice<1>().val(), or_uu<1>(p_vdg.curr.slice<5>().val(), and_uu<1>(p_vdg.curr.slice<4>().val(), not_u<1>(p_vdg.curr.slice<3>().val())))));
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb = and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z)));
@@ -5977,7 +5985,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_gc_2e_cres1 = and_uu<1>(p_top_2e_coco3, p_ff99.curr.slice<1>().val());
 	// gime_mode.v:41   assign hres[1] = ~(h1 & h2 & h3);
 	// [top.mode] gime_mode.v:41   assign hres[1] = ~(h1 & h2 & h3);
-	p_top_2e_bs_2e_hres.slice<0>() = not_u<1>(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y);
+	p_top_2e_bs_2e_hres.slice<0>() = not_u<1>(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y);
 	// connection
 	p_top_2e_bs_2e_hres.slice<1>() = p_ff99.curr.slice<4>().val();
 	// gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
@@ -5997,21 +6005,21 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [rsl] gime_ramsel.v:13   wire r2 = ~(~m[16] & nff); // NAND2 11 17187 (17187 <- inverter 11 16943; 17260), out 17224
 	// [rsl] gime_ramsel.v:12   wire r1 = ~(~m[17] & nff); // NAND2 9 16598 (16598 <- inverter 9 17017; 16668), out 16633
 	// [rsl] gime_ramsel.v:11   wire r0 = ~(~m[18] & nff); // NAND2 10 17086 (17086 <- inverter 9 17855; 17155), out 17121
-	p_cr_2e_ram = or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(p_m.slice<5>().val()), p_rsl_2e_nff)).concat(not_u<1>(and_uu<1>(not_u<1>(p_m.slice<4>().val()), p_rsl_2e_nff))).concat(not_u<1>(and_uu<1>(not_u<1>(p_m.slice<3>().val()), p_rsl_2e_nff))).val())), logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(p_rsl_2e_t, not_u<1>(p_m.slice<2>().val()))).concat(logic_not<1>(reduce_and<1>(p_rsl_2e_t.concat(p_rsl_2e_fe).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr).concat(p_ff90.curr.slice<3>()).val()))).concat(logic_not<1>(reduce_and<1>(p_rsl_2e_t.concat(p_rsl_2e_fe).concat(p_ro_2e_ty).val()))).concat(logic_not<1>(reduce_and<1>(p_rsl_2e_t.concat(not_u<1>(p_rsl_2e_fe)).concat(p_ro_2e_ty).val()))).val())));
-	// gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	// [top.bd] gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_39_24_or_24_426__Y = or_uu<1>(p_top_2e_hb.curr.slice<1>().val(), p_top_2e_bd_2e_vborder);
+	p_cr_2e_ram = or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(p_m.slice<5>().val()), p_rsl_2e_nff)).concat(not_u<1>(and_uu<1>(not_u<1>(p_m.slice<4>().val()), p_rsl_2e_nff))).concat(not_u<1>(and_uu<1>(not_u<1>(p_m.slice<3>().val()), p_rsl_2e_nff))).val())), logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(p_rsl_2e_t, not_u<1>(p_m.slice<2>().val()))).concat(logic_not<1>(reduce_and<1>(p_rsl_2e_t.concat(p_rsl_2e_fe).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr).concat(p_ff90.curr.slice<3>()).val()))).concat(logic_not<1>(reduce_and<1>(p_rsl_2e_t.concat(p_rsl_2e_fe).concat(p_ro_2e_ty).val()))).concat(logic_not<1>(reduce_and<1>(p_rsl_2e_t.concat(not_u<1>(p_rsl_2e_fe)).concat(p_ro_2e_ty).val()))).val())));
+	// gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	// [top.bd] gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_41_24_or_24_432__Y = or_uu<1>(p_top_2e_hb.curr.slice<1>().val(), p_top_2e_bd_2e_vborder);
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	// [top.add.hi[9].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_c = and_uu<1>(p_top_2e_ad_5b_9_5d__2e_s_2e_q.curr, p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_c);
 	// [top.ro] gime_rgbout.v:22   wire [5:0] v = inside ? q : border;
-	// [top.bd] gime_border.v:38   assign colour = ~(sel_n | {6{hblank}} | {6{vblank}}); // NOR3: column 12 8840, column 11 5549, 5017, 7917, column 10 6146, column 11 4842
-	// [top.bd] gime_border.v:37   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
-	// [top.bd.o] gime_border.v:17   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
-	// [top.bd.o] gime_border.v:16   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
-	// [top.bd.o] gime_border.v:19   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
-	// [top.bd.o] gime_border.v:18   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
-	p_top_2e_cg_2e_pal = (i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_39_24_or_24_426__Y ? not_u<6>(or_uu<6>(or_uu<6>((p_ff90.curr.slice<7>().val() ? p_top_2e_bd_2e_old__red__n.concat(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), not_u<1>(p_vdg.curr.slice<1>().val())), p_vdg.curr.slice<4>().val()), not_u<1>(p_vdg.curr.slice<3>().val()))))).concat(p_top_2e_bd_2e_bn).concat(p_top_2e_bd_2e_old__red__n).concat(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), p_vdg.curr.slice<4>().val()), not_u<1>(p_vdg.curr.slice<3>().val()))))).concat(p_top_2e_bd_2e_bn).val() : not_u<6>(p_ff9a.curr)), p_top_2e_bd_2e_hblank.repeat<6>().val()), p_top_2e_bd_2e_vblank.repeat<6>().val())) : p_top_2e_ro_2e_q.curr);
+	// [top.bd] gime_border.v:40   assign colour = ~(sel_n | {6{hblank}} | {6{vblank}}); // NOR3: column 12 8840, column 11 5549, 5017, 7917, column 10 6146, column 11 4842
+	// [top.bd] gime_border.v:39   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
+	// [top.bd.o] gime_border.v:16   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
+	// [top.bd.o] gime_border.v:15   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
+	// [top.bd.o] gime_border.v:18   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
+	// [top.bd.o] gime_border.v:17   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
+	p_top_2e_cg_2e_pal = (i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_41_24_or_24_432__Y ? not_u<6>(or_uu<6>(or_uu<6>((p_ff90.curr.slice<7>().val() ? p_top_2e_bd_2e_o_2e_red__n.concat(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), not_u<1>(p_vdg.curr.slice<1>().val())), p_vdg.curr.slice<4>().val()), not_u<1>(p_vdg.curr.slice<3>().val()))))).concat(p_top_2e_bd_2e_bn).concat(p_top_2e_bd_2e_o_2e_red__n).concat(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), p_vdg.curr.slice<4>().val()), not_u<1>(p_vdg.curr.slice<3>().val()))))).concat(p_top_2e_bd_2e_bn).val() : not_u<6>(p_ff9a.curr)), p_top_2e_bd_2e_hblank.repeat<6>().val()), p_top_2e_bd_2e_vblank.repeat<6>().val())) : p_top_2e_ro_2e_q.curr);
 	// gime_romsel.v:6   wire nff = ~(&a[15:8]); // V 7279 = V 6846
 	// [ro] gime_romsel.v:6   wire nff = ~(&a[15:8]); // V 7279 = V 6846
 	p_ro_2e_ff = reduce_and<1>(p_a.slice<15,8>().val());
@@ -6041,7 +6049,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.tp] gime_textpixel.v:22   wire p2 = ~( attr7 & pixel & attr_en & blink_on); // column 4 NAND4, output 15877
 	// [top.tp] gime_textpixel.v:21   wire p1 = ~(~attr7 & pixel & attr_en); // column 3 NAND3, output 16890
 	// GAP 10 INFERRED: 1 = letter colour, 0 = background
-	p_top_2e_fg = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_at.curr.slice<7>().val()), p_top_2e_sr.curr.slice<6>().val()), p_top_2e_fa_2e_attr)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_at.curr.slice<7>().val(), p_top_2e_sr.curr.slice<6>().val()), p_top_2e_fa_2e_attr), p_bk_2e_s1.curr))), not_u<1>(and_uu<1>(p_top_2e_sr.curr.slice<6>().val(), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_at.curr.slice<7>().val()), p_top_2e_at.curr.slice<6>().val()), p_top_2e_tp_2e_underline), p_top_2e_fa_2e_attr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_at.curr.slice<7>().val(), p_top_2e_at.curr.slice<6>().val()), p_top_2e_tp_2e_underline), p_top_2e_fa_2e_attr), p_bk_2e_s1.curr))));
+	p_top_2e_fg = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_at.curr.slice<7>().val()), p_top_2e_sr.curr.slice<6>().val()), p_top_2e_fa_2e_attr)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_at.curr.slice<7>().val(), p_top_2e_sr.curr.slice<6>().val()), p_top_2e_fa_2e_attr), p_bk_2e_s1.curr))), not_u<1>(and_uu<1>(p_top_2e_sr.curr.slice<6>().val(), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_at.curr.slice<7>().val()), p_top_2e_at.curr.slice<6>().val()), p_top_2e_tp_2e_underline), p_top_2e_fa_2e_attr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_at.curr.slice<7>().val(), p_top_2e_at.curr.slice<6>().val()), p_top_2e_tp_2e_underline), p_top_2e_fa_2e_attr), p_bk_2e_s1.curr))));
 	// [top.of] gime_oldfont.v:29   assign invert = ~(i0 & i1 & i2 & i3); // column 5 NAND4, output 21392 -> V 20264 -> column 4 row 20765
 	// [top.of] gime_oldfont.v:28   wire i3 = ~(old & txt & ~gm[1] & r[6]); // column 5 NAND4, output 21568
 	// [top.of] gime_oldfont.v:27   wire i2 = ~(old & txt & ~gm[1] & gm[0] & ~r[6] & ~r[5]); // column 6 NAND6, output 21208
@@ -6058,8 +6066,8 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.so] gime_hline.v:37   wire same = ~((hs | vs) & both_n);
 	// [top.so] gime_hline.v:36   wire both_n = ~(hs & vs);
 	p_top_2e_cg_2e_csync = and_uu<1>(or_uu<1>(p_top_2e_hs2.curr, p_so_2e_vs__drv), not_u<1>(and_uu<1>(p_top_2e_hs2.curr, p_so_2e_vs__drv)));
-	// gime_border.v:40   assign blank = hblank | vblank; // column 11 OR2 7426
-	// [top.bd] gime_border.v:40   assign blank = hblank | vblank; // column 11 OR2 7426
+	// gime_border.v:42   assign blank = hblank | vblank; // column 11 OR2 7426
+	// [top.bd] gime_border.v:42   assign blank = hblank | vblank; // column 11 OR2 7426
 	p_top_2e_cg_2e_blank = or_uu<1>(p_top_2e_bd_2e_hblank, p_top_2e_bd_2e_vblank);
 	// [ro] gime_romsel.v:7   wire nfe = ~(&a[15:9] & ~a[8]); // V 5413
 	p_ro_2e_fe = and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val()));
@@ -6067,7 +6075,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [ro] gime_romsel.v:6   wire nff = ~(&a[15:8]); // V 7279 = V 6846
 	p_ro_2e_nff = not_u<1>(p_ro_2e_ff);
 	// connection
-	p_ro_2e_b = i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr;
+	p_ro_2e_b = i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr;
 	// [ds] gime_devsel.v:7   wire nfe = ~(&a[15:9] & ~a[8]);
 	p_ds_2e_nfe = not_u<1>(and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val())));
 	// gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
@@ -6115,7 +6123,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.rate] gime_dotclock.v:17   wire a3 = ~(txt & hres[2]); // column 0 NAND2, output 18957
 	// [top.rate] gime_dotclock.v:16   wire a2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19935
 	// [top.rate] gime_dotclock.v:15   wire a1 = ~(gfx & hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 18713
-	i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_677__Y = and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y))), not_u<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val())));
+	i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_683__Y = and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y))), not_u<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val())));
 	// gime_textcolor.v:26   wire pix_n = ~pix; // column 4 inverter, output 20066
 	// [top.tc] gime_textcolor.v:26   wire pix_n = ~pix; // column 4 inverter, output 20066
 	p_top_2e_tc_2e_pix__n = not_u<1>(p_top_2e_tc_2e_pix);
@@ -6134,16 +6142,16 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.rate] gime_dotclock.v:22   wire b3 = ~(gfx & hres[2] & hres[1] & cres[1]); // column 2 NAND4, output 20278
 	// [top.rate] gime_dotclock.v:21   wire b2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 20147
 	// [top.rate] gime_dotclock.v:20   wire b1 = ~(gfx & ~hres[2] & hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19238
-	p_top_2e_dck_2e_sel7 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()), p_top_2e_gc_2e_cres1))), not_u<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())))));
+	p_top_2e_dck_2e_sel7 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()), p_top_2e_gc_2e_cres1))), not_u<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())))));
 	// connection
-	p_top_2e_ot_2e_attr__n = i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y;
+	p_top_2e_ot_2e_attr__n = i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y;
 	// gime_oldtext.v:19   wire not7 = ~r7; // column 6 inverter, output 21521 ("U" in the notes)
 	// [top.ot] gime_oldtext.v:19   wire not7 = ~r7; // column 6 inverter, output 21521 ("U" in the notes)
 	p_top_2e_ot_2e_not7 = not_u<1>(p_top_2e_rb.curr.slice<7>().val());
 	// [top.vsel] gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
-	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_bs_2e_gfx.concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(p_ff99.curr.slice<4>()).concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(not_u<1>(p_ff99.curr.slice<4>().val())).concat(p_top_2e_fa_2e_attr).val()))).val());
+	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_bs_2e_gfx.concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(p_ff99.curr.slice<4>()).concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(not_u<1>(p_ff99.curr.slice<4>().val())).concat(p_top_2e_fa_2e_attr).val()))).val());
 	// [top.vsel] gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
-	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_bs_2e_gfx.concat(not_u<1>(p_ff99.curr.slice<4>().val())).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(not_u<1>(p_ff99.curr.slice<4>().val())).concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y).val()))).val());
+	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_bs_2e_gfx.concat(not_u<1>(p_ff99.curr.slice<4>().val())).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(not_u<1>(p_ff99.curr.slice<4>().val())).concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y).val()))).val());
 	// [is] gime_regsel.v:63   wire page_n = ~(a[15:4] == 12'hFF9);
 	p_is_2e_page__n = not_u<1>(eq_uu<1>(p_a.slice<15,4>().val(), value<12>{0xff9u}));
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
@@ -6153,7 +6161,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.rate] gime_dotclock.v:28   wire c3 = ~(gfx & hres[2] & ~hres[1] & cres[1]); // column 1 NAND4, output 20354
 	// [top.rate] gime_dotclock.v:27   wire c2 = ~(gfx & ~hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19656
 	// [top.rate] gime_dotclock.v:26   wire c1 = ~(gfx & ~hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 19866
-	p_top_2e_dck_2e_sel3 = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), p_top_2e_gc_2e_cres1))));
+	p_top_2e_dck_2e_sel3 = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr)), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), p_top_2e_gc_2e_cres1))));
 	// gime86_top.v:128   gime_fetch fa (.c32(h0), .c64(~h1), .c128(h2), .hres(hres), .attr(attr_en), .gfx(graphics), .txt(text), .slot1(s1a), .slot3(s3a));
 	// [top] gime86_top.v:128   gime_fetch fa (.c32(h0), .c64(~h1), .c128(h2), .hres(hres), .attr(attr_en), .gfx(graphics), .txt(text), .slot1(s1a), .slot3(s3a));
 	p_top_2e_fa_2e_c64 = not_u<1>(p_top_2e_dhigh.curr.slice<0>().val());
@@ -6162,10 +6170,10 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_og0_2e_four = not_u<1>(p_vdg.curr.slice<2>().val());
 	// gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
 	// [top.vsel] gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
-	p_top_2e_vsel_2e_q = logic_not<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y);
+	p_top_2e_vsel_2e_q = logic_not<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y);
 	// gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
 	// [top.vsel] gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
-	p_top_2e_vsel_2e_p = logic_not<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y);
+	p_top_2e_vsel_2e_p = logic_not<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y);
 	// [top.cg] gime_composite.v:70   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
 	p_top_2e_cg_2e_burst__on = and_uu<1>(p_top_2e_bu_2e_win__in, not_u<1>(p_ff98.curr.slice<4>().val()));
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
@@ -6173,7 +6181,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb = and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z)));
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top.vlow.adder.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_cb = not_u<1>(i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y);
+	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_cb = not_u<1>(i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y);
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	// [top.add.hi[15].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_co = and_uu<1>(p_top_2e_ad_5b_15_5d__2e_s_2e_q.curr, p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co);
@@ -6194,15 +6202,15 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_ot_2e_pix = xor_uu<1>(p_top_2e_fg, p_top_2e_invert);
 	// gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
 	// [top.vsel] gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
-	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2400__Y = or_uu<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y, i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y);
+	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y = or_uu<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y, i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y);
 	// [top.ring] ring_taps.v:6   assign t1 = h >= 2 && h <= 11; // counts 1-5
 	p_top_2e_ram_2e_t1 = logic_and<1>(ge_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0x2u}), le_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0xbu}));
 	// [is] gime_regsel.v:66   assign rd92 = ~(n2 | page_n | ~e);
 	// [is] gime_regsel.v:64   wire n2 = ~(~a[3] & ~a[2] & a[1] & ~a[0] & rw);
-	i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y = or_uu<1>(or_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_a.slice<3>().val()), not_u<1>(p_a.slice<2>().val())), p_a.slice<1>().val()), not_u<1>(p_a.slice<0>().val())), p_rw)), p_is_2e_page__n), not_u<1>(p_e));
+	i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y = or_uu<1>(or_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_a.slice<3>().val()), not_u<1>(p_a.slice<2>().val())), p_a.slice<1>().val()), not_u<1>(p_a.slice<0>().val())), p_rw)), p_is_2e_page__n), not_u<1>(p_e));
 	// [is] gime_regsel.v:67   assign rd93 = ~(n3 | page_n | ~e);
 	// [is] gime_regsel.v:65   wire n3 = ~(~a[3] & ~a[2] & a[1] & a[0] & rw);
-	i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1717__Y = or_uu<1>(or_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_a.slice<3>().val()), not_u<1>(p_a.slice<2>().val())), p_a.slice<1>().val()), p_a.slice<0>().val()), p_rw)), p_is_2e_page__n), not_u<1>(p_e));
+	i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y = or_uu<1>(or_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_a.slice<3>().val()), not_u<1>(p_a.slice<2>().val())), p_a.slice<1>().val()), p_a.slice<0>().val()), p_rw)), p_is_2e_page__n), not_u<1>(p_e));
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	// [top.add.hi[16].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_co = and_uu<1>(p_top_2e_ad_5b_16_5d__2e_s_2e_q.curr, p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_co);
@@ -6216,9 +6224,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [rs] gime_regsel.v:26   wire wr_n = ~e; // V 8492 / V 11047, column 12 11631
 	p_rs_2e_wr__n = not_u<1>(p_e);
 	// [top.vsel] gime_vsel.v:9   assign m32 = ~(~p | q); // 21518
-	p_top_2e_m32 = not_u<1>(or_uu<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y, p_top_2e_vsel_2e_q));
+	p_top_2e_m32 = not_u<1>(or_uu<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y, p_top_2e_vsel_2e_q));
 	// [top.vsel] gime_vsel.v:10   assign m64 = ~( p | ~q); // 21273
-	p_top_2e_m64 = not_u<1>(or_uu<1>(p_top_2e_vsel_2e_p, i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y));
+	p_top_2e_m64 = not_u<1>(or_uu<1>(p_top_2e_vsel_2e_p, i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y));
 	// [top.vsel] gime_vsel.v:11   assign m128 = ~( p | q); // 21378
 	p_top_2e_vrow_2e_m128 = not_u<1>(or_uu<1>(p_top_2e_vsel_2e_p, p_top_2e_vsel_2e_q));
 	// gime_vrow.v:10   wire nx = ~x5; // V 4195
@@ -6226,14 +6234,14 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_vrow_2e_nx = not_u<1>(p_top_2e_hgt_2e_x5);
 	// gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
 	// [top.vsel] gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
-	p_top_2e_m16 = not_u<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2400__Y);
+	p_top_2e_m16 = not_u<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y);
 	// gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
 	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
 	// [top] gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
 	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
 	p_top_2e_load__a = or_uu<1>(p_top_2e_bd_2e_vborder, p_top_2e_late.curr);
 	// [top.gs.n] gime_gfx.v:18   wire four = ~(cres1 | ~attr_en); // column 11 NOR2, output 8423
-	p_top_2e_gs_2e_n_2e_four = not_u<1>(or_uu<1>(p_top_2e_gc_2e_cres1, i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y));
+	p_top_2e_gs_2e_n_2e_four = not_u<1>(or_uu<1>(p_top_2e_gc_2e_cres1, i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y));
 	// [top.gs.n] gime_gfx.v:19   wire sixteen = ~(attr_en | ~cres1); // column 11 NOR2, output 9435; inverter 9542 -> 9507
 	p_top_2e_gs_2e_n_2e_sixteen = not_u<1>(or_uu<1>(p_top_2e_fa_2e_attr, not_u<1>(p_top_2e_gc_2e_cres1)));
 	// gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
@@ -6256,7 +6264,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_prow = (and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_rs_2e_ff, p_a.slice<7>().val()), not_u<1>(p_a.slice<6>().val())), p_a.slice<5>().val()), p_a.slice<4>().val()), p_a.slice<4>().val()) ? p_a.slice<3,0>().val() : not_u<4>(p_top_2e_cr.curr));
 	// [rs] gime_regsel.v:47   2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
 	// [rs] gime_regsel.v:35   wire n4 = ~(~a[3] & a[2] & ~a[1] & ~a[0]); // column 16 11876
-	i_flatten_5c_rs_2e__24_gime__regsel_2e_v_3a_47_24_or_24_1638__Y = or_uu<1>(or_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_a.slice<3>().val()), p_a.slice<2>().val()), not_u<1>(p_a.slice<1>().val())), not_u<1>(p_a.slice<0>().val()))), p_rs_2e_page9x__n), p_rs_2e_wr__n);
+	i_flatten_5c_rs_2e__24_gime__regsel_2e_v_3a_47_24_or_24_1644__Y = or_uu<1>(or_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_a.slice<3>().val()), p_a.slice<2>().val()), not_u<1>(p_a.slice<1>().val())), not_u<1>(p_a.slice<0>().val()))), p_rs_2e_page9x__n), p_rs_2e_wr__n);
 	// [top.gs.n] gime_gfx.v:17   wire two = ~(cres1 | attr_en); // column 11 NOR2, output 8948
 	p_top_2e_gs_2e_n_2e_two = not_u<1>(or_uu<1>(p_top_2e_gc_2e_cres1, p_top_2e_fa_2e_attr));
 	// [ds] gime_devsel.v:17   wire cts = ~(rom_ext & rom_en); // 15 17321
@@ -6283,16 +6291,16 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_ram_2e_cas__n = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_hold__next, p_top_2e_ram_2e_l1), p_top_2e_div__n));
 	// gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
 	// [arw] gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
-	i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_388__Y = or_uu<1>(p_arw_2e_mmu__n, p_arw_2e_rw__n);
-	// gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
-	// [top.xl] gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
-	p_top_2e_xl_2e_dn = not_u<7>(p_ff9f.curr.slice<6,0>().val());
+	i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y = or_uu<1>(p_arw_2e_mmu__n, p_arw_2e_rw__n);
 	// [top.ring] ring_taps.v:8   assign l2 = h >= 4 && h <= 13; // counts 2-6
 	p_top_2e_cs_2e_l2 = logic_and<1>(ge_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0x4u}), le_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0xdu}));
 	// [top.sh] gime_semihalf.v:11   wire code110 = ~(~lpr[2] | ~lpr[1] | lpr[0]); // 1986 column 16, 9147 / 1987 22 18644 NOR3: 18767, 18732, 18698 -> 18663
-	p_top_2e_sh_2e_code110 = not_u<1>(or_uu<1>(or_uu<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1115__Y, i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1113__Y), p_top_2e_rd_2e_l.slice<0>().val()));
+	p_top_2e_sh_2e_code110 = not_u<1>(or_uu<1>(or_uu<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1121__Y, i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1119__Y), p_top_2e_rd_2e_l.slice<0>().val()));
 	// [top.sh] gime_semihalf.v:12   wire not15 = ~&row; // 1986 column 11 / 1987 20 19618 NAND4: 19642, 19677, 19712, 19746 -> 19781
 	p_top_2e_sh_2e_not15 = logic_not<1>(reduce_and<1>(p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr.concat(p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr).val()));
+	// gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
+	// [top.xl] gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
+	p_top_2e_xl_2e_dn = not_u<7>(p_ff9f.curr.slice<6,0>().val());
 	// [top.gc] gime_gfx.v:68   assign gfx1_n[0] = ~(q[1] & attr_en & graphics & coco3); // column 2 NAND4, output 19023
 	p_top_2e_tc_2e_other1__n.slice<0>() = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_gs_2e_q.curr.slice<1>().val(), p_top_2e_fa_2e_attr), p_top_2e_bs_2e_gfx), p_top_2e_coco3));
 	// [top.gc] gime_gfx.v:69   assign gfx1_n[1] = ~(q[1] & cres1 & graphics & coco3); // column 2 NAND4, output 19375
@@ -6324,7 +6332,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_rs_2e_page2x__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_rs_2e_ff, not_u<1>(p_a.slice<7>().val())), not_u<1>(p_a.slice<6>().val())), p_a.slice<5>().val()), not_u<1>(p_a.slice<4>().val())));
 	// [tm.g] gime_timer.v:43   assign load = wr94 | event_q; // column 12 11820 (type 255)
 	// [rs] gime_regsel.v:47   2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
-	p_tm_2e_g_2e_load = or_uu<1>(not_u<1>(i_flatten_5c_rs_2e__24_gime__regsel_2e_v_3a_47_24_or_24_1638__Y), p_tm_2e_event__q.curr);
+	p_tm_2e_g_2e_load = or_uu<1>(not_u<1>(i_flatten_5c_rs_2e__24_gime__regsel_2e_v_3a_47_24_or_24_1644__Y), p_tm_2e_event__q.curr);
 	// [top.os] gime_oldsemi.v:23   assign block[0] = ~(a_ul & a_ur & a_ll & a_lr); // column 7 NAND6, output 16188
 	// [top.os] gime_oldsemi.v:22   wire a_lr = ~(semi & lower & right & r[0] & r[4]); // column 8 NAND8, output 17404
 	// [top.os] gime_oldsemi.v:21   wire a_ll = ~(semi & lower & left & r[1] & r[4]); // column 7 NAND8, output 16431
@@ -6373,7 +6381,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [sb.f4] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f5] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f6] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_top_2e_src.slice<12,6>() = (p_ff90.curr.slice<7>().val() ? not_u<1>(i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr)).val() : p_ff9d.curr.slice<4,0>().concat(p_ff9e.curr.slice<7,6>()).val());
+	p_top_2e_src.slice<12,6>() = (p_ff90.curr.slice<7>().val() ? not_u<1>(i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr)).concat(not_u<1>(i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr)).val() : p_ff9d.curr.slice<4,0>().concat(p_ff9e.curr.slice<7,6>()).val());
 	// connection
 	p_top_2e_src.slice<15,13>().concat(p_top_2e_src.slice<5,0>()) = p_ff9d.curr.slice<7,5>().concat(p_ff9e.curr.slice<5,0>()).val();
 	// [top.rl] gime_rowcount.v:10   assign load = ~(a & b); // column 18 NAND2, output 9702 -> V 4664
@@ -6391,7 +6399,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.ld] gime_load.v:15   wire g32 = ~(gfx & ~hres[2] & hres[1] & ~n1 & c32); // column 1 NAND5, output 17839: 32 and 40 bytes
 	// [top.ld] gime_load.v:14   wire g16 = ~(gfx & ~hres[2] & ~hres[1] & ~n1 & c32 & c64); // column 2 NAND6, output 17837: 16 and 20 bytes
 	// [top] gime86_top.v:134   wire load; gime_load ld (.pulse_n(pulse_n), .n1(n1), .c32(h0), .c64(~h1), .hres(hres), .gfx(graphics), .txt(text), .load(load));
-	i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y = or_uu<1>(not_u<1>(or_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val()), not_u<1>(p_top_2e_dhigh.curr.slice<0>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val())))), not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<3>().val()))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val())))))), p_top_2e_ld_2e_pulse__n);
+	i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y = or_uu<1>(not_u<1>(or_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val()), not_u<1>(p_top_2e_dhigh.curr.slice<0>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val())))), not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<3>().val()))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val())))))), p_top_2e_ld_2e_pulse__n);
 	// [top.hstep] gime_hline.v:15   assign q_next = reset_n & ~eol_n; // through the column 4 inverter 16336
 	// [top.hstep.g] gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
 	p_top_2e_hq__next = and_uu<1>(p_top_2e_rln_2e_line__n.curr, reduce_and<1>(p_top_2e_h.curr.slice<6,4>().val()));
@@ -6405,9 +6413,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.cg] gime_composite.v:49   4'd1: chroma = ~line[2]; // c10 4274
 	p_top_2e_cg_2e_chroma = (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xfu}) ? not_u<1>(p_top_2e_ph_5b_1_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xeu}) ? not_u<1>(p_top_2e_ph_5b_0_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xdu}) ? p_top_2e_ph_5b_7_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xcu}) ? p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xbu}) ? p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xau}) ? p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x9u}) ? p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x8u}) ? p_top_2e_ph_5b_1_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x7u}) ? p_top_2e_ph_5b_0_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x6u}) ? not_u<1>(p_top_2e_ph_5b_7_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x5u}) ? not_u<1>(p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x4u}) ? not_u<1>(p_top_2e_ph_5b_5_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x3u}) ? not_u<1>(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x2u}) ? not_u<1>(p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x1u}) ? not_u<1>(p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr) : value<1>{0u})))))))))))))));
 	// [c2] gime87_irqclr.v:16   assign sel = ~((num_n | s1_n) | ~e | s2_n); // OR2 24 17524, 25 17104
-	p_c2_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y, not_u<1>(p_e)));
+	p_c2_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y, not_u<1>(p_e)));
 	// [c3] gime87_irqclr.v:16   assign sel = ~((num_n | s1_n) | ~e | s2_n); // OR2 24 17524, 25 17104
-	p_c3_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1717__Y, not_u<1>(p_e)));
+	p_c3_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y, not_u<1>(p_e)));
 	// gime_cpuport.v:14   wire hi = ~(s & bus); // NAND2 8866, 8897 / 8888: 0 = pull the pin high
 	// [port[7].p] gime_cpuport.v:14   wire hi = ~(s & bus); // NAND2 8866, 8897 / 8888: 0 = pull the pin high
 	p_port_5b_7_5d__2e_p_2e_out = and_uu<1>(p_port_5b_0_5d__2e_p_2e_s, p_high_2e_q.curr.slice<1>().val());
@@ -6483,7 +6491,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [tc] gime_timer.v:70   assign tck = ~(fast_n & slow_n);
 	// [tc] gime_timer.v:69   wire slow_n = ~(line_clk & ~tins);
 	// [tc] gime_timer.v:68   wire fast_n = ~(clk8 & tins);
-	i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y = and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_dlow.curr.slice<2>().val(), p_ff91.curr.slice<5>().val())), not_u<1>(and_uu<1>(p_top_2e_hs2.curr, not_u<1>(p_ff91.curr.slice<5>().val()))));
+	i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y = and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_dlow.curr.slice<2>().val(), p_ff91.curr.slice<5>().val())), not_u<1>(and_uu<1>(p_top_2e_hs2.curr, not_u<1>(p_ff91.curr.slice<5>().val()))));
 	// [tm.g] gime_timer.v:46   wire lo_n = ~&q[3:0], mid_n = ~&q[7:4], hi_n = ~&q[11:8];
 	p_tm_2e_g_2e_lo__n = logic_not<1>(reduce_and<1>(p_tm_2e_st_5b_3_5d__2e_s_2e_q.curr.concat(p_tm_2e_st_5b_2_5d__2e_s_2e_q.curr).concat(p_tm_2e_st_5b_1_5d__2e_s_2e_q.curr).concat(p_tm_2e_st_5b_0_5d__2e_s_2e_q.curr).val()));
 	// [tm.g] gime_timer.v:46   wire lo_n = ~&q[3:0], mid_n = ~&q[7:4], hi_n = ~&q[11:8];
@@ -6503,7 +6511,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.vrow] gime_vrow.v:11   assign t[3] = x5 & m32; // V 4716
 	p_top_2e_vck_2e_t.slice<0>() = and_uu<1>(p_top_2e_hgt_2e_x5, p_top_2e_m32);
 	// [top.vrow] gime_vrow.v:12   assign t[4] = ~&{~&{x5, m64}, ~&{m32, x5, a[3]}, ~m16}; // V 4230
-	p_top_2e_vck_2e_t.slice<1>() = logic_not<1>(reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_x5.concat(p_top_2e_m64).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_m32.concat(p_top_2e_hgt_2e_x5).concat(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr).val()))).concat(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2400__Y).val()));
+	p_top_2e_vck_2e_t.slice<1>() = logic_not<1>(reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_x5.concat(p_top_2e_m64).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_m32.concat(p_top_2e_hgt_2e_x5).concat(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr).val()))).concat(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y).val()));
 	// [top.vrow] gime_vrow.v:13   assign t[5] = ~&{~&{m16, a[4]}, ~&{nx, m32}, ~&{x5, m32, ~a[3] | ~a[4]}, ~&{m64, x5, a[4]}, ~&{m128, x5}}; // V 4225
 	p_top_2e_vck_2e_t.slice<2>() = logic_not<1>(reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_m16.concat(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_vrow_2e_nx.concat(p_top_2e_m32).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_x5.concat(p_top_2e_m32).concat(or_uu<1>(not_u<1>(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr), not_u<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr))).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_m64.concat(p_top_2e_hgt_2e_x5).concat(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_vrow_2e_m128.concat(p_top_2e_hgt_2e_x5).val()))).val()));
 	// [top.vrow] gime_vrow.v:14   assign t[6] = ~&{~&{a[5], x5, m128}, ~&{m64, x5, ~a[4] | ~a[5]}, ~&{m64, nx}, ~&{m32, a[5]},
@@ -6521,7 +6529,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.rl] gime_rowcount.v:11   wire coco3 = ~coco; // V 6723
 	p_top_2e_clear__r = not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(not_u<1>(p_ff90.curr.slice<7>().val()), p_top_2e_step.curr)), not_u<1>(p_rst)));
 	// connection
-	p_top_2e_gs_2e_n_2e_shift = i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y;
+	p_top_2e_gs_2e_n_2e_shift = i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y;
 	// [top.xck] gime_refresh.v:26   wire s1 = q & vis, s2 = p & vis;
 	// [top] gime86_top.v:106   wire step_clk; gime_xclk xck (.vis(vis), .p(m16 | m32), .q(m16 | m64), .div(div), .step_clk(step_clk));
 	p_top_2e_xck_2e_s1 = and_uu<1>(or_uu<1>(p_top_2e_m16, p_top_2e_m64), p_top_2e_bl_2e_q__in);
@@ -6555,8 +6563,6 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_eq_2e_qck = not_u<1>(or_uu<1>(not_u<1>(or_uu<1>(not_u<1>(p_eq_2e_fast), p_top_2e_dlow.curr.slice<2>().val())), not_u<1>(p_top_2e_dlow.curr.slice<1>().val())));
 	// [tm.g] gime_timer.v:44   assign set_n = ~({12{load}} & ~n); // one NAND2 per bit
 	p_tm_2e_g_2e_set__n = not_u<12>(and_uu<12>(p_tm_2e_g_2e_load.repeat<12>().val(), not_u<12>(p_ff94.curr.concat(p_ff95.curr).val())));
-	// [top.xl] gime_vaddr.v:11   assign set_n = ~({7{load}} & ~dn);
-	p_top_2e_xl_2e_set__n = not_u<7>(and_uu<7>(p_top_2e_p__start.repeat<7>().val(), not_u<7>(p_top_2e_xl_2e_dn)));
 	// [top] gime86_top.v:126   wire strobe = n1 & t1 & t2 & t3 & t4, p1 = t1 & ~l2 & ~n1;
 	// [top.ring] ring_taps.v:11   assign t4 = h >= 10 || h <= 3; // counts 5-7, 0, 1
 	// [top.ring] ring_taps.v:10   assign t3 = h >= 8 || h <= 1; // counts 4-7, 0
@@ -6565,12 +6571,14 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_p1 = and_uu<1>(and_uu<1>(p_top_2e_ram_2e_t1, not_u<1>(p_top_2e_cs_2e_l2)), not_u<1>(p_top_2e_dlow.curr.slice<3>().val()));
 	// [top.vstep.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
 	p_top_2e_end__next = (p_ff98.curr.slice<3>().val() ? reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(p_top_2e_line.curr.slice<4>()).concat(p_top_2e_line.curr.slice<5>()).concat(p_top_2e_line.curr.slice<8>()).val()) : reduce_and<1>(p_top_2e_line.curr.slice<0>().concat(p_top_2e_line.curr.slice<2>()).concat(p_top_2e_line.curr.slice<8>()).val()));
+	// [top.xl] gime_vaddr.v:11   assign set_n = ~({7{load}} & ~dn);
+	p_top_2e_xl_2e_set__n = not_u<7>(and_uu<7>(p_top_2e_p__start.repeat<7>().val(), not_u<7>(p_top_2e_xl_2e_dn)));
 	// [top.tc] gime_textcolor.v:32   assign color[0] = ~(b0 & f0 & plain & other0_n); // column 4 NAND4, output 17690
 	// [top.gc] gime_gfx.v:67   assign gfx0_n = ~(graphics & q[0]); // column 5 NAND2, output 18700
 	// [top.tc] gime_textcolor.v:31   wire plain = ~(pix & coco3 & text & ~attr_en); // column 4 NAND4, output 17657: palette 1 on palette 0
 	// [top.tc] gime_textcolor.v:30   wire f0 = ~(attr_en & text & pix & attr[3]); // column 3 NAND4, output 19752
 	// [top.tc] gime_textcolor.v:29   wire b0 = ~(attr_en & text & pix_n & attr[0]); // column 4 NAND4, output 18250
-	p_top_2e_tc_2e_color.slice<0>() = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_attr, p_top_2e_fa_2e_txt), p_top_2e_tc_2e_pix__n), p_top_2e_at.curr.slice<0>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_attr, p_top_2e_fa_2e_txt), p_top_2e_tc_2e_pix), p_top_2e_at.curr.slice<3>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_tc_2e_pix, p_top_2e_coco3), p_top_2e_fa_2e_txt), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y))), not_u<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_top_2e_gs_2e_q.curr.slice<0>().val()))));
+	p_top_2e_tc_2e_color.slice<0>() = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_attr, p_top_2e_fa_2e_txt), p_top_2e_tc_2e_pix__n), p_top_2e_at.curr.slice<0>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_attr, p_top_2e_fa_2e_txt), p_top_2e_tc_2e_pix), p_top_2e_at.curr.slice<3>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_tc_2e_pix, p_top_2e_coco3), p_top_2e_fa_2e_txt), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y))), not_u<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_top_2e_gs_2e_q.curr.slice<0>().val()))));
 	// [top.tc] gime_textcolor.v:41   assign color[1] = ~(b1 & f1 & unused_b1x & unused_f1x & other1_n[0] & other1_n[1]); // column 2 NAND6, output 20033
 	// [top.tc] gime_textcolor.v:40   wire unused_f1x = ~(k & m & n & attr_en & pix & attr[4]); // column 2 NAND6, output 20835
 	// [top.tc] gime_textcolor.v:39   wire unused_b1x = ~(k & m & n & attr_en & pix_n & attr[1]); // column 2 NAND6, output 20802
@@ -6640,16 +6648,16 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.vlow] gime_refresh.v:17   assign a[8] = vis ? sum[8] : line[0];
 	// [top.vlow.adder.hi[8].h] gime_vsum.v:16   assign s = ~(~(a | c) | co); // two NOR2 (types 306 / 268)
 	// [top.vlow.adder.hi[8].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
-	p_top_2e_zm_2e_vid.slice<7>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y ? p_top_2e_line.curr.slice<0>().val() : not_u<1>(or_uu<1>(not_u<1>(or_uu<1>(p_top_2e_ad_5b_8_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_c)), and_uu<1>(p_top_2e_ad_5b_8_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_c))));
+	p_top_2e_zm_2e_vid.slice<7>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y ? p_top_2e_line.curr.slice<0>().val() : not_u<1>(or_uu<1>(not_u<1>(or_uu<1>(p_top_2e_ad_5b_8_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_c)), and_uu<1>(p_top_2e_ad_5b_8_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_c))));
 	// [top.vlow] gime_refresh.v:14   assign a[5] = vis ? sum[5] : line[1];
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:12   assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb)); // type 204, a NAND4
-	p_top_2e_zm_2e_vid.slice<4>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y ? p_top_2e_line.curr.slice<1>().val() : not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr), p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb)))));
+	p_top_2e_zm_2e_vid.slice<4>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y ? p_top_2e_line.curr.slice<1>().val() : not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr), p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb)))));
 	// [top.vlow] gime_refresh.v:15   assign a[6] = vis ? sum[6] : line[2];
 	// [top.vlow.adder.lo[6].f] gime_vsum.v:12   assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb)); // type 204, a NAND4
-	p_top_2e_zm_2e_vid.slice<5>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y ? p_top_2e_line.curr.slice<2>().val() : not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr), p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_z)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_z, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_cb)))));
+	p_top_2e_zm_2e_vid.slice<5>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y ? p_top_2e_line.curr.slice<2>().val() : not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr), p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_z)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_z, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_cb)))));
 	// [top.vlow] gime_refresh.v:16   assign a[7] = vis ? sum[7] : line[3];
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:12   assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb)); // type 204, a NAND4
-	p_top_2e_zm_2e_vid.slice<6>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y ? p_top_2e_line.curr.slice<3>().val() : not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr), p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb)))));
+	p_top_2e_zm_2e_vid.slice<6>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y ? p_top_2e_line.curr.slice<3>().val() : not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr), p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb))), not_u<1>(and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb)))));
 	// connection
 	p_top_2e_zm_2e_vid.slice<17,8>().concat(p_top_2e_zm_2e_vid.slice<3,0>()) = p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_s.concat(p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_s).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_s).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_s).concat(p_top_2e_xc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_xc_5b_0_5d__2e_s_2e_q.curr).val();
 	// [top.ram] gime_ramctl.v:24   wire w = ~((ras_n & cas_n) | rw | g); // AND-OR-INVERT 3 12600 (12600, 12635, 12707, 12739), output 12670
@@ -6663,7 +6671,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_tm_2e_clr__n = not_u<12>(or_uu<12>(p_rst.repeat<12>().val(), and_uu<12>(p_tm_2e_g_2e_load.repeat<12>().val(), p_ff94.curr.concat(p_ff95.curr).val())));
 	// [tm.g] gime_timer.v:49   assign ck[4] = tck | lo_n; // column 8 12674 (type 255)
 	// [tc] gime_timer.v:70   assign tck = ~(fast_n & slow_n);
-	p_tm_2e_st_5b_4_5d__2e_s_2e_ck = or_uu<1>(not_u<1>(i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y), p_tm_2e_g_2e_lo__n);
+	p_tm_2e_st_5b_4_5d__2e_s_2e_ck = or_uu<1>(not_u<1>(i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y), p_tm_2e_g_2e_lo__n);
 	// gime86_chip.v:98   gime_irq irq (.ev({event_q, hborder, border, ~il}), .en_irq(ff92), .en_firq(ff93), .ien(ff90[5]), .fen(ff90[4]),
 	// gime86_chip.v:98   gime_irq irq (.ev({event_q, hborder, border, ~il}), .en_irq(ff92), .en_firq(ff93), .ien(ff90[5]), .fen(ff90[4]),
 	p_irq_2e_g_2e_ev.slice<2,0>() = not_u<3>(p_il);
@@ -6680,37 +6688,37 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.of] gime_oldfont.v:17   wire a = ~(coco3 & s[6]); // column 7 NAND2, output 15419
 	p_top_2e_ts_2e_p = shiftx_us<5>(p_font, add_uu<32>(mul_uu<32>(value<22>{0u}.concat(not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_coco3, p_top_2e_third.curr.slice<6>().val())), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_of_2e_old, p_vdg.curr.slice<5>().val()), p_top_2e_third.curr.slice<6>().val()))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_of_2e_old, p_top_2e_of_2e_txt), not_u<1>(p_top_2e_third.curr.slice<5>().val())))))).concat(not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_of_2e_old, p_top_2e_of_2e_txt), p_vdg.curr.slice<2>().val()), not_u<1>(p_top_2e_third.curr.slice<6>().val())), not_u<1>(p_top_2e_third.curr.slice<5>().val()))), not_u<1>(p_top_2e_third.curr.slice<5>().val())))).concat(p_top_2e_third.curr.slice<4,0>()).concat(p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr).val(), value<32>{0x5u}), value<32>{0u}));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_352__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9d.curr.slice<7>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_347__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9d.curr.slice<7>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_344__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9d.curr.slice<6>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_339__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9d.curr.slice<6>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_336__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9d.curr.slice<5>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_331__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9d.curr.slice<5>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_328__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<12>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_323__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<12>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_320__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<11>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_315__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<11>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_312__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<10>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_307__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<10>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_304__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<9>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_299__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<9>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_296__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<8>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_291__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<8>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_288__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<7>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_283__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<7>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_280__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<6>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_275__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<6>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_272__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<5>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_267__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<5>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_265__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<4>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_260__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<4>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_258__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<3>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_253__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<3>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_251__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<2>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_246__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<2>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_244__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<1>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_239__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<1>().val())));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_237__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<0>().val())));
+	i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_232__Y = or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<0>().val())));
 	// [top] gime86_top.v:87   wire [3:0] rset_n = ~({4{load_r}} & ff9c), rclr_n = ~(({4{load_r}} & ~ff9c) | {4{clear_r}});
 	p_top_2e_rclr__n = not_u<4>(or_uu<4>(and_uu<4>(p_top_2e_load__r.repeat<4>().val(), not_u<4>(p_ff9c.curr)), p_top_2e_clear__r.repeat<4>().val()));
 	// [top.xck] gime_refresh.v:29   assign step_clk = ~(s2 ? a : b);
@@ -6718,10 +6726,10 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top] gime86_top.v:106   wire step_clk; gime_xclk xck (.vis(vis), .p(m16 | m32), .q(m16 | m64), .div(div), .step_clk(step_clk));
 	// [top.xck] gime_refresh.v:27   wire a = s1 ? ~div[6] : div[5]; // pins +35 (V 23228), +105 (V 22612)
 	// [top.xck] gime_refresh.v:28   wire b = s1 ? div[4] : div[3]; // pins +140 (V 22643), +175 (V 23257 = N1 through a buffer)
-	i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y = (and_uu<1>(or_uu<1>(p_top_2e_m16, p_top_2e_m32), p_top_2e_bl_2e_q__in) ? (p_top_2e_xck_2e_s1 ? not_u<1>(p_top_2e_dhigh.curr.slice<1>().val()) : p_top_2e_dhigh.curr.slice<0>().val()) : (p_top_2e_xck_2e_s1 ? p_top_2e_dlow.curr.slice<4>().val() : p_top_2e_dlow.curr.slice<3>().val()));
+	i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y = (and_uu<1>(or_uu<1>(p_top_2e_m16, p_top_2e_m32), p_top_2e_bl_2e_q__in) ? (p_top_2e_xck_2e_s1 ? not_u<1>(p_top_2e_dhigh.curr.slice<1>().val()) : p_top_2e_dhigh.curr.slice<0>().val()) : (p_top_2e_xck_2e_s1 ? p_top_2e_dlow.curr.slice<4>().val() : p_top_2e_dlow.curr.slice<3>().val()));
 	// gime_vrow.v:26   assign ck[8] = ~(t[8] & row_n); // NAND2: HVEN does not stop it, it turns t[8] on
 	// [top.vck] gime_vrow.v:26   assign ck[8] = ~(t[8] & row_n); // NAND2: HVEN does not stop it, it turns t[8] on
-	i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y = and_uu<1>(p_top_2e_vck_2e_t.slice<5>().val(), p_top_2e_vck_2e_row__n);
+	i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y = and_uu<1>(p_top_2e_vck_2e_t.slice<5>().val(), p_top_2e_vck_2e_row__n);
 	// [c2] gime87_irqclr.v:18   assign clr_n = ~(ended | ~rst_n); // inverter 15 20794 for the reset
 	// [c2] gime87_irqclr.v:17   wire ended = ~(sel | ~sd); // NOR2 16 20806, 15 19862
 	i_flatten_5c_c2_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y = or_uu<1>(not_u<1>(or_uu<1>(p_c2_2e_sel, not_u<1>(p_c2_2e_sd.curr))), p_rst);
@@ -6730,7 +6738,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	i_flatten_5c_c3_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y = or_uu<1>(not_u<1>(or_uu<1>(p_c3_2e_sel, not_u<1>(p_c3_2e_sd.curr))), p_rst);
 	// gime_semiside.v:14   assign z_clk = ~(pulse_n | ring); // NOR2, 1987 11 10600
 	// [top.ss] gime_semiside.v:14   assign z_clk = ~(pulse_n | ring); // NOR2, 1987 11 10600
-	i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y = or_uu<1>(p_top_2e_ld_2e_pulse__n, p_top_2e_cs_2e_l2);
+	i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y = or_uu<1>(p_top_2e_ld_2e_pulse__n, p_top_2e_cs_2e_l2);
 	// \full_case: 1
 	// gime86_chip.v:32   always @* if (rst) ff91 = 0; else if (wr9[1]) ff91 = bus[5:0];
 	i_0_5c_ff91_5b_5_3a_0_5d_ = (p_rst ? value<6>{0u} : p_low_2e_q.curr);
@@ -6765,32 +6773,32 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.rate] gime_dotclock.v:18   assign sel14 = ~(a1 & a2 & a3);
 	// [top.dck] gime_dotclock.v:46   wire g3 = ~(sel3 & f1 & t); // column 1 NAND3, output 19408
 	// [top.dck] gime_dotclock.v:45   wire g7 = ~(sel7 & f1); // column 1 NAND2, output 19583
-	p_top_2e_dot = and_uu<1>(p_top_2e_dlow.curr.slice<0>().val(), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_677__Y, not_u<1>(and_uu<1>(p_top_2e_dck_2e_sel7, p_top_2e_dlow.curr.slice<1>().val()))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_dck_2e_sel3, p_top_2e_dlow.curr.slice<1>().val()), p_top_2e_dlow.curr.slice<2>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(or_uu<1>(or_uu<1>(not_u<1>(i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_677__Y), p_top_2e_dck_2e_sel7), p_top_2e_dck_2e_sel3)), p_top_2e_dlow.curr.slice<1>().val()), p_top_2e_dlow.curr.slice<2>().val()), not_u<1>(p_top_2e_dlow.curr.slice<3>().val()))))));
+	p_top_2e_dot = and_uu<1>(p_top_2e_dlow.curr.slice<0>().val(), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_683__Y, not_u<1>(and_uu<1>(p_top_2e_dck_2e_sel7, p_top_2e_dlow.curr.slice<1>().val()))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_dck_2e_sel3, p_top_2e_dlow.curr.slice<1>().val()), p_top_2e_dlow.curr.slice<2>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(or_uu<1>(or_uu<1>(not_u<1>(i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_683__Y), p_top_2e_dck_2e_sel7), p_top_2e_dck_2e_sel3)), p_top_2e_dlow.curr.slice<1>().val()), p_top_2e_dlow.curr.slice<2>().val()), not_u<1>(p_top_2e_dlow.curr.slice<3>().val()))))));
 	// gime_textshift.v:10   assign d[2] = load ? p[1] : q[1]; // 6 10220, 10325 -> 10361 7 10218 -> 9800
 	// [top.ts] gime_textshift.v:10   assign d[2] = load ? p[1] : q[1]; // 6 10220, 10325 -> 10361 7 10218 -> 9800
-	p_top_2e_sr__d.slice<2>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<1>().val() : p_top_2e_ts_2e_p.slice<1>().val());
+	p_top_2e_sr__d.slice<2>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<1>().val() : p_top_2e_ts_2e_p.slice<1>().val());
 	// gime_textshift.v:11   assign d[3] = load ? p[2] : q[2]; // 6 9832, 9730 -> 9696 7 9589 -> 9174
 	// [top.ts] gime_textshift.v:11   assign d[3] = load ? p[2] : q[2]; // 6 9832, 9730 -> 9696 7 9589 -> 9174
-	p_top_2e_sr__d.slice<3>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<2>().val() : p_top_2e_ts_2e_p.slice<2>().val());
+	p_top_2e_sr__d.slice<3>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<2>().val() : p_top_2e_ts_2e_p.slice<2>().val());
 	// gime_textshift.v:12   assign d[4] = load ? p[3] : q[3]; // 6 9972, 10078 -> 10113 7 11509 -> 11929
 	// [top.ts] gime_textshift.v:12   assign d[4] = load ? p[3] : q[3]; // 6 9972, 10078 -> 10113 7 11509 -> 11929
-	p_top_2e_sr__d.slice<4>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<3>().val() : p_top_2e_ts_2e_p.slice<3>().val());
+	p_top_2e_sr__d.slice<4>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<3>().val() : p_top_2e_ts_2e_p.slice<3>().val());
 	// gime_textshift.v:13   assign d[5] = load ? p[4] : q[4]; // 7 10671, 10777 -> 10812 8 10879 -> 11298
 	// [top.ts] gime_textshift.v:13   assign d[5] = load ? p[4] : q[4]; // 7 10671, 10777 -> 10812 8 10879 -> 11298
-	p_top_2e_sr__d.slice<5>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<4>().val() : p_top_2e_ts_2e_p.slice<4>().val());
+	p_top_2e_sr__d.slice<5>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<4>().val() : p_top_2e_ts_2e_p.slice<4>().val());
 	// gime_textshift.v:14   assign d[6] = load ? 1'b0 : q[5]; // 8 11752, 11646 -> 11612 7 11440 -> 11022
 	// [top.ts] gime_textshift.v:14   assign d[6] = load ? 1'b0 : q[5]; // 8 11752, 11646 -> 11612 7 11440 -> 11022
-	p_top_2e_sr__d.slice<6>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<5>().val() : value<1>{0u});
+	p_top_2e_sr__d.slice<6>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<5>().val() : value<1>{0u});
 	// gime_textshift.v:9   assign d[1] = load ? p[0] : q[0]; // 8 10041, 10146 -> 10181 8 10215 -> 10635
 	// [top.ts] gime_textshift.v:9   assign d[1] = load ? p[0] : q[0]; // 8 10041, 10146 -> 10181 8 10215 -> 10635
-	p_top_2e_sr__d.slice<1>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<0>().val() : p_top_2e_ts_2e_p.slice<0>().val());
+	p_top_2e_sr__d.slice<1>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<0>().val() : p_top_2e_ts_2e_p.slice<0>().val());
 	// connection
 	p_top_2e_sr__d.slice<0>() = value<1>{0u};
-	// [top.vck] gime_vrow.v:25   assign ck[7:3] = ~(t[7:3] & {5{run}} & {5{row_n}}); // five NAND3
-	p_top_2e_ad_5b_7_5d__2e_s_2e_ck.concat(p_top_2e_ad_5b_6_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_5_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_4_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_3_5d__2e_s_2e_ck) = not_u<5>(and_uu<5>(and_uu<5>(p_top_2e_vck_2e_t.slice<4,0>().val(), p_top_2e_vck_2e_run.repeat<5>().val()), p_top_2e_vck_2e_row__n.repeat<5>().val()));
 	// [top.rln] gime_reset.v:20   wire c2 = ~(ck32 | ck_n); // rises once in 32 crystal clocks
 	// [top.rln] gime_reset.v:19   wire ck_n = ~ck16;
-	i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y = or_uu<1>(p_top_2e_dlow.curr.slice<4>().val(), not_u<1>(p_top_2e_dlow.curr.slice<3>().val()));
+	i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y = or_uu<1>(p_top_2e_dlow.curr.slice<4>().val(), not_u<1>(p_top_2e_dlow.curr.slice<3>().val()));
+	// [top.vck] gime_vrow.v:25   assign ck[7:3] = ~(t[7:3] & {5{run}} & {5{row_n}}); // five NAND3
+	p_top_2e_ad_5b_7_5d__2e_s_2e_ck.concat(p_top_2e_ad_5b_6_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_5_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_4_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_3_5d__2e_s_2e_ck) = not_u<5>(and_uu<5>(and_uu<5>(p_top_2e_vck_2e_t.slice<4,0>().val(), p_top_2e_vck_2e_run.repeat<5>().val()), p_top_2e_vck_2e_row__n.repeat<5>().val()));
 	// [sp] gime_devsel.v:30   assign s = test_pin ? code : ~{c, a, b};
 	// [ds] gime_devsel.v:22   assign s = ~{x2, x1, x0};
 	// [ds] gime_devsel.v:19   wire x0 = ~(rom & pia & f4lo & scsn); // 15 14668
@@ -6871,8 +6879,8 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [is] gime_regsel.v:66   assign rd92 = ~(n2 | page_n | ~e);
 	// [arw] gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
 	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
-	if (or_uu<1>(or_uu<1>(reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()), p_cr_2e_ram), or_uu<1>(or_uu<1>(or_uu<1>(p_pal__rd, not_u<1>(i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_388__Y)), not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y)), not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1717__Y))) == value<1> {1u}) {
-		p_low_2e_q.next = (reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()) ? p_port_5b_5_5d__2e_p_2e_p__on.concat(p_port_5b_4_5d__2e_p_2e_p__on).concat(p_port_5b_3_5d__2e_p_2e_p__on).concat(p_port_5b_2_5d__2e_p_2e_p__on).concat(p_port_5b_1_5d__2e_p_2e_p__on).concat(p_port_5b_0_5d__2e_p_2e_p__on).val() : (p_cr_2e_ram ? p_rq.curr.slice<5,0>().val() : (p_pal__rd ? shiftx_us<6>(p_cells_5b_15_5d__2e_p_2e_q.curr.concat(p_cells_5b_14_5d__2e_p_2e_q.curr).concat(p_cells_5b_13_5d__2e_p_2e_q.curr).concat(p_cells_5b_12_5d__2e_p_2e_q.curr).concat(p_cells_5b_11_5d__2e_p_2e_q.curr).concat(p_cells_5b_10_5d__2e_p_2e_q.curr).concat(p_cells_5b_9_5d__2e_p_2e_q.curr).concat(p_cells_5b_8_5d__2e_p_2e_q.curr).concat(p_cells_5b_7_5d__2e_p_2e_q.curr).concat(p_cells_5b_6_5d__2e_p_2e_q.curr).concat(p_cells_5b_5_5d__2e_p_2e_q.curr).concat(p_cells_5b_4_5d__2e_p_2e_q.curr).concat(p_cells_5b_3_5d__2e_p_2e_q.curr).concat(p_cells_5b_2_5d__2e_p_2e_q.curr).concat(p_cells_5b_1_5d__2e_p_2e_q.curr).concat(p_cells_5b_0_5d__2e_p_2e_q.curr).val(), add_uu<32>(mul_uu<32>(value<28>{0u}.concat(p_prow).val(), value<32>{0x6u}), value<32>{0u})) : (i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_388__Y ? (i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y ? p_irq_2e_src_5b_5_5d__2e_b_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_b_2e_q.curr).val() : p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr).val()) : p_mm_2e_d))));
+	if (or_uu<1>(or_uu<1>(reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()), p_cr_2e_ram), or_uu<1>(or_uu<1>(or_uu<1>(p_pal__rd, not_u<1>(i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y)), not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y)), not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y))) == value<1> {1u}) {
+		p_low_2e_q.next = (reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()) ? p_port_5b_5_5d__2e_p_2e_p__on.concat(p_port_5b_4_5d__2e_p_2e_p__on).concat(p_port_5b_3_5d__2e_p_2e_p__on).concat(p_port_5b_2_5d__2e_p_2e_p__on).concat(p_port_5b_1_5d__2e_p_2e_p__on).concat(p_port_5b_0_5d__2e_p_2e_p__on).val() : (p_cr_2e_ram ? p_rq.curr.slice<5,0>().val() : (p_pal__rd ? shiftx_us<6>(p_cells_5b_15_5d__2e_p_2e_q.curr.concat(p_cells_5b_14_5d__2e_p_2e_q.curr).concat(p_cells_5b_13_5d__2e_p_2e_q.curr).concat(p_cells_5b_12_5d__2e_p_2e_q.curr).concat(p_cells_5b_11_5d__2e_p_2e_q.curr).concat(p_cells_5b_10_5d__2e_p_2e_q.curr).concat(p_cells_5b_9_5d__2e_p_2e_q.curr).concat(p_cells_5b_8_5d__2e_p_2e_q.curr).concat(p_cells_5b_7_5d__2e_p_2e_q.curr).concat(p_cells_5b_6_5d__2e_p_2e_q.curr).concat(p_cells_5b_5_5d__2e_p_2e_q.curr).concat(p_cells_5b_4_5d__2e_p_2e_q.curr).concat(p_cells_5b_3_5d__2e_p_2e_q.curr).concat(p_cells_5b_2_5d__2e_p_2e_q.curr).concat(p_cells_5b_1_5d__2e_p_2e_q.curr).concat(p_cells_5b_0_5d__2e_p_2e_q.curr).val(), add_uu<32>(mul_uu<32>(value<28>{0u}.concat(p_prow).val(), value<32>{0x6u}), value<32>{0u})) : (i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y ? (i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y ? p_irq_2e_src_5b_5_5d__2e_b_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_b_2e_q.curr).val() : p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr).val()) : p_mm_2e_d))));
 	}
 	// gime86_chip.v:88   gime86_hold #(2) high (.en(&ie | ram), .d(&ie ? in[7:6] : rq[7:6]), .q(bus[7:6]));
 	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
@@ -7130,7 +7138,7 @@ bool p_gime86__chip::eval(performer *performer) {
 		p_rq.next = value<8>{0u};
 	}
 	// gime86_chip.v:35   always @* if (rst) ff94 = 0; else if (wr9[4]) ff94 = bus[3:0];
-	if (i_flatten_5c_rs_2e__24_gime__regsel_2e_v_3a_47_24_or_24_1638__Y == value<1> {0u}) {
+	if (i_flatten_5c_rs_2e__24_gime__regsel_2e_v_3a_47_24_or_24_1644__Y == value<1> {0u}) {
 		p_ff94.next = p_low_2e_q.curr.slice<3,0>().val();
 	}
 	if (p_rst == value<1> {1u}) {
@@ -7226,20 +7234,15 @@ bool p_gime86__chip::eval(performer *performer) {
 	}
 	p_tm_2e_st_5b_1_5d__2e_s_2e_q.next = p_tm_2e_st_5b_1_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_tm_2e_clr__n.slice<1>().val() ? (p_tm_2e_g_2e_set__n.slice<1>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
 	p_tm_2e_st_5b_1_5d__2e_s_2e_q.next = p_tm_2e_st_5b_1_5d__2e_s_2e_q.next.update(value<1>{0u}, p_tm_2e_clr__n.slice<1>().val().bit_not());
-	// gime86_top.v:14   always @* if (open) q = d;
-	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
-	if (p_ck == value<1> {0u}) {
-		p_top_2e_ph_5b_7_5d__2e_p_2e_q.next = p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr;
-	}
 	// [tm.st[0].s] gime_timer.v:59   if (!clr_n) q <= 1'b0; else if (!set_n) q <= 1'b1; else q <= ~q;
-	if (negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y) {
+	if (negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y) {
 		p_tm_2e_st_5b_0_5d__2e_s_2e_q.next = not_u<1>(p_tm_2e_st_5b_0_5d__2e_s_2e_q.curr);
 	}
 	p_tm_2e_st_5b_0_5d__2e_s_2e_q.next = p_tm_2e_st_5b_0_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_tm_2e_clr__n.slice<0>().val() ? (p_tm_2e_g_2e_set__n.slice<0>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
 	p_tm_2e_st_5b_0_5d__2e_s_2e_q.next = p_tm_2e_st_5b_0_5d__2e_s_2e_q.next.update(value<1>{0u}, p_tm_2e_clr__n.slice<0>().val().bit_not());
 	// [tm.g] gime_timer.v:47   assign zero = ~(lo_n | mid_n | hi_n);
 	// [tm.g] gime_timer.v:46   wire lo_n = ~&q[3:0], mid_n = ~&q[7:4], hi_n = ~&q[11:8];
-	if (negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2066__Y) {
+	if (negedge_i_flatten_5c_tc_2e__24_gime__timer_2e_v_3a_70_24_and_24_2072__Y) {
 		p_tm_2e_event__q.next = not_u<1>(or_uu<1>(or_uu<1>(p_tm_2e_g_2e_lo__n, p_tm_2e_g_2e_mid__n), logic_not<1>(reduce_and<1>(p_tm_2e_st_5b_11_5d__2e_s_2e_q.curr.concat(p_tm_2e_st_5b_10_5d__2e_s_2e_q.curr).concat(p_tm_2e_st_5b_9_5d__2e_s_2e_q.curr).concat(p_tm_2e_st_5b_8_5d__2e_s_2e_q.curr).val()))));
 	}
 	// [bk] gime_blink.v:10   always @(posedge s0 or posedge reset) if (reset) s1 <= 0; else s1 <= ~s1; // column 5 13275, clock row 13294 = V 20311
@@ -7354,39 +7357,23 @@ bool p_gime86__chip::eval(performer *performer) {
 	if (i_flatten_5c_c2_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y == value<1> {1u}) {
 		p_irq_2e_src_5b_0_5d__2e_a_2e_q.next = value<1>{0u};
 	}
-	// gime86_top.v:59   reg hs1, hs2; always @(posedge dot) begin hs1 <= sync; hs2 <= hs1; end
-	if (posedge_p_top_2e_dot) {
-		p_top_2e_hs1.next = p_top_2e_hsl_2e_sync__in;
-	}
 	if (negedge_p_top_2e_dlow_3) {
 		p_top_2e_ps2.next = (p_top_2e_rln_2e_line__n.curr ? p_top_2e_ps1.curr : value<1>{0u});
 	}
 	if (negedge_p_top_2e_dlow_3) {
 		p_top_2e_ps1.next = (p_top_2e_rln_2e_line__n.curr ? p_top_2e_p__start : value<1>{0u});
 	}
-	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	if (negedge_p_top_2e_xc_5b_5_5d__2e_s_2e_q) {
-		p_top_2e_xc_5b_6_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr);
-	}
-	p_top_2e_xc_5b_6_5d__2e_s_2e_q.next = p_top_2e_xc_5b_6_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<6>().val() ? (p_top_2e_xl_2e_set__n.slice<6>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
-	p_top_2e_xc_5b_6_5d__2e_s_2e_q.next = p_top_2e_xc_5b_6_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<6>().val().bit_not());
 	// gime86_top.v:66   reg [2:0] hb; always @(posedge dot) hb <= {hb[1:0], p_idle};
 	if (posedge_p_top_2e_dot) {
 		p_top_2e_hb.next = p_top_2e_hb.curr.slice<1,0>().concat(p_top_2e_hgt_2e_p__idle).val();
 	}
 	// gime86_top.v:74   always @(negedge p_start or posedge rst) if (rst) begin line <= 0; end_q <= 0; end else begin line <= line_next; end_q <= end_next; end
-	if (posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y) {
+	if (posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y) {
 		p_top_2e_end__q.next = p_top_2e_end__next;
 	}
 	if (p_rst == value<1> {1u}) {
 		p_top_2e_end__q.next = value<1>{0u};
 	}
-	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	if (negedge_p_top_2e_xc_5b_4_5d__2e_s_2e_q) {
-		p_top_2e_xc_5b_5_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr);
-	}
-	p_top_2e_xc_5b_5_5d__2e_s_2e_q.next = p_top_2e_xc_5b_5_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<5>().val() ? (p_top_2e_xl_2e_set__n.slice<5>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
-	p_top_2e_xc_5b_5_5d__2e_s_2e_q.next = p_top_2e_xc_5b_5_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<5>().val().bit_not());
 	// [top] gime86_top.v:130   wire open1 = strobe & s1a | p1 & s1b, open3 = strobe & s3a | p1 & s3b;
 	// [top.fb] gime_fetch.v:46   assign slot3b = ~(t32b & t64b); // column 1 NAND2, output 16230 -> V 24405 -> 15790
 	// [top.fb] gime_fetch.v:45   wire t64b = ~(txt & hres[2] & ~attr & ~c32); // column 2 NAND4, output 16090 -> V 23264 -> 16195
@@ -7397,15 +7384,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.fa] gime_fetch.v:20   wire t32a = ~(txt & ~hres[2] & attr & ~c32); // column 0 NAND4, output 17664
 	// [top.fa] gime_fetch.v:19   wire t32 = ~(txt & ~hres[2] & ~attr & ~c32 & c64); // column 1 NAND5, output 18469
 	// [top.fa] gime_fetch.v:18   wire g128 = ~(gfx & hres[2] & hres[1]); // column 0 NAND3, output 18117: every slot
-	if (or_uu<1>(and_uu<1>(p_top_2e_strobe, not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_fa_2e_attr), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), p_top_2e_fa_2e_attr))))), and_uu<1>(p_top_2e_p1, not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_dhigh.curr.slice<0>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val()))))))) == value<1> {1u}) {
+	if (or_uu<1>(and_uu<1>(p_top_2e_strobe, not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_fa_2e_attr), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), p_top_2e_fa_2e_attr))))), and_uu<1>(p_top_2e_p1, not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_dhigh.curr.slice<0>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val()))))))) == value<1> {1u}) {
 		p_top_2e_third.next = p_ramd;
 	}
-	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	if (negedge_p_top_2e_xc_5b_3_5d__2e_s_2e_q) {
-		p_top_2e_xc_5b_4_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr);
-	}
-	p_top_2e_xc_5b_4_5d__2e_s_2e_q.next = p_top_2e_xc_5b_4_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<4>().val() ? (p_top_2e_xl_2e_set__n.slice<4>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
-	p_top_2e_xc_5b_4_5d__2e_s_2e_q.next = p_top_2e_xc_5b_4_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<4>().val().bit_not());
 	// [top.sh] gime_semihalf.v:15   assign d = ~(a & c); // 1986 column 7, 8890 / 1987 21 17350 NAND2: 17372, 17442 -> 17407
 	// [top.sh] gime_semihalf.v:14   wire c = ~(code110 & not15 & d_was); // 1986 column 8, 9235 / 1987 21 17490 NAND3: 17512, 17547, 17582 -> 17617
 	// [top.sh] gime_semihalf.v:13   wire a = ~(row[0] & row[2] & code110 & not15); // 1986 column 8 / 1987 20 18850 NAND4: 18943, 18908, 18873, 18978 -> 19012
@@ -7413,18 +7394,18 @@ bool p_gime86__chip::eval(performer *performer) {
 		p_top_2e_half.next = not_u<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr, p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr), p_top_2e_sh_2e_code110), p_top_2e_sh_2e_not15)), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_sh_2e_code110, p_top_2e_sh_2e_not15), p_top_2e_half.curr))));
 	}
 	// [top.vstep] gime_vcount.v:67   assign line_next = (end_q | end_next) ? 9'd0 : line + 9'd1;
-	if (posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y) {
+	if (posedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y) {
 		p_top_2e_line.next = (or_uu<1>(p_top_2e_end__q.curr, p_top_2e_end__next) ? value<9>{0u} : add_uu<9>(p_top_2e_line.curr, value<9>{0x1u}));
 	}
 	if (p_rst == value<1> {1u}) {
 		p_top_2e_line.next = value<9>{0u};
 	}
 	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	if (negedge_p_top_2e_xc_5b_2_5d__2e_s_2e_q) {
-		p_top_2e_xc_5b_3_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_3_5d__2e_s_2e_q.curr);
+	if (negedge_p_top_2e_xc_5b_5_5d__2e_s_2e_q) {
+		p_top_2e_xc_5b_6_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_xc_5b_3_5d__2e_s_2e_q.next = p_top_2e_xc_5b_3_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<3>().val() ? (p_top_2e_xl_2e_set__n.slice<3>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
-	p_top_2e_xc_5b_3_5d__2e_s_2e_q.next = p_top_2e_xc_5b_3_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<3>().val().bit_not());
+	p_top_2e_xc_5b_6_5d__2e_s_2e_q.next = p_top_2e_xc_5b_6_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<6>().val() ? (p_top_2e_xl_2e_set__n.slice<6>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
+	p_top_2e_xc_5b_6_5d__2e_s_2e_q.next = p_top_2e_xc_5b_6_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<6>().val().bit_not());
 	// gime86_top.v:84   reg late; always @(posedge ck) late <= border;
 	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
 	if (posedge_p_ck) {
@@ -7439,18 +7420,18 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.rd] gime_rowdecode.v:18   wire e010 = ~(ln[2] & l[1] & ln[0] & b[1]);
 	// [top.rd] gime_rowdecode.v:17   wire e001 = ~(ln[2] & ln[1] & l[0] & b[0]);
 	// [top.rd] gime_rowdecode.v:16   wire e000 = ~(ln[2] & ln[1] & ln[0]);
-	if (negedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y) {
+	if (negedge_i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y) {
 		p_top_2e_step.next = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_ln.slice<0>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()), p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_l.slice<1>().val()), p_top_2e_rd_2e_ln.slice<0>().val()), p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_l.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_l.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_ln.slice<0>().val()), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_l.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr, p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr), not_u<1>(or_uu<1>(or_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()))))));
 	}
 	if (reduce_or<1>(p_top_2e_hs2.curr.concat(p_rst).val()) == value<1> {1u}) {
 		p_top_2e_step.next = value<1>{0u};
 	}
 	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	if (negedge_p_top_2e_xc_5b_1_5d__2e_s_2e_q) {
-		p_top_2e_xc_5b_2_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	if (negedge_p_top_2e_xc_5b_4_5d__2e_s_2e_q) {
+		p_top_2e_xc_5b_5_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_xc_5b_2_5d__2e_s_2e_q.next = p_top_2e_xc_5b_2_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<2>().val() ? (p_top_2e_xl_2e_set__n.slice<2>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
-	p_top_2e_xc_5b_2_5d__2e_s_2e_q.next = p_top_2e_xc_5b_2_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<2>().val().bit_not());
+	p_top_2e_xc_5b_5_5d__2e_s_2e_q.next = p_top_2e_xc_5b_5_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<5>().val() ? (p_top_2e_xl_2e_set__n.slice<5>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
+	p_top_2e_xc_5b_5_5d__2e_s_2e_q.next = p_top_2e_xc_5b_5_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<5>().val().bit_not());
 	// [top] gime86_top.v:130   wire open1 = strobe & s1a | p1 & s1b, open3 = strobe & s3a | p1 & s3b;
 	// [top.fb] gime_fetch.v:42   assign slot1b = ~(g16b & g32b & g64 & g128b & t32c & t64c); // column 1 NAND6, output 17137 -> V 24208 -> 16265
 	// [top.fb] gime_fetch.v:41   wire t64c = ~(txt & hres[2] & attr); // column 0 NAND3, output 15613 -> V 24282 -> 17243
@@ -7464,7 +7445,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.fa] gime_fetch.v:15   wire g64 = ~(gfx & hres[2] & ~hres[1] & ~c32); // column 0 NAND4, output 17069
 	// [top.fa] gime_fetch.v:14   wire g32 = ~(gfx & ~hres[2] & hres[1] & ~c32 & c64); // column 0 NAND5, output 16824
 	// [top.fa] gime_fetch.v:13   wire g16 = ~(gfx & ~hres[2] & ~hres[1] & ~c32 & c64 & c128); // column 0 NAND6, output 16580
-	if (or_uu<1>(and_uu<1>(p_top_2e_strobe, not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64), p_top_2e_dhigh.curr.slice<1>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())))))), and_uu<1>(p_top_2e_p1, not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), p_top_2e_dlow.curr.slice<4>().val()), not_u<1>(p_top_2e_dhigh.curr.slice<0>().val())), not_u<1>(p_top_2e_dhigh.curr.slice<1>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_dhigh.curr.slice<0>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_fa_2e_attr), p_top_2e_dlow.curr.slice<4>().val()))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), p_top_2e_fa_2e_attr)))))) == value<1> {1u}) {
+	if (or_uu<1>(and_uu<1>(p_top_2e_strobe, not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64), p_top_2e_dhigh.curr.slice<1>().val())), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())))))), and_uu<1>(p_top_2e_p1, not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), p_top_2e_dlow.curr.slice<4>().val()), not_u<1>(p_top_2e_dhigh.curr.slice<0>().val())), not_u<1>(p_top_2e_dhigh.curr.slice<1>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_dhigh.curr.slice<0>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()))), not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_fa_2e_attr), p_top_2e_dlow.curr.slice<4>().val()))), not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), p_top_2e_fa_2e_attr)))))) == value<1> {1u}) {
 		p_top_2e_first.next = p_ramd;
 	}
 	// [top.tc] gime_textcolor.v:56   assign color_d = ~(old | color);
@@ -7473,21 +7454,21 @@ bool p_gime86__chip::eval(performer *performer) {
 		p_top_2e_cr.next = not_u<4>(or_uu<4>(or_uu<4>(or_uu<4>(p_top_2e_let, p_top_2e_blk), p_top_2e_og.concat(value<1>{0u}).val()), p_top_2e_tc_2e_color));
 	}
 	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	if (negedge_p_top_2e_xc_5b_0_5d__2e_s_2e_q) {
-		p_top_2e_xc_5b_1_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_1_5d__2e_s_2e_q.curr);
+	if (negedge_p_top_2e_xc_5b_3_5d__2e_s_2e_q) {
+		p_top_2e_xc_5b_4_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_xc_5b_1_5d__2e_s_2e_q.next = p_top_2e_xc_5b_1_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<1>().val() ? (p_top_2e_xl_2e_set__n.slice<1>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
-	p_top_2e_xc_5b_1_5d__2e_s_2e_q.next = p_top_2e_xc_5b_1_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<1>().val().bit_not());
+	p_top_2e_xc_5b_4_5d__2e_s_2e_q.next = p_top_2e_xc_5b_4_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<4>().val() ? (p_top_2e_xl_2e_set__n.slice<4>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
+	p_top_2e_xc_5b_4_5d__2e_s_2e_q.next = p_top_2e_xc_5b_4_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<4>().val().bit_not());
 	// [top.ss] gime_semiside.v:15   assign z_next = ~c32;
-	if (negedge_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1908__Y) {
+	if (negedge_i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_14_24_or_24_1914__Y) {
 		p_top_2e_side.next = not_u<1>(p_top_2e_dlow.curr.slice<4>().val());
 	}
 	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	if (negedge_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1517__Y) {
-		p_top_2e_xc_5b_0_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_0_5d__2e_s_2e_q.curr);
+	if (negedge_p_top_2e_xc_5b_2_5d__2e_s_2e_q) {
+		p_top_2e_xc_5b_3_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_3_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_xc_5b_0_5d__2e_s_2e_q.next = p_top_2e_xc_5b_0_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<0>().val() ? (p_top_2e_xl_2e_set__n.slice<0>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
-	p_top_2e_xc_5b_0_5d__2e_s_2e_q.next = p_top_2e_xc_5b_0_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<0>().val().bit_not());
+	p_top_2e_xc_5b_3_5d__2e_s_2e_q.next = p_top_2e_xc_5b_3_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<3>().val() ? (p_top_2e_xl_2e_set__n.slice<3>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
+	p_top_2e_xc_5b_3_5d__2e_s_2e_q.next = p_top_2e_xc_5b_3_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<3>().val().bit_not());
 	// [top.tp] gime_textpixel.v:17   assign shift_clr_n = ~(row3 | ~reset_n);
 	if (posedge_p_top_2e_dot) {
 		p_top_2e_sr.next = p_top_2e_sr__d.slice<6,1>().concat(value<1>{0u}).val();
@@ -7495,117 +7476,135 @@ bool p_gime86__chip::eval(performer *performer) {
 	if (or_uu<1>(p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr, p_rst) == value<1> {1u}) {
 		p_top_2e_sr.next = value<7>{0u};
 	}
+	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
+	if (negedge_p_top_2e_xc_5b_1_5d__2e_s_2e_q) {
+		p_top_2e_xc_5b_2_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	}
+	p_top_2e_xc_5b_2_5d__2e_s_2e_q.next = p_top_2e_xc_5b_2_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<2>().val() ? (p_top_2e_xl_2e_set__n.slice<2>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
+	p_top_2e_xc_5b_2_5d__2e_s_2e_q.next = p_top_2e_xc_5b_2_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<2>().val().bit_not());
+	if (posedge_p_top_2e_dot) {
+		p_top_2e_at.next = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_at.curr : p_top_2e_first.curr);
+	}
+	if (posedge_p_top_2e_dot) {
+		p_top_2e_rb.next = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_rb.curr : p_top_2e_third.curr);
+	}
+	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
+	if (negedge_p_top_2e_xc_5b_0_5d__2e_s_2e_q) {
+		p_top_2e_xc_5b_1_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_1_5d__2e_s_2e_q.curr);
+	}
+	p_top_2e_xc_5b_1_5d__2e_s_2e_q.next = p_top_2e_xc_5b_1_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<1>().val() ? (p_top_2e_xl_2e_set__n.slice<1>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
+	p_top_2e_xc_5b_1_5d__2e_s_2e_q.next = p_top_2e_xc_5b_1_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<1>().val().bit_not());
+	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
+	if (negedge_i_flatten_5c_top_2e__5c_xck_2e__24_gime__refresh_2e_v_3a_29_24_ternary_24_1523__Y) {
+		p_top_2e_xc_5b_0_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_xc_5b_0_5d__2e_s_2e_q.curr);
+	}
+	p_top_2e_xc_5b_0_5d__2e_s_2e_q.next = p_top_2e_xc_5b_0_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (p_top_2e_xclr__n.slice<0>().val() ? (p_top_2e_xl_2e_set__n.slice<0>().val() ? value<1>{0u} : value<1>{0x1u}) : value<1>{0u}));
+	p_top_2e_xc_5b_0_5d__2e_s_2e_q.next = p_top_2e_xc_5b_0_5d__2e_s_2e_q.next.update(value<1>{0u}, p_top_2e_xclr__n.slice<0>().val().bit_not());
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (negedge_p_top_2e_ad_5b_17_5d__2e_s_2e_q) {
 		p_top_2e_ad_5b_18_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_18_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_18_5d__2e_s_2e_q.next = p_top_2e_ad_5b_18_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_352__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9d.curr.slice<7>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_18_5d__2e_s_2e_q.next = p_top_2e_ad_5b_18_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_352__Y);
-	if (posedge_p_top_2e_dot) {
-		p_top_2e_at.next = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_at.curr : p_top_2e_first.curr);
-	}
-	if (posedge_p_top_2e_dot) {
-		p_top_2e_rb.next = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_rb.curr : p_top_2e_third.curr);
-	}
+	p_top_2e_ad_5b_18_5d__2e_s_2e_q.next = p_top_2e_ad_5b_18_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_347__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9d.curr.slice<7>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_18_5d__2e_s_2e_q.next = p_top_2e_ad_5b_18_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_347__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (negedge_p_top_2e_ad_5b_16_5d__2e_s_2e_q) {
 		p_top_2e_ad_5b_17_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_17_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_17_5d__2e_s_2e_q.next = p_top_2e_ad_5b_17_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_344__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9d.curr.slice<6>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_17_5d__2e_s_2e_q.next = p_top_2e_ad_5b_17_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_344__Y);
+	p_top_2e_ad_5b_17_5d__2e_s_2e_q.next = p_top_2e_ad_5b_17_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_339__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9d.curr.slice<6>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_17_5d__2e_s_2e_q.next = p_top_2e_ad_5b_17_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_339__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (negedge_p_top_2e_ad_5b_15_5d__2e_s_2e_q) {
 		p_top_2e_ad_5b_16_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_16_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_16_5d__2e_s_2e_q.next = p_top_2e_ad_5b_16_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_336__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9d.curr.slice<5>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_16_5d__2e_s_2e_q.next = p_top_2e_ad_5b_16_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_336__Y);
+	p_top_2e_ad_5b_16_5d__2e_s_2e_q.next = p_top_2e_ad_5b_16_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_331__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9d.curr.slice<5>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_16_5d__2e_s_2e_q.next = p_top_2e_ad_5b_16_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_331__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (negedge_p_top_2e_ad_5b_14_5d__2e_s_2e_q) {
 		p_top_2e_ad_5b_15_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_15_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_15_5d__2e_s_2e_q.next = p_top_2e_ad_5b_15_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_328__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<12>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_15_5d__2e_s_2e_q.next = p_top_2e_ad_5b_15_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_328__Y);
+	p_top_2e_ad_5b_15_5d__2e_s_2e_q.next = p_top_2e_ad_5b_15_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_323__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<12>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_15_5d__2e_s_2e_q.next = p_top_2e_ad_5b_15_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_323__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (negedge_p_top_2e_ad_5b_13_5d__2e_s_2e_q) {
 		p_top_2e_ad_5b_14_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_14_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_14_5d__2e_s_2e_q.next = p_top_2e_ad_5b_14_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_320__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<11>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_14_5d__2e_s_2e_q.next = p_top_2e_ad_5b_14_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_320__Y);
+	p_top_2e_ad_5b_14_5d__2e_s_2e_q.next = p_top_2e_ad_5b_14_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_315__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<11>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_14_5d__2e_s_2e_q.next = p_top_2e_ad_5b_14_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_315__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (negedge_p_top_2e_ad_5b_12_5d__2e_s_2e_q) {
 		p_top_2e_ad_5b_13_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_13_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_13_5d__2e_s_2e_q.next = p_top_2e_ad_5b_13_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_312__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<10>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_13_5d__2e_s_2e_q.next = p_top_2e_ad_5b_13_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_312__Y);
+	p_top_2e_ad_5b_13_5d__2e_s_2e_q.next = p_top_2e_ad_5b_13_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_307__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<10>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_13_5d__2e_s_2e_q.next = p_top_2e_ad_5b_13_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_307__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (negedge_p_top_2e_ad_5b_11_5d__2e_s_2e_q) {
 		p_top_2e_ad_5b_12_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_12_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_12_5d__2e_s_2e_q.next = p_top_2e_ad_5b_12_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_304__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<9>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_12_5d__2e_s_2e_q.next = p_top_2e_ad_5b_12_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_304__Y);
+	p_top_2e_ad_5b_12_5d__2e_s_2e_q.next = p_top_2e_ad_5b_12_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_299__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<9>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_12_5d__2e_s_2e_q.next = p_top_2e_ad_5b_12_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_299__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (negedge_p_top_2e_ad_5b_10_5d__2e_s_2e_q) {
 		p_top_2e_ad_5b_11_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_11_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_11_5d__2e_s_2e_q.next = p_top_2e_ad_5b_11_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_296__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<8>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_11_5d__2e_s_2e_q.next = p_top_2e_ad_5b_11_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_296__Y);
+	p_top_2e_ad_5b_11_5d__2e_s_2e_q.next = p_top_2e_ad_5b_11_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_291__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<8>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_11_5d__2e_s_2e_q.next = p_top_2e_ad_5b_11_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_291__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (negedge_p_top_2e_ad_5b_9_5d__2e_s_2e_q) {
 		p_top_2e_ad_5b_10_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_10_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_10_5d__2e_s_2e_q.next = p_top_2e_ad_5b_10_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_288__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<7>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_10_5d__2e_s_2e_q.next = p_top_2e_ad_5b_10_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_288__Y);
-	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	if (negedge_p_top_2e_ad_5b_8_5d__2e_s_2e_q) {
-		p_top_2e_ad_5b_9_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_9_5d__2e_s_2e_q.curr);
-	}
-	p_top_2e_ad_5b_9_5d__2e_s_2e_q.next = p_top_2e_ad_5b_9_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_280__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<6>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_9_5d__2e_s_2e_q.next = p_top_2e_ad_5b_9_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_280__Y);
-	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	if (negedge_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2376__Y) {
-		p_top_2e_ad_5b_8_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_8_5d__2e_s_2e_q.curr);
-	}
-	p_top_2e_ad_5b_8_5d__2e_s_2e_q.next = p_top_2e_ad_5b_8_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_272__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<5>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_8_5d__2e_s_2e_q.next = p_top_2e_ad_5b_8_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_272__Y);
-	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	if (posedge_p_top_2e_ad_5b_7_5d__2e_s_2e_ck) {
-		p_top_2e_ad_5b_7_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr);
-	}
-	p_top_2e_ad_5b_7_5d__2e_s_2e_q.next = p_top_2e_ad_5b_7_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_265__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<4>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_7_5d__2e_s_2e_q.next = p_top_2e_ad_5b_7_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_265__Y);
+	p_top_2e_ad_5b_10_5d__2e_s_2e_q.next = p_top_2e_ad_5b_10_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_283__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<7>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_10_5d__2e_s_2e_q.next = p_top_2e_ad_5b_10_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_283__Y);
 	// [top] gime86_top.v:41   gime_reset_line rln (.rst_n(~rst), .ck16(n1), .ck32(h0), .line_n(line_rn));
 	if (negedge_p_top_2e_dlow_3) {
 		p_top_2e_rln_2e_first.next = not_u<1>(p_rst);
 	}
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
+	if (negedge_p_top_2e_ad_5b_8_5d__2e_s_2e_q) {
+		p_top_2e_ad_5b_9_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_9_5d__2e_s_2e_q.curr);
+	}
+	p_top_2e_ad_5b_9_5d__2e_s_2e_q.next = p_top_2e_ad_5b_9_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_275__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<6>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_9_5d__2e_s_2e_q.next = p_top_2e_ad_5b_9_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_275__Y);
+	// gime_reset.v:23   always @(posedge c2) line_n <= first;
+	// GAP 8 INFERRED: the two flip-flops that pass reset on to the line logic act on the rising edge of their clock pin
+	if (negedge_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1762__Y) {
+		p_top_2e_rln_2e_line__n.next = p_top_2e_rln_2e_first.curr;
+	}
+	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
+	if (negedge_i_flatten_5c_top_2e__5c_vck_2e__24_gime__vrow_2e_v_3a_26_24_and_24_2382__Y) {
+		p_top_2e_ad_5b_8_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_8_5d__2e_s_2e_q.curr);
+	}
+	p_top_2e_ad_5b_8_5d__2e_s_2e_q.next = p_top_2e_ad_5b_8_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_267__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<5>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_8_5d__2e_s_2e_q.next = p_top_2e_ad_5b_8_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_267__Y);
+	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
+	if (posedge_p_top_2e_ad_5b_7_5d__2e_s_2e_ck) {
+		p_top_2e_ad_5b_7_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr);
+	}
+	p_top_2e_ad_5b_7_5d__2e_s_2e_q.next = p_top_2e_ad_5b_7_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_260__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<4>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_7_5d__2e_s_2e_q.next = p_top_2e_ad_5b_7_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_260__Y);
+	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (posedge_p_top_2e_ad_5b_6_5d__2e_s_2e_ck) {
 		p_top_2e_ad_5b_6_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_6_5d__2e_s_2e_q.next = p_top_2e_ad_5b_6_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_258__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<3>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_6_5d__2e_s_2e_q.next = p_top_2e_ad_5b_6_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_258__Y);
-	// gime_reset.v:23   always @(posedge c2) line_n <= first;
-	// GAP 8 INFERRED: the two flip-flops that pass reset on to the line logic act on the rising edge of their clock pin
-	if (negedge_i_flatten_5c_top_2e__5c_rln_2e__24_gime__reset_2e_v_3a_20_24_or_24_1756__Y) {
-		p_top_2e_rln_2e_line__n.next = p_top_2e_rln_2e_first.curr;
-	}
+	p_top_2e_ad_5b_6_5d__2e_s_2e_q.next = p_top_2e_ad_5b_6_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_253__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<3>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_6_5d__2e_s_2e_q.next = p_top_2e_ad_5b_6_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_253__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (posedge_p_top_2e_ad_5b_5_5d__2e_s_2e_ck) {
 		p_top_2e_ad_5b_5_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_5_5d__2e_s_2e_q.next = p_top_2e_ad_5b_5_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_251__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<2>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_5_5d__2e_s_2e_q.next = p_top_2e_ad_5b_5_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_251__Y);
+	p_top_2e_ad_5b_5_5d__2e_s_2e_q.next = p_top_2e_ad_5b_5_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_246__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<2>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_5_5d__2e_s_2e_q.next = p_top_2e_ad_5b_5_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_246__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (posedge_p_top_2e_ad_5b_4_5d__2e_s_2e_ck) {
 		p_top_2e_ad_5b_4_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_4_5d__2e_s_2e_q.next = p_top_2e_ad_5b_4_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_244__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<1>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_4_5d__2e_s_2e_q.next = p_top_2e_ad_5b_4_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_244__Y);
+	p_top_2e_ad_5b_4_5d__2e_s_2e_q.next = p_top_2e_ad_5b_4_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_239__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<1>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_4_5d__2e_s_2e_q.next = p_top_2e_ad_5b_4_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_239__Y);
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	if (posedge_p_top_2e_ad_5b_3_5d__2e_s_2e_ck) {
 		p_top_2e_ad_5b_3_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr);
 	}
-	p_top_2e_ad_5b_3_5d__2e_s_2e_q.next = p_top_2e_ad_5b_3_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_237__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<0>().val()) ? value<1>{0x1u} : value<1>{0u})));
-	p_top_2e_ad_5b_3_5d__2e_s_2e_q.next = p_top_2e_ad_5b_3_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_237__Y);
+	p_top_2e_ad_5b_3_5d__2e_s_2e_q.next = p_top_2e_ad_5b_3_5d__2e_s_2e_q.next.update(value<1>{0x1u}, (i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_232__Y ? value<1>{0u} : (and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<0>().val()) ? value<1>{0x1u} : value<1>{0u})));
+	p_top_2e_ad_5b_3_5d__2e_s_2e_q.next = p_top_2e_ad_5b_3_5d__2e_s_2e_q.next.update(value<1>{0u}, i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_232__Y);
 	// [top] gime86_top.v:92   gime86_cell s (.ck(tick), .set_n(rset_n[i]), .clr_n(rclr_n[i]), .d(~row[i]), .q(row[i]));
 	if (negedge_p_top_2e_rc_5b_2_5d__2e_s_2e_q) {
 		p_top_2e_rc_5b_3_5d__2e_s_2e_q.next = not_u<1>(p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr);
@@ -7645,14 +7644,10 @@ bool p_gime86__chip::eval(performer *performer) {
 	if (p_rst == value<1> {1u}) {
 		p_top_2e_gs_2e_q.next = value<8>{0u};
 	}
-	// gime86_top.v:59   reg hs1, hs2; always @(posedge dot) begin hs1 <= sync; hs2 <= hs1; end
-	if (posedge_p_top_2e_dot) {
-		p_top_2e_hs2.next = p_top_2e_hs1.curr;
-	}
 	// gime86_top.v:14   always @* if (open) q = d;
 	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
-	if (p_ck == value<1> {1u}) {
-		p_top_2e_ph_5b_4_5d__2e_p_2e_q.next = p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr;
+	if (p_ck == value<1> {0u}) {
+		p_top_2e_ph_5b_7_5d__2e_p_2e_q.next = p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr;
 	}
 	// [top] gime86_top.v:32   reg [4:0] dlow; always @(negedge ck) if (rst_div) dlow <= 0; else dlow <= dlow + 5'd1;
 	if (negedge_p_ck) {
@@ -7689,6 +7684,11 @@ bool p_gime86__chip::eval(performer *performer) {
 	if (p_ck == value<1> {0u}) {
 		p_top_2e_ph_5b_3_5d__2e_p_2e_q.next = p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr;
 	}
+	// gime86_top.v:14   always @* if (open) q = d;
+	// GAP 6 ASSUMED: colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
+	if (p_ck == value<1> {1u}) {
+		p_top_2e_ph_5b_4_5d__2e_p_2e_q.next = p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr;
+	}
 	// [top.hstep] gime_hline.v:18   assign h_next = (clear_n_before & clear_n_after) ? h + 7'd1 : 7'd0;
 	// [top.hstep] gime_hline.v:17   wire clear_n_after = reset_n & ~q_next; // low as soon as the flip-flop has changed
 	// [top.hstep] gime_hline.v:16   wire clear_n_before = reset_n & ~q; // still low at the edge itself
@@ -7709,6 +7709,14 @@ bool p_gime86__chip::eval(performer *performer) {
 	if (negedge_p_top_2e_dlow_3) {
 		p_top_2e_hq.next = p_top_2e_hq__next;
 	}
+	// gime86_top.v:59   reg hs1, hs2; always @(posedge dot) begin hs1 <= sync; hs2 <= hs1; end
+	if (posedge_p_top_2e_dot) {
+		p_top_2e_hs2.next = p_top_2e_hs1.curr;
+	}
+	// gime86_top.v:59   reg hs1, hs2; always @(posedge dot) begin hs1 <= sync; hs2 <= hs1; end
+	if (posedge_p_top_2e_dot) {
+		p_top_2e_hs1.next = p_top_2e_hsl_2e_sync__in;
+	}
 	// connection
 	p_d__out = p_port_5b_7_5d__2e_p_2e_out.concat(p_port_5b_6_5d__2e_p_2e_out).concat(p_port_5b_5_5d__2e_p_2e_out).concat(p_port_5b_4_5d__2e_p_2e_out).concat(p_port_5b_3_5d__2e_p_2e_out).concat(p_port_5b_2_5d__2e_p_2e_out).concat(p_port_5b_1_5d__2e_p_2e_out).concat(p_port_5b_0_5d__2e_p_2e_out).val();
 	// connection
@@ -7723,9 +7731,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_g = p_top_2e_cg_2e_pal.slice<4>().concat(p_top_2e_cg_2e_pal.slice<1>()).val();
 	// connection
 	p_b = p_top_2e_cg_2e_pal.slice<3>().concat(p_top_2e_cg_2e_pal.slice<0>()).val();
-	// gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	// [top.bd] gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	p_inside = not_u<1>(i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_39_24_or_24_426__Y);
+	// gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	// [top.bd] gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	p_inside = not_u<1>(i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_41_24_or_24_432__Y);
 	// connection
 	p_hs = p_top_2e_hs2.curr;
 	// connection
@@ -7737,66 +7745,66 @@ bool p_gime86__chip::eval(performer *performer) {
 
 void p_gime86__chip::debug_eval() {
 	// gime_dotclock.v:18   assign sel14 = ~(a1 & a2 & a3);
-	value<1> i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_677__Y;
+	value<1> i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_683__Y;
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	value<1> i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y;
+	value<1> i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y;
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	value<1> i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y;
+	value<1> i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y;
 	// gime_lines.v:18   assign code[1] = ~(l1_n & txt_n & c_n & d_n); // 16 NAND4 5932, 5969, 6002, 6037 -> 5897 = V 6809
-	value<1> i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1113__Y;
+	value<1> i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1119__Y;
 	// gime_lines.v:19   assign code[2] = ~(l2_n & txt_n); // 16 NAND2 5688, 5757 -> 5723 = V 6266
-	value<1> i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1115__Y;
+	value<1> i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1121__Y;
 	// gime_mode.v:35   assign attr_en = ~(old1_n & old2_n & cres_n);
-	value<1> i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y;
+	value<1> i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y;
 	// gime_mode.v:41   assign hres[1] = ~(h1 & h2 & h3);
-	value<1> i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y;
+	value<1> i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y;
 	// gime_load.v:23   assign load = ~(en_n | pulse_n); // column 3 NOR2, output 18147, then the buffer
-	value<1> i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y;
+	value<1> i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y;
 	// gime_vcount.v:10   assign sel_n[0] = ~&{~h50, ~lpf[1], ~lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2122__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2128__Y;
 	// gime_vcount.v:11   assign sel_n[1] = ~&{~h50, ~lpf[1], lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2126__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2132__Y;
 	// gime_semiside.v:16   assign left = ~(text & ~hres2 & z); // NAND3, 1987 5 7104
-	value<1> i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_16_24_and_24_1913__Y;
+	value<1> i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_16_24_and_24_1919__Y;
 	// gime_vcount.v:13   assign sel_n[3] = ~&{~h50, lpf[1], lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2133__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2139__Y;
 	// gime_vcount.v:14   assign sel_n[4] = ~&{ h50, ~lpf[1], ~lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2137__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2143__Y;
 	// gime_vcount.v:15   assign sel_n[5] = ~&{ h50, ~lpf[1], lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2140__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2146__Y;
 	// gime_vcount.v:17   assign sel_n[7] = ~&{ h50, lpf[1], lpf[0]};
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2145__Y;
-	// gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	value<1> i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_39_24_or_24_426__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2151__Y;
+	// gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	value<1> i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_41_24_or_24_432__Y;
 	// gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2210__Y;
-	// gime_hcount.v:13   assign p_end = ~(b & (a | ~h[0])); // column 17 OAI21, 18496
-	value<1> i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_13_24_and_24_1000__Y;
+	value<1> i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y;
 	// gime87_irqclr.v:18   assign clr_n = ~(ended | ~rst_n); // inverter 15 20794 for the reset
 	value<1> i_flatten_5c_c3_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y;
 	// gime87_irqclr.v:18   assign clr_n = ~(ended | ~rst_n); // inverter 15 20794 for the reset
 	value<1> i_flatten_5c_c2_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y;
+	// gime_hcount.v:13   assign p_end = ~(b & (a | ~h[0])); // column 17 OAI21, 18496
+	value<1> i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_13_24_and_24_1006__Y;
 	// gime_vsel.v:10   assign m64 = ~( p | ~q); // 21273
-	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y;
+	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y;
 	// gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
-	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2400__Y;
+	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y;
 	// gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
-	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y;
+	value<1> i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y;
 	// gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
-	value<1> i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_388__Y;
+	value<1> i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y;
 	// gime_regsel.v:66   assign rd92 = ~(n2 | page_n | ~e);
-	value<1> i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y;
+	value<1> i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y;
 	// gime_regsel.v:67   assign rd93 = ~(n3 | page_n | ~e);
-	value<1> i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1717__Y;
+	value<1> i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y;
 	// gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
-	value<1> i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y;
+	value<1> i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y;
 	// gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
-	value<1> i_flatten_5c_top_2e__5c_hstep_2e__5c_g_2e__24_gime__hline_2e_v_3a_7_24_reduce__and_24_1015__Y;
+	value<1> i_flatten_5c_top_2e__5c_hstep_2e__5c_g_2e__24_gime__hline_2e_v_3a_7_24_reduce__and_24_1021__Y;
 	// gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	value<1> i_flatten_5c_top_2e__5c_vstep_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2210__Y;
+	value<1> i_flatten_5c_top_2e__5c_vstep_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y;
 	// gime_vcount.v:17   assign sel_n[7] = ~&{ h50, lpf[1], lpf[0]};
 	// [top.vl.u] gime_vcount.v:17   assign sel_n[7] = ~&{ h50, lpf[1], lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2145__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(p_ff99.curr.slice<6,5>()).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2151__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(p_ff99.curr.slice<6,5>()).val());
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
 	p_tb_2e_n__odd = ne_uu<1>(p_a.slice<3,0>().val(), value<4>{0xfu});
@@ -7818,24 +7826,24 @@ void p_gime86__chip::debug_eval() {
 	// [top.hgt] gime_hcount.v:14   assign b_start = &{~h[6], ~h[5], h[4]}; // column 18 NAND3 19310, output 19295 (V 5205): counts 16-31.
 	p_top_2e_bl_2e_start__dly = reduce_and<1>(not_u<1>(p_top_2e_h.curr.slice<6>().val()).concat(not_u<1>(p_top_2e_h.curr.slice<5>().val())).concat(p_top_2e_h.curr.slice<4>()).val());
 	// [top.vl.u] gime_vcount.v:11   assign sel_n[1] = ~&{~h50, ~lpf[1], lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2126__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(p_ff99.curr.slice<5>()).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2132__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(p_ff99.curr.slice<5>()).val());
 	// [top.vl.u] gime_vcount.v:13   assign sel_n[3] = ~&{~h50, lpf[1], lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2133__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(p_ff99.curr.slice<6,5>()).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2139__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(p_ff99.curr.slice<6,5>()).val());
 	// [top.vl.u] gime_vcount.v:14   assign sel_n[4] = ~&{ h50, ~lpf[1], ~lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2137__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(not_u<1>(p_ff99.curr.slice<5>().val())).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2143__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(not_u<1>(p_ff99.curr.slice<5>().val())).val());
 	// [top.vl.u] gime_vcount.v:15   assign sel_n[5] = ~&{ h50, ~lpf[1], lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2140__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(p_ff99.curr.slice<5>()).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2146__Y = reduce_and<1>(p_ff98.curr.slice<3>().concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(p_ff99.curr.slice<5>()).val());
 	// [top.vl.u] gime_vcount.v:24   wire a4 = ~&{~a[3],a[2],~a[1],~a[0]}, a14 = ~&{a[3:1],~a[0]}, a15 = ~&a[3:0];
 	p_top_2e_vl_2e_u_2e_a15 = logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<7,4>().val()));
 	// [top.vl.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2210__Y = (p_ff98.curr.slice<3>().val() ? reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(p_top_2e_line.curr.slice<4>()).concat(p_top_2e_line.curr.slice<5>()).concat(p_top_2e_line.curr.slice<8>()).val()) : reduce_and<1>(p_top_2e_line.curr.slice<0>().concat(p_top_2e_line.curr.slice<2>()).concat(p_top_2e_line.curr.slice<8>()).val()));
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y = (p_ff98.curr.slice<3>().val() ? reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(p_top_2e_line.curr.slice<4>()).concat(p_top_2e_line.curr.slice<5>()).concat(p_top_2e_line.curr.slice<8>()).val()) : reduce_and<1>(p_top_2e_line.curr.slice<0>().concat(p_top_2e_line.curr.slice<2>()).concat(p_top_2e_line.curr.slice<8>()).val()));
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
 	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
 	p_top_2e_vl_2e_w_2e_start = (p_ff98.curr.slice<3>().val() ? ge_uu<1>(p_top_2e_line.curr, value<32>{0x137u}) : ge_uu<1>(p_top_2e_line.curr, value<32>{0x104u}));
 	// [top.vl] gime_vcount.v:53   gime_vlatch v(vsync_prev, rst, g, ~last_n, ~line[8] & line[1], vsync);
 	p_top_2e_vl_2e_v_2e_stop = and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<1>().val());
 	// [top.vl.u] gime_vcount.v:10   assign sel_n[0] = ~&{~h50, ~lpf[1], ~lpf[0]};
-	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2122__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(not_u<1>(p_ff99.curr.slice<5>().val())).val());
+	i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2128__Y = reduce_and<1>(not_u<1>(p_ff98.curr.slice<3>().val()).concat(not_u<1>(p_ff99.curr.slice<6>().val())).concat(not_u<1>(p_ff99.curr.slice<5>().val())).val());
 	// [top.hg] gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
 	p_top_2e_hsl_2e_eol__n = logic_not<1>(reduce_and<1>(p_top_2e_h.curr.slice<6,4>().val()));
 	// [top.bg] gime_hline.v:51   assign close_n = ~&h[3:0]; // low at every count that ends in 15
@@ -7873,7 +7881,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.vl.u] gime_vcount.v:25   wire a16 = ~&{a[4],~a[3:0]}, a17 = ~&{a[4],~a[3:1],a[0]};
 	p_top_2e_vl_2e_u_2e_a17 = logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<8>().concat(not_u<3>(p_top_2e_line.curr.slice<7,5>().val())).concat(p_top_2e_line.curr.slice<4>()).val()));
 	// [top.vl.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	p_top_2e_vl_2e_v_2e_start = i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2210__Y;
+	p_top_2e_vl_2e_v_2e_start = i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y;
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
 	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
 	p_top_2e_vl_2e_w_2e_stop = and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()), p_top_2e_line.curr.slice<2>().val()), p_top_2e_line.curr.slice<0>().val());
@@ -7889,54 +7897,54 @@ void p_gime86__chip::debug_eval() {
 	// [top.hgt] gime_hcount.v:13   assign p_end = ~(b & (a | ~h[0])); // column 17 OAI21, 18496
 	// [top.hgt] gime_hcount.v:11   wire a = ~&{x5, ~h[1], h[2], h[5], ~h[3], ~h[4], h[6]}; // column 16, output 18183 (V 6182)
 	// [top.hgt] gime_hcount.v:12   wire b = ~&{~x5, h[0], ~h[1], h[2], ~h[5], h[3], h[4], h[6]}; // column 16, output 18495 (V 6609)
-	i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_13_24_and_24_1000__Y = and_uu<1>(p_top_2e_hgt_2e_b, or_uu<1>(p_top_2e_hgt_2e_a, not_u<1>(p_top_2e_h.curr.slice<0>().val())));
+	i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_13_24_and_24_1006__Y = and_uu<1>(p_top_2e_hgt_2e_b, or_uu<1>(p_top_2e_hgt_2e_a, not_u<1>(p_top_2e_h.curr.slice<0>().val())));
 	// [top.vl.u] gime_vcount.v:29   assign first = ~&{
 	// [top.vl.u] gime_vcount.v:31   ~(~(a4|b4) & ~sel_n[4]), ~(~(a4|b0) & ~sel_n[5]), ~(~(a3|b3) & ~sel_n[7]) };
 	// [top.vl.u] gime_vcount.v:21   wire b0 = ~&{~b[3],~b[2],~b[1],~b[0]}, b3 = ~&{~b[3],~b[2],b[1],b[0]}, b4 = ~&{~b[3],b[2],~b[1],~b[0]};
 	// [top.vl.u] gime_vcount.v:23   wire a1 = ~&{~a[3],~a[2],~a[1],a[0]}, a2 = ~&{~a[3],~a[2],a[1],~a[0]}, a3 = ~&{~a[4],~a[3],~a[2],a[1],a[0]};
 	// [top.vl.u] gime_vcount.v:30   ~(~(a2|b9) & ~sel_n[0]), ~(~(a2|b7) & ~sel_n[1]), ~(~(a1|b8) & ~sel_n[3]),
 	// [top.vl.u] gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	p_top_2e_vl_2e_b_2e_stop = logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a2, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2122__Y)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a2, p_top_2e_vl_2e_u_2e_b7)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2126__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a1, p_top_2e_vl_2e_u_2e_b8)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2133__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a4, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2137__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a4, p_top_2e_vl_2e_u_2e_b0)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2140__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a3, p_top_2e_vl_2e_u_2e_b3)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2145__Y))).val()));
+	p_top_2e_vl_2e_b_2e_stop = logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a2, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2128__Y)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a2, p_top_2e_vl_2e_u_2e_b7)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2132__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a1, p_top_2e_vl_2e_u_2e_b8)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2139__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a4, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2143__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a4, p_top_2e_vl_2e_u_2e_b0)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2146__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a3, p_top_2e_vl_2e_u_2e_b3)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2151__Y))).val()));
 	// [top.vl.u] gime_vcount.v:33   assign final_ = ~&{
 	// [top.vl.u] gime_vcount.v:35   ~(~(a16|b4) & ~sel_n[4]), ~(~(a16|b9) & ~sel_n[5]), ~(~(a17|b4) & ~sel_n[7]) };
 	// [top.vl.u] gime_vcount.v:25   wire a16 = ~&{a[4],~a[3:0]}, a17 = ~&{a[4],~a[3:1],a[0]};
 	// [top.vl.u] gime_vcount.v:34   ~(~(a14|b9) & ~sel_n[0]), ~(~(a14|b14) & ~sel_n[1]), ~(~(a15|b9) & ~sel_n[3]),
 	// [top.vl.u] gime_vcount.v:24   wire a4 = ~&{~a[3],a[2],~a[1],~a[0]}, a14 = ~&{a[3:1],~a[0]}, a15 = ~&a[3:0];
 	// [top.vl.u] gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	p_top_2e_vl_2e_b_2e_start = logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a14, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2122__Y)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a14, p_top_2e_vl_2e_u_2e_b14)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2126__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a15, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2133__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a16, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2137__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a16, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2140__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a17, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2145__Y))).val()));
+	p_top_2e_vl_2e_b_2e_start = logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a14, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_10_24_reduce__and_24_2128__Y)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a14, p_top_2e_vl_2e_u_2e_b14)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_11_24_reduce__and_24_2132__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a15, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_13_24_reduce__and_24_2139__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a16, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_14_24_reduce__and_24_2143__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a16, p_top_2e_vl_2e_u_2e_b9)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_15_24_reduce__and_24_2146__Y))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vl_2e_u_2e_a17, p_top_2e_vl_2e_u_2e_b4)), i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_17_24_reduce__and_24_2151__Y))).val()));
 	// gime_regsel.v:90   wire c_n = ~(pg & ~a[4]); // column 15 13823, NAND8 (NOT A4 on two inputs)
 	// [sb] gime_regsel.v:90   wire c_n = ~(pg & ~a[4]); // column 15 13823, NAND8 (NOT A4 on two inputs)
-	p_sb_2e_f0_2e_page__n = not_u<1>(i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1746__Y.curr);
+	p_sb_2e_f0_2e_page__n = not_u<1>(i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1752__Y.curr);
 	// gime_regsel.v:91   wire d_n = ~(pg & a[4]); // V 8204, column 15 14987, NAND8 (A4 on two inputs)
 	// [sb] gime_regsel.v:91   wire d_n = ~(pg & a[4]); // V 8204, column 15 14987, NAND8 (A4 on two inputs)
-	p_sb_2e_f5_2e_page__n = not_u<1>(i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1748__Y.curr);
+	p_sb_2e_f5_2e_page__n = not_u<1>(i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1754__Y.curr);
 	// gime_hcount.v:10   assign p_start = ~&{c, d}; // column 17, 18634. Also loads the FF9F counter
 	// [top.hgt] gime_hcount.v:10   assign p_start = ~&{c, d}; // column 17, 18634. Also loads the FF9F counter
-	p_top_2e_p__start = logic_not<1>(i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y.curr);
+	p_top_2e_p__start = logic_not<1>(i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y.curr);
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
 	p_tb_2e_page__n = not_u<1>(p_ffd.curr);
 	// gime_hcount.v:22   assign qn = ~((ck | ~stop) & clear_n & q_in); // column 17, 17168 (V 6208): 1 = idle
 	// [top.bl] gime_hcount.v:22   assign qn = ~((ck | ~stop) & clear_n & q_in); // column 17, 17168 (V 6208): 1 = idle
-	p_top_2e_bd_2e_hblank = not_u<1>(i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1013__Y.curr);
+	p_top_2e_bd_2e_hblank = not_u<1>(i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1019__Y.curr);
 	// [top.bg] gime_hline.v:50   assign open_n = ~&{~h[6], ~h[2], h[3], ~h[0], h[1], b_idle};
 	p_top_2e_bu_2e_open__n = logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_h.curr.slice<6>().val()).concat(not_u<1>(p_top_2e_h.curr.slice<2>().val())).concat(p_top_2e_h.curr.slice<3>()).concat(not_u<1>(p_top_2e_h.curr.slice<0>().val())).concat(p_top_2e_h.curr.slice<1>()).concat(p_top_2e_bd_2e_hblank).val()));
 	// gime_hline.v:54   assign shut = ~((ck_n | close_n) & reset_n & win_in);
 	// [top.bu] gime_hline.v:54   assign shut = ~((ck_n | close_n) & reset_n & win_in);
-	p_top_2e_bu_2e_shut__in = not_u<1>(i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1059__Y.curr);
+	p_top_2e_bu_2e_shut__in = not_u<1>(i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1065__Y.curr);
 	// gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
 	// [top.pl] gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
-	p_top_2e_pl_2e_q__in = not_u<1>(i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y.curr);
+	p_top_2e_pl_2e_q__in = not_u<1>(i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y.curr);
 	// gime_hline.v:26   assign other = ~((ck_n | eight_n) & sync_in);
 	// [top.hsl] gime_hline.v:26   assign other = ~((ck_n | eight_n) & sync_in);
-	p_top_2e_hsl_2e_other__in = not_u<1>(i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1036__Y.curr);
+	p_top_2e_hsl_2e_other__in = not_u<1>(i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1042__Y.curr);
 	// [top.vl.w] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl] gime_vcount.v:56   gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
 	// GAP 9 INFERRED: vertical blanking: its start is written by the lines it covers, not gate by gate
-	p_top_2e_bd_2e_vblank = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, p_top_2e_vl_2e_w_2e_start)), i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.curr);
+	p_top_2e_bd_2e_vblank = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, p_top_2e_vl_2e_w_2e_start)), i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.curr);
 	// [top.vl.v] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	p_so_2e_vs__drv = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, p_top_2e_vl_2e_v_2e_start)), i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.curr);
+	p_so_2e_vs__drv = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, p_top_2e_vl_2e_v_2e_start)), i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.curr);
 	// [top.vl.b] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vl.u] gime_vcount.v:33   assign final_ = ~&{
 	// [top.vl.u] gime_vcount.v:35   ~(~(a16|b4) & ~sel_n[4]), ~(~(a16|b9) & ~sel_n[5]), ~(~(a17|b4) & ~sel_n[7]) };
@@ -7944,7 +7952,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.vl.u] gime_vcount.v:34   ~(~(a14|b9) & ~sel_n[0]), ~(~(a14|b14) & ~sel_n[1]), ~(~(a15|b9) & ~sel_n[3]),
 	// [top.vl.u] gime_vcount.v:24   wire a4 = ~&{~a[3],a[2],~a[1],~a[0]}, a14 = ~&{a[3:1],~a[0]}, a15 = ~&a[3:0];
 	// [top.vl.u] gime_vcount.v:22   wire b7 = ~&{~b[3],b[2],b[1],b[0]}, b8 = ~&{b[3],~b[2],~b[1],~b[0]}, b9 = ~&{b[3],~b[2],~b[1],b[0]}, b14 = ~&{b[3:1],~b[0]};
-	p_top_2e_bd_2e_vborder = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, p_top_2e_vl_2e_b_2e_start)), i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y.curr);
+	p_top_2e_bd_2e_vborder = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_p__start, p_top_2e_vl_2e_b_2e_start)), i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y.curr);
 	// [top.hsl] gime_hline.v:25   assign sync = ~((ck_n | eol_n) & reset_n & other_in);
 	// [top.hsl] gime_hline.v:26   assign other = ~((ck_n | eight_n) & sync_in);
 	// [top.hg] gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
@@ -7954,81 +7962,81 @@ void p_gime86__chip::debug_eval() {
 	// [top.hgt] gime_hcount.v:13   assign p_end = ~(b & (a | ~h[0])); // column 17 OAI21, 18496
 	// [top.hgt] gime_hcount.v:11   wire a = ~&{x5, ~h[1], h[2], h[5], ~h[3], ~h[4], h[6]}; // column 16, output 18183 (V 6182)
 	// [top.hgt] gime_hcount.v:12   wire b = ~&{~x5, h[0], ~h[1], h[2], ~h[5], h[3], h[4], h[6]}; // column 16, output 18495 (V 6609)
-	p_top_2e_hgt_2e_p__idle = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_13_24_and_24_1000__Y), p_top_2e_rln_2e_line__n.curr), p_top_2e_pl_2e_q__in));
+	p_top_2e_hgt_2e_p__idle = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_13_24_and_24_1006__Y), p_top_2e_rln_2e_line__n.curr), p_top_2e_pl_2e_q__in));
 	// [top.bu] gime_hline.v:55   assign win = ~((ck_n | open_n) & shut_in);
 	// [top.bu] gime_hline.v:54   assign shut = ~((ck_n | close_n) & reset_n & win_in);
 	// [top.bg] gime_hline.v:50   assign open_n = ~&{~h[6], ~h[2], h[3], ~h[0], h[1], b_idle};
 	p_top_2e_bu_2e_win__in = not_u<1>(and_uu<1>(or_uu<1>(p_top_2e_bl_2e_ck, p_top_2e_bu_2e_open__n), p_top_2e_bu_2e_shut__in));
 	// [sb.v0] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_v0_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_v0_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.v0] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.v0] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_v0_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<0>().val(), p_sb_2e_f0_2e_page__n), p_sb_2e_v0_2e_s0), p_c2_2e_rst__n));
 	// [sb.v1] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_v1_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_v1_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.v1] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.v1] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_v1_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<2>().val(), p_sb_2e_f0_2e_page__n), p_sb_2e_v1_2e_s0), p_c2_2e_rst__n));
 	// [sb.v2] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_v2_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<5>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_v2_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<5>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.v2] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.v2] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_v2_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<4>().val(), p_sb_2e_f0_2e_page__n), p_sb_2e_v2_2e_s0), p_c2_2e_rst__n));
 	// [sb.f0] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_f0_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<7>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_f0_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<7>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.f0] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f0] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_f0_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<6>().val(), p_sb_2e_f0_2e_page__n), p_sb_2e_f0_2e_s0), p_c2_2e_rst__n));
 	// [sb.f1] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_f1_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_f1_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.f1] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f1] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_f1_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<8>().val(), p_sb_2e_f0_2e_page__n), p_sb_2e_f1_2e_s0), p_c2_2e_rst__n));
 	// [sb.f2] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_f2_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<11>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_f2_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<11>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.f2] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f2] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_f2_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<10>().val(), p_sb_2e_f0_2e_page__n), p_sb_2e_f2_2e_s0), p_c2_2e_rst__n));
 	// [sb.f3] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_f3_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<13>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_f3_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<13>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.f3] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f3] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_f3_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<12>().val(), p_sb_2e_f0_2e_page__n), p_sb_2e_f3_2e_s0), p_c2_2e_rst__n));
 	// [sb.f4] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_f4_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<15>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_f4_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<15>().val(), p_sb_2e_f0_2e_page__n), i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.f4] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f4] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_f4_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<14>().val(), p_sb_2e_f0_2e_page__n), p_sb_2e_f4_2e_s0), p_c2_2e_rst__n));
 	// [sb.f5] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_f5_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_f5_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<1>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.f5] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f5] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_f5_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<0>().val(), p_sb_2e_f5_2e_page__n), p_sb_2e_f5_2e_s0), p_c2_2e_rst__n));
 	// [sb.f6] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_f6_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_f6_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<3>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.f6] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.f6] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_f6_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<2>().val(), p_sb_2e_f5_2e_page__n), p_sb_2e_f6_2e_s0), p_c2_2e_rst__n));
 	// [tb] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_tb_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_tb_2e_n__odd, p_tb_2e_page__n), i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_tb_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_tb_2e_n__odd, p_tb_2e_page__n), i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [tb] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [tb] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	// gime86_chip.v:52   gime_sambit tb (.n_even(a[3:0] != 4'd14), .n_odd(a[3:0] != 4'd15), .page_n(~ffd), .reset_n(n_rst), .was(ty), .bit_o(ty), .bit_n());
 	p_tb_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_tb_2e_n__even, p_tb_2e_page__n), p_tb_2e_s0), p_c2_2e_rst__n));
 	// [sb.r1] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
-	p_sb_2e_r1_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_sb_2e_r1_2e_s0 = not_u<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<9>().val(), p_sb_2e_f5_2e_page__n), i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [sb.r1] gime_regsel.v:82   wire c0 = ~((n_even | page_n) & s0 & reset_n);
 	// [sb.r1] gime_regsel.v:81   wire s0 = ~((n_odd | page_n) & ~was);
 	p_sb_2e_r1_2e_c0 = not_u<1>(and_uu<1>(and_uu<1>(or_uu<1>(p_sb_2e_n.slice<8>().val(), p_sb_2e_f5_2e_page__n), p_sb_2e_r1_2e_s0), p_c2_2e_rst__n));
 	// [top.bl] gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
 	// [top.hgt] gime_hcount.v:14   assign b_start = &{~h[6], ~h[5], h[4]}; // column 18 NAND3 19310, output 19295 (V 5205): counts 16-31.
-	i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y = and_uu<1>(p_top_2e_bd_2e_hblank, or_uu<1>(p_top_2e_bl_2e_ck, not_u<1>(p_top_2e_bl_2e_start__dly)));
+	i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y = and_uu<1>(p_top_2e_bd_2e_hblank, or_uu<1>(p_top_2e_bl_2e_ck, not_u<1>(p_top_2e_bl_2e_start__dly)));
 	// gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
 	// [top.bl] gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
-	p_top_2e_bl_2e_q__in = not_u<1>(i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y);
+	p_top_2e_bl_2e_q__in = not_u<1>(i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y);
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.r1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_eq_2e_r1 = not_u<1>(i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_eq_2e_r1 = not_u<1>(i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// [eq] gime_eq.v:19   assign fast = (h0 & ~hp) ? r1 : fr; // 3 13125: data 13614, clock 13651 = h0, output 13196, inverse 13125
 	// [sb.r1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	p_eq_2e_fast = (and_uu<1>(p_top_2e_dlow.curr.slice<4>().val(), not_u<1>(p_eq_2e_hp.curr)) ? p_eq_2e_r1 : p_eq_2e_fr.curr);
@@ -8048,22 +8056,22 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr, p_top_2e_bl_2e_q__in);
 	// [top.add.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top] gime86_top.v:113   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
-	i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y = and_uu<1>(p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y = and_uu<1>(p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.v1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_v1_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_v1_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.v0] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_v0_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_v0_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime86_top.v:113   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
 	// [top] gime86_top.v:113   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
 	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr, p_top_2e_bl_2e_q__in);
 	// [top.add.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top] gime86_top.v:113   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
-	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y;
+	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y;
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.v2] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_v2_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_v2_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// connection
 	p_top_2e_lines_2e_coco = p_ff90.curr.slice<7>().val();
 	// gime_lines.v:8   wire ag_n = ~ag; // V 7894
@@ -8085,19 +8093,19 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_cb = and_uu<1>(and_uu<1>(p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_nxy, p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_nxz), p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_nyz);
 	// [top.lines] gime_lines.v:11   wire b_n = ~(nv0 & nv1 & v[2] & ag & coco); // 16 NAND5 6597, 6632, 6666, 6701, 6736 -> 6772: V = 4
 	// [sb.v2] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_top_2e_lines_2e_b__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr, i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr), p_sb_2e_v2_2e_was), p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_coco));
+	p_top_2e_lines_2e_b__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr, i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr), p_sb_2e_v2_2e_was), p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_coco));
 	// [top.lines] gime_lines.v:10   wire a_n = ~(v[0] & v[1] & nv2 & ag & coco); // 15 NAND5 7122, 7157, 7192, 7227, 7262 -> 7297: V = 3
 	// [sb.v1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_top_2e_lines_2e_a__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_sb_2e_v0_2e_was, p_sb_2e_v1_2e_was), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr), p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_coco));
+	p_top_2e_lines_2e_a__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_sb_2e_v0_2e_was, p_sb_2e_v1_2e_was), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr), p_vdg.curr.slice<5>().val()), p_top_2e_lines_2e_coco));
 	// [top.lines] gime_lines.v:12   wire c_n = ~(coco & ag & nv2 & nv1); // 15 NAND4 6563, 6598, 6634, 6667 -> 6529: V = 0, 1
-	p_top_2e_lines_2e_c__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_coco, p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr), i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_top_2e_lines_2e_c__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_coco, p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr), i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [top.add.lo[4].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.add.lo[4].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_z = not_u<1>(p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_cb);
 	// [top.lines] gime_lines.v:14   wire l0_n = ~(coco3 & lpr[0]); // 16 NAND2 7399, 7330 -> 7365
 	p_top_2e_lines_2e_l0__n = not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff98.curr.slice<0>().val()));
 	// [top.lines] gime_lines.v:13   wire d_n = ~(coco & ag & nv2 & nv0); // 16 NAND4 6456, 6492, 6529, 6562 -> 6420: V = 0, 2
-	p_top_2e_lines_2e_d__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_coco, p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
+	p_top_2e_lines_2e_d__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_coco, p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
 	// [top.lines] gime_lines.v:16   wire l2_n = ~(coco3 & lpr[2]); // 16 NAND2 5478, 5548 -> 5513
 	p_top_2e_lines_2e_l2__n = not_u<1>(and_uu<1>(p_top_2e_coco3, p_ff98.curr.slice<2>().val()));
 	// gime_regsel.v:24   wire ff = &a[15:8]; // V 6797
@@ -8107,10 +8115,10 @@ void p_gime86__chip::debug_eval() {
 	// [top.lines] gime_lines.v:13   wire d_n = ~(coco & ag & nv2 & nv0); // 16 NAND4 6456, 6492, 6529, 6562 -> 6420: V = 0, 2
 	// [top.lines] gime_lines.v:12   wire c_n = ~(coco & ag & nv2 & nv1); // 15 NAND4 6563, 6598, 6634, 6667 -> 6529: V = 0, 1
 	// [top.lines] gime_lines.v:15   wire l1_n = ~(coco3 & lpr[1]); // 17 NAND2 4990, 5060 -> 5025 = V 6120
-	i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1113__Y = and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_l1__n, p_top_2e_lines_2e_txt__n), p_top_2e_lines_2e_c__n), p_top_2e_lines_2e_d__n);
+	i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1119__Y = and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_l1__n, p_top_2e_lines_2e_txt__n), p_top_2e_lines_2e_c__n), p_top_2e_lines_2e_d__n);
 	// [top.lines] gime_lines.v:19   assign code[2] = ~(l2_n & txt_n); // 16 NAND2 5688, 5757 -> 5723 = V 6266
 	// [top.lines] gime_lines.v:16   wire l2_n = ~(coco3 & lpr[2]); // 16 NAND2 5478, 5548 -> 5513
-	i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1115__Y = and_uu<1>(p_top_2e_lines_2e_l2__n, p_top_2e_lines_2e_txt__n);
+	i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1121__Y = and_uu<1>(p_top_2e_lines_2e_l2__n, p_top_2e_lines_2e_txt__n);
 	// gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	// [top.vlow] gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr, p_top_2e_bl_2e_q__in);
@@ -8127,13 +8135,13 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_rd_2e_l.slice<0>() = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_lines_2e_b__n, p_top_2e_lines_2e_a__n), p_top_2e_lines_2e_l0__n));
 	// gime_lines.v:18   assign code[1] = ~(l1_n & txt_n & c_n & d_n); // 16 NAND4 5932, 5969, 6002, 6037 -> 5897 = V 6809
 	// [top.lines] gime_lines.v:18   assign code[1] = ~(l1_n & txt_n & c_n & d_n); // 16 NAND4 5932, 5969, 6002, 6037 -> 5897 = V 6809
-	p_top_2e_rd_2e_l.slice<1>() = not_u<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1113__Y);
+	p_top_2e_rd_2e_l.slice<1>() = not_u<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1119__Y);
 	// gime_lines.v:19   assign code[2] = ~(l2_n & txt_n); // 16 NAND2 5688, 5757 -> 5723 = V 6266
 	// [top.lines] gime_lines.v:19   assign code[2] = ~(l2_n & txt_n); // 16 NAND2 5688, 5757 -> 5723 = V 6266
-	p_top_2e_rd_2e_l.slice<2>() = not_u<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1115__Y);
+	p_top_2e_rd_2e_l.slice<2>() = not_u<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1121__Y);
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top.vlow.adder.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y = and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y = and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
 	// [top.add.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nyz = not_u<1>(and_uu<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_z));
 	// gime_rowdecode.v:12   wire [2:0] l = lpr, ln = ~lpr;
@@ -8145,7 +8153,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.vlow] gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr, p_top_2e_bl_2e_q__in);
 	// connection
-	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y;
+	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y;
 	// [top.add.lo[5].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.add.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_cb = and_uu<1>(and_uu<1>(p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nxy, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nxz), p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nyz);
@@ -8170,11 +8178,11 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_nxz = not_u<1>(and_uu<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z));
 	// [top.add.lo[6].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_nxy = not_u<1>(and_uu<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr));
-	// [top.mode] gime_mode.v:33   wire old1_n = ~(not7 & ag & ~v0 & coco); // column 15 NAND4, output 9290
-	// [top.mode] gime_mode.v:32   wire not7 = ~(gm[2] & gm[1] & gm[0]); // column 15 NAND3, output 9008
-	p_top_2e_mode_2e_old1__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_mode_2e_not7, p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr), p_ff90.curr.slice<7>().val()));
 	// [top.mode] gime_mode.v:34   wire old2_n = ~(coco & ~gm[2] & ag & ~gm[1] & v0 & ~gm[0]); // column 15 NAND6, output 9568
 	p_top_2e_mode_2e_old2__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), not_u<1>(p_vdg.curr.slice<4>().val())), p_vdg.curr.slice<5>().val()), not_u<1>(p_vdg.curr.slice<3>().val())), p_sb_2e_v0_2e_was), not_u<1>(p_vdg.curr.slice<2>().val())));
+	// [top.mode] gime_mode.v:33   wire old1_n = ~(not7 & ag & ~v0 & coco); // column 15 NAND4, output 9290
+	// [top.mode] gime_mode.v:32   wire not7 = ~(gm[2] & gm[1] & gm[0]); // column 15 NAND3, output 9008
+	p_top_2e_mode_2e_old1__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_mode_2e_not7, p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr), p_ff90.curr.slice<7>().val()));
 	// [top.vlow.adder.lo[4].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.vlow.adder.lo[4].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_cb = and_uu<1>(and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_nxy, p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_nxz), p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_nyz);
@@ -8207,7 +8215,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.mode] gime_mode.v:34   wire old2_n = ~(coco & ~gm[2] & ag & ~gm[1] & v0 & ~gm[0]); // column 15 NAND6, output 9568
 	// [top.mode] gime_mode.v:33   wire old1_n = ~(not7 & ag & ~v0 & coco); // column 15 NAND4, output 9290
 	// [top.mode] gime_mode.v:32   wire not7 = ~(gm[2] & gm[1] & gm[0]); // column 15 NAND3, output 9008
-	i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y = and_uu<1>(and_uu<1>(p_top_2e_mode_2e_old1__n, p_top_2e_mode_2e_old2__n), p_top_2e_mode_2e_cres__n);
+	i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y = and_uu<1>(and_uu<1>(p_top_2e_mode_2e_old1__n, p_top_2e_mode_2e_old2__n), p_top_2e_mode_2e_cres__n);
 	// [top.add.lo[6].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.add.lo[6].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z = not_u<1>(p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_cb);
@@ -8233,7 +8241,7 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_rd_2e_u011 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_l.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()), p_top_2e_rd_2e_bn.slice<3>().val()), p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr));
 	// gime_mode.v:35   assign attr_en = ~(old1_n & old2_n & cres_n);
 	// [top.mode] gime_mode.v:35   assign attr_en = ~(old1_n & old2_n & cres_n);
-	p_top_2e_fa_2e_attr = not_u<1>(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y);
+	p_top_2e_fa_2e_attr = not_u<1>(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y);
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_nxy = not_u<1>(and_uu<1>(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr));
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
@@ -8243,17 +8251,21 @@ void p_gime86__chip::debug_eval() {
 	p_rsl_2e_t = reduce_and<1>(p_rsl_2e_nff.concat(p_m.slice<3>()).concat(p_m.slice<4>()).concat(p_m.slice<5>()).val());
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [tb] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_ro_2e_ty = not_u<1>(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_ro_2e_ty = not_u<1>(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// [top.mode] gime_mode.v:27   assign graphics = ~(g3 & g12);
 	// [top.mode] gime_mode.v:26   wire g12 = ~(coco & ag);
 	// [top.mode] gime_mode.v:25   wire g3 = ~(coco3 & bp);
 	p_top_2e_fa_2e_txt = and_uu<1>(p_top_2e_mode_2e_g3, p_top_2e_mode_2e_g12);
 	// [top.mode] gime_mode.v:40   wire h3 = ~(coco & ag & ~v0); // column 15 NAND3, output 10929
-	p_top_2e_mode_2e_h3 = not_u<1>(and_uu<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr));
-	// [top.bd.o] gime_border.v:16   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
-	p_top_2e_bd_2e_o_2e_lo = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), p_vdg.curr.slice<4>().val()), not_u<1>(p_vdg.curr.slice<3>().val())));
-	// [top.bd.o] gime_border.v:18   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
+	p_top_2e_mode_2e_h3 = not_u<1>(and_uu<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), p_vdg.curr.slice<5>().val()), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr));
+	// [top.bd.o] gime_border.v:19   wire r1 = ~(ag & css); // column 7 NAND2 19846 (19812, 19882)
+	p_top_2e_bd_2e_o_2e_r1 = not_u<1>(and_uu<1>(p_vdg.curr.slice<5>().val(), p_vdg.curr.slice<1>().val()));
+	// [top.bd.o] gime_border.v:20   wire r2 = ~(css & ~gm1 & gm2 & ~ag); // column 8 NAND4 19635 (19496, 19531, 19566, 19600)
+	p_top_2e_bd_2e_o_2e_r2 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_vdg.curr.slice<1>().val(), not_u<1>(p_vdg.curr.slice<3>().val())), p_vdg.curr.slice<4>().val()), not_u<1>(p_vdg.curr.slice<5>().val())));
+	// [top.bd.o] gime_border.v:17   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
 	p_top_2e_bd_2e_o_2e_hi = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), not_u<1>(p_vdg.curr.slice<1>().val())), p_vdg.curr.slice<4>().val()), not_u<1>(p_vdg.curr.slice<3>().val())));
+	// [top.bd.o] gime_border.v:15   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
+	p_top_2e_bd_2e_o_2e_lo = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), p_vdg.curr.slice<4>().val()), not_u<1>(p_vdg.curr.slice<3>().val())));
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_nyz = not_u<1>(and_uu<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z));
 	// [top.add.lo[7].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
@@ -8267,24 +8279,26 @@ void p_gime86__chip::debug_eval() {
 	// [top.mode] gime_mode.v:40   wire h3 = ~(coco & ag & ~v0); // column 15 NAND3, output 10929
 	// [top.mode] gime_mode.v:39   wire h2 = ~(coco & ~ag); // column 14 NAND2, output 11493
 	// [top.mode] gime_mode.v:38   wire h1 = ~(coco3 & ff99[3]); // column 14 NAND2, output 12087
-	i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y = and_uu<1>(and_uu<1>(p_top_2e_mode_2e_h1, p_top_2e_mode_2e_h2), p_top_2e_mode_2e_h3);
+	i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y = and_uu<1>(and_uu<1>(p_top_2e_mode_2e_h1, p_top_2e_mode_2e_h2), p_top_2e_mode_2e_h3);
 	// [top.rd] gime_rowdecode.v:31   assign underline = ~(u10x & u11x & u011);
 	// [top.rd] gime_rowdecode.v:30   wire u011 = ~(ln[2] & l[1] & l[0] & bn[3] & b[2] & b[1] & b[0]); // column 16, output 8726
 	// [top.rd] gime_rowdecode.v:29   wire u11x = ~( l[2] & l[1] & b[3] & bn[2] & bn[1] & b[0]); // column 17, output 7469
 	// [top.rd] gime_rowdecode.v:28   wire u10x = ~( l[2] & ln[1] & b[3] & bn[2] & bn[1] & bn[0]); // column 17, output 7013
 	p_top_2e_tp_2e_underline = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_u10x, p_top_2e_rd_2e_u11x), p_top_2e_rd_2e_u011));
 	// connection
-	p_top_2e_tp_2e_attr__off = i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y;
-	// [top.bd.o] gime_border.v:17   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
-	// [top.bd.o] gime_border.v:16   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
-	p_top_2e_bd_2e_gln = and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), p_top_2e_bd_2e_o_2e_lo);
-	// [top.bd.o] gime_border.v:19   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
-	// [top.bd.o] gime_border.v:18   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
+	p_top_2e_tp_2e_attr__off = i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y;
+	// [top.bd.o] gime_border.v:21   assign red_n = ~(~(r1 & r2)); // column 8 NAND2 19743 (19775, 19706), inverter 19462 -> 19426 = V 16300 = V 13228
+	// [top.bd.o] gime_border.v:20   wire r2 = ~(css & ~gm1 & gm2 & ~ag); // column 8 NAND4 19635 (19496, 19531, 19566, 19600)
+	// [top.bd.o] gime_border.v:19   wire r1 = ~(ag & css); // column 7 NAND2 19846 (19812, 19882)
+	p_top_2e_bd_2e_o_2e_red__n = and_uu<1>(p_top_2e_bd_2e_o_2e_r1, p_top_2e_bd_2e_o_2e_r2);
+	// [top.bd.o] gime_border.v:18   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
+	// [top.bd.o] gime_border.v:17   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
 	p_top_2e_bd_2e_ghn = and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), p_top_2e_bd_2e_o_2e_hi);
-	// [top.bd.o] gime_border.v:14   wire v9681 = ~(~ag | ~css); // column 14 NOR2 4434 (4471, 4507)
+	// [top.bd.o] gime_border.v:16   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
+	// [top.bd.o] gime_border.v:15   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
+	p_top_2e_bd_2e_gln = and_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), p_top_2e_bd_2e_o_2e_lo);
+	// [top.bd.o] gime_border.v:13   wire v9681 = ~(~ag | ~css); // column 14 NOR2 4434 (4471, 4507)
 	p_top_2e_bd_2e_bn = or_uu<1>(not_u<1>(p_vdg.curr.slice<5>().val()), not_u<1>(p_vdg.curr.slice<1>().val()));
-	// [top] gime86_top.v:165   gime_border bd (.ff9a(ff9a), .coco(coco), .ag(ag), .gm2(gm[2]), .gm1(gm[1]), .css(css), .old_red_n(~(css & (ag | gm[2] & ~gm[1]))),
-	p_top_2e_bd_2e_old__red__n = not_u<1>(and_uu<1>(p_vdg.curr.slice<1>().val(), or_uu<1>(p_vdg.curr.slice<5>().val(), and_uu<1>(p_vdg.curr.slice<4>().val(), not_u<1>(p_vdg.curr.slice<3>().val())))));
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb = and_uu<1>(and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_nxy, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_nxz), p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_nyz);
@@ -8295,7 +8309,7 @@ void p_gime86__chip::debug_eval() {
 	// [rsl] gime_ramsel.v:16   wire r5 = ~&{t, fe, ty}; // NAND3 18 20865 (20902, 20938, 20973)
 	p_rsl_2e_r5 = logic_not<1>(reduce_and<1>(p_rsl_2e_t.concat(p_rsl_2e_fe).concat(p_ro_2e_ty).val()));
 	// [rsl] gime_ramsel.v:15   wire r4 = ~&{t, fe, ~ty, mc3}; // NAND4 18 21005 (21042, 21077, 21112, 21146): constant RAM at FExx
-	p_rsl_2e_r4 = logic_not<1>(reduce_and<1>(p_rsl_2e_t.concat(p_rsl_2e_fe).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr).concat(p_ff90.curr.slice<3>()).val()));
+	p_rsl_2e_r4 = logic_not<1>(reduce_and<1>(p_rsl_2e_t.concat(p_rsl_2e_fe).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr).concat(p_ff90.curr.slice<3>()).val()));
 	// [rsl] gime_ramsel.v:14   wire r3 = ~(t & ~m[15]); // NAND2 18 20762 (20832 <- inverter 17 20622), out 20796
 	p_rsl_2e_r3 = not_u<1>(and_uu<1>(p_rsl_2e_t, not_u<1>(p_m.slice<2>().val())));
 	// [rsl] gime_ramsel.v:13   wire r2 = ~(~m[16] & nff); // NAND2 11 17187 (17187 <- inverter 11 16943; 17260), out 17224
@@ -8309,19 +8323,19 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_gc_2e_cres1 = and_uu<1>(p_top_2e_coco3, p_ff99.curr.slice<1>().val());
 	// gime_mode.v:41   assign hres[1] = ~(h1 & h2 & h3);
 	// [top.mode] gime_mode.v:41   assign hres[1] = ~(h1 & h2 & h3);
-	p_top_2e_bs_2e_hres.slice<0>() = not_u<1>(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y);
+	p_top_2e_bs_2e_hres.slice<0>() = not_u<1>(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y);
 	// connection
 	p_top_2e_bs_2e_hres.slice<1>() = p_ff99.curr.slice<4>().val();
 	// [top.tp] gime_textpixel.v:21   wire p1 = ~(~attr7 & pixel & attr_en); // column 3 NAND3, output 16890
 	p_top_2e_tp_2e_p1 = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(p_top_2e_at.curr.slice<7>().val()), p_top_2e_sr.curr.slice<6>().val()), p_top_2e_fa_2e_attr));
 	// [top.tp] gime_textpixel.v:22   wire p2 = ~( attr7 & pixel & attr_en & blink_on); // column 4 NAND4, output 15877
 	p_top_2e_tp_2e_p2 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_at.curr.slice<7>().val(), p_top_2e_sr.curr.slice<6>().val()), p_top_2e_fa_2e_attr), p_bk_2e_s1.curr));
-	// [top.bd] gime_border.v:37   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
-	// [top.bd.o] gime_border.v:17   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
-	// [top.bd.o] gime_border.v:16   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
-	// [top.bd.o] gime_border.v:19   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
-	// [top.bd.o] gime_border.v:18   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
-	p_top_2e_bd_2e_sel__n = (p_ff90.curr.slice<7>().val() ? p_top_2e_bd_2e_old__red__n.concat(p_top_2e_bd_2e_ghn).concat(p_top_2e_bd_2e_bn).concat(p_top_2e_bd_2e_old__red__n).concat(p_top_2e_bd_2e_gln).concat(p_top_2e_bd_2e_bn).val() : not_u<6>(p_ff9a.curr));
+	// [top.bd] gime_border.v:39   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
+	// [top.bd.o] gime_border.v:16   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
+	// [top.bd.o] gime_border.v:15   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
+	// [top.bd.o] gime_border.v:18   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
+	// [top.bd.o] gime_border.v:17   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
+	p_top_2e_bd_2e_sel__n = (p_ff90.curr.slice<7>().val() ? p_top_2e_bd_2e_o_2e_red__n.concat(p_top_2e_bd_2e_ghn).concat(p_top_2e_bd_2e_bn).concat(p_top_2e_bd_2e_o_2e_red__n).concat(p_top_2e_bd_2e_gln).concat(p_top_2e_bd_2e_bn).val() : not_u<6>(p_ff9a.curr));
 	// gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_z = not_u<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb);
@@ -8375,16 +8389,16 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_tp_2e_u2 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_at.curr.slice<7>().val(), p_top_2e_at.curr.slice<6>().val()), p_top_2e_tp_2e_underline), p_top_2e_fa_2e_attr), p_bk_2e_s1.curr));
 	// [top.of] gime_oldfont.v:28   wire i3 = ~(old & txt & ~gm[1] & r[6]); // column 5 NAND4, output 21568
 	p_top_2e_of_2e_i3 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_of_2e_old, p_top_2e_of_2e_txt), not_u<1>(p_vdg.curr.slice<3>().val())), p_top_2e_rb.curr.slice<6>().val()));
-	// [top.bd] gime_border.v:38   assign colour = ~(sel_n | {6{hblank}} | {6{vblank}}); // NOR3: column 12 8840, column 11 5549, 5017, 7917, column 10 6146, column 11 4842
-	// [top.bd] gime_border.v:37   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
-	// [top.bd.o] gime_border.v:17   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
-	// [top.bd.o] gime_border.v:16   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
-	// [top.bd.o] gime_border.v:19   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
-	// [top.bd.o] gime_border.v:18   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
+	// [top.bd] gime_border.v:40   assign colour = ~(sel_n | {6{hblank}} | {6{vblank}}); // NOR3: column 12 8840, column 11 5549, 5017, 7917, column 10 6146, column 11 4842
+	// [top.bd] gime_border.v:39   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
+	// [top.bd.o] gime_border.v:16   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
+	// [top.bd.o] gime_border.v:15   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
+	// [top.bd.o] gime_border.v:18   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
+	// [top.bd.o] gime_border.v:17   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
 	p_top_2e_ro_2e_border = not_u<6>(or_uu<6>(or_uu<6>(p_top_2e_bd_2e_sel__n, p_top_2e_bd_2e_hblank.repeat<6>().val()), p_top_2e_bd_2e_vblank.repeat<6>().val()));
-	// gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	// [top.bd] gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_39_24_or_24_426__Y = or_uu<1>(p_top_2e_hb.curr.slice<1>().val(), p_top_2e_bd_2e_vborder);
+	// gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	// [top.bd] gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_41_24_or_24_432__Y = or_uu<1>(p_top_2e_hb.curr.slice<1>().val(), p_top_2e_bd_2e_vborder);
 	// [top.vlow.adder.lo[6].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_nyz = not_u<1>(and_uu<1>(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_z));
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
@@ -8393,19 +8407,19 @@ void p_gime86__chip::debug_eval() {
 	// [top.ram] gime_ramctl.v:15   wire own = ram & ~h0; // AND2 5 15109 (15215, 15145), output 15109 -> 14237
 	p_top_2e_ram_2e_own = and_uu<1>(p_cr_2e_ram, not_u<1>(p_top_2e_dlow.curr.slice<4>().val()));
 	// [top.rate] gime_dotclock.v:21   wire b2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 20147
-	p_top_2e_rate_2e_b2 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr));
+	p_top_2e_rate_2e_b2 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr));
 	// [top.rate] gime_dotclock.v:20   wire b1 = ~(gfx & ~hres[2] & hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19238
-	p_top_2e_rate_2e_b1 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y));
+	p_top_2e_rate_2e_b1 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y));
 	// [top.ss] gime_semiside.v:16   assign left = ~(text & ~hres2 & z); // NAND3, 1987 5 7104
-	i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_16_24_and_24_1913__Y = and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_side.curr);
+	i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_16_24_and_24_1919__Y = and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_side.curr);
 	// [top.ro] gime_rgbout.v:22   wire [5:0] v = inside ? q : border;
-	// [top.bd] gime_border.v:38   assign colour = ~(sel_n | {6{hblank}} | {6{vblank}}); // NOR3: column 12 8840, column 11 5549, 5017, 7917, column 10 6146, column 11 4842
-	// [top.bd] gime_border.v:37   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
-	// [top.bd.o] gime_border.v:17   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
-	// [top.bd.o] gime_border.v:16   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
-	// [top.bd.o] gime_border.v:19   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
-	// [top.bd.o] gime_border.v:18   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
-	p_top_2e_cg_2e_pal = (i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_39_24_or_24_426__Y ? p_top_2e_ro_2e_border : p_top_2e_ro_2e_q.curr);
+	// [top.bd] gime_border.v:40   assign colour = ~(sel_n | {6{hblank}} | {6{vblank}}); // NOR3: column 12 8840, column 11 5549, 5017, 7917, column 10 6146, column 11 4842
+	// [top.bd] gime_border.v:39   wire [5:0] sel_n = coco ? old_n : ~ff9a; // column 12 13448, column 11 5702, column 12 4654, 13694, 5037, 3291
+	// [top.bd.o] gime_border.v:16   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
+	// [top.bd.o] gime_border.v:15   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
+	// [top.bd.o] gime_border.v:18   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
+	// [top.bd.o] gime_border.v:17   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
+	p_top_2e_cg_2e_pal = (i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_41_24_or_24_432__Y ? p_top_2e_ro_2e_border : p_top_2e_ro_2e_q.curr);
 	// [top.so] gime_hline.v:36   wire both_n = ~(hs & vs);
 	p_top_2e_so_2e_both__n = not_u<1>(and_uu<1>(p_top_2e_hs2.curr, p_so_2e_vs__drv));
 	// gime_romsel.v:6   wire nff = ~(&a[15:8]); // V 7279 = V 6846
@@ -8433,7 +8447,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.rate] gime_dotclock.v:22   wire b3 = ~(gfx & hres[2] & hres[1] & cres[1]); // column 2 NAND4, output 20278
 	p_top_2e_rate_2e_b3 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()), p_top_2e_gc_2e_cres1));
 	// [top.rate] gime_dotclock.v:16   wire a2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19935
-	p_top_2e_rate_2e_a2 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y));
+	p_top_2e_rate_2e_a2 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y));
 	// [top.rate] gime_dotclock.v:15   wire a1 = ~(gfx & hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 18713
 	p_top_2e_rate_2e_a1 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr));
 	// gime86_top.v:160   gime_textcolor tc (.fg(fg), .invert(invert), .coco3(coco3), .text(text), .attr_en(attr_en), .attr(at[5:0]), .k(rb[7]), .m(~ag), .n(~coco3),
@@ -8454,7 +8468,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.of] gime_oldfont.v:25   wire i0 = ~(old & txt & gm[1] & ~gm[0] & ~r[6]); // column 6 NAND5, output 20928
 	p_top_2e_invert = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_of_2e_i0, p_top_2e_of_2e_i1), p_top_2e_of_2e_i2), p_top_2e_of_2e_i3));
 	// [top.ss] gime_semiside.v:16   assign left = ~(text & ~hres2 & z); // NAND3, 1987 5 7104
-	p_top_2e_os_2e_right = i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_16_24_and_24_1913__Y;
+	p_top_2e_os_2e_right = i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_16_24_and_24_1919__Y;
 	// [top.os] gime_oldsemi.v:15   wire semi = ~coco3 & ~ag & r[7]; // on the chip these are three separate inputs of every gate below
 	p_top_2e_os_2e_semi = and_uu<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), not_u<1>(p_vdg.curr.slice<5>().val())), p_top_2e_rb.curr.slice<7>().val());
 	// gime_oldsemi.v:16   wire upper = ~lower; // column 8 inverter 20997 -> 20962; V 16327, V 16111
@@ -8463,8 +8477,8 @@ void p_gime86__chip::debug_eval() {
 	// [top.so] gime_hline.v:37   wire same = ~((hs | vs) & both_n);
 	// [top.so] gime_hline.v:36   wire both_n = ~(hs & vs);
 	p_top_2e_cg_2e_csync = and_uu<1>(or_uu<1>(p_top_2e_hs2.curr, p_so_2e_vs__drv), p_top_2e_so_2e_both__n);
-	// gime_border.v:40   assign blank = hblank | vblank; // column 11 OR2 7426
-	// [top.bd] gime_border.v:40   assign blank = hblank | vblank; // column 11 OR2 7426
+	// gime_border.v:42   assign blank = hblank | vblank; // column 11 OR2 7426
+	// [top.bd] gime_border.v:42   assign blank = hblank | vblank; // column 11 OR2 7426
 	p_top_2e_cg_2e_blank = or_uu<1>(p_top_2e_bd_2e_hblank, p_top_2e_bd_2e_vblank);
 	// [ro] gime_romsel.v:7   wire nfe = ~(&a[15:9] & ~a[8]); // V 5413
 	p_ro_2e_fe = and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val()));
@@ -8485,14 +8499,14 @@ void p_gime86__chip::debug_eval() {
 	// [top.rdv] gime_reset.v:15   assign div_n = ~(~(test_pin | rst_n));
 	// [top] gime86_top.v:31   wire div_n, line_rn; gime_reset_div rdv (.rst_n(~rst), .test_pin(test_pin), .div_n(div_n)); wire rst_div = ~div_n;
 	p_top_2e_div__n = or_uu<1>(p_test__pin, p_top_2e_rdv_2e_rst__n);
+	// [top.rate] gime_dotclock.v:26   wire c1 = ~(gfx & ~hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 19866
+	p_top_2e_rate_2e_c1 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr));
+	// [top.rate] gime_dotclock.v:27   wire c2 = ~(gfx & ~hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19656
+	p_top_2e_rate_2e_c2 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y));
 	// [top.rate] gime_dotclock.v:23   wire b4 = ~(txt & ~hres[2]); // column 1 NAND2, output 19869
 	p_top_2e_rate_2e_b4 = not_u<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())));
 	// [top.rate] gime_dotclock.v:17   wire a3 = ~(txt & hres[2]); // column 0 NAND2, output 18957
 	p_top_2e_rate_2e_a3 = not_u<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()));
-	// [top.rate] gime_dotclock.v:26   wire c1 = ~(gfx & ~hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 19866
-	p_top_2e_rate_2e_c1 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_gc_2e_cres1)), p_top_2e_fa_2e_attr));
-	// [top.rate] gime_dotclock.v:27   wire c2 = ~(gfx & ~hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19656
-	p_top_2e_rate_2e_c2 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_gc_2e_cres1)), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y));
 	// connection
 	p_top_2e_tc_2e_n = p_ff90.curr.slice<7>().val();
 	// gime_textcolor.v:25   wire pix = fg ^ invert;
@@ -8518,7 +8532,7 @@ void p_gime86__chip::debug_eval() {
 	p_ro_2e_y = not_u<1>(p_m.slice<1>().val());
 	// gime_romsel.v:13   wire e = &{rw, m[18], m[17], m[16], nff, m[15], b, nff}; // 16 21158, 16 21054
 	// [ro] gime_romsel.v:13   wire e = &{rw, m[18], m[17], m[16], nff, m[15], b, nff}; // 16 21158, 16 21054
-	p_ro_2e_e = reduce_and<1>(p_rw.concat(p_m.slice<5,3>()).concat(p_ro_2e_nff).concat(p_m.slice<2>()).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr).concat(p_ro_2e_nff).val());
+	p_ro_2e_e = reduce_and<1>(p_rw.concat(p_m.slice<5,3>()).concat(p_ro_2e_nff).concat(p_m.slice<2>()).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr).concat(p_ro_2e_nff).val());
 	// gime_devsel.v:6   wire ff = &a[15:8];
 	// [ds] gime_devsel.v:6   wire ff = &a[15:8];
 	p_ds_2e_ff = reduce_and<1>(p_a.slice<15,8>().val());
@@ -8529,13 +8543,13 @@ void p_gime86__chip::debug_eval() {
 	p_cr_2e_i1 = logic_not<1>(reduce_and<1>(p_cr_2e_ff.concat(p_cr_2e_nfe).concat(p_a.slice<7,6>()).concat(not_u<1>(p_a.slice<5>().val())).val()));
 	// [cr] gime_cpurd.v:11   wire i0 = ~&{ff, nfe, a[7], ~a[6]}; // NAND4 14 15405, out 15425 -> V 9807: FF80-FFBF. 15459, 15493, 15531 = V 8611, 15564 = V 8901
 	p_cr_2e_i0 = logic_not<1>(reduce_and<1>(p_cr_2e_ff.concat(p_cr_2e_nfe).concat(p_a.slice<7>()).concat(not_u<1>(p_a.slice<6>().val())).val()));
+	// [top.rate] gime_dotclock.v:28   wire c3 = ~(gfx & hres[2] & ~hres[1] & cres[1]); // column 1 NAND4, output 20354
+	p_top_2e_rate_2e_c3 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), p_top_2e_gc_2e_cres1));
 	// [top.rate] gime_dotclock.v:18   assign sel14 = ~(a1 & a2 & a3);
 	// [top.rate] gime_dotclock.v:17   wire a3 = ~(txt & hres[2]); // column 0 NAND2, output 18957
 	// [top.rate] gime_dotclock.v:16   wire a2 = ~(gfx & hres[2] & ~hres[1] & ~cres[1] & ~cres[0]); // column 0 NAND5, output 19935
 	// [top.rate] gime_dotclock.v:15   wire a1 = ~(gfx & hres[2] & hres[1] & ~cres[1] & cres[0]); // column 0 NAND5, output 18713
-	i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_677__Y = and_uu<1>(and_uu<1>(p_top_2e_rate_2e_a1, p_top_2e_rate_2e_a2), p_top_2e_rate_2e_a3);
-	// [top.rate] gime_dotclock.v:28   wire c3 = ~(gfx & hres[2] & ~hres[1] & cres[1]); // column 1 NAND4, output 20354
-	p_top_2e_rate_2e_c3 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), p_top_2e_gc_2e_cres1));
+	i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_683__Y = and_uu<1>(and_uu<1>(p_top_2e_rate_2e_a1, p_top_2e_rate_2e_a2), p_top_2e_rate_2e_a3);
 	// gime86_top.v:129   gime_fetch2 fb (.c32(h0), .c64(~h1), .c128(h2), .hres(hres), .attr(attr_en), .gfx(graphics), .txt(text), .slot1b(s1b), .slot3b(s3b));
 	// [top] gime86_top.v:129   gime_fetch2 fb (.c32(h0), .c64(~h1), .c128(h2), .hres(hres), .attr(attr_en), .gfx(graphics), .txt(text), .slot1b(s1b), .slot3b(s3b));
 	p_top_2e_fb_2e_c64 = not_u<1>(p_top_2e_dhigh.curr.slice<0>().val());
@@ -8568,33 +8582,33 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_dck_2e_sel7 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rate_2e_b1, p_top_2e_rate_2e_b2), p_top_2e_rate_2e_b3), p_top_2e_rate_2e_b4));
 	// gime_dotclock.v:18   assign sel14 = ~(a1 & a2 & a3);
 	// [top.rate] gime_dotclock.v:18   assign sel14 = ~(a1 & a2 & a3);
-	p_top_2e_dck_2e_sel14 = not_u<1>(i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_677__Y);
+	p_top_2e_dck_2e_sel14 = not_u<1>(i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_683__Y);
 	// connection
-	p_top_2e_ot_2e_attr__n = i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y;
+	p_top_2e_ot_2e_attr__n = i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y;
 	// gime_oldtext.v:19   wire not7 = ~r7; // column 6 inverter, output 21521 ("U" in the notes)
 	// [top.ot] gime_oldtext.v:19   wire not7 = ~r7; // column 6 inverter, output 21521 ("U" in the notes)
 	p_top_2e_ot_2e_not7 = not_u<1>(p_top_2e_rb.curr.slice<7>().val());
 	// [top.vsel] gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
-	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_bs_2e_gfx.concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(p_ff99.curr.slice<4>()).concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(not_u<1>(p_ff99.curr.slice<4>().val())).concat(p_top_2e_fa_2e_attr).val()))).val());
+	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_bs_2e_gfx.concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(p_ff99.curr.slice<4>()).concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(not_u<1>(p_ff99.curr.slice<4>().val())).concat(p_top_2e_fa_2e_attr).val()))).val());
 	// [top.vsel] gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
-	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_bs_2e_gfx.concat(not_u<1>(p_ff99.curr.slice<4>().val())).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(not_u<1>(p_ff99.curr.slice<4>().val())).concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y).val()))).val());
+	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y = reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_bs_2e_gfx.concat(not_u<1>(p_ff99.curr.slice<4>().val())).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_fa_2e_txt.concat(not_u<1>(p_ff99.curr.slice<4>().val())).concat(i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y).val()))).val());
 	// [top.ld] gime_load.v:14   wire g16 = ~(gfx & ~hres[2] & ~hres[1] & ~n1 & c32 & c64); // column 2 NAND6, output 17837: 16 and 20 bytes
 	// [top] gime86_top.v:134   wire load; gime_load ld (.pulse_n(pulse_n), .n1(n1), .c32(h0), .c64(~h1), .hres(hres), .gfx(graphics), .txt(text), .load(load));
-	p_top_2e_ld_2e_g16 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_ld_2e_c64));
+	p_top_2e_ld_2e_g16 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_ld_2e_c64));
 	// [top.ld] gime_load.v:15   wire g32 = ~(gfx & ~hres[2] & hres[1] & ~n1 & c32); // column 1 NAND5, output 17839: 32 and 40 bytes
 	p_top_2e_ld_2e_g32 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val()));
 	// [top.ld] gime_load.v:17   wire g64 = ~(gfx & hres[2] & ~hres[1] & ~n1); // column 1 NAND4, output 18921: 64 and 80 bytes
-	p_top_2e_ld_2e_g64 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())));
+	p_top_2e_ld_2e_g64 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())));
 	// [top.ld] gime_load.v:18   wire t64 = ~(txt & hres[2] & ~n1); // column 2 NAND3, output 18779: 64 and 80 columns
 	p_top_2e_ld_2e_t64 = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())));
 	// [ro] gime_romsel.v:24   wire x3 = ~&{n, nff, nfe, mc3, b, ~mc1}; // 18 20070
-	p_ro_2e_x3 = logic_not<1>(reduce_and<1>(p_ro_2e_n.concat(p_ro_2e_nff).concat(p_ro_2e_nfe).concat(p_ff90.curr.slice<3>()).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr).concat(not_u<1>(p_ff90.curr.slice<1>().val())).val()));
+	p_ro_2e_x3 = logic_not<1>(reduce_and<1>(p_ro_2e_n.concat(p_ro_2e_nff).concat(p_ro_2e_nfe).concat(p_ff90.curr.slice<3>()).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr).concat(not_u<1>(p_ff90.curr.slice<1>().val())).val()));
 	// [ro] gime_romsel.v:23   wire x2 = ~&{n, ~mc1, ~mc3, b, nff}; // 18 20314
-	p_ro_2e_x2 = logic_not<1>(reduce_and<1>(p_ro_2e_n.concat(not_u<1>(p_ff90.curr.slice<1>().val())).concat(not_u<1>(p_ff90.curr.slice<3>().val())).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr).concat(p_ro_2e_nff).val()));
+	p_ro_2e_x2 = logic_not<1>(reduce_and<1>(p_ro_2e_n.concat(not_u<1>(p_ff90.curr.slice<1>().val())).concat(not_u<1>(p_ff90.curr.slice<3>().val())).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr).concat(p_ro_2e_nff).val()));
 	// [ro] gime_romsel.v:22   wire x1 = ~&{mc0, mc1, mc3, b, h, nfe, nff, h}; // 17 20317
-	p_ro_2e_x1 = logic_not<1>(reduce_and<1>(p_ff90.curr.slice<0>().concat(p_ff90.curr.slice<1>()).concat(p_ff90.curr.slice<3>()).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr).concat(p_ro_2e_h).concat(p_ro_2e_nfe).concat(p_ro_2e_nff).concat(p_ro_2e_h).val()));
+	p_ro_2e_x1 = logic_not<1>(reduce_and<1>(p_ff90.curr.slice<0>().concat(p_ff90.curr.slice<1>()).concat(p_ff90.curr.slice<3>()).concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr).concat(p_ro_2e_h).concat(p_ro_2e_nfe).concat(p_ro_2e_nff).concat(p_ro_2e_h).val()));
 	// [ro] gime_romsel.v:21   wire x0 = ~&{nff, b, ~mc3, mc0, mc1, h}; // 17 20073
-	p_ro_2e_x0 = logic_not<1>(reduce_and<1>(p_ro_2e_nff.concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr).concat(not_u<1>(p_ff90.curr.slice<3>().val())).concat(p_ff90.curr.slice<0>()).concat(p_ff90.curr.slice<1>()).concat(p_ro_2e_h).val()));
+	p_ro_2e_x0 = logic_not<1>(reduce_and<1>(p_ro_2e_nff.concat(i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr).concat(not_u<1>(p_ff90.curr.slice<3>().val())).concat(p_ff90.curr.slice<0>()).concat(p_ff90.curr.slice<1>()).concat(p_ro_2e_h).val()));
 	// [ro] gime_romsel.v:19   wire i4 = ~&{ff, nfe, a[7], a[6], a[5]}; // 18 21432
 	p_ro_2e_i4 = logic_not<1>(reduce_and<1>(p_ro_2e_ff.concat(p_ro_2e_nfe).concat(p_a.slice<7,5>()).val()));
 	// [ro] gime_romsel.v:18   wire i3 = ~&{e, y, nfe, ~mc1}; // 17 20899
@@ -8615,7 +8629,7 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_nyz = not_u<1>(and_uu<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z));
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top.vlow.adder.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_nxy = not_u<1>(i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y);
+	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_nxy = not_u<1>(i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y);
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	// [top.add.hi[14].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co = and_uu<1>(p_top_2e_ad_5b_14_5d__2e_s_2e_q.curr, p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_co);
@@ -8641,10 +8655,10 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_og0_2e_four = not_u<1>(p_vdg.curr.slice<2>().val());
 	// gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
 	// [top.vsel] gime_vsel.v:7   wire q = ~&{~&{gfx, ~hres[1]}, ~&{txt, hres[2], ~attr}, ~&{txt, ~hres[2], attr}}; // V 17144: 1 = 16 or 64
-	p_top_2e_vsel_2e_q = logic_not<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y);
+	p_top_2e_vsel_2e_q = logic_not<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y);
 	// gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
 	// [top.vsel] gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
-	p_top_2e_vsel_2e_p = logic_not<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y);
+	p_top_2e_vsel_2e_p = logic_not<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y);
 	// [top.ld] gime_load.v:16   wire t32 = ~(txt & ~hres[2] & ~n1 & c32); // column 1 NAND4, output 18082: 32 and 40 columns
 	p_top_2e_ld_2e_t32 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val()));
 	// [top.ld] gime_load.v:19   wire g128 = ~(gfx & hres[2] & hres[1]); // column 2 NAND3, output 20452: 128 and 160 bytes, every pulse
@@ -8674,7 +8688,7 @@ void p_gime86__chip::debug_eval() {
 	p_rs_2e_page9x__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_rs_2e_ff, p_a.slice<7>().val()), not_u<1>(p_a.slice<6>().val())), not_u<1>(p_a.slice<5>().val())), p_a.slice<4>().val()), p_rs_2e_ph));
 	// [top.fb] gime_fetch.v:36   wire g16b = ~(gfx & ~hres[2] & ~hres[1] & c32 & c64 & ~c128); // column 2 NAND6, output 17240 -> bend x 23712 -> 17172
 	// [top] gime86_top.v:129   gime_fetch2 fb (.c32(h0), .c64(~h1), .c128(h2), .hres(hres), .attr(attr_en), .gfx(graphics), .txt(text), .slot1b(s1b), .slot3b(s3b));
-	p_top_2e_fb_2e_g16b = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_fb_2e_c64), not_u<1>(p_top_2e_dhigh.curr.slice<1>().val())));
+	p_top_2e_fb_2e_g16b = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_fb_2e_c64), not_u<1>(p_top_2e_dhigh.curr.slice<1>().val())));
 	// [top.fb] gime_fetch.v:37   wire g32b = ~(gfx & ~hres[2] & hres[1] & c32 & ~c64); // column 1 NAND5, output 17417 -> V 24151 -> 17348
 	p_top_2e_fb_2e_g32b = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_dhigh.curr.slice<0>().val()));
 	// [top.tc] gime_textcolor.v:37   wire b1 = ~(coco3 & text & attr_en & pix_n & attr[1]); // column 2 NAND5, output 21079
@@ -8706,7 +8720,7 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_ot_2e_pix = xor_uu<1>(p_top_2e_fg, p_top_2e_invert);
 	// gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
 	// [top.vsel] gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
-	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2400__Y = or_uu<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y, i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y);
+	i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y = or_uu<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y, i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y);
 	// [top.ring] ring_taps.v:6   assign t1 = h >= 2 && h <= 11; // counts 1-5
 	p_top_2e_ram_2e_t1 = logic_and<1>(ge_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0x2u}), le_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0xbu}));
 	// [ro] gime_romsel.v:25   assign rom_ext = ~&{x0, x1, x2, x3}; // 17 19759
@@ -8724,10 +8738,10 @@ void p_gime86__chip::debug_eval() {
 	p_ds_2e_rom__int = logic_not<1>(reduce_and<1>(p_ro_2e_i0.concat(p_ro_2e_i1).concat(p_ro_2e_i2).concat(p_ro_2e_i3).concat(p_ro_2e_i4).val()));
 	// [is] gime_regsel.v:66   assign rd92 = ~(n2 | page_n | ~e);
 	// [is] gime_regsel.v:64   wire n2 = ~(~a[3] & ~a[2] & a[1] & ~a[0] & rw);
-	i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y = or_uu<1>(or_uu<1>(p_is_2e_n2, p_is_2e_page__n), not_u<1>(p_e));
+	i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y = or_uu<1>(or_uu<1>(p_is_2e_n2, p_is_2e_page__n), not_u<1>(p_e));
 	// [is] gime_regsel.v:67   assign rd93 = ~(n3 | page_n | ~e);
 	// [is] gime_regsel.v:65   wire n3 = ~(~a[3] & ~a[2] & a[1] & a[0] & rw);
-	i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1717__Y = or_uu<1>(or_uu<1>(p_is_2e_n3, p_is_2e_page__n), not_u<1>(p_e));
+	i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y = or_uu<1>(or_uu<1>(p_is_2e_n3, p_is_2e_page__n), not_u<1>(p_e));
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	// [top.add.hi[16].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_co = and_uu<1>(p_top_2e_ad_5b_16_5d__2e_s_2e_q.curr, p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_co);
@@ -8751,13 +8765,13 @@ void p_gime86__chip::debug_eval() {
 	// [top.fa] gime_fetch.v:18   wire g128 = ~(gfx & hres[2] & hres[1]); // column 0 NAND3, output 18117: every slot
 	p_top_2e_fa_2e_g128 = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()));
 	// [top.fa] gime_fetch.v:19   wire t32 = ~(txt & ~hres[2] & ~attr & ~c32 & c64); // column 1 NAND5, output 18469
-	p_top_2e_fa_2e_t32 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64));
+	p_top_2e_fa_2e_t32 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64));
 	// [top.rd] gime_rowdecode.v:16   wire e000 = ~(ln[2] & ln[1] & ln[0]);
 	p_top_2e_rd_2e_e000 = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_ln.slice<0>().val()));
 	// [top.rd] gime_rowdecode.v:17   wire e001 = ~(ln[2] & ln[1] & l[0] & b[0]);
 	p_top_2e_rd_2e_e001 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()), p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr));
 	// [top.fb] gime_fetch.v:38   wire g64 = ~(gfx & hres[2] & ~hres[1] & ~c32); // column 0 NAND4 17069 again -> V 24306 -> 17279
-	p_top_2e_fb_2e_g64 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())));
+	p_top_2e_fb_2e_g64 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())));
 	// [top.tc] gime_textcolor.v:39   wire unused_b1x = ~(k & m & n & attr_en & pix_n & attr[1]); // column 2 NAND6, output 20802
 	p_top_2e_tc_2e_unused__b1x = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rb.curr.slice<7>().val(), p_top_2e_tc_2e_m), p_top_2e_tc_2e_n), p_top_2e_fa_2e_attr), p_top_2e_tc_2e_pix__n), p_top_2e_at.curr.slice<1>().val()));
 	// [top.tc] gime_textcolor.v:44   wire b2 = ~(coco3 & text & attr_en & pix_n & attr[2]); // column 3 NAND5, output 19683
@@ -8777,9 +8791,9 @@ void p_gime86__chip::debug_eval() {
 	// [top.of] gime_oldfont.v:18   wire b = ~(old & ~txt & s[6]); // column 7 NAND3, output 15594
 	p_top_2e_of_2e_b = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_of_2e_old, p_vdg.curr.slice<5>().val()), p_top_2e_third.curr.slice<6>().val()));
 	// [top.vsel] gime_vsel.v:9   assign m32 = ~(~p | q); // 21518
-	p_top_2e_m32 = not_u<1>(or_uu<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2385__Y, p_top_2e_vsel_2e_q));
+	p_top_2e_m32 = not_u<1>(or_uu<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y, p_top_2e_vsel_2e_q));
 	// [top.vsel] gime_vsel.v:10   assign m64 = ~( p | ~q); // 21273
-	p_top_2e_m64 = not_u<1>(or_uu<1>(p_top_2e_vsel_2e_p, i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2405__Y));
+	p_top_2e_m64 = not_u<1>(or_uu<1>(p_top_2e_vsel_2e_p, i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_10_24_not_24_2411__Y));
 	// [top.vsel] gime_vsel.v:11   assign m128 = ~( p | q); // 21378
 	p_top_2e_vrow_2e_m128 = not_u<1>(or_uu<1>(p_top_2e_vsel_2e_p, p_top_2e_vsel_2e_q));
 	// gime_vrow.v:10   wire nx = ~x5; // V 4195
@@ -8787,7 +8801,7 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_vrow_2e_nx = not_u<1>(p_top_2e_hgt_2e_x5);
 	// gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
 	// [top.vsel] gime_vsel.v:8   assign m16 = ~(~p | ~q); // column 8, output row 21064
-	p_top_2e_m16 = not_u<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2400__Y);
+	p_top_2e_m16 = not_u<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y);
 	// gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
 	// GAP 1 ASSUMED: first picture line: the address counter lets go of its load one crystal clock after the row step. The order of the two is not read
 	// [top] gime86_top.v:85   wire load_a = border | (LATE != 0 & late);
@@ -8808,7 +8822,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.ld] gime_load.v:17   wire g64 = ~(gfx & hres[2] & ~hres[1] & ~n1); // column 1 NAND4, output 18921: 64 and 80 bytes
 	p_top_2e_ld_2e_b = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_ld_2e_g64, p_top_2e_ld_2e_t64), p_top_2e_ld_2e_g128));
 	// [top.gs.n] gime_gfx.v:18   wire four = ~(cres1 | ~attr_en); // column 11 NOR2, output 8423
-	p_top_2e_gs_2e_n_2e_four = not_u<1>(or_uu<1>(p_top_2e_gc_2e_cres1, i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y));
+	p_top_2e_gs_2e_n_2e_four = not_u<1>(or_uu<1>(p_top_2e_gc_2e_cres1, i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y));
 	// [top.gs.n] gime_gfx.v:19   wire sixteen = ~(attr_en | ~cres1); // column 11 NOR2, output 9435; inverter 9542 -> 9507
 	p_top_2e_gs_2e_n_2e_sixteen = not_u<1>(or_uu<1>(p_top_2e_fa_2e_attr, not_u<1>(p_top_2e_gc_2e_cres1)));
 	// gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
@@ -8880,7 +8894,7 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_gs_2e_n_2e_two = not_u<1>(or_uu<1>(p_top_2e_gc_2e_cres1, p_top_2e_fa_2e_attr));
 	// gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
 	// [top.hstep.g] gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
-	i_flatten_5c_top_2e__5c_hstep_2e__5c_g_2e__24_gime__hline_2e_v_3a_7_24_reduce__and_24_1015__Y = reduce_and<1>(p_top_2e_h.curr.slice<6,4>().val());
+	i_flatten_5c_top_2e__5c_hstep_2e__5c_g_2e__24_gime__hline_2e_v_3a_7_24_reduce__and_24_1021__Y = reduce_and<1>(p_top_2e_h.curr.slice<6,4>().val());
 	// [ds] gime_devsel.v:17   wire cts = ~(rom_ext & rom_en); // 15 17321
 	// [ro] gime_romsel.v:25   assign rom_ext = ~&{x0, x1, x2, x3}; // 17 19759
 	// [ro] gime_romsel.v:24   wire x3 = ~&{n, nff, nfe, mc3, b, ~mc1}; // 18 20070
@@ -8909,7 +8923,7 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_ram_2e_cas__n = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_hold__next, p_top_2e_ram_2e_l1), p_top_2e_div__n));
 	// gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
 	// [arw] gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
-	i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_388__Y = or_uu<1>(p_arw_2e_mmu__n, p_arw_2e_rw__n);
+	i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y = or_uu<1>(p_arw_2e_mmu__n, p_arw_2e_rw__n);
 	// [arw] gime_arrayrw.v:14   wire pr = ~(pal_n | rw_n); // NOR2 11 9262, 9298; out 9334
 	p_arw_2e_pr = not_u<1>(or_uu<1>(p_arw_2e_pal__n, p_arw_2e_rw__n));
 	// gime_cpuport.v:23   wire sn = ~s; // 8940
@@ -8966,28 +8980,28 @@ void p_gime86__chip::debug_eval() {
 	// [top.dck] gime_dotclock.v:45   wire g7 = ~(sel7 & f1); // column 1 NAND2, output 19583
 	p_top_2e_dck_2e_g7 = not_u<1>(and_uu<1>(p_top_2e_dck_2e_sel7, p_top_2e_dlow.curr.slice<1>().val()));
 	// connection
-	p_top_2e_dck_2e_g14 = i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_677__Y;
-	// gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
-	// [top.xl] gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
-	p_top_2e_xl_2e_dn = not_u<7>(p_ff9f.curr.slice<6,0>().val());
+	p_top_2e_dck_2e_g14 = i_flatten_5c_top_2e__5c_rate_2e__24_gime__dotclock_2e_v_3a_18_24_and_24_683__Y;
 	// [top.fa] gime_fetch.v:21   wire t64 = ~(txt & hres[2] & ~attr & ~c32); // column 0 NAND4, output 17388
-	p_top_2e_fa_2e_t64 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())));
+	p_top_2e_fa_2e_t64 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())));
 	// [top.ring] ring_taps.v:8   assign l2 = h >= 4 && h <= 13; // counts 2-6
 	p_top_2e_cs_2e_l2 = logic_and<1>(ge_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0x4u}), le_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0xdu}));
 	// [top.sh] gime_semihalf.v:11   wire code110 = ~(~lpr[2] | ~lpr[1] | lpr[0]); // 1986 column 16, 9147 / 1987 22 18644 NOR3: 18767, 18732, 18698 -> 18663
-	p_top_2e_sh_2e_code110 = not_u<1>(or_uu<1>(or_uu<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1115__Y, i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1113__Y), p_top_2e_rd_2e_l.slice<0>().val()));
+	p_top_2e_sh_2e_code110 = not_u<1>(or_uu<1>(or_uu<1>(i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_19_24_and_24_1121__Y, i_flatten_5c_top_2e__5c_lines_2e__24_gime__lines_2e_v_3a_18_24_and_24_1119__Y), p_top_2e_rd_2e_l.slice<0>().val()));
 	// [top.sh] gime_semihalf.v:12   wire not15 = ~&row; // 1986 column 11 / 1987 20 19618 NAND4: 19642, 19677, 19712, 19746 -> 19781
 	p_top_2e_sh_2e_not15 = logic_not<1>(reduce_and<1>(p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr.concat(p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr).val()));
+	// gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
+	// [top.xl] gime_vaddr.v:9   wire [6:0] dn = ~d; // the latches' inverse outputs, which is what the clear gates take
+	p_top_2e_xl_2e_dn = not_u<7>(p_ff9f.curr.slice<6,0>().val());
 	// [top.rd] gime_rowdecode.v:19   wire e011 = ~(ln[2] & l[1] & l[0] & b[3]);
 	p_top_2e_rd_2e_e011 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_l.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr));
-	// [top.fa] gime_fetch.v:13   wire g16 = ~(gfx & ~hres[2] & ~hres[1] & ~c32 & c64 & c128); // column 0 NAND6, output 16580
-	p_top_2e_fa_2e_g16 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64), p_top_2e_dhigh.curr.slice<1>().val()));
-	// [top.fa] gime_fetch.v:14   wire g32 = ~(gfx & ~hres[2] & hres[1] & ~c32 & c64); // column 0 NAND5, output 16824
-	p_top_2e_fa_2e_g32 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64));
 	// [top.fb] gime_fetch.v:40   wire t32c = ~(txt & ~hres[2] & attr & c32); // column 1 NAND4, output 17071 -> V 24120 -> 17208
 	p_top_2e_fb_2e_t32c = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_fa_2e_attr), p_top_2e_dlow.curr.slice<4>().val()));
+	// [top.fa] gime_fetch.v:13   wire g16 = ~(gfx & ~hres[2] & ~hres[1] & ~c32 & c64 & c128); // column 0 NAND6, output 16580
+	p_top_2e_fa_2e_g16 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64), p_top_2e_dhigh.curr.slice<1>().val()));
+	// [top.fa] gime_fetch.v:14   wire g32 = ~(gfx & ~hres[2] & hres[1] & ~c32 & c64); // column 0 NAND5, output 16824
+	p_top_2e_fa_2e_g32 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, not_u<1>(p_ff99.curr.slice<4>().val())), p_top_2e_bs_2e_hres.slice<0>().val()), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())), p_top_2e_fa_2e_c64));
 	// [top.tc] gime_textcolor.v:31   wire plain = ~(pix & coco3 & text & ~attr_en); // column 4 NAND4, output 17657: palette 1 on palette 0
-	p_top_2e_tc_2e_plain = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_tc_2e_pix, p_top_2e_coco3), p_top_2e_fa_2e_txt), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y));
+	p_top_2e_tc_2e_plain = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_tc_2e_pix, p_top_2e_coco3), p_top_2e_fa_2e_txt), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y));
 	// [top.gc] gime_gfx.v:68   assign gfx1_n[0] = ~(q[1] & attr_en & graphics & coco3); // column 2 NAND4, output 19023
 	p_top_2e_tc_2e_other1__n.slice<0>() = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_gs_2e_q.curr.slice<1>().val(), p_top_2e_fa_2e_attr), p_top_2e_bs_2e_gfx), p_top_2e_coco3));
 	// [top.gc] gime_gfx.v:69   assign gfx1_n[1] = ~(q[1] & cres1 & graphics & coco3); // column 2 NAND4, output 19375
@@ -9002,25 +9016,25 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_og0_2e_s1 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_vdg.curr.slice<1>().val(), p_vdg.curr.slice<2>().val()), p_top_2e_bs_2e_gfx), p_top_2e_og0_2e_old));
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f6] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_f6_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_f6_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f5] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_f5_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_f5_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f4] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_f4_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_f4_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f3] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_f3_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_f3_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f2] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_f2_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_f2_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_f1_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_f1_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
 	// [sb.f0] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_sb_2e_f0_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y.curr);
+	p_sb_2e_f0_2e_was = not_u<1>(i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y.curr);
 	// gime86_top.v:86   gime_rowload rl (.coco(coco), .step(step), .vborder(load_a), .reset_n(~rst), .load(load_r), .clear(clear_r));
 	// [top] gime86_top.v:86   gime_rowload rl (.coco(coco), .step(step), .vborder(load_a), .reset_n(~rst), .load(load_r), .clear(clear_r));
 	p_top_2e_rl_2e_reset__n = not_u<1>(p_rst);
@@ -9082,7 +9096,7 @@ void p_gime86__chip::debug_eval() {
 	p_port_5b_6_5d__2e_p_2e_dn = not_u<1>(p_high_2e_q.curr.slice<0>().val());
 	// gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
 	// [arw] gime_arrayrw.v:17   assign mmu_rd = ~(mmu_n | rw_n); // NOR2 9 10072, 10035; out 10000 -> V 19345 -> row 4680 of the right array
-	p_mmu__rd = not_u<1>(i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_388__Y);
+	p_mmu__rd = not_u<1>(i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y);
 	// [arw] gime_arrayrw.v:15   assign pal_rd = pr | e2; // OR2 11 9610, 9646; out 9576 -> row 4670 of the left array
 	// [arw] gime_arrayrw.v:14   wire pr = ~(pal_n | rw_n); // NOR2 11 9262, 9298; out 9334
 	p_pal__rd = or_uu<1>(p_arw_2e_pr, p_arw_2e_e2);
@@ -9154,17 +9168,17 @@ void p_gime86__chip::debug_eval() {
 	// [top.ring] ring_taps.v:10   assign t3 = h >= 8 || h <= 1; // counts 4-7, 0
 	p_top_2e_t3 = logic_or<1>(ge_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0x8u}), le_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0x1u}));
 	// [top.fb] gime_fetch.v:44   wire t32b = ~(txt & ~hres[2] & ~attr & c32 & ~c64); // column 1 NAND5, output 16335 -> V 24121 -> 16267
-	p_top_2e_fb_2e_t32b = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_dhigh.curr.slice<0>().val()));
+	p_top_2e_fb_2e_t32b = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y), p_top_2e_dlow.curr.slice<4>().val()), p_top_2e_dhigh.curr.slice<0>().val()));
 	// [top.fb] gime_fetch.v:45   wire t64b = ~(txt & hres[2] & ~attr & ~c32); // column 2 NAND4, output 16090 -> V 23264 -> 16195
-	p_top_2e_fb_2e_t64b = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1201__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())));
+	p_top_2e_fb_2e_t64b = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_35_24_and_24_1207__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())));
 	// [top.rd] gime_rowdecode.v:20   wire e100 = ~( l[2] & ln[1] & ln[0] & b[3] & b[0]);
 	p_top_2e_rd_2e_e100 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_l.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_ln.slice<0>().val()), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr));
 	// [top.rd] gime_rowdecode.v:24   wire code110 = ~(ln[2] | ln[1] | l[0]); // column 16 NOR3, output 9147
 	p_top_2e_rd_2e_code110 = not_u<1>(or_uu<1>(or_uu<1>(p_top_2e_rd_2e_ln.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()));
-	// [top.fa] gime_fetch.v:15   wire g64 = ~(gfx & hres[2] & ~hres[1] & ~c32); // column 0 NAND4, output 17069
-	p_top_2e_fa_2e_g64 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1213__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())));
 	// [top.fb] gime_fetch.v:41   wire t64c = ~(txt & hres[2] & attr); // column 0 NAND3, output 15613 -> V 24282 -> 17243
 	p_top_2e_fb_2e_t64c = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, p_ff99.curr.slice<4>().val()), p_top_2e_fa_2e_attr));
+	// [top.fa] gime_fetch.v:15   wire g64 = ~(gfx & hres[2] & ~hres[1] & ~c32); // column 0 NAND4, output 17069
+	p_top_2e_fa_2e_g64 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), i_flatten_5c_top_2e__5c_mode_2e__24_gime__mode_2e_v_3a_41_24_and_24_1219__Y), not_u<1>(p_top_2e_dlow.curr.slice<4>().val())));
 	// [top.gc] gime_gfx.v:67   assign gfx0_n = ~(graphics & q[0]); // column 5 NAND2, output 18700
 	p_top_2e_tc_2e_other0__n = not_u<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_top_2e_gs_2e_q.curr.slice<0>().val()));
 	// [top.gc] gime_gfx.v:70   assign gfx2_n = ~(q[2] & cres1 & graphics & coco3); // column 8 NAND4, output 18589
@@ -9245,10 +9259,10 @@ void p_gime86__chip::debug_eval() {
 	// [top.ld] gime_load.v:15   wire g32 = ~(gfx & ~hres[2] & hres[1] & ~n1 & c32); // column 1 NAND5, output 17839: 32 and 40 bytes
 	// [top.ld] gime_load.v:14   wire g16 = ~(gfx & ~hres[2] & ~hres[1] & ~n1 & c32 & c64); // column 2 NAND6, output 17837: 16 and 20 bytes
 	// [top] gime86_top.v:134   wire load; gime_load ld (.pulse_n(pulse_n), .n1(n1), .c32(h0), .c64(~h1), .hres(hres), .gfx(graphics), .txt(text), .load(load));
-	i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y = or_uu<1>(p_top_2e_ld_2e_en__n, p_top_2e_ld_2e_pulse__n);
+	i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y = or_uu<1>(p_top_2e_ld_2e_en__n, p_top_2e_ld_2e_pulse__n);
 	// [top.hstep] gime_hline.v:15   assign q_next = reset_n & ~eol_n; // through the column 4 inverter 16336
 	// [top.hstep.g] gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
-	p_top_2e_hq__next = and_uu<1>(p_top_2e_rln_2e_line__n.curr, i_flatten_5c_top_2e__5c_hstep_2e__5c_g_2e__24_gime__hline_2e_v_3a_7_24_reduce__and_24_1015__Y);
+	p_top_2e_hq__next = and_uu<1>(p_top_2e_rln_2e_line__n.curr, i_flatten_5c_top_2e__5c_hstep_2e__5c_g_2e__24_gime__hline_2e_v_3a_7_24_reduce__and_24_1021__Y);
 	// gime86_top.v:106   wire step_clk; gime_xclk xck (.vis(vis), .p(m16 | m32), .q(m16 | m64), .div(div), .step_clk(step_clk));
 	// [top] gime86_top.v:106   wire step_clk; gime_xclk xck (.vis(vis), .p(m16 | m32), .q(m16 | m64), .div(div), .step_clk(step_clk));
 	p_top_2e_xck_2e_q = or_uu<1>(p_top_2e_m16, p_top_2e_m64);
@@ -9270,9 +9284,9 @@ void p_gime86__chip::debug_eval() {
 	// [ds] gime_devsel.v:12   wire scs = ~(d2 & ff & nfe & ~a[5] & a[6] & ~a[7]); // 16 14317
 	p_ds_2e_scsn = and_uu<1>(p_ds_2e_scs, p_ds_2e_f5x);
 	// [c2] gime87_irqclr.v:16   assign sel = ~((num_n | s1_n) | ~e | s2_n); // OR2 24 17524, 25 17104
-	p_c2_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y, not_u<1>(p_e)));
+	p_c2_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y, not_u<1>(p_e)));
 	// [c3] gime87_irqclr.v:16   assign sel = ~((num_n | s1_n) | ~e | s2_n); // OR2 24 17524, 25 17104
-	p_c3_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1717__Y, not_u<1>(p_e)));
+	p_c3_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y, not_u<1>(p_e)));
 	// [top.ram] gime_ramctl.v:23   wire g = ~(u & ~c16); // NAND2 3 12947 (12947, 13019), output 12985
 	p_top_2e_ram_2e_g = not_u<1>(and_uu<1>(p_top_2e_cs_2e_u, not_u<1>(p_top_2e_dlow.curr.slice<3>().val())));
 	// [irq.g.si] gime_irq.v:55   wire b = ~(f[3] | f[4] | f[5]); // IRQ: column 14 15655. FIRQ: columns 10 15270 and 11 18143, grouped differently
@@ -9309,7 +9323,7 @@ void p_gime86__chip::debug_eval() {
 	p_port_5b_6_5d__2e_p_2e_out = and_uu<1>(p_port_5b_0_5d__2e_p_2e_s, p_high_2e_q.curr.slice<0>().val());
 	// gime_regsel.v:66   assign rd92 = ~(n2 | page_n | ~e);
 	// [is] gime_regsel.v:66   assign rd92 = ~(n2 | page_n | ~e);
-	p_rd92 = not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y);
+	p_rd92 = not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y);
 	// [port[7].p] gime_cpuport.v:26   assign in_en = p_on | n_on;
 	// [port[7].p] gime_cpuport.v:25   wire n_on = sn & i3; // two in line: NOT S on 8846, data on 8825
 	// [port[7].p] gime_cpuport.v:22   wire i3 = ~i2; // 8792
@@ -9371,7 +9385,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.ring] ring_taps.v:11   assign t4 = h >= 10 || h <= 3; // counts 5-7, 0, 1
 	p_top_2e_t4 = logic_or<1>(ge_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0xau}), le_uu<1>(p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val(), value<32>{0x3u}));
 	// [top.vstep.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	i_flatten_5c_top_2e__5c_vstep_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2210__Y = (p_ff98.curr.slice<3>().val() ? reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(p_top_2e_line.curr.slice<4>()).concat(p_top_2e_line.curr.slice<5>()).concat(p_top_2e_line.curr.slice<8>()).val()) : reduce_and<1>(p_top_2e_line.curr.slice<0>().concat(p_top_2e_line.curr.slice<2>()).concat(p_top_2e_line.curr.slice<8>()).val()));
+	i_flatten_5c_top_2e__5c_vstep_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y = (p_ff98.curr.slice<3>().val() ? reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(p_top_2e_line.curr.slice<4>()).concat(p_top_2e_line.curr.slice<5>()).concat(p_top_2e_line.curr.slice<8>()).val()) : reduce_and<1>(p_top_2e_line.curr.slice<0>().concat(p_top_2e_line.curr.slice<2>()).concat(p_top_2e_line.curr.slice<8>()).val()));
 	// [top.rd] gime_rowdecode.v:21   wire e101 = ~( l[2] & ln[1] & l[0] & b[3] & b[1]);
 	p_top_2e_rd_2e_e101 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_l.slice<2>().val(), p_top_2e_rd_2e_ln.slice<1>().val()), p_top_2e_rd_2e_l.slice<0>().val()), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr));
 	// [top.og0] gime_oldgfx.v:19   wire b3 = ~(two & old & graphics); // column 8 NAND3, output 20820
@@ -9389,7 +9403,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.vrow] gime_vrow.v:11   assign t[3] = x5 & m32; // V 4716
 	p_top_2e_vck_2e_t.slice<0>() = and_uu<1>(p_top_2e_hgt_2e_x5, p_top_2e_m32);
 	// [top.vrow] gime_vrow.v:12   assign t[4] = ~&{~&{x5, m64}, ~&{m32, x5, a[3]}, ~m16}; // V 4230
-	p_top_2e_vck_2e_t.slice<1>() = logic_not<1>(reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_x5.concat(p_top_2e_m64).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_m32.concat(p_top_2e_hgt_2e_x5).concat(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr).val()))).concat(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2400__Y).val()));
+	p_top_2e_vck_2e_t.slice<1>() = logic_not<1>(reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_x5.concat(p_top_2e_m64).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_m32.concat(p_top_2e_hgt_2e_x5).concat(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr).val()))).concat(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_8_24_or_24_2406__Y).val()));
 	// [top.vrow] gime_vrow.v:13   assign t[5] = ~&{~&{m16, a[4]}, ~&{nx, m32}, ~&{x5, m32, ~a[3] | ~a[4]}, ~&{m64, x5, a[4]}, ~&{m128, x5}}; // V 4225
 	p_top_2e_vck_2e_t.slice<2>() = logic_not<1>(reduce_and<1>(logic_not<1>(reduce_and<1>(p_top_2e_m16.concat(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr).val())).concat(logic_not<1>(reduce_and<1>(p_top_2e_vrow_2e_nx.concat(p_top_2e_m32).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_hgt_2e_x5.concat(p_top_2e_m32).concat(or_uu<1>(not_u<1>(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr), not_u<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr))).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_m64.concat(p_top_2e_hgt_2e_x5).concat(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr).val()))).concat(logic_not<1>(reduce_and<1>(p_top_2e_vrow_2e_m128.concat(p_top_2e_hgt_2e_x5).val()))).val()));
 	// [top.vrow] gime_vrow.v:14   assign t[6] = ~&{~&{a[5], x5, m128}, ~&{m64, x5, ~a[4] | ~a[5]}, ~&{m64, nx}, ~&{m32, a[5]},
@@ -9407,7 +9421,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.rl] gime_rowcount.v:11   wire coco3 = ~coco; // V 6723
 	p_top_2e_clear__r = not_u<1>(and_uu<1>(p_top_2e_rl_2e_c, p_top_2e_rl_2e_reset__n));
 	// connection
-	p_top_2e_gs_2e_n_2e_shift = i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y;
+	p_top_2e_gs_2e_n_2e_shift = i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y;
 	// gime86_top.v:106   wire step_clk; gime_xclk xck (.vis(vis), .p(m16 | m32), .q(m16 | m64), .div(div), .step_clk(step_clk));
 	// [top] gime86_top.v:106   wire step_clk; gime_xclk xck (.vis(vis), .p(m16 | m32), .q(m16 | m64), .div(div), .step_clk(step_clk));
 	p_top_2e_xck_2e_p = or_uu<1>(p_top_2e_m16, p_top_2e_m32);
@@ -9522,7 +9536,7 @@ void p_gime86__chip::debug_eval() {
 	p_port_5b_6_5d__2e_p_2e_lo = not_u<1>(and_uu<1>(p_port_5b_0_5d__2e_p_2e_s, p_port_5b_6_5d__2e_p_2e_dn));
 	// gime_regsel.v:67   assign rd93 = ~(n3 | page_n | ~e);
 	// [is] gime_regsel.v:67   assign rd93 = ~(n3 | page_n | ~e);
-	p_rd93 = not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1717__Y);
+	p_rd93 = not_u<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y);
 	// [eq] gime_eq.v:12   wire qck = ~(qg | ~f1);
 	// [eq] gime_eq.v:11   wire qg = ~(~fast | t);
 	p_eq_2e_qck = not_u<1>(or_uu<1>(p_eq_2e_qg, not_u<1>(p_top_2e_dlow.curr.slice<1>().val())));
@@ -9533,8 +9547,6 @@ void p_gime86__chip::debug_eval() {
 	p_tm_2e_g_2e_tck = not_u<1>(and_uu<1>(p_tc_2e_fast__n, p_tc_2e_slow__n));
 	// [tm.g] gime_timer.v:46   wire lo_n = ~&q[3:0], mid_n = ~&q[7:4], hi_n = ~&q[11:8];
 	p_tm_2e_g_2e_hi__n = logic_not<1>(reduce_and<1>(p_tm_2e_st_5b_11_5d__2e_s_2e_q.curr.concat(p_tm_2e_st_5b_10_5d__2e_s_2e_q.curr).concat(p_tm_2e_st_5b_9_5d__2e_s_2e_q.curr).concat(p_tm_2e_st_5b_8_5d__2e_s_2e_q.curr).val()));
-	// [top.xl] gime_vaddr.v:11   assign set_n = ~({7{load}} & ~dn);
-	p_top_2e_xl_2e_set__n = not_u<7>(and_uu<7>(p_top_2e_p__start.repeat<7>().val(), not_u<7>(p_top_2e_xl_2e_dn)));
 	// [top.fa] gime_fetch.v:23   assign slot3 = ~(g128 & t32 & t32a & t64 & t64a); // column 0 NAND5, output 17453
 	// [top.fa] gime_fetch.v:22   wire t64a = ~(txt & hres[2] & attr); // column 3 NAND3, output 17032: every slot
 	// [top.fa] gime_fetch.v:21   wire t64 = ~(txt & hres[2] & ~attr & ~c32); // column 0 NAND4, output 17388
@@ -9557,15 +9569,12 @@ void p_gime86__chip::debug_eval() {
 	// [top.sh] gime_semihalf.v:14   wire c = ~(code110 & not15 & d_was); // 1986 column 8, 9235 / 1987 21 17490 NAND3: 17512, 17547, 17582 -> 17617
 	p_top_2e_sh_2e_c = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_sh_2e_code110, p_top_2e_sh_2e_not15), p_top_2e_half.curr));
 	// [top.vstep.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	p_top_2e_end__next = i_flatten_5c_top_2e__5c_vstep_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2210__Y;
+	p_top_2e_end__next = i_flatten_5c_top_2e__5c_vstep_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y;
+	// [top.xl] gime_vaddr.v:11   assign set_n = ~({7{load}} & ~dn);
+	p_top_2e_xl_2e_set__n = not_u<7>(and_uu<7>(p_top_2e_p__start.repeat<7>().val(), not_u<7>(p_top_2e_xl_2e_dn)));
 	// [top.rd] gime_rowdecode.v:25   assign count11_n = ~(b[0] & b[1] & b[3] & code110);
 	// [top.rd] gime_rowdecode.v:24   wire code110 = ~(ln[2] | ln[1] | l[0]); // column 16 NOR3, output 9147
 	p_top_2e_rd_2e_count11__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr, p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr), p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr), p_top_2e_rd_2e_code110));
-	// [top.fa] gime_fetch.v:16   assign slot1 = ~(g16 & g32 & g64); // column 0 NAND3, output 16405
-	// [top.fa] gime_fetch.v:15   wire g64 = ~(gfx & hres[2] & ~hres[1] & ~c32); // column 0 NAND4, output 17069
-	// [top.fa] gime_fetch.v:14   wire g32 = ~(gfx & ~hres[2] & hres[1] & ~c32 & c64); // column 0 NAND5, output 16824
-	// [top.fa] gime_fetch.v:13   wire g16 = ~(gfx & ~hres[2] & ~hres[1] & ~c32 & c64 & c128); // column 0 NAND6, output 16580
-	p_top_2e_s1a = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_g16, p_top_2e_fa_2e_g32), p_top_2e_fa_2e_g64));
 	// [top.fb] gime_fetch.v:42   assign slot1b = ~(g16b & g32b & g64 & g128b & t32c & t64c); // column 1 NAND6, output 17137 -> V 24208 -> 16265
 	// [top.fb] gime_fetch.v:41   wire t64c = ~(txt & hres[2] & attr); // column 0 NAND3, output 15613 -> V 24282 -> 17243
 	// [top.fb] gime_fetch.v:40   wire t32c = ~(txt & ~hres[2] & attr & c32); // column 1 NAND4, output 17071 -> V 24120 -> 17208
@@ -9575,6 +9584,11 @@ void p_gime86__chip::debug_eval() {
 	// [top.fb] gime_fetch.v:36   wire g16b = ~(gfx & ~hres[2] & ~hres[1] & c32 & c64 & ~c128); // column 2 NAND6, output 17240 -> bend x 23712 -> 17172
 	// [top] gime86_top.v:129   gime_fetch2 fb (.c32(h0), .c64(~h1), .c128(h2), .hres(hres), .attr(attr_en), .gfx(graphics), .txt(text), .slot1b(s1b), .slot3b(s3b));
 	p_top_2e_s1b = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fb_2e_g16b, p_top_2e_fb_2e_g32b), p_top_2e_fb_2e_g64), p_top_2e_fb_2e_g128b), p_top_2e_fb_2e_t32c), p_top_2e_fb_2e_t64c));
+	// [top.fa] gime_fetch.v:16   assign slot1 = ~(g16 & g32 & g64); // column 0 NAND3, output 16405
+	// [top.fa] gime_fetch.v:15   wire g64 = ~(gfx & hres[2] & ~hres[1] & ~c32); // column 0 NAND4, output 17069
+	// [top.fa] gime_fetch.v:14   wire g32 = ~(gfx & ~hres[2] & hres[1] & ~c32 & c64); // column 0 NAND5, output 16824
+	// [top.fa] gime_fetch.v:13   wire g16 = ~(gfx & ~hres[2] & ~hres[1] & ~c32 & c64 & c128); // column 0 NAND6, output 16580
+	p_top_2e_s1a = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_g16, p_top_2e_fa_2e_g32), p_top_2e_fa_2e_g64));
 	// [top.tc] gime_textcolor.v:32   assign color[0] = ~(b0 & f0 & plain & other0_n); // column 4 NAND4, output 17690
 	// [top.gc] gime_gfx.v:67   assign gfx0_n = ~(graphics & q[0]); // column 5 NAND2, output 18700
 	// [top.tc] gime_textcolor.v:31   wire plain = ~(pix & coco3 & text & ~attr_en); // column 4 NAND4, output 17657: palette 1 on palette 0
@@ -9681,16 +9695,16 @@ void p_gime86__chip::debug_eval() {
 	// [top.vlow] gime_refresh.v:17   assign a[8] = vis ? sum[8] : line[0];
 	// [top.vlow.adder.hi[8].h] gime_vsum.v:16   assign s = ~(~(a | c) | co); // two NOR2 (types 306 / 268)
 	// [top.vlow.adder.hi[8].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
-	p_top_2e_zm_2e_vid.slice<7>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y ? p_top_2e_line.curr.slice<0>().val() : p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_s);
+	p_top_2e_zm_2e_vid.slice<7>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y ? p_top_2e_line.curr.slice<0>().val() : p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_s);
 	// [top.vlow] gime_refresh.v:14   assign a[5] = vis ? sum[5] : line[1];
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:12   assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb)); // type 204, a NAND4
-	p_top_2e_zm_2e_vid.slice<4>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y ? p_top_2e_line.curr.slice<1>().val() : p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_s);
+	p_top_2e_zm_2e_vid.slice<4>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y ? p_top_2e_line.curr.slice<1>().val() : p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_s);
 	// [top.vlow] gime_refresh.v:15   assign a[6] = vis ? sum[6] : line[2];
 	// [top.vlow.adder.lo[6].f] gime_vsum.v:12   assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb)); // type 204, a NAND4
-	p_top_2e_zm_2e_vid.slice<5>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y ? p_top_2e_line.curr.slice<2>().val() : p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_s);
+	p_top_2e_zm_2e_vid.slice<5>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y ? p_top_2e_line.curr.slice<2>().val() : p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_s);
 	// [top.vlow] gime_refresh.v:16   assign a[7] = vis ? sum[7] : line[3];
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:12   assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb)); // type 204, a NAND4
-	p_top_2e_zm_2e_vid.slice<6>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y ? p_top_2e_line.curr.slice<3>().val() : p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_s);
+	p_top_2e_zm_2e_vid.slice<6>() = (i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y ? p_top_2e_line.curr.slice<3>().val() : p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_s);
 	// connection
 	p_top_2e_zm_2e_vid.slice<17,8>().concat(p_top_2e_zm_2e_vid.slice<3,0>()) = p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_s.concat(p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_s).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_s).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_s).concat(p_top_2e_xc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_xc_5b_0_5d__2e_s_2e_q.curr).val();
 	// [top.ram] gime_ramctl.v:24   wire w = ~((ras_n & cas_n) | rw | g); // AND-OR-INVERT 3 12600 (12600, 12635, 12707, 12739), output 12670
@@ -9835,7 +9849,7 @@ void p_gime86__chip::debug_eval() {
 	// gime86_chip.v:87   gime86_hold #(6) low (.en(&ie | ram | six), .d(&ie ? in[5:0] : ram ? rq[5:0] : pal_rd ? pout : mmu_rd ? mout : rd92 ? fi : ff), .q(bus[5:0]));
 	// gime86_chip.v:66   wire [5:0] pout = palette[{2'b0, prow} * 6 +: 6], mout = mapper[{2'b0, mrow} * 6 +: 6];
 	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
-	p_low_2e_d = (reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()) ? p_port_5b_5_5d__2e_p_2e_p__on.concat(p_port_5b_4_5d__2e_p_2e_p__on).concat(p_port_5b_3_5d__2e_p_2e_p__on).concat(p_port_5b_2_5d__2e_p_2e_p__on).concat(p_port_5b_1_5d__2e_p_2e_p__on).concat(p_port_5b_0_5d__2e_p_2e_p__on).val() : (p_cr_2e_ram ? p_rq.curr.slice<5,0>().val() : (p_pal__rd ? p_pout : (i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_388__Y ? (i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y ? p_irq_2e_src_5b_5_5d__2e_b_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_b_2e_q.curr).val() : p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr).val()) : p_mm_2e_d))));
+	p_low_2e_d = (reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()) ? p_port_5b_5_5d__2e_p_2e_p__on.concat(p_port_5b_4_5d__2e_p_2e_p__on).concat(p_port_5b_3_5d__2e_p_2e_p__on).concat(p_port_5b_2_5d__2e_p_2e_p__on).concat(p_port_5b_1_5d__2e_p_2e_p__on).concat(p_port_5b_0_5d__2e_p_2e_p__on).val() : (p_cr_2e_ram ? p_rq.curr.slice<5,0>().val() : (p_pal__rd ? p_pout : (i_flatten_5c_arw_2e__24_gime__arrayrw_2e_v_3a_17_24_or_24_383__Y ? (i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y ? p_irq_2e_src_5b_5_5d__2e_b_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_b_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_b_2e_q.curr).val() : p_irq_2e_src_5b_5_5d__2e_a_2e_q.curr.concat(p_irq_2e_src_5b_4_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_3_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_2_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_1_5d__2e_a_2e_q.curr).concat(p_irq_2e_src_5b_0_5d__2e_a_2e_q.curr).val()) : p_mm_2e_d))));
 	// gime86_chip.v:88   gime86_hold #(2) high (.en(&ie | ram), .d(&ie ? in[7:6] : rq[7:6]), .q(bus[7:6]));
 	// GAP 5 ASSUMED: inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
 	p_high_2e_en = or_uu<1>(reduce_and<1>(p_port_5b_7_5d__2e_p_2e_in__en.concat(p_port_5b_6_5d__2e_p_2e_in__en).concat(p_port_5b_5_5d__2e_p_2e_in__en).concat(p_port_5b_4_5d__2e_p_2e_in__en).concat(p_port_5b_3_5d__2e_p_2e_in__en).concat(p_port_5b_2_5d__2e_p_2e_in__en).concat(p_port_5b_1_5d__2e_p_2e_in__en).concat(p_port_5b_0_5d__2e_p_2e_in__en).val()), p_cr_2e_ram);
@@ -9913,12 +9927,6 @@ void p_gime86__chip::debug_eval() {
 	// [tm.g] gime_timer.v:47   assign zero = ~(lo_n | mid_n | hi_n);
 	// [tm.g] gime_timer.v:46   wire lo_n = ~&q[3:0], mid_n = ~&q[7:4], hi_n = ~&q[11:8];
 	p_tm_2e_zero = not_u<1>(or_uu<1>(or_uu<1>(p_tm_2e_g_2e_lo__n, p_tm_2e_g_2e_mid__n), p_tm_2e_g_2e_hi__n));
-	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	p_top_2e_xc_5b_6_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr);
-	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	p_top_2e_xc_5b_5_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr);
 	// [top] gime86_top.v:130   wire open1 = strobe & s1a | p1 & s1b, open3 = strobe & s3a | p1 & s3b;
 	// [top.fb] gime_fetch.v:46   assign slot3b = ~(t32b & t64b); // column 1 NAND2, output 16230 -> V 24405 -> 15790
 	// [top.fb] gime_fetch.v:45   wire t64b = ~(txt & hres[2] & ~attr & ~c32); // column 2 NAND4, output 16090 -> V 23264 -> 16195
@@ -9930,9 +9938,6 @@ void p_gime86__chip::debug_eval() {
 	// [top.fa] gime_fetch.v:19   wire t32 = ~(txt & ~hres[2] & ~attr & ~c32 & c64); // column 1 NAND5, output 18469
 	// [top.fa] gime_fetch.v:18   wire g128 = ~(gfx & hres[2] & hres[1]); // column 0 NAND3, output 18117: every slot
 	p_top_2e_open3 = or_uu<1>(and_uu<1>(p_top_2e_strobe, p_top_2e_s3a), and_uu<1>(p_top_2e_p1, p_top_2e_s3b));
-	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	p_top_2e_xc_5b_4_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr);
 	// [top.sh] gime_semihalf.v:15   assign d = ~(a & c); // 1986 column 7, 8890 / 1987 21 17350 NAND2: 17372, 17442 -> 17407
 	// [top.sh] gime_semihalf.v:14   wire c = ~(code110 & not15 & d_was); // 1986 column 8, 9235 / 1987 21 17490 NAND3: 17512, 17547, 17582 -> 17617
 	// [top.sh] gime_semihalf.v:13   wire a = ~(row[0] & row[2] & code110 & not15); // 1986 column 8 / 1987 20 18850 NAND4: 18943, 18908, 18873, 18978 -> 19012
@@ -9941,7 +9946,7 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_line__next = (or_uu<1>(p_top_2e_end__q.curr, p_top_2e_end__next) ? value<9>{0u} : add_uu<9>(p_top_2e_line.curr, value<9>{0x1u}));
 	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
 	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	p_top_2e_xc_5b_3_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_3_5d__2e_s_2e_q.curr);
+	p_top_2e_xc_5b_6_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr);
 	// [top.rd] gime_rowdecode.v:22   assign row_end = ~(e000 & e001 & e010 & e011 & e100 & e101 & count11_n);
 	// [top.rd] gime_rowdecode.v:25   assign count11_n = ~(b[0] & b[1] & b[3] & code110);
 	// [top.rd] gime_rowdecode.v:24   wire code110 = ~(ln[2] | ln[1] | l[0]); // column 16 NOR3, output 9147
@@ -9954,7 +9959,7 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_row__end = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_rd_2e_e000, p_top_2e_rd_2e_e001), p_top_2e_rd_2e_e010), p_top_2e_rd_2e_e011), p_top_2e_rd_2e_e100), p_top_2e_rd_2e_e101), p_top_2e_rd_2e_count11__n));
 	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
 	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	p_top_2e_xc_5b_2_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	p_top_2e_xc_5b_5_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr);
 	// [top] gime86_top.v:130   wire open1 = strobe & s1a | p1 & s1b, open3 = strobe & s3a | p1 & s3b;
 	// [top.fb] gime_fetch.v:42   assign slot1b = ~(g16b & g32b & g64 & g128b & t32c & t64c); // column 1 NAND6, output 17137 -> V 24208 -> 16265
 	// [top.fb] gime_fetch.v:41   wire t64c = ~(txt & hres[2] & attr); // column 0 NAND3, output 15613 -> V 24282 -> 17243
@@ -9974,33 +9979,42 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_color__d = not_u<4>(or_uu<4>(p_top_2e_tc_2e_old, p_top_2e_tc_2e_color));
 	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
 	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	p_top_2e_xc_5b_1_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_1_5d__2e_s_2e_q.curr);
+	p_top_2e_xc_5b_4_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr);
 	// gime_semiside.v:15   assign z_next = ~c32;
 	// [top.ss] gime_semiside.v:15   assign z_next = ~c32;
 	p_top_2e_side__next = not_u<1>(p_top_2e_dlow.curr.slice<4>().val());
 	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
 	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
-	p_top_2e_xc_5b_0_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_0_5d__2e_s_2e_q.curr);
+	p_top_2e_xc_5b_3_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_3_5d__2e_s_2e_q.curr);
 	// gime_textshift.v:10   assign d[2] = load ? p[1] : q[1]; // 6 10220, 10325 -> 10361 7 10218 -> 9800
 	// [top.ts] gime_textshift.v:10   assign d[2] = load ? p[1] : q[1]; // 6 10220, 10325 -> 10361 7 10218 -> 9800
-	p_top_2e_sr__d.slice<2>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<1>().val() : p_top_2e_ts_2e_p.slice<1>().val());
+	p_top_2e_sr__d.slice<2>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<1>().val() : p_top_2e_ts_2e_p.slice<1>().val());
 	// gime_textshift.v:11   assign d[3] = load ? p[2] : q[2]; // 6 9832, 9730 -> 9696 7 9589 -> 9174
 	// [top.ts] gime_textshift.v:11   assign d[3] = load ? p[2] : q[2]; // 6 9832, 9730 -> 9696 7 9589 -> 9174
-	p_top_2e_sr__d.slice<3>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<2>().val() : p_top_2e_ts_2e_p.slice<2>().val());
+	p_top_2e_sr__d.slice<3>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<2>().val() : p_top_2e_ts_2e_p.slice<2>().val());
 	// gime_textshift.v:12   assign d[4] = load ? p[3] : q[3]; // 6 9972, 10078 -> 10113 7 11509 -> 11929
 	// [top.ts] gime_textshift.v:12   assign d[4] = load ? p[3] : q[3]; // 6 9972, 10078 -> 10113 7 11509 -> 11929
-	p_top_2e_sr__d.slice<4>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<3>().val() : p_top_2e_ts_2e_p.slice<3>().val());
+	p_top_2e_sr__d.slice<4>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<3>().val() : p_top_2e_ts_2e_p.slice<3>().val());
 	// gime_textshift.v:13   assign d[5] = load ? p[4] : q[4]; // 7 10671, 10777 -> 10812 8 10879 -> 11298
 	// [top.ts] gime_textshift.v:13   assign d[5] = load ? p[4] : q[4]; // 7 10671, 10777 -> 10812 8 10879 -> 11298
-	p_top_2e_sr__d.slice<5>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<4>().val() : p_top_2e_ts_2e_p.slice<4>().val());
+	p_top_2e_sr__d.slice<5>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<4>().val() : p_top_2e_ts_2e_p.slice<4>().val());
 	// gime_textshift.v:14   assign d[6] = load ? 1'b0 : q[5]; // 8 11752, 11646 -> 11612 7 11440 -> 11022
 	// [top.ts] gime_textshift.v:14   assign d[6] = load ? 1'b0 : q[5]; // 8 11752, 11646 -> 11612 7 11440 -> 11022
-	p_top_2e_sr__d.slice<6>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<5>().val() : value<1>{0u});
+	p_top_2e_sr__d.slice<6>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<5>().val() : value<1>{0u});
 	// gime_textshift.v:9   assign d[1] = load ? p[0] : q[0]; // 8 10041, 10146 -> 10181 8 10215 -> 10635
 	// [top.ts] gime_textshift.v:9   assign d[1] = load ? p[0] : q[0]; // 8 10041, 10146 -> 10181 8 10215 -> 10635
-	p_top_2e_sr__d.slice<1>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y ? p_top_2e_sr.curr.slice<0>().val() : p_top_2e_ts_2e_p.slice<0>().val());
+	p_top_2e_sr__d.slice<1>() = (i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y ? p_top_2e_sr.curr.slice<0>().val() : p_top_2e_ts_2e_p.slice<0>().val());
 	// connection
 	p_top_2e_sr__d.slice<0>() = value<1>{0u};
+	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
+	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
+	p_top_2e_xc_5b_2_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
+	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
+	p_top_2e_xc_5b_1_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_1_5d__2e_s_2e_q.curr);
+	// gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
+	// [top] gime86_top.v:110   gime86_cell s (.ck(tick), .set_n(xset_n[i]), .clr_n(xclr_n[i]), .d(~x[i]), .q(x[i]));
+	p_top_2e_xc_5b_0_5d__2e_s_2e_d = not_u<1>(p_top_2e_xc_5b_0_5d__2e_s_2e_q.curr);
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_18_5d__2e_s_2e_d = not_u<1>(p_top_2e_ad_5b_18_5d__2e_s_2e_q.curr);
@@ -10028,6 +10042,9 @@ void p_gime86__chip::debug_eval() {
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_10_5d__2e_s_2e_d = not_u<1>(p_top_2e_ad_5b_10_5d__2e_s_2e_q.curr);
+	// gime86_top.v:41   gime_reset_line rln (.rst_n(~rst), .ck16(n1), .ck32(h0), .line_n(line_rn));
+	// [top] gime86_top.v:41   gime_reset_line rln (.rst_n(~rst), .ck16(n1), .ck32(h0), .line_n(line_rn));
+	p_top_2e_rln_2e_rst__n = not_u<1>(p_rst);
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_9_5d__2e_s_2e_d = not_u<1>(p_top_2e_ad_5b_9_5d__2e_s_2e_q.curr);
@@ -10037,9 +10054,6 @@ void p_gime86__chip::debug_eval() {
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_7_5d__2e_s_2e_d = not_u<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr);
-	// gime86_top.v:41   gime_reset_line rln (.rst_n(~rst), .ck16(n1), .ck32(h0), .line_n(line_rn));
-	// [top] gime86_top.v:41   gime_reset_line rln (.rst_n(~rst), .ck16(n1), .ck32(h0), .line_n(line_rn));
-	p_top_2e_rln_2e_rst__n = not_u<1>(p_rst);
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_6_5d__2e_s_2e_d = not_u<1>(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr);
@@ -10078,17 +10092,17 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_h__next = (and_uu<1>(p_top_2e_hstep_2e_clear__n__before, p_top_2e_hstep_2e_clear__n__after) ? add_uu<7>(p_top_2e_h.curr, value<7>{0x1u}) : value<7>{0u});
 	// [top.add.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top] gime86_top.v:113   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
-	p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_nxy = not_u<1>(i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2477__Y);
-	// gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	// [top.bd] gime_border.v:39   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
-	p_top_2e_ro_2e_inside = not_u<1>(i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_39_24_or_24_426__Y);
+	p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_nxy = not_u<1>(i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_2483__Y);
+	// gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	// [top.bd] gime_border.v:41   assign inside = ~(hborder | vborder); // column 12 NOR2 9225
+	p_top_2e_ro_2e_inside = not_u<1>(i_flatten_5c_top_2e__5c_bd_2e__24_gime__border_2e_v_3a_41_24_or_24_432__Y);
 	// connection
 	p_top_2e_add_2e_a.slice<17,8>().concat(p_top_2e_add_2e_a.slice<1,0>()) = p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_s.concat(p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_s).concat(p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_s).concat(p_top_2e_xc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_xc_5b_0_5d__2e_s_2e_q.curr).val();
+	// [top.hstep.g] gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
+	p_top_2e_hstep_2e_eol__n = logic_not<1>(i_flatten_5c_top_2e__5c_hstep_2e__5c_g_2e__24_gime__hline_2e_v_3a_7_24_reduce__and_24_1021__Y);
 	// gime_refresh.v:29   assign step_clk = ~(s2 ? a : b);
 	// [top.xck] gime_refresh.v:29   assign step_clk = ~(s2 ? a : b);
 	p_top_2e_xc_5b_0_5d__2e_s_2e_ck = not_u<1>((p_top_2e_xck_2e_s2 ? p_top_2e_xck_2e_a : p_top_2e_xck_2e_b));
-	// [top.hstep.g] gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
-	p_top_2e_hstep_2e_eol__n = logic_not<1>(i_flatten_5c_top_2e__5c_hstep_2e__5c_g_2e__24_gime__hline_2e_v_3a_7_24_reduce__and_24_1015__Y);
 	// gime_vrow.v:26   assign ck[8] = ~(t[8] & row_n); // NAND2: HVEN does not stop it, it turns t[8] on
 	// [top.vck] gime_vrow.v:26   assign ck[8] = ~(t[8] & row_n); // NAND2: HVEN does not stop it, it turns t[8] on
 	p_top_2e_ad_5b_8_5d__2e_s_2e_ck = not_u<1>(and_uu<1>(p_top_2e_vck_2e_t.slice<5>().val(), p_top_2e_vck_2e_row__n));
@@ -10131,6 +10145,8 @@ void p_gime86__chip::debug_eval() {
 	// gime_regsel.v:47   2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
 	// [rs] gime_regsel.v:47   2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
 	p_wr9.slice<11>().concat(p_wr9.slice<7,4>()) = value<3>{0u}.concat(p_wr95).concat(p_tm_2e_g_2e_wr94).val();
+	// [top.vstep.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
+	p_top_2e_vstep_2e_last__n = not_u<1>(i_flatten_5c_top_2e__5c_vstep_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y);
 	// gime87_irqclr.v:18   assign clr_n = ~(ended | ~rst_n); // inverter 15 20794 for the reset
 	// [c2] gime87_irqclr.v:18   assign clr_n = ~(ended | ~rst_n); // inverter 15 20794 for the reset
 	p_c92__n = not_u<1>(i_flatten_5c_c2_2e__24_gime87__irqclr_2e_v_3a_18_24_or_24_136__Y);
@@ -10144,7 +10160,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.hgt] gime_hcount.v:13   assign p_end = ~(b & (a | ~h[0])); // column 17 OAI21, 18496
 	// [top.hgt] gime_hcount.v:11   wire a = ~&{x5, ~h[1], h[2], h[5], ~h[3], ~h[4], h[6]}; // column 16, output 18183 (V 6182)
 	// [top.hgt] gime_hcount.v:12   wire b = ~&{~x5, h[0], ~h[1], h[2], ~h[5], h[3], h[4], h[6]}; // column 16, output 18495 (V 6609)
-	p_top_2e_pl_2e_stop = not_u<1>(i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_13_24_and_24_1000__Y);
+	p_top_2e_pl_2e_stop = not_u<1>(i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_13_24_and_24_1006__Y);
 	// gime86_top.v:91   wire tick; if (i == 0) assign tick = ~hs; else assign tick = ~row[i-1];
 	// [top] gime86_top.v:91   wire tick; if (i == 0) assign tick = ~hs; else assign tick = ~row[i-1];
 	p_top_2e_rc_5b_0_5d__2e_s_2e_ck = not_u<1>(p_top_2e_hs2.curr);
@@ -10205,20 +10221,18 @@ void p_gime86__chip::debug_eval() {
 	// gime86_top.v:109   wire tick; if (i == 0) assign tick = step_clk; else assign tick = ~x[i-1];
 	// [top] gime86_top.v:109   wire tick; if (i == 0) assign tick = step_clk; else assign tick = ~x[i-1];
 	p_top_2e_xc_5b_6_5d__2e_s_2e_ck = not_u<1>(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr);
-	// [top.vstep.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	p_top_2e_vstep_2e_last__n = not_u<1>(i_flatten_5c_top_2e__5c_vstep_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2210__Y);
 	// gime_semiside.v:14   assign z_clk = ~(pulse_n | ring); // NOR2, 1987 11 10600
 	// [top.ss] gime_semiside.v:14   assign z_clk = ~(pulse_n | ring); // NOR2, 1987 11 10600
 	p_top_2e_side__ck = not_u<1>(or_uu<1>(p_top_2e_ld_2e_pulse__n, p_top_2e_cs_2e_l2));
 	// [top.ss] gime_semiside.v:16   assign left = ~(text & ~hres2 & z); // NAND3, 1987 5 7104
-	p_top_2e_left = not_u<1>(i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_16_24_and_24_1913__Y);
+	p_top_2e_left = not_u<1>(i_flatten_5c_top_2e__5c_ss_2e__24_gime__semiside_2e_v_3a_16_24_and_24_1919__Y);
 	// [top.tp] gime_textpixel.v:17   assign shift_clr_n = ~(row3 | ~reset_n);
 	p_top_2e_clr__n = not_u<1>(or_uu<1>(p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr, p_rst));
 	// gime_load.v:23   assign load = ~(en_n | pulse_n); // column 3 NOR2, output 18147, then the buffer
 	// [top.ld] gime_load.v:23   assign load = ~(en_n | pulse_n); // column 3 NOR2, output 18147, then the buffer
-	p_top_2e_load = not_u<1>(i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1160__Y);
+	p_top_2e_load = not_u<1>(i_flatten_5c_top_2e__5c_ld_2e__24_gime__load_2e_v_3a_23_24_or_24_1166__Y);
 	// [top.vl.u] gime_vcount.v:27   assign last_n = ~(h50 ? &{b[3],a[0],a[1],a[4]} : &{b[0],b[2],a[4]});
-	p_top_2e_vl_2e_last__n = not_u<1>(i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2210__Y);
+	p_top_2e_vl_2e_last__n = not_u<1>(i_flatten_5c_top_2e__5c_vl_2e__5c_u_2e__24_gime__vcount_2e_v_3a_27_24_ternary_24_2216__Y);
 	// [top.vlow.adder.lo[5].f] gime_vsum.v:12   assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb)); // type 204, a NAND4
 	// [top.vlow.adder.lo[6].f] gime_vsum.v:12   assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb)); // type 204, a NAND4
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:12   assign s = ~(~(x & y & z) & ~(x & cb) & ~(y & cb) & ~(z & cb)); // type 204, a NAND4
@@ -10228,15 +10242,12 @@ void p_gime86__chip::debug_eval() {
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	// [top.vlow.adder.hi[8].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	p_top_2e_vlow_2e_adder_2e_c.slice<6,0>() = p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_co.concat(p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_c).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_z).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z).concat(value<1>{0u}).val();
-	p_top_2e_ph_5b_7_5d__2e_p_2e_open = not_u<1>(p_ck);
 	// gime86_top.v:143   gime_textpixel tp (.row3(row[3]), .reset_n(~rst), .pixel(sr[6]), .underline(underline), .attr6(at[6]), .attr7(at[7]), .attr_en(attr_en),
 	// [top] gime86_top.v:143   gime_textpixel tp (.row3(row[3]), .reset_n(~rst), .pixel(sr[6]), .underline(underline), .attr6(at[6]), .attr7(at[7]), .attr_en(attr_en),
 	p_top_2e_tp_2e_reset__n = not_u<1>(p_rst);
 	// gime86_top.v:148   gime_gfxshift gs (.clk(dot), .clear_n(~rst), .d(gd), .cres1(cres1), .attr_en(attr_en), .shift(~load), .fill(1'b0), .q(q));
 	// [top] gime86_top.v:148   gime_gfxshift gs (.clk(dot), .clear_n(~rst), .d(gd), .cres1(cres1), .attr_en(attr_en), .shift(~load), .fill(1'b0), .q(q));
 	p_top_2e_gs_2e_clear__n = not_u<1>(p_rst);
-	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	p_top_2e_ad_5b_3_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<0>().val()));
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_3_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<0>().val()))));
@@ -10246,15 +10257,17 @@ void p_gime86__chip::debug_eval() {
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_4_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<1>().val()))));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
+	p_top_2e_ad_5b_3_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<0>().val()));
+	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_5_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<2>().val()));
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_5_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<2>().val()))));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	p_top_2e_ad_5b_7_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<4>().val()));
+	p_top_2e_ad_5b_6_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<3>().val()));
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	p_top_2e_ad_5b_7_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<4>().val()))));
+	p_top_2e_ad_5b_6_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<3>().val()))));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_8_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<5>().val()));
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
@@ -10264,10 +10277,10 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_ad_5b_9_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<6>().val()));
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	p_top_2e_ad_5b_9_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<6>().val()))));
+	p_top_2e_ad_5b_7_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<4>().val()))));
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	p_top_2e_ad_5b_6_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_ff9e.curr.slice<3>().val()))));
+	p_top_2e_ad_5b_9_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<6>().val()))));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_10_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<7>().val()));
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
@@ -10279,7 +10292,7 @@ void p_gime86__chip::debug_eval() {
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_11_5d__2e_s_2e_clr__n = not_u<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_load__a, not_u<1>(p_top_2e_src.slice<8>().val()))));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
-	p_top_2e_ad_5b_6_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<3>().val()));
+	p_top_2e_ad_5b_7_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_ff9e.curr.slice<4>().val()));
 	// [top] gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	p_top_2e_ad_5b_12_5d__2e_s_2e_set__n = not_u<1>(and_uu<1>(p_top_2e_load__a, p_top_2e_src.slice<9>().val()));
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
@@ -10318,10 +10331,11 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_ph_5b_1_5d__2e_p_2e_open = not_u<1>(p_ck);
 	p_top_2e_ph_5b_3_5d__2e_p_2e_open = not_u<1>(p_ck);
 	p_top_2e_ph_5b_5_5d__2e_p_2e_open = not_u<1>(p_ck);
+	p_top_2e_ph_5b_7_5d__2e_p_2e_open = not_u<1>(p_ck);
 	// connection
-	p_c3_2e_num__n = i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1717__Y;
+	p_c3_2e_num__n = i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_67_24_or_24_1723__Y;
 	// connection
-	p_c2_2e_num__n = i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1713__Y;
+	p_c2_2e_num__n = i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y;
 	// connection
 	p_f2 = p_top_2e_dlow.curr.slice<0>().val();
 	// connection
@@ -10427,13 +10441,13 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_port_5b_5_5d__2e_p_2e_i2 = p_d__in.slice<5>().val();
 	// connection
-	p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_s = p_top_2e_add_2e_a.slice<6>().val();
-	// connection
 	p_port_5b_4_5d__2e_p_2e_pin = p_d__in.slice<4>().val();
 	// connection
 	p_port_5b_4_5d__2e_p_2e_bus = p_low_2e_q.curr.slice<4>().val();
 	// connection
 	p_port_5b_4_5d__2e_p_2e_i2 = p_d__in.slice<4>().val();
+	// connection
+	p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_s = p_top_2e_add_2e_a.slice<6>().val();
 	// connection
 	p_top_2e_add_2e_hi_5b_8_5d__2e_h_2e_s = p_top_2e_add_2e_a.slice<7>().val();
 	// connection
@@ -10455,34 +10469,32 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_port_5b_1_5d__2e_p_2e_i2 = p_d__in.slice<1>().val();
 	// connection
+	p_top_2e_dck_2e_n1 = p_top_2e_dlow.curr.slice<3>().val();
+	// connection
+	p_top_2e_dck_2e_t = p_top_2e_dlow.curr.slice<2>().val();
+	// connection
 	p_port_5b_0_5d__2e_p_2e_pin = p_d__in.slice<0>().val();
 	// connection
 	p_port_5b_0_5d__2e_p_2e_bus = p_low_2e_q.curr.slice<0>().val();
 	// connection
 	p_port_5b_0_5d__2e_p_2e_i2 = p_d__in.slice<0>().val();
 	// connection
-	p_top_2e_dck_2e_n1 = p_top_2e_dlow.curr.slice<3>().val();
-	// connection
-	p_top_2e_xl_2e_d = p_ff9f.curr.slice<6,0>().val();
-	// connection
-	p_top_2e_dck_2e_t = p_top_2e_dlow.curr.slice<2>().val();
-	// connection
 	p_top_2e_dck_2e_f1 = p_top_2e_dlow.curr.slice<1>().val();
 	// connection
 	p_top_2e_dck_2e_f2 = p_top_2e_dlow.curr.slice<0>().val();
+	// connection
+	p_top_2e_xl_2e_d = p_ff9f.curr.slice<6,0>().val();
 	// connection
 	p_top_2e_xck_2e_div = p_top_2e_dhigh.curr.concat(p_top_2e_dlow.curr).val();
 	// connection
 	p_top_2e_vck_2e_hven = p_ff9f.curr.slice<7>().val();
 	// connection
 	p_top_2e_vck_2e_ck = p_top_2e_ad_5b_8_5d__2e_s_2e_ck.concat(p_top_2e_ad_5b_7_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_6_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_5_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_4_5d__2e_s_2e_ck).concat(p_top_2e_ad_5b_3_5d__2e_s_2e_ck).val();
-	// connection
-	p_top_2e_vrow_2e_a = p_top_2e_ad_5b_8_5d__2e_s_2e_q.curr.concat(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr).val();
 	// gime_regsel.v:47   2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
 	// [rs] gime_regsel.v:47   2'b00, ~(n5 | page9x_n | wr_n), ~(n4 | page9x_n | wr_n),
 	p_rs_2e_wr9x = p_wr9.slice<15,12>().concat(value<1>{0u}).concat(p_wr9.slice<10,8>()).concat(value<2>{0u}).concat(p_wr95).concat(p_tm_2e_g_2e_wr94).concat(p_wr9.slice<3,0>()).val();
 	// connection
-	p_top_2e_vrow_2e_hven = p_ff9f.curr.slice<7>().val();
+	p_top_2e_vrow_2e_a = p_top_2e_ad_5b_8_5d__2e_s_2e_q.curr.concat(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr).val();
 	// connection
 	p_tt_2e_d2 = p_ff91.curr.slice<2>().val();
 	// connection
@@ -10491,6 +10503,8 @@ void p_gime86__chip::debug_eval() {
 	p_sb_2e_r1_2e_n__even = p_sb_2e_n.slice<8>().val();
 	// connection
 	p_sb_2e_r1_2e_n__odd = p_sb_2e_n.slice<9>().val();
+	// connection
+	p_top_2e_vrow_2e_hven = p_ff9f.curr.slice<7>().val();
 	// connection
 	p_sb_2e_f6_2e_n__even = p_sb_2e_n.slice<2>().val();
 	// connection
@@ -10527,6 +10541,8 @@ void p_gime86__chip::debug_eval() {
 	p_sb_2e_v1_2e_n__even = p_sb_2e_n.slice<2>().val();
 	// connection
 	p_sb_2e_v1_2e_n__odd = p_sb_2e_n.slice<3>().val();
+	// connection
+	p_top_2e_vstep_2e_lpf = p_ff99.curr.slice<6,5>().val();
 	// connection
 	p_sb_2e_v0_2e_n__even = p_sb_2e_n.slice<0>().val();
 	// connection
@@ -10590,8 +10606,6 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_vs0_2e_start = p_ff9d.curr.slice<7,5>().concat(p_top_2e_src.slice<12,6>()).concat(p_ff9e.curr.slice<5,0>()).val();
 	// connection
-	p_top_2e_sh_2e_row = p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr.concat(p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr).val();
-	// connection
 	p_ro_2e_mc0 = p_ff90.curr.slice<0>().val();
 	// connection
 	p_ro_2e_mc1 = p_ff90.curr.slice<1>().val();
@@ -10600,9 +10614,11 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_ro_2e_m = p_m.slice<5,1>().val();
 	// connection
-	p_top_2e_rl_2e_coco = p_ff90.curr.slice<7>().val();
+	p_top_2e_sh_2e_row = p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr.concat(p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr).val();
 	// connection
 	p_ds_2e_d2 = p_ff90.curr.slice<2>().val();
+	// connection
+	p_top_2e_rl_2e_coco = p_ff90.curr.slice<7>().val();
 	// connection
 	p_tk_2e_a0 = p_a.slice<0>().val();
 	// connection
@@ -10614,9 +10630,7 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_tk_2e_f1 = p_top_2e_dlow.curr.slice<1>().val();
 	// connection
-	p_top_2e_rd_2e_row = p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr.concat(p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr).val();
-	// connection
-	p_top_2e_rd_2e_b = p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr.concat(p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr).val();
+	p_top_2e_vstep_2e_u_2e_h50 = p_ff98.curr.slice<3>().val();
 	// connection
 	p_tc_2e_tins = p_ff91.curr.slice<5>().val();
 	// connection
@@ -10626,9 +10640,13 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_tm_2e_st_5b_11_5d__2e_s_2e_clr__n = p_tm_2e_clr__n.slice<11>().val();
 	// connection
+	p_top_2e_rd_2e_row = p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr.concat(p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr).val();
+	// connection
 	p_tm_2e_st_5b_10_5d__2e_s_2e_set__n = p_tm_2e_g_2e_set__n.slice<10>().val();
 	// connection
 	p_tm_2e_st_5b_10_5d__2e_s_2e_clr__n = p_tm_2e_clr__n.slice<10>().val();
+	// connection
+	p_top_2e_rd_2e_b = p_top_2e_rc_5b_3_5d__2e_s_2e_q.curr.concat(p_top_2e_rc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_rc_5b_0_5d__2e_s_2e_q.curr).val();
 	// connection
 	p_tm_2e_st_5b_9_5d__2e_s_2e_set__n = p_tm_2e_g_2e_set__n.slice<9>().val();
 	// connection
@@ -10638,8 +10656,6 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_tm_2e_st_5b_8_5d__2e_s_2e_clr__n = p_tm_2e_clr__n.slice<8>().val();
 	// connection
-	p_top_2e_vstep_2e_u_2e_h50 = p_ff98.curr.slice<3>().val();
-	// connection
 	p_tm_2e_st_5b_7_5d__2e_s_2e_set__n = p_tm_2e_g_2e_set__n.slice<7>().val();
 	// connection
 	p_tm_2e_st_5b_7_5d__2e_s_2e_clr__n = p_tm_2e_clr__n.slice<7>().val();
@@ -10647,6 +10663,8 @@ void p_gime86__chip::debug_eval() {
 	p_tm_2e_st_5b_6_5d__2e_s_2e_set__n = p_tm_2e_g_2e_set__n.slice<6>().val();
 	// connection
 	p_tm_2e_st_5b_6_5d__2e_s_2e_clr__n = p_tm_2e_clr__n.slice<6>().val();
+	// connection
+	p_top_2e_vstep_2e_u_2e_lpf = p_ff99.curr.slice<6,5>().val();
 	// connection
 	p_tm_2e_st_5b_5_5d__2e_s_2e_set__n = p_tm_2e_g_2e_set__n.slice<5>().val();
 	// connection
@@ -10668,13 +10686,9 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_tm_2e_st_5b_1_5d__2e_s_2e_clr__n = p_tm_2e_clr__n.slice<1>().val();
 	// connection
-	p_top_2e_vl_2e_h50 = p_ff98.curr.slice<3>().val();
-	// connection
 	p_tm_2e_st_5b_0_5d__2e_s_2e_set__n = p_tm_2e_g_2e_set__n.slice<0>().val();
 	// connection
 	p_tm_2e_st_5b_0_5d__2e_s_2e_clr__n = p_tm_2e_clr__n.slice<0>().val();
-	// connection
-	p_top_2e_vl_2e_lpf = p_ff99.curr.slice<6,5>().val();
 	// connection
 	p_tm_2e_g_2e_n = p_ff94.curr.concat(p_ff95.curr).val();
 	// connection
@@ -10682,6 +10696,10 @@ void p_gime86__chip::debug_eval() {
 	// gime_timer.v:70   assign tck = ~(fast_n & slow_n);
 	// [tc] gime_timer.v:70   assign tck = ~(fast_n & slow_n);
 	p_tm_2e_g_2e_ck = p_tm_2e_st_5b_11_5d__2e_s_2e_ck.concat(p_tm_2e_st_5b_10_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_9_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_8_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_7_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_6_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_5_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_4_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_3_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_2_5d__2e_s_2e_ck).concat(p_tm_2e_st_5b_1_5d__2e_s_2e_ck).concat(p_tm_2e_g_2e_tck).val();
+	// connection
+	p_top_2e_vl_2e_h50 = p_ff98.curr.slice<3>().val();
+	// connection
+	p_top_2e_vl_2e_lpf = p_ff99.curr.slice<6,5>().val();
 	// connection
 	p_top_2e_mono = p_ff98.curr.slice<4>().val();
 	// connection
@@ -10865,7 +10883,9 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_tap = p_top_2e_ph_5b_7_5d__2e_p_2e_q.curr.concat(p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_5_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_1_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_0_5d__2e_p_2e_q.curr).concat(p_top_2e_dlow.curr.slice<2>()).val();
 	// connection
-	p_top_2e_vstep_2e_u_2e_lpf = p_ff99.curr.slice<6,5>().val();
+	p_top_2e_vstep_2e_u_2e_b = p_top_2e_line.curr.slice<3,0>().val();
+	// connection
+	p_top_2e_vstep_2e_u_2e_a = p_top_2e_line.curr.slice<8,4>().val();
 	// connection
 	p_top_2e_rc_5b_3_5d__2e_s_2e_set__n = p_top_2e_rset__n.slice<3>().val();
 	// connection
@@ -10883,8 +10903,6 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_rc_5b_0_5d__2e_s_2e_clr__n = p_top_2e_rclr__n.slice<0>().val();
 	// connection
-	p_top_2e_vstep_2e_u_2e_b = p_top_2e_line.curr.slice<3,0>().val();
-	// connection
 	p_top_2e_cg_2e_line = p_top_2e_ph_5b_7_5d__2e_p_2e_q.curr.concat(p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_5_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_1_5d__2e_p_2e_q.curr).concat(p_top_2e_ph_5b_0_5d__2e_p_2e_q.curr).val();
 	// connection
 	p_top_2e_cg_2e_mono = p_ff98.curr.slice<4>().val();
@@ -10896,8 +10914,6 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_cg_2e_i1 = p_top_2e_cg_2e_pal.slice<5>().val();
 	// connection
 	p_top_2e_cg_2e_i0 = p_top_2e_cg_2e_pal.slice<4>().val();
-	// connection
-	p_top_2e_vstep_2e_u_2e_a = p_top_2e_line.curr.slice<8,4>().val();
 	// connection
 	p_top_2e_ro_2e_r = p_top_2e_cg_2e_pal.slice<5>().concat(p_top_2e_cg_2e_pal.slice<2>()).val();
 	// connection
@@ -10916,11 +10932,11 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_bd_2e_css = p_vdg.curr.slice<1>().val();
 	// connection
 	p_top_2e_bd_2e_hborder = p_top_2e_hb.curr.slice<1>().val();
-	// [top.bd.o] gime_border.v:17   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
-	// [top.bd.o] gime_border.v:16   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
-	// [top.bd.o] gime_border.v:19   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
-	// [top.bd.o] gime_border.v:18   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
-	p_top_2e_bd_2e_old__n = p_top_2e_bd_2e_old__red__n.concat(p_top_2e_bd_2e_ghn).concat(p_top_2e_bd_2e_bn).concat(p_top_2e_bd_2e_old__red__n).concat(p_top_2e_bd_2e_gln).concat(p_top_2e_bd_2e_bn).val();
+	// [top.bd.o] gime_border.v:16   assign green_lo_n = ~(~(~ag & lo)); // column 14 NAND2 5623, inverter 5731 -> 5695 = V 10818
+	// [top.bd.o] gime_border.v:15   wire lo = ~(~ag & gm2 & ~gm1); // column 14 NAND3 5692 (5728, 5762, 5798)
+	// [top.bd.o] gime_border.v:18   assign green_hi_n = ~(~(~ag & hi)); // column 14 NAND2 4577, inverter 12 5071 -> 5107 = V 12053
+	// [top.bd.o] gime_border.v:17   wire hi = ~(~ag & ~css & gm2 & ~gm1); // column 14 NAND4 (4680, 4715, 4748, 4785)
+	p_top_2e_bd_2e_old__n = p_top_2e_bd_2e_o_2e_red__n.concat(p_top_2e_bd_2e_ghn).concat(p_top_2e_bd_2e_bn).concat(p_top_2e_bd_2e_o_2e_red__n).concat(p_top_2e_bd_2e_gln).concat(p_top_2e_bd_2e_bn).val();
 	// connection
 	p_top_2e_bd_2e_o_2e_css = p_vdg.curr.slice<1>().val();
 	// connection
@@ -10976,10 +10992,6 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_ts_2e_d = p_top_2e_sr__d.slice<6,1>().concat(value<1>{0u}).val();
 	// connection
-	p_top_2e_vl_2e_u_2e_a = p_top_2e_line.curr.slice<8,4>().val();
-	// connection
-	p_top_2e_vl_2e_u_2e_b = p_top_2e_line.curr.slice<3,0>().val();
-	// connection
 	p_top_2e_of_2e_ag = p_vdg.curr.slice<5>().val();
 	// connection
 	p_top_2e_of_2e_gm = p_vdg.curr.slice<3,2>().val();
@@ -10988,17 +11000,21 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_of_2e_r = p_top_2e_rb.curr.slice<6,5>().val();
 	// connection
+	p_top_2e_ring_2e_h = p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val();
+	// connection
 	p_top_2e_ld_2e_n1 = p_top_2e_dlow.curr.slice<3>().val();
 	// connection
 	p_top_2e_ld_2e_c32 = p_top_2e_dlow.curr.slice<4>().val();
 	// connection
 	p_top_2e_ld_2e_hres = p_ff99.curr.slice<4>().concat(p_top_2e_bs_2e_hres.slice<0>()).val();
 	// connection
-	p_top_2e_ring_2e_h = p_top_2e_dlow.curr.slice<2,0>().concat(p_ck).val();
+	p_top_2e_rln_2e_ck32 = p_top_2e_dlow.curr.slice<4>().val();
 	// connection
-	p_top_2e_vl_2e_u_2e_lpf = p_ff99.curr.slice<6,5>().val();
+	p_top_2e_rln_2e_ck16 = p_top_2e_dlow.curr.slice<3>().val();
 	// connection
-	p_top_2e_vl_2e_u_2e_h50 = p_ff98.curr.slice<3>().val();
+	p_top_2e_vl_2e_u_2e_a = p_top_2e_line.curr.slice<8,4>().val();
+	// connection
+	p_top_2e_vl_2e_u_2e_b = p_top_2e_line.curr.slice<3,0>().val();
 	// connection
 	p_top_2e_fb_2e_c32 = p_top_2e_dlow.curr.slice<4>().val();
 	// connection
@@ -11006,15 +11022,15 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_fb_2e_hres = p_ff99.curr.slice<4>().concat(p_top_2e_bs_2e_hres.slice<0>()).val();
 	// connection
-	p_top_2e_rln_2e_ck32 = p_top_2e_dlow.curr.slice<4>().val();
-	// connection
-	p_top_2e_rln_2e_ck16 = p_top_2e_dlow.curr.slice<3>().val();
+	p_top_2e_vl_2e_u_2e_lpf = p_ff99.curr.slice<6,5>().val();
 	// connection
 	p_top_2e_fa_2e_c32 = p_top_2e_dlow.curr.slice<4>().val();
 	// connection
 	p_top_2e_fa_2e_c128 = p_top_2e_dhigh.curr.slice<1>().val();
 	// connection
 	p_top_2e_fa_2e_hres = p_ff99.curr.slice<4>().concat(p_top_2e_bs_2e_hres.slice<0>()).val();
+	// connection
+	p_top_2e_vl_2e_u_2e_h50 = p_ff98.curr.slice<3>().val();
 	// connection
 	p_top_2e_zm_2e_cpu = p_m.concat(p_a.slice<12,1>()).val();
 	// connection
@@ -11060,11 +11076,17 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_co = p_top_2e_vlow_2e_adder_2e_c.slice<14>().val();
 	// connection
+	p_top_2e_mode_2e_hres = p_ff99.curr.slice<4>().concat(p_top_2e_bs_2e_hres.slice<0>()).val();
+	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_c = p_top_2e_vlow_2e_adder_2e_c.slice<12>().val();
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_s = p_top_2e_vlow_2e_adder_2e_a.slice<14>().val();
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_co = p_top_2e_vlow_2e_adder_2e_c.slice<13>().val();
+	// connection
+	p_top_2e_mode_2e_gm = p_vdg.curr.slice<4,2>().val();
+	// connection
+	p_top_2e_mode_2e_ag = p_vdg.curr.slice<5>().val();
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_c = p_top_2e_vlow_2e_adder_2e_c.slice<11>().val();
 	// connection
@@ -11072,7 +11094,11 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_co = p_top_2e_vlow_2e_adder_2e_c.slice<12>().val();
 	// connection
-	p_top_2e_mode_2e_hres = p_ff99.curr.slice<4>().concat(p_top_2e_bs_2e_hres.slice<0>()).val();
+	p_top_2e_mode_2e_ff99 = p_ff99.curr.slice<4,0>().val();
+	// connection
+	p_top_2e_mode_2e_bp = p_ff98.curr.slice<7>().val();
+	// connection
+	p_top_2e_mode_2e_coco = p_ff90.curr.slice<7>().val();
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_c = p_top_2e_vlow_2e_adder_2e_c.slice<10>().val();
 	// connection
@@ -11080,21 +11106,11 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_co = p_top_2e_vlow_2e_adder_2e_c.slice<11>().val();
 	// connection
-	p_top_2e_mode_2e_gm = p_vdg.curr.slice<4,2>().val();
-	// connection
-	p_top_2e_mode_2e_ag = p_vdg.curr.slice<5>().val();
-	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_12_5d__2e_h_2e_c = p_top_2e_vlow_2e_adder_2e_c.slice<9>().val();
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_12_5d__2e_h_2e_s = p_top_2e_vlow_2e_adder_2e_a.slice<11>().val();
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_12_5d__2e_h_2e_co = p_top_2e_vlow_2e_adder_2e_c.slice<10>().val();
-	// connection
-	p_top_2e_mode_2e_ff99 = p_ff99.curr.slice<4,0>().val();
-	// connection
-	p_top_2e_mode_2e_bp = p_ff98.curr.slice<7>().val();
-	// connection
-	p_top_2e_mode_2e_coco = p_ff90.curr.slice<7>().val();
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_11_5d__2e_h_2e_c = p_top_2e_vlow_2e_adder_2e_c.slice<8>().val();
 	// connection
@@ -11112,6 +11128,13 @@ void p_gime86__chip::debug_eval() {
 	// connection
 	p_top_2e_vlow_2e_adder_2e_hi_5b_9_5d__2e_h_2e_co = p_top_2e_vlow_2e_adder_2e_c.slice<7>().val();
 	// connection
+	p_top_2e_lines_2e_lpr = p_ff98.curr.slice<2,0>().val();
+	// [sb.v1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
+	// [sb.v2] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
+	p_top_2e_lines_2e_v = p_sb_2e_v2_2e_was.concat(p_sb_2e_v1_2e_was).concat(p_sb_2e_v0_2e_was).val();
+	// connection
+	p_top_2e_lines_2e_ag = p_vdg.curr.slice<5>().val();
+	// connection
 	p_top_2e_vlow_2e_adder_2e_x = p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr.concat(p_top_2e_xc_5b_5_5d__2e_s_2e_q.curr).concat(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr).concat(p_top_2e_xc_5b_3_5d__2e_s_2e_q.curr).concat(p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr).concat(p_top_2e_xc_5b_1_5d__2e_s_2e_q.curr).concat(p_top_2e_xc_5b_0_5d__2e_s_2e_q.curr).val();
 	// connection
 	p_top_2e_vlow_2e_adder_2e_start = p_top_2e_ad_5b_18_5d__2e_s_2e_q.curr.concat(p_top_2e_ad_5b_17_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_16_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_15_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_14_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_13_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_12_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_11_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_10_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_9_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_8_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_6_5d__2e_s_2e_q.curr).concat(p_top_2e_ad_5b_5_5d__2e_s_2e_q.curr).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_x).concat(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x).val();
@@ -11125,20 +11148,11 @@ void p_gime86__chip::debug_eval() {
 	// [top.add.hi[18].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	p_top_2e_add_2e_c = p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_co.concat(p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_co).concat(p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_co).concat(p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_co).concat(p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co).concat(p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_co).concat(p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_co).concat(p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_co).concat(p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_co).concat(p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_c).concat(p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_c).concat(p_top_2e_add_2e_hi_5b_8_5d__2e_h_2e_c).concat(p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z).concat(p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z).concat(p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_z).concat(p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_z).concat(value<1>{0u}).val();
 	// connection
-	p_top_2e_lines_2e_lpr = p_ff98.curr.slice<2,0>().val();
-	// [sb.v1] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	// [sb.v2] gime_regsel.v:83   assign bit_o = ~((n_odd | page_n) & c0);
-	p_top_2e_lines_2e_v = p_sb_2e_v2_2e_was.concat(p_sb_2e_v1_2e_was).concat(p_sb_2e_v0_2e_was).val();
-	// connection
-	p_top_2e_lines_2e_ag = p_vdg.curr.slice<5>().val();
-	// connection
-	p_top_2e_vstep_2e_h50 = p_ff98.curr.slice<3>().val();
-	// connection
-	p_top_2e_vstep_2e_lpf = p_ff99.curr.slice<6,5>().val();
-	// connection
 	p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_s = p_top_2e_add_2e_a.slice<2>().val();
 	// connection
 	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_s = p_top_2e_add_2e_a.slice<3>().val();
+	// connection
+	p_top_2e_vstep_2e_h50 = p_ff98.curr.slice<3>().val();
 	// connection
 	p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_s = p_top_2e_add_2e_a.slice<4>().val();
 }
@@ -11174,11 +11188,11 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "cells[5].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
 		scopes->add(path, "cells[4].m", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:64.21-64.84\000");
 		scopes->add(path, "cells[4].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
+		scopes->add(path, "cells[1].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
 		scopes->add(path, "cells[3].m", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:64.21-64.84\000");
 		scopes->add(path, "cells[3].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
 		scopes->add(path, "cells[2].m", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:64.21-64.84\000");
 		scopes->add(path, "cells[2].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
-		scopes->add(path, "cells[1].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
 		scopes->add(path, "cells[1].m", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:64.21-64.84\000");
 		scopes->add(path, "top vstep", "gime_vstep", "src\000sgime_vcount.v:63.1-68.10\000", "src\000sgime86_top.v:71.16-71.122\000");
 		scopes->add(path, "top vl w", "gime_vlatch", "src\000sgime_vcount.v:42.1-44.10\000", "src\000sgime_vcount.v:56.15-56.104\000");
@@ -11186,7 +11200,6 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "top vl b", "gime_vlatch", "src\000sgime_vcount.v:42.1-44.10\000", "src\000sgime_vcount.v:51.15-51.60\000");
 		scopes->add(path, "top vl u", "gime_vcount", "src\000sgime_vcount.v:6.1-36.10\000", "src\000sgime_vcount.v:49.15-49.62\000");
 		scopes->add(path, "cells[0].m", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:64.21-64.84\000");
-		scopes->add(path, "cells[0].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
 		scopes->add(path, "top vl", "gime_vlatches", "src\000sgime_vcount.v:46.1-57.10\000", "src\000sgime86_top.v:76.19-77.66\000");
 		scopes->add(path, "top rd", "gime_rowdecode", "src\000sgime_rowdecode.v:5.1-32.10\000", "src\000sgime86_top.v:81.20-81.102\000");
 		scopes->add(path, "top rl", "gime_rowload", "src\000sgime_rowcount.v:7.1-14.10\000", "src\000sgime86_top.v:86.18-86.113\000");
@@ -11208,6 +11221,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "top add hi[10].h", "vsum_half", "src\000sgime_vsum.v:14.1-17.10\000", "src\000sgime_vsum.v:24.61-24.92\000");
 		scopes->add(path, "top add hi[9].h", "vsum_half", "src\000sgime_vsum.v:14.1-17.10\000", "src\000sgime_vsum.v:24.61-24.92\000");
 		scopes->add(path, "top add hi[8].h", "vsum_half", "src\000sgime_vsum.v:14.1-17.10\000", "src\000sgime_vsum.v:24.61-24.92\000");
+		scopes->add(path, "cells[0].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
 		scopes->add(path, "top add lo[7].f", "vsum_full", "src\000sgime_vsum.v:8.1-13.10\000", "src\000sgime_vsum.v:23.61-23.98\000");
 		scopes->add(path, "so", "gime_syncout", "src\000sgime_hline.v:35.1-43.10\000", "src\000sgime86_chip.v:109.18-109.87\000");
 		scopes->add(path, "top add lo[6].f", "vsum_full", "src\000sgime_vsum.v:8.1-13.10\000", "src\000sgime_vsum.v:23.61-23.98\000");
@@ -11241,7 +11255,6 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "top ld", "gime_load", "src\000sgime_load.v:3.1-24.10\000", "src\000sgime86_top.v:134.26-134.132\000");
 		scopes->add(path, "top of", "gime_oldfont", "src\000sgime_oldfont.v:5.1-30.10\000", "src\000sgime86_top.v:138.45-138.162\000");
 		scopes->add(path, "top ts", "gime_textshift", "src\000sgime_textshift.v:6.1-15.10\000", "src\000sgime86_top.v:141.20-141.65\000");
-		scopes->add(path, "top lines", "gime_lines", "src\000sgime_lines.v:5.1-20.10\000", "src\000sgime86_top.v:48.33-48.94\000");
 		scopes->add(path, "top tp", "gime_textpixel", "src\000sgime_textpixel.v:5.1-27.10\000", "src\000sgime86_top.v:143.20-144.74\000");
 		scopes->add(path, "top bs", "gime_bytesel", "src\000sgime_fetch.v:50.1-62.10\000", "src\000sgime86_top.v:147.47-147.138\000");
 		scopes->add(path, "top gs n", "gime_gfxnext", "src\000sgime_gfx.v:7.1-42.10\000", "src\000sgime_gfx.v:54.18-54.109\000");
@@ -11252,8 +11265,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "top os", "gime_oldsemi", "src\000sgime_oldsemi.v:6.1-42.10\000", "src\000sgime86_top.v:158.18-158.95\000");
 		scopes->add(path, "top og0", "gime_oldgfx", "src\000sgime_oldgfx.v:3.1-21.10\000", "src\000sgime86_top.v:159.18-159.103\000");
 		scopes->add(path, "top tc", "gime_textcolor", "src\000sgime_textcolor.v:4.1-57.10\000", "src\000sgime86_top.v:160.20-161.157\000");
-		scopes->add(path, "top bd o", "gime_oldborder", "src\000sgime_border.v:13.1-20.10\000", "src\000sgime_border.v:34.18-34.52\000");
-		scopes->add(path, "top bd", "gime_border", "src\000sgime_border.v:22.1-41.10\000", "src\000sgime86_top.v:165.17-166.138\000");
+		scopes->add(path, "top bd o", "gime_oldborder", "src\000sgime_border.v:12.1-22.10\000", "src\000sgime_border.v:36.18-36.56\000");
+		scopes->add(path, "top bd", "gime_border", "src\000sgime_border.v:24.1-43.10\000", "src\000sgime86_top.v:165.17-166.138\000");
 		scopes->add(path, "top ro", "gime_rgbout", "src\000sgime_rgbout.v:11.1-28.10\000", "src\000sgime86_top.v:167.17-167.119\000");
 		scopes->add(path, "top bg", "gime_burst_gates", "src\000sgime_hline.v:49.1-52.10\000", "src\000sgime86_top.v:172.22-172.85\000");
 		scopes->add(path, "top bu", "gime_burst", "src\000sgime_hline.v:53.1-56.10\000", "src\000sgime86_top.v:173.16-173.141\000");
@@ -11265,24 +11278,24 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "top rc[2].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:92.21-92.97\000");
 		scopes->add(path, "top rc[3].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:92.21-92.97\000");
 		scopes->add(path, "top ad[3].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
-		scopes->add(path, "top rln", "gime_reset_line", "src\000sgime_reset.v:18.1-24.10\000", "src\000sgime86_top.v:41.21-41.79\000");
 		scopes->add(path, "top ad[4].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[5].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[6].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
-		scopes->add(path, "top ring", "ring_taps", "src\000sring_taps.v:5.1-13.10\000", "src\000sgime86_top.v:39.15-39.113\000");
+		scopes->add(path, "top rln", "gime_reset_line", "src\000sgime_reset.v:18.1-24.10\000", "src\000sgime86_top.v:41.21-41.79\000");
 		scopes->add(path, "top ad[7].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[8].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[9].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
+		scopes->add(path, "top ring", "ring_taps", "src\000sring_taps.v:5.1-13.10\000", "src\000sgime86_top.v:39.15-39.113\000");
 		scopes->add(path, "top ad[10].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[11].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[12].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[13].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[14].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[15].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
-		scopes->add(path, "top rdv", "gime_reset_div", "src\000sgime_reset.v:14.1-16.10\000", "src\000sgime86_top.v:31.41-31.95\000");
 		scopes->add(path, "top ad[16].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[17].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
 		scopes->add(path, "top ad[18].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:104.21-104.118\000");
+		scopes->add(path, "top rdv", "gime_reset_div", "src\000sgime_reset.v:14.1-16.10\000", "src\000sgime86_top.v:31.41-31.95\000");
 		scopes->add(path, "top xc[0].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:110.21-110.93\000");
 		scopes->add(path, "top xc[1].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:110.21-110.93\000");
 		scopes->add(path, "top xc[2].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:110.21-110.93\000");
@@ -11325,6 +11338,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "tm st[0].s", "gime_tstage", "src\000sgime_timer.v:56.1-60.10\000", "src\000sgime_timer.v:34.21-34.81\000");
 		scopes->add(path, "cells[12].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
 		scopes->add(path, "tm st[1].s", "gime_tstage", "src\000sgime_timer.v:56.1-60.10\000", "src\000sgime_timer.v:34.21-34.81\000");
+		scopes->add(path, "top mode", "gime_mode", "src\000sgime_mode.v:5.1-50.10\000", "src\000sgime86_top.v:46.15-47.78\000");
 		scopes->add(path, "cells[12].m", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:64.21-64.84\000");
 		scopes->add(path, "tm st[2].s", "gime_tstage", "src\000sgime_timer.v:56.1-60.10\000", "src\000sgime_timer.v:34.21-34.81\000");
 		scopes->add(path, "cells[13].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
@@ -11337,7 +11351,6 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "tm st[6].s", "gime_tstage", "src\000sgime_timer.v:56.1-60.10\000", "src\000sgime_timer.v:34.21-34.81\000");
 		scopes->add(path, "cells[15].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
 		scopes->add(path, "tm st[7].s", "gime_tstage", "src\000sgime_timer.v:56.1-60.10\000", "src\000sgime_timer.v:34.21-34.81\000");
-		scopes->add(path, "top mode", "gime_mode", "src\000sgime_mode.v:5.1-50.10\000", "src\000sgime86_top.v:46.15-47.78\000");
 		scopes->add(path, "cells[15].m", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:64.21-64.84\000");
 		scopes->add(path, "tm st[8].s", "gime_tstage", "src\000sgime_timer.v:56.1-60.10\000", "src\000sgime_timer.v:34.21-34.81\000");
 		scopes->add(path, "tm st[9].s", "gime_tstage", "src\000sgime_timer.v:56.1-60.10\000", "src\000sgime_timer.v:34.21-34.81\000");
@@ -11351,6 +11364,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "sp", "gime_spins", "src\000sgime_devsel.v:27.1-31.10\000", "src\000sgime86_chip.v:73.16-73.102\000");
 		scopes->add(path, "ds", "gime_devsel", "src\000sgime_devsel.v:5.1-23.10\000", "src\000sgime86_chip.v:72.41-72.125\000");
 		scopes->add(path, "ro", "gime_romsel", "src\000sgime_romsel.v:5.1-26.10\000", "src\000sgime86_chip.v:71.40-71.161\000");
+		scopes->add(path, "top lines", "gime_lines", "src\000sgime_lines.v:5.1-20.10\000", "src\000sgime86_top.v:48.33-48.94\000");
 		scopes->add(path, "rsl", "gime_ramsel", "src\000sgime_ramsel.v:3.1-22.10\000", "src\000sgime86_chip.v:70.27-70.116\000");
 		scopes->add(path, "mm", "gime_mmu", "src\000sgime_mmu.v:26.1-36.10\000", "src\000sgime86_chip.v:69.30-69.93\000");
 		scopes->add(path, "mad", "gime_mmu_addr", "src\000sgime_mmu.v:8.1-15.10\000", "src\000sgime86_chip.v:59.42-59.116\000");
@@ -11382,7 +11396,6 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "cells[11].p", "gime86_hold", "dynports\000i\000\000\000\000\000\000\000\001src\000sgime86_chip.v:12.1-14.10\000", "src\000sgime86_chip.v:63.21-63.85\000");
 	}
 	if (items) {
-		items->add(path, "top add lo[5].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_alias(), p_top_2e_ad_5b_5_5d__2e_s_2e_q);
 		items->add(path, "top add lo[5].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_4_5d__2e_s_2e_q);
 		items->add(path, "top add lo[5].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_z);
 		items->add(path, "top add lo[5].f s", "src\000sgime_vsum.v:8.50-8.51\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_s);
@@ -11391,9 +11404,9 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top add lo[5].f nxz", "src\000sgime_vsum.v:9.26-9.29\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nxz);
 		items->add(path, "top add lo[5].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nyz);
 		items->add(path, "top add lo[5].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_cb);
-		items->add(path, "top pl q_in", "src\000sgime_hcount.v:20.62-20.66\000", debug_eval_outline, p_top_2e_pl_2e_q__in);
-		items->add(path, "top pl qn_in", "src\000sgime_hcount.v:20.68-20.73\000", debug_eval_outline, p_top_2e_hgt_2e_p__idle);
-		items->add(path, "top pl q", "src\000sgime_hcount.v:20.82-20.83\000", debug_eval_outline, p_top_2e_pl_2e_q__in);
+		items->add(path, "top vstep h50", "src\000sgime_vcount.v:63.50-63.53\000", debug_eval_outline, p_top_2e_vstep_2e_h50);
+		items->add(path, "top vstep end_q", "src\000sgime_vcount.v:63.43-63.48\000", debug_alias(), p_top_2e_end__q);
+		items->add(path, "top vstep line", "src\000sgime_vcount.v:63.31-63.35\000", debug_alias(), p_top_2e_line);
 		items->add(path, "top add lo[4].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_x);
 		items->add(path, "top add lo[4].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_3_5d__2e_s_2e_q);
 		items->add(path, "top add lo[4].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_z);
@@ -11403,10 +11416,10 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top add lo[4].f nxz", "src\000sgime_vsum.v:9.26-9.29\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_nxz);
 		items->add(path, "top add lo[4].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_nyz);
 		items->add(path, "top add lo[4].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_cb);
-		items->add(path, "top pl qn", "src\000sgime_hcount.v:20.85-20.87\000", debug_eval_outline, p_top_2e_hgt_2e_p__idle);
-		items->add(path, "top vstep last_n", "src\000sgime_vcount.v:64.8-64.14\000", debug_eval_outline, p_top_2e_vstep_2e_last__n);
-		items->add(path, "top vstep end_next", "src\000sgime_vcount.v:63.103-63.111\000", debug_eval_outline, p_top_2e_end__next);
-		items->add(path, "top vstep line_next", "src\000sgime_vcount.v:63.85-63.94\000", debug_eval_outline, p_top_2e_line__next);
+		items->add(path, "top vl w prev", "src\000sgime_vcount.v:42.26-42.30\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
+		items->add(path, "top vl w rst", "src\000sgime_vcount.v:42.32-42.35\000", debug_alias(), p_rst);
+		items->add(path, "top vl w g", "src\000sgime_vcount.v:42.37-42.38\000", debug_eval_outline, p_top_2e_p__start);
+		items->add(path, "top vl w start", "src\000sgime_vcount.v:42.40-42.45\000", debug_eval_outline, p_top_2e_vl_2e_w_2e_start);
 		items->add(path, "top add lo[3].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_x);
 		items->add(path, "top add lo[3].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_2_5d__2e_s_2e_q);
 		static const value<1> const_p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_z = value<1>{0u};
@@ -11419,13 +11432,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		static const value<1> const_p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_nyz = value<1>{0x1u};
 		items->add(path, "top add lo[3].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", const_p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_nyz);
 		items->add(path, "top add lo[3].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_nxy);
-		items->add(path, "top vstep lpf", "src\000sgime_vcount.v:63.67-63.70\000", debug_eval_outline, p_top_2e_vstep_2e_lpf);
-		items->add(path, "top vstep h50", "src\000sgime_vcount.v:63.50-63.53\000", debug_eval_outline, p_top_2e_vstep_2e_h50);
-		items->add(path, "top vstep end_q", "src\000sgime_vcount.v:63.43-63.48\000", debug_alias(), p_top_2e_end__q);
-		items->add(path, "top lines coco3", "src\000sgime_lines.v:5.26-5.31\000", debug_eval_outline, p_top_2e_coco3);
-		items->add(path, "top lines ag", "src\000sgime_lines.v:5.33-5.35\000", debug_eval_outline, p_top_2e_lines_2e_ag);
-		items->add(path, "top lines v", "src\000sgime_lines.v:5.49-5.50\000", debug_eval_outline, p_top_2e_lines_2e_v);
-		items->add(path, "top lines lpr", "src\000sgime_lines.v:5.52-5.55\000", debug_eval_outline, p_top_2e_lines_2e_lpr);
+		items->add(path, "top vl w stop", "src\000sgime_vcount.v:42.47-42.51\000", debug_eval_outline, p_top_2e_vl_2e_w_2e_stop);
+		items->add(path, "top vl w out", "src\000sgime_vcount.v:42.60-42.63\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
 		items->add(path, "top add c", "src\000sgime_vsum.v:19.17-19.18\000", debug_eval_outline, p_top_2e_add_2e_c, 3);
 		items->add(path, "top add a", "src\000sgime_vsum.v:18.82-18.83\000", debug_eval_outline, p_top_2e_add_2e_a, 1);
 		items->add(path, "top add x", "src\000sgime_vsum.v:18.60-18.61\000", debug_eval_outline, p_top_2e_add_2e_x, 1);
@@ -11434,13 +11442,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top vlow adder x", "src\000sgime_vsum.v:18.60-18.61\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_x, 1);
 		items->add(path, "top vlow adder a", "src\000sgime_vsum.v:18.82-18.83\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_a, 1);
 		items->add(path, "top vlow adder c", "src\000sgime_vsum.v:19.17-19.18\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_c, 3);
-		items->add(path, "top lines code", "src\000sgime_lines.v:5.70-5.74\000", debug_eval_outline, p_top_2e_rd_2e_l);
-		items->add(path, "top lines coco", "src\000sgime_lines.v:6.10-6.14\000", debug_eval_outline, p_top_2e_lines_2e_coco);
-		items->add(path, "top lines nv0", "src\000sgime_lines.v:7.10-7.13\000", debug_alias(), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y);
-		items->add(path, "top lines nv1", "src\000sgime_lines.v:7.23-7.26\000", debug_alias(), i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y);
-		items->add(path, "top lines nv2", "src\000sgime_lines.v:7.36-7.39\000", debug_alias(), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y);
-		items->add(path, "top lines ag_n", "src\000sgime_lines.v:8.10-8.14\000", debug_eval_outline, p_top_2e_lines_2e_ag__n);
-		items->add(path, "top lines txt_n", "src\000sgime_lines.v:9.10-9.15\000", debug_eval_outline, p_top_2e_lines_2e_txt__n);
+		items->add(path, "top lines coco3", "src\000sgime_lines.v:5.26-5.31\000", debug_eval_outline, p_top_2e_coco3);
 		items->add(path, "top vlow adder lo[3].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_nxy);
 		static const value<1> const_p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_nyz = value<1>{0x1u};
 		items->add(path, "top vlow adder lo[3].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", const_p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_nyz);
@@ -11453,13 +11455,13 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top vlow adder lo[3].f z", "src\000sgime_vsum.v:8.35-8.36\000", const_p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_z);
 		items->add(path, "top vlow adder lo[3].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_2_5d__2e_s_2e_q);
 		items->add(path, "top vlow adder lo[3].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x);
-		items->add(path, "top lines a_n", "src\000sgime_lines.v:10.10-10.13\000", debug_eval_outline, p_top_2e_lines_2e_a__n);
-		items->add(path, "top lines b_n", "src\000sgime_lines.v:11.10-11.13\000", debug_eval_outline, p_top_2e_lines_2e_b__n);
-		items->add(path, "top lines c_n", "src\000sgime_lines.v:12.10-12.13\000", debug_eval_outline, p_top_2e_lines_2e_c__n);
-		items->add(path, "top lines d_n", "src\000sgime_lines.v:13.10-13.13\000", debug_eval_outline, p_top_2e_lines_2e_d__n);
-		items->add(path, "top lines l0_n", "src\000sgime_lines.v:14.10-14.14\000", debug_eval_outline, p_top_2e_lines_2e_l0__n);
-		items->add(path, "top lines l1_n", "src\000sgime_lines.v:15.10-15.14\000", debug_eval_outline, p_top_2e_lines_2e_l1__n);
-		items->add(path, "top lines l2_n", "src\000sgime_lines.v:16.10-16.14\000", debug_eval_outline, p_top_2e_lines_2e_l2__n);
+		items->add(path, "top lines ag", "src\000sgime_lines.v:5.33-5.35\000", debug_eval_outline, p_top_2e_lines_2e_ag);
+		items->add(path, "top lines v", "src\000sgime_lines.v:5.49-5.50\000", debug_eval_outline, p_top_2e_lines_2e_v);
+		items->add(path, "top lines lpr", "src\000sgime_lines.v:5.52-5.55\000", debug_eval_outline, p_top_2e_lines_2e_lpr);
+		items->add(path, "top lines code", "src\000sgime_lines.v:5.70-5.74\000", debug_eval_outline, p_top_2e_rd_2e_l);
+		items->add(path, "top lines coco", "src\000sgime_lines.v:6.10-6.14\000", debug_eval_outline, p_top_2e_lines_2e_coco);
+		items->add(path, "top lines nv0", "src\000sgime_lines.v:7.10-7.13\000", debug_alias(), i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y);
+		items->add(path, "top lines nv1", "src\000sgime_lines.v:7.23-7.26\000", debug_alias(), i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y);
 		items->add(path, "top vlow adder lo[4].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_cb);
 		items->add(path, "top vlow adder lo[4].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_nyz);
 		items->add(path, "top vlow adder lo[4].f nxz", "src\000sgime_vsum.v:9.26-9.29\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_nxz);
@@ -11469,12 +11471,13 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top vlow adder lo[4].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z);
 		items->add(path, "top vlow adder lo[4].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_3_5d__2e_s_2e_q);
 		items->add(path, "top vlow adder lo[4].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_x);
-		items->add(path, "top vstep line", "src\000sgime_vcount.v:63.31-63.35\000", debug_alias(), p_top_2e_line);
-		items->add(path, "top vl w prev", "src\000sgime_vcount.v:42.26-42.30\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
-		items->add(path, "top vl w rst", "src\000sgime_vcount.v:42.32-42.35\000", debug_alias(), p_rst);
-		items->add(path, "top vl w g", "src\000sgime_vcount.v:42.37-42.38\000", debug_eval_outline, p_top_2e_p__start);
-		items->add(path, "top vl w start", "src\000sgime_vcount.v:42.40-42.45\000", debug_eval_outline, p_top_2e_vl_2e_w_2e_start);
-		items->add(path, "top vl w stop", "src\000sgime_vcount.v:42.47-42.51\000", debug_eval_outline, p_top_2e_vl_2e_w_2e_stop);
+		items->add(path, "top lines nv2", "src\000sgime_lines.v:7.36-7.39\000", debug_alias(), i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y);
+		items->add(path, "top lines ag_n", "src\000sgime_lines.v:8.10-8.14\000", debug_eval_outline, p_top_2e_lines_2e_ag__n);
+		items->add(path, "top lines txt_n", "src\000sgime_lines.v:9.10-9.15\000", debug_eval_outline, p_top_2e_lines_2e_txt__n);
+		items->add(path, "top lines a_n", "src\000sgime_lines.v:10.10-10.13\000", debug_eval_outline, p_top_2e_lines_2e_a__n);
+		items->add(path, "top lines b_n", "src\000sgime_lines.v:11.10-11.13\000", debug_eval_outline, p_top_2e_lines_2e_b__n);
+		items->add(path, "top lines c_n", "src\000sgime_lines.v:12.10-12.13\000", debug_eval_outline, p_top_2e_lines_2e_c__n);
+		items->add(path, "top lines d_n", "src\000sgime_lines.v:13.10-13.13\000", debug_eval_outline, p_top_2e_lines_2e_d__n);
 		items->add(path, "top vlow adder lo[5].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_cb);
 		items->add(path, "top vlow adder lo[5].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_nyz);
 		items->add(path, "top vlow adder lo[5].f nxz", "src\000sgime_vsum.v:9.26-9.29\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_nxz);
@@ -11484,7 +11487,12 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top vlow adder lo[5].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_5_5d__2e_f_2e_z);
 		items->add(path, "top vlow adder lo[5].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_4_5d__2e_s_2e_q);
 		items->add(path, "top vlow adder lo[5].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_alias(), p_top_2e_ad_5b_5_5d__2e_s_2e_q);
-		items->add(path, "top vl w out", "src\000sgime_vcount.v:42.60-42.63\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
+		items->add(path, "top lines l0_n", "src\000sgime_lines.v:14.10-14.14\000", debug_eval_outline, p_top_2e_lines_2e_l0__n);
+		items->add(path, "top lines l1_n", "src\000sgime_lines.v:15.10-15.14\000", debug_eval_outline, p_top_2e_lines_2e_l1__n);
+		items->add(path, "top lines l2_n", "src\000sgime_lines.v:16.10-16.14\000", debug_eval_outline, p_top_2e_lines_2e_l2__n);
+		items->add(path, "flatten\\top.\\vl.\\w.$gime_vcount.v:43$and$2286_Y", "src\000sgime_vcount.v:43.37-43.55\000", i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\top.\\bl.$gime_hcount.v:22$and$1019_Y", "src\000sgime_hcount.v:22.17-22.46\000", i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1019__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top vl v prev", "src\000sgime_vcount.v:42.26-42.30\000", debug_eval_outline, p_so_2e_vs__drv);
 		items->add(path, "top vlow adder lo[6].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_cb);
 		items->add(path, "top vlow adder lo[6].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_nyz);
 		items->add(path, "top vlow adder lo[6].f nxz", "src\000sgime_vsum.v:9.26-9.29\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_nxz);
@@ -11494,6 +11502,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top vlow adder lo[6].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_6_5d__2e_f_2e_z);
 		items->add(path, "top vlow adder lo[6].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_5_5d__2e_s_2e_q);
 		items->add(path, "top vlow adder lo[6].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_alias(), p_top_2e_ad_5b_6_5d__2e_s_2e_q);
+		items->add(path, "top vl v rst", "src\000sgime_vcount.v:42.32-42.35\000", debug_alias(), p_rst);
+		items->add(path, "top vl v g", "src\000sgime_vcount.v:42.37-42.38\000", debug_eval_outline, p_top_2e_p__start);
 		items->add(path, "top vlow adder lo[7].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb);
 		items->add(path, "top vlow adder lo[7].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_nyz);
 		items->add(path, "top vlow adder lo[7].f nxz", "src\000sgime_vsum.v:9.26-9.29\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_nxz);
@@ -11503,81 +11513,83 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top vlow adder lo[7].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z);
 		items->add(path, "top vlow adder lo[7].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_6_5d__2e_s_2e_q);
 		items->add(path, "top vlow adder lo[7].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_alias(), p_top_2e_ad_5b_7_5d__2e_s_2e_q);
+		items->add(path, "top vl v start", "src\000sgime_vcount.v:42.40-42.45\000", debug_eval_outline, p_top_2e_vl_2e_v_2e_start);
 		items->add(path, "top vlow adder hi[8].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_co);
 		items->add(path, "top vlow adder hi[8].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_s);
 		items->add(path, "top vlow adder hi[8].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_c);
 		items->add(path, "top vlow adder hi[8].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_8_5d__2e_s_2e_q);
+		items->add(path, "top vl v stop", "src\000sgime_vcount.v:42.47-42.51\000", debug_eval_outline, p_top_2e_vl_2e_v_2e_stop);
 		items->add(path, "top vlow adder hi[9].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_9_5d__2e_h_2e_co);
 		items->add(path, "top vlow adder hi[9].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_9_5d__2e_h_2e_s);
 		items->add(path, "top vlow adder hi[9].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_8_5d__2e_h_2e_co);
 		items->add(path, "top vlow adder hi[9].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_9_5d__2e_s_2e_q);
-		items->add(path, "flatten\\top.\\vl.\\w.$gime_vcount.v:43$and$2280_Y", "src\000sgime_vcount.v:43.37-43.55\000", i_flatten_5c_top_2e__5c_vl_2e__5c_w_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top vl v out", "src\000sgime_vcount.v:42.60-42.63\000", debug_eval_outline, p_so_2e_vs__drv);
 		items->add(path, "top vlow adder hi[10].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_10_5d__2e_h_2e_co);
 		items->add(path, "top vlow adder hi[10].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_10_5d__2e_h_2e_s);
 		items->add(path, "top vlow adder hi[10].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_10_5d__2e_h_2e_c);
 		items->add(path, "top vlow adder hi[10].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_10_5d__2e_s_2e_q);
-		items->add(path, "top vl v prev", "src\000sgime_vcount.v:42.26-42.30\000", debug_eval_outline, p_so_2e_vs__drv);
-		items->add(path, "top vl v rst", "src\000sgime_vcount.v:42.32-42.35\000", debug_alias(), p_rst);
 		items->add(path, "top vlow adder hi[11].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_11_5d__2e_h_2e_co);
 		items->add(path, "top vlow adder hi[11].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_11_5d__2e_h_2e_s);
 		items->add(path, "top vlow adder hi[11].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_11_5d__2e_h_2e_c);
 		items->add(path, "top vlow adder hi[11].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_11_5d__2e_s_2e_q);
-		items->add(path, "top vl v g", "src\000sgime_vcount.v:42.37-42.38\000", debug_eval_outline, p_top_2e_p__start);
-		items->add(path, "top mode coco", "src\000sgime_mode.v:6.17-6.21\000", debug_eval_outline, p_top_2e_mode_2e_coco);
-		items->add(path, "top mode bp", "src\000sgime_mode.v:7.17-7.19\000", debug_eval_outline, p_top_2e_mode_2e_bp);
-		items->add(path, "top mode ff99", "src\000sgime_mode.v:8.23-8.27\000", debug_eval_outline, p_top_2e_mode_2e_ff99);
 		items->add(path, "top vlow adder hi[12].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_12_5d__2e_h_2e_co);
 		items->add(path, "top vlow adder hi[12].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_12_5d__2e_h_2e_s);
 		items->add(path, "top vlow adder hi[12].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_12_5d__2e_h_2e_c);
 		items->add(path, "top vlow adder hi[12].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_12_5d__2e_s_2e_q);
+		items->add(path, "flatten\\top.\\vl.\\v.$gime_vcount.v:43$and$2286_Y", "src\000sgime_vcount.v:43.37-43.55\000", i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top vlow adder hi[13].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_co);
+		items->add(path, "top vlow adder hi[13].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_s);
+		items->add(path, "top vlow adder hi[13].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_c);
+		items->add(path, "top vlow adder hi[13].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_13_5d__2e_s_2e_q);
+		items->add(path, "top vl b prev", "src\000sgime_vcount.v:42.26-42.30\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
+		items->add(path, "top mode coco", "src\000sgime_mode.v:6.17-6.21\000", debug_eval_outline, p_top_2e_mode_2e_coco);
+		items->add(path, "top mode bp", "src\000sgime_mode.v:7.17-7.19\000", debug_eval_outline, p_top_2e_mode_2e_bp);
+		items->add(path, "top mode ff99", "src\000sgime_mode.v:8.23-8.27\000", debug_eval_outline, p_top_2e_mode_2e_ff99);
+		items->add(path, "top vlow adder hi[14].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_co);
+		items->add(path, "top vlow adder hi[14].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_s);
+		items->add(path, "top vlow adder hi[14].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_c);
+		items->add(path, "top vlow adder hi[14].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_14_5d__2e_s_2e_q);
 		items->add(path, "top mode ag", "src\000sgime_mode.v:9.17-9.19\000", debug_eval_outline, p_top_2e_mode_2e_ag);
 		items->add(path, "top mode gm", "src\000sgime_mode.v:10.23-10.25\000", debug_eval_outline, p_top_2e_mode_2e_gm);
 		items->add(path, "top mode v0", "src\000sgime_mode.v:11.17-11.19\000", debug_eval_outline, p_sb_2e_v0_2e_was);
 		items->add(path, "top mode coco3", "src\000sgime_mode.v:13.17-13.22\000", debug_eval_outline, p_top_2e_coco3);
 		items->add(path, "top mode text", "src\000sgime_mode.v:14.17-14.21\000", debug_eval_outline, p_top_2e_fa_2e_txt);
-		items->add(path, "top vlow adder hi[13].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_co);
-		items->add(path, "top vlow adder hi[13].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_s);
-		items->add(path, "top vlow adder hi[13].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_13_5d__2e_h_2e_c);
-		items->add(path, "top vlow adder hi[13].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_13_5d__2e_s_2e_q);
+		items->add(path, "top vlow adder hi[15].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_co);
+		items->add(path, "top vlow adder hi[15].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_s);
+		items->add(path, "top vlow adder hi[15].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_c);
+		items->add(path, "top vlow adder hi[15].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_15_5d__2e_s_2e_q);
 		items->add(path, "top mode attr_en", "src\000sgime_mode.v:15.17-15.24\000", debug_eval_outline, p_top_2e_fa_2e_attr);
 		items->add(path, "top mode graphics", "src\000sgime_mode.v:16.17-16.25\000", debug_eval_outline, p_top_2e_bs_2e_gfx);
 		items->add(path, "top mode hres", "src\000sgime_mode.v:18.23-18.27\000", debug_eval_outline, p_top_2e_mode_2e_hres, 1);
 		items->add(path, "top mode cres1", "src\000sgime_mode.v:19.17-19.22\000", debug_eval_outline, p_top_2e_gc_2e_cres1);
 		items->add(path, "top mode x5", "src\000sgime_mode.v:20.17-20.19\000", debug_eval_outline, p_top_2e_hgt_2e_x5);
-		items->add(path, "top vlow adder hi[14].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_co);
-		items->add(path, "top vlow adder hi[14].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_s);
-		items->add(path, "top vlow adder hi[14].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_14_5d__2e_h_2e_c);
-		items->add(path, "top vlow adder hi[14].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_14_5d__2e_s_2e_q);
+		items->add(path, "top vlow adder hi[16].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_co);
+		items->add(path, "top vlow adder hi[16].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_s);
+		items->add(path, "top vlow adder hi[16].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_c);
+		items->add(path, "top vlow adder hi[16].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_16_5d__2e_s_2e_q);
 		items->add(path, "top mode g3", "src\000sgime_mode.v:25.10-25.12\000", debug_eval_outline, p_top_2e_mode_2e_g3);
 		items->add(path, "top mode g12", "src\000sgime_mode.v:26.10-26.13\000", debug_eval_outline, p_top_2e_mode_2e_g12);
 		items->add(path, "top mode cres_n", "src\000sgime_mode.v:31.10-31.16\000", debug_eval_outline, p_top_2e_mode_2e_cres__n);
 		items->add(path, "top mode not7", "src\000sgime_mode.v:32.10-32.14\000", debug_eval_outline, p_top_2e_mode_2e_not7);
 		items->add(path, "top mode old1_n", "src\000sgime_mode.v:33.10-33.16\000", debug_eval_outline, p_top_2e_mode_2e_old1__n);
-		items->add(path, "top vlow adder hi[15].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_co);
-		items->add(path, "top vlow adder hi[15].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_s);
-		items->add(path, "top vlow adder hi[15].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_15_5d__2e_h_2e_c);
-		items->add(path, "top vlow adder hi[15].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_15_5d__2e_s_2e_q);
+		items->add(path, "top vlow adder hi[17].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_co);
+		items->add(path, "top vlow adder hi[17].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_s);
+		items->add(path, "top vlow adder hi[17].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_c);
+		items->add(path, "top vlow adder hi[17].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_17_5d__2e_s_2e_q);
 		items->add(path, "top mode old2_n", "src\000sgime_mode.v:34.10-34.16\000", debug_eval_outline, p_top_2e_mode_2e_old2__n);
 		items->add(path, "top mode h1", "src\000sgime_mode.v:38.10-38.12\000", debug_eval_outline, p_top_2e_mode_2e_h1);
 		items->add(path, "top mode h2", "src\000sgime_mode.v:39.10-39.12\000", debug_eval_outline, p_top_2e_mode_2e_h2);
 		items->add(path, "top mode h3", "src\000sgime_mode.v:40.10-40.12\000", debug_eval_outline, p_top_2e_mode_2e_h3);
 		items->add(path, "top mode h0_a", "src\000sgime_mode.v:47.10-47.14\000", debug_eval_outline, p_top_2e_mode_2e_h0__a);
-		items->add(path, "top vlow adder hi[16].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_co);
-		items->add(path, "top vlow adder hi[16].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_s);
-		items->add(path, "top vlow adder hi[16].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_16_5d__2e_h_2e_c);
-		items->add(path, "top vlow adder hi[16].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_16_5d__2e_s_2e_q);
-		items->add(path, "top vl v start", "src\000sgime_vcount.v:42.40-42.45\000", debug_eval_outline, p_top_2e_vl_2e_v_2e_start);
-		items->add(path, "top vl v stop", "src\000sgime_vcount.v:42.47-42.51\000", debug_eval_outline, p_top_2e_vl_2e_v_2e_stop);
-		items->add(path, "top vl v out", "src\000sgime_vcount.v:42.60-42.63\000", debug_eval_outline, p_so_2e_vs__drv);
-		items->add(path, "top vlow adder hi[17].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_co);
-		items->add(path, "top vlow adder hi[17].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_s);
-		items->add(path, "top vlow adder hi[17].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_17_5d__2e_h_2e_c);
-		items->add(path, "top vlow adder hi[17].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_17_5d__2e_s_2e_q);
 		items->add(path, "top vlow adder hi[18].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_18_5d__2e_h_2e_co);
 		items->add(path, "top vlow adder hi[18].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_18_5d__2e_h_2e_s);
 		items->add(path, "top vlow adder hi[18].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_vlow_2e_adder_2e_hi_5b_18_5d__2e_h_2e_c);
 		items->add(path, "top vlow adder hi[18].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_18_5d__2e_s_2e_q);
-		items->add(path, "flatten\\top.\\vl.\\v.$gime_vcount.v:43$and$2280_Y", "src\000sgime_vcount.v:43.37-43.55\000", i_flatten_5c_top_2e__5c_vl_2e__5c_v_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top vl b rst", "src\000sgime_vcount.v:42.32-42.35\000", debug_alias(), p_rst);
+		items->add(path, "top vl b g", "src\000sgime_vcount.v:42.37-42.38\000", debug_eval_outline, p_top_2e_p__start);
+		items->add(path, "top vl b start", "src\000sgime_vcount.v:42.40-42.45\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_start);
+		items->add(path, "top vl b stop", "src\000sgime_vcount.v:42.47-42.51\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_stop);
+		items->add(path, "top vl b out", "src\000sgime_vcount.v:42.60-42.63\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
 		items->add(path, "top vlow st", "src\000sgime_refresh.v:11.17-11.19\000", debug_eval_outline, p_top_2e_vlow_2e_st, 3);
 		items->add(path, "top vlow sum", "src\000sgime_refresh.v:10.17-10.20\000", debug_eval_outline, p_top_2e_vlow_2e_sum, 1);
 		items->add(path, "top vlow a", "src\000sgime_refresh.v:9.108-9.109\000", debug_eval_outline, p_top_2e_vlow_2e_a, 1);
@@ -11585,8 +11597,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top vlow start", "src\000sgime_refresh.v:9.63-9.68\000", debug_eval_outline, p_top_2e_vlow_2e_start, 3);
 		items->add(path, "top vlow line", "src\000sgime_refresh.v:9.39-9.43\000", debug_eval_outline, p_top_2e_vlow_2e_line);
 		items->add(path, "top vlow vis", "src\000sgime_refresh.v:9.17-9.20\000", debug_eval_outline, p_top_2e_bl_2e_q__in);
-		items->add(path, "top vl b prev", "src\000sgime_vcount.v:42.26-42.30\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
-		items->add(path, "top vl b rst", "src\000sgime_vcount.v:42.32-42.35\000", debug_alias(), p_rst);
+		items->add(path, "flatten\\top.\\vl.\\b.$gime_vcount.v:43$and$2286_Y", "src\000sgime_vcount.v:43.37-43.55\000", i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2286__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "top ram w", "src\000sgime_ramctl.v:24.10-24.11\000", debug_eval_outline, p_top_2e_ram_2e_w);
 		items->add(path, "top ram g", "src\000sgime_ramctl.v:23.10-23.11\000", debug_eval_outline, p_top_2e_ram_2e_g);
 		items->add(path, "top ram c0", "src\000sgime_ramctl.v:20.10-20.12\000", debug_eval_outline, p_top_2e_ram_2e_c0);
@@ -11614,8 +11625,6 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top cs l2", "src\000sgime_ramctl.v:33.17-33.19\000", debug_eval_outline, p_top_2e_cs_2e_l2);
 		items->add(path, "top cs u", "src\000sgime_ramctl.v:32.22-32.23\000", debug_eval_outline, p_top_2e_cs_2e_u);
 		items->add(path, "top cs c16", "src\000sgime_ramctl.v:32.17-32.20\000", debug_eval_outline, p_top_2e_cs_2e_c16);
-		items->add(path, "top vl b g", "src\000sgime_vcount.v:42.37-42.38\000", debug_eval_outline, p_top_2e_p__start);
-		items->add(path, "top vl b start", "src\000sgime_vcount.v:42.40-42.45\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_start);
 		items->add(path, "top zm v", "src\000sgime_zmux.v:15.16-15.17\000", debug_eval_outline, p_top_2e_zm_2e_v);
 		items->add(path, "top zm c", "src\000sgime_zmux.v:14.16-14.17\000", debug_eval_outline, p_top_2e_zm_2e_c);
 		items->add(path, "top zm z", "src\000sgime_zmux.v:13.24-13.25\000", debug_alias(), p_z);
@@ -11623,8 +11632,9 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top zm cpu", "src\000sgime_zmux.v:11.24-11.27\000", debug_eval_outline, p_top_2e_zm_2e_cpu, 1);
 		items->add(path, "top zm s2", "src\000sgime_zmux.v:10.24-10.26\000", debug_eval_outline, p_top_2e_bl_2e_ck);
 		items->add(path, "top zm s1", "src\000sgime_zmux.v:9.24-9.26\000", debug_eval_outline, p_top_2e_zm_2e_s1);
-		items->add(path, "top vl b stop", "src\000sgime_vcount.v:42.47-42.51\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_stop);
-		items->add(path, "top vl b out", "src\000sgime_vcount.v:42.60-42.63\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
+		items->add(path, "top pl ck", "src\000sgime_hcount.v:20.26-20.28\000", debug_eval_outline, p_top_2e_bl_2e_ck);
+		items->add(path, "top vl u line", "src\000sgime_vcount.v:6.32-6.36\000", debug_alias(), p_top_2e_line);
+		items->add(path, "top vl u h50", "src\000sgime_vcount.v:6.44-6.47\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_h50);
 		items->add(path, "top fa t64a", "src\000sgime_fetch.v:22.10-22.14\000", debug_eval_outline, p_top_2e_fa_2e_t64a);
 		items->add(path, "top fa t64", "src\000sgime_fetch.v:21.10-21.13\000", debug_eval_outline, p_top_2e_fa_2e_t64);
 		items->add(path, "top fa t32a", "src\000sgime_fetch.v:20.10-20.14\000", debug_eval_outline, p_top_2e_fa_2e_t32a);
@@ -11642,11 +11652,9 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top fa c128", "src\000sgime_fetch.v:6.27-6.31\000", debug_eval_outline, p_top_2e_fa_2e_c128);
 		items->add(path, "top fa c64", "src\000sgime_fetch.v:6.22-6.25\000", debug_eval_outline, p_top_2e_fa_2e_c64);
 		items->add(path, "top fa c32", "src\000sgime_fetch.v:6.17-6.20\000", debug_eval_outline, p_top_2e_fa_2e_c32);
-		items->add(path, "flatten\\top.\\vl.\\b.$gime_vcount.v:43$and$2280_Y", "src\000sgime_vcount.v:43.37-43.55\000", i_flatten_5c_top_2e__5c_vl_2e__5c_b_2e__24_gime__vcount_2e_v_3a_43_24_and_24_2280__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
-		items->add(path, "flatten\\top.\\pl.$gime_hcount.v:21$and$1008_Y", "src\000sgime_hcount.v:21.17-21.42\000", i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1008__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
-		items->add(path, "top rln rst_n", "src\000sgime_reset.v:18.31-18.36\000", debug_eval_outline, p_top_2e_rln_2e_rst__n);
-		items->add(path, "top rln ck16", "src\000sgime_reset.v:18.38-18.42\000", debug_eval_outline, p_top_2e_rln_2e_ck16);
-		items->add(path, "top rln ck32", "src\000sgime_reset.v:18.44-18.48\000", debug_eval_outline, p_top_2e_rln_2e_ck32);
+		items->add(path, "top vl u lpf", "src\000sgime_vcount.v:6.61-6.64\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_lpf);
+		items->add(path, "top vl u last_n", "src\000sgime_vcount.v:7.27-7.33\000", debug_eval_outline, p_top_2e_vl_2e_last__n);
+		items->add(path, "top vl u first", "src\000sgime_vcount.v:7.35-7.40\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_stop);
 		items->add(path, "top fb t64b", "src\000sgime_fetch.v:45.10-45.14\000", debug_eval_outline, p_top_2e_fb_2e_t64b);
 		items->add(path, "top fb t32b", "src\000sgime_fetch.v:44.10-44.14\000", debug_eval_outline, p_top_2e_fb_2e_t32b);
 		items->add(path, "top fb t64c", "src\000sgime_fetch.v:41.10-41.14\000", debug_eval_outline, p_top_2e_fb_2e_t64c);
@@ -11664,15 +11672,12 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top fb c128", "src\000sgime_fetch.v:30.27-30.31\000", debug_eval_outline, p_top_2e_fb_2e_c128);
 		items->add(path, "top fb c64", "src\000sgime_fetch.v:30.22-30.25\000", debug_eval_outline, p_top_2e_fb_2e_c64);
 		items->add(path, "top fb c32", "src\000sgime_fetch.v:30.17-30.20\000", debug_eval_outline, p_top_2e_fb_2e_c32);
-		items->add(path, "top rln line_n", "src\000sgime_reset.v:18.61-18.67\000", p_top_2e_rln_2e_line__n, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "top rln ck_n", "src\000sgime_reset.v:19.8-19.12\000", debug_eval_outline, p_top_2e_rln_2e_ck__n);
-		items->add(path, "top vl u line", "src\000sgime_vcount.v:6.32-6.36\000", debug_alias(), p_top_2e_line);
-		items->add(path, "top rln first", "src\000sgime_reset.v:21.7-21.12\000", p_top_2e_rln_2e_first, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "top vl u h50", "src\000sgime_vcount.v:6.44-6.47\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_h50);
-		items->add(path, "top vl u lpf", "src\000sgime_vcount.v:6.61-6.64\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_lpf);
-		items->add(path, "top vl u last_n", "src\000sgime_vcount.v:7.27-7.33\000", debug_eval_outline, p_top_2e_vl_2e_last__n);
-		items->add(path, "top vl u first", "src\000sgime_vcount.v:7.35-7.40\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_stop);
-		items->add(path, "top ring h", "src\000sring_taps.v:5.31-5.32\000", debug_eval_outline, p_top_2e_ring_2e_h);
+		items->add(path, "top vl u final_", "src\000sgime_vcount.v:7.42-7.48\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_start);
+		items->add(path, "top vl u b", "src\000sgime_vcount.v:8.14-8.15\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b);
+		items->add(path, "top vl u a", "src\000sgime_vcount.v:8.40-8.41\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a);
+		items->add(path, "top rln rst_n", "src\000sgime_reset.v:18.31-18.36\000", debug_eval_outline, p_top_2e_rln_2e_rst__n);
+		items->add(path, "top rln ck16", "src\000sgime_reset.v:18.38-18.42\000", debug_eval_outline, p_top_2e_rln_2e_ck16);
+		items->add(path, "top rln ck32", "src\000sgime_reset.v:18.44-18.48\000", debug_eval_outline, p_top_2e_rln_2e_ck32);
 		items->add(path, "top ld en_n", "src\000sgime_load.v:22.10-22.14\000", debug_eval_outline, p_top_2e_ld_2e_en__n);
 		items->add(path, "top ld b", "src\000sgime_load.v:21.10-21.11\000", debug_eval_outline, p_top_2e_ld_2e_b);
 		items->add(path, "top ld a", "src\000sgime_load.v:20.10-20.11\000", debug_eval_outline, p_top_2e_ld_2e_a);
@@ -11690,14 +11695,18 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top ld c32", "src\000sgime_load.v:6.17-6.20\000", debug_eval_outline, p_top_2e_ld_2e_c32);
 		items->add(path, "top ld n1", "src\000sgime_load.v:5.17-5.19\000", debug_eval_outline, p_top_2e_ld_2e_n1);
 		items->add(path, "top ld pulse_n", "src\000sgime_load.v:4.17-4.24\000", debug_eval_outline, p_top_2e_ld_2e_pulse__n);
+		items->add(path, "top rln line_n", "src\000sgime_reset.v:18.61-18.67\000", p_top_2e_rln_2e_line__n, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "top rln ck_n", "src\000sgime_reset.v:19.8-19.12\000", debug_eval_outline, p_top_2e_rln_2e_ck__n);
+		items->add(path, "top rln first", "src\000sgime_reset.v:21.7-21.12\000", p_top_2e_rln_2e_first, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "top vl u b0", "src\000sgime_vcount.v:21.8-21.10\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b0);
+		items->add(path, "top vl u b3", "src\000sgime_vcount.v:21.42-21.44\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b3);
+		items->add(path, "top vl u b4", "src\000sgime_vcount.v:21.74-21.76\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b4);
+		items->add(path, "top vl u b7", "src\000sgime_vcount.v:22.8-22.10\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b7);
+		items->add(path, "top ring h", "src\000sring_taps.v:5.31-5.32\000", debug_eval_outline, p_top_2e_ring_2e_h);
 		items->add(path, "top ring t1", "src\000sring_taps.v:5.41-5.43\000", debug_eval_outline, p_top_2e_ram_2e_t1);
 		items->add(path, "top ring l1", "src\000sring_taps.v:5.45-5.47\000", debug_eval_outline, p_top_2e_ram_2e_l1);
 		items->add(path, "top ring l2", "src\000sring_taps.v:5.49-5.51\000", debug_eval_outline, p_top_2e_cs_2e_l2);
 		items->add(path, "top ring t2", "src\000sring_taps.v:5.53-5.55\000", debug_eval_outline, p_top_2e_ram_2e_t2);
-		items->add(path, "top ring t3", "src\000sring_taps.v:5.57-5.59\000", debug_eval_outline, p_top_2e_t3);
-		items->add(path, "top ring t4", "src\000sring_taps.v:5.61-5.63\000", debug_eval_outline, p_top_2e_t4);
-		items->add(path, "top ring pulse_n", "src\000sring_taps.v:5.65-5.72\000", debug_eval_outline, p_top_2e_ld_2e_pulse__n);
-		items->add(path, "top vl u final_", "src\000sgime_vcount.v:7.42-7.48\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_start);
 		items->add(path, "top of i3", "src\000sgime_oldfont.v:28.10-28.12\000", debug_eval_outline, p_top_2e_of_2e_i3);
 		items->add(path, "top of i2", "src\000sgime_oldfont.v:27.10-27.12\000", debug_eval_outline, p_top_2e_of_2e_i2);
 		items->add(path, "top of i1", "src\000sgime_oldfont.v:26.10-26.12\000", debug_eval_outline, p_top_2e_of_2e_i1);
@@ -11716,15 +11725,17 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top of gm", "src\000sgime_oldfont.v:8.23-8.25\000", debug_eval_outline, p_top_2e_of_2e_gm);
 		items->add(path, "top of ag", "src\000sgime_oldfont.v:7.23-7.25\000", debug_eval_outline, p_top_2e_of_2e_ag);
 		items->add(path, "top of coco3", "src\000sgime_oldfont.v:6.23-6.28\000", debug_eval_outline, p_top_2e_coco3);
-		items->add(path, "top vl u b", "src\000sgime_vcount.v:8.14-8.15\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b);
-		items->add(path, "top vl u a", "src\000sgime_vcount.v:8.40-8.41\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a);
+		items->add(path, "top ring t3", "src\000sring_taps.v:5.57-5.59\000", debug_eval_outline, p_top_2e_t3);
+		items->add(path, "top ring t4", "src\000sring_taps.v:5.61-5.63\000", debug_eval_outline, p_top_2e_t4);
+		items->add(path, "top ring pulse_n", "src\000sring_taps.v:5.65-5.72\000", debug_eval_outline, p_top_2e_ld_2e_pulse__n);
+		items->add(path, "top vl u b8", "src\000sgime_vcount.v:22.39-22.41\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b8);
 		items->add(path, "top ts d", "src\000sgime_textshift.v:6.79-6.80\000", debug_eval_outline, p_top_2e_ts_2e_d);
 		items->add(path, "top ts q", "src\000sgime_textshift.v:6.63-6.64\000", debug_alias(), p_top_2e_sr);
 		items->add(path, "top ts p", "src\000sgime_textshift.v:6.48-6.49\000", debug_eval_outline, p_top_2e_ts_2e_p);
 		items->add(path, "top ts load", "src\000sgime_textshift.v:6.30-6.34\000", debug_eval_outline, p_top_2e_load);
-		items->add(path, "top vl u b0", "src\000sgime_vcount.v:21.8-21.10\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b0);
-		items->add(path, "top rdv rst_n", "src\000sgime_reset.v:14.30-14.35\000", debug_eval_outline, p_top_2e_rdv_2e_rst__n);
-		items->add(path, "top rdv test_pin", "src\000sgime_reset.v:14.37-14.45\000", debug_alias(), p_test__pin);
+		items->add(path, "top vl u b9", "src\000sgime_vcount.v:22.72-22.74\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b9);
+		items->add(path, "top vl u b14", "src\000sgime_vcount.v:22.104-22.107\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b14);
+		items->add(path, "top vl u a1", "src\000sgime_vcount.v:23.8-23.10\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a1);
 		items->add(path, "top tp u2", "src\000sgime_textpixel.v:25.10-25.12\000", debug_eval_outline, p_top_2e_tp_2e_u2);
 		items->add(path, "top tp u1", "src\000sgime_textpixel.v:24.10-24.12\000", debug_eval_outline, p_top_2e_tp_2e_u1);
 		items->add(path, "top tp p3", "src\000sgime_textpixel.v:23.10-23.12\000", debug_eval_outline, p_top_2e_tp_2e_p3);
@@ -11741,10 +11752,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top tp pixel", "src\000sgime_textpixel.v:8.17-8.22\000", debug_eval_outline, p_top_2e_tp_2e_pixel);
 		items->add(path, "top tp reset_n", "src\000sgime_textpixel.v:7.17-7.24\000", debug_eval_outline, p_top_2e_tp_2e_reset__n);
 		items->add(path, "top tp row3", "src\000sgime_textpixel.v:6.17-6.21\000", debug_alias(), p_top_2e_rc_5b_3_5d__2e_s_2e_q);
-		items->add(path, "top rdv div_n", "src\000sgime_reset.v:14.54-14.59\000", debug_eval_outline, p_top_2e_div__n);
-		items->add(path, "top vl u b3", "src\000sgime_vcount.v:21.42-21.44\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b3);
+		items->add(path, "top vl u a2", "src\000sgime_vcount.v:23.41-23.43\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a2);
 		items->add(path, "top bs d", "src\000sgime_fetch.v:57.23-57.24\000", debug_eval_outline, p_top_2e_bs_2e_d);
-		items->add(path, "top vl u b4", "src\000sgime_vcount.v:21.74-21.76\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b4);
 		items->add(path, "top bs third", "src\000sgime_fetch.v:55.23-55.28\000", debug_alias(), p_top_2e_third);
 		items->add(path, "top bs first", "src\000sgime_fetch.v:54.23-54.28\000", debug_alias(), p_top_2e_first);
 		items->add(path, "top bs gfx", "src\000sgime_fetch.v:53.23-53.26\000", debug_eval_outline, p_top_2e_bs_2e_gfx);
@@ -11767,18 +11776,16 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top gs n by4", "src\000sgime_gfx.v:38.16-38.19\000", debug_eval_outline, p_top_2e_gs_2e_n_2e_by4);
 		items->add(path, "top gs n by2", "src\000sgime_gfx.v:39.16-39.19\000", debug_eval_outline, p_top_2e_gs_2e_n_2e_by2);
 		items->add(path, "top gs n by1", "src\000sgime_gfx.v:40.16-40.19\000", debug_eval_outline, p_top_2e_gs_2e_n_2e_by1);
-		items->add(path, "top vl u b7", "src\000sgime_vcount.v:22.8-22.10\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b7);
-		items->add(path, "top vl u b8", "src\000sgime_vcount.v:22.39-22.41\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b8);
-		items->add(path, "top vl u b9", "src\000sgime_vcount.v:22.72-22.74\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b9);
-		items->add(path, "top vl u b14", "src\000sgime_vcount.v:22.104-22.107\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_b14);
-		items->add(path, "top vl u a1", "src\000sgime_vcount.v:23.8-23.10\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a1);
-		items->add(path, "top vl u a2", "src\000sgime_vcount.v:23.41-23.43\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a2);
 		items->add(path, "top vl u a3", "src\000sgime_vcount.v:23.74-23.76\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a3);
 		items->add(path, "top vl u a4", "src\000sgime_vcount.v:24.8-24.10\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a4);
+		items->add(path, "top rdv rst_n", "src\000sgime_reset.v:14.30-14.35\000", debug_eval_outline, p_top_2e_rdv_2e_rst__n);
+		items->add(path, "top rdv test_pin", "src\000sgime_reset.v:14.37-14.45\000", debug_alias(), p_test__pin);
+		items->add(path, "top rdv div_n", "src\000sgime_reset.v:14.54-14.59\000", debug_eval_outline, p_top_2e_div__n);
 		items->add(path, "top vl u a14", "src\000sgime_vcount.v:24.41-24.44\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a14);
 		items->add(path, "top vl u a15", "src\000sgime_vcount.v:24.65-24.68\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a15);
 		items->add(path, "top vl u a16", "src\000sgime_vcount.v:25.8-25.11\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a16);
 		items->add(path, "top vl u a17", "src\000sgime_vcount.v:25.32-25.35\000", debug_eval_outline, p_top_2e_vl_2e_u_2e_a17);
+		items->add(path, "top pl start_dly", "src\000sgime_hcount.v:20.30-20.39\000", debug_alias(), p_top_2e_ps2);
 		items->add(path, "top gs next", "src\000sgime_gfx.v:53.16-53.20\000", debug_eval_outline, p_top_2e_gs_2e_next);
 		items->add(path, "top gs q", "src\000sgime_gfx.v:51.23-51.24\000", p_top_2e_gs_2e_q, 0, debug_item::DRIVEN_SYNC);
 		static const value<1> const_p_top_2e_gs_2e_fill = value<1>{0u};
@@ -11789,6 +11796,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top gs d", "src\000sgime_gfx.v:49.23-49.24\000", debug_eval_outline, p_top_2e_bs_2e_d);
 		items->add(path, "top gs clear_n", "src\000sgime_gfx.v:48.17-48.24\000", debug_eval_outline, p_top_2e_gs_2e_clear__n);
 		items->add(path, "top gs clk", "src\000sgime_gfx.v:47.17-47.20\000", debug_alias(), p_top_2e_dot);
+		items->add(path, "top pl stop", "src\000sgime_hcount.v:20.41-20.45\000", debug_eval_outline, p_top_2e_pl_2e_stop);
 		items->add(path, "top gc gfx3_n", "src\000sgime_gfx.v:65.23-65.29\000", debug_eval_outline, p_top_2e_g3);
 		items->add(path, "top gc gfx2_n", "src\000sgime_gfx.v:64.23-64.29\000", debug_eval_outline, p_top_2e_tc_2e_other2__n);
 		items->add(path, "top gc gfx1_n", "src\000sgime_gfx.v:63.23-63.29\000", debug_eval_outline, p_top_2e_tc_2e_other1__n);
@@ -11798,6 +11806,9 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top gc coco3", "src\000sgime_gfx.v:61.27-61.32\000", debug_eval_outline, p_top_2e_coco3);
 		items->add(path, "top gc graphics", "src\000sgime_gfx.v:61.17-61.25\000", debug_eval_outline, p_top_2e_bs_2e_gfx);
 		items->add(path, "top gc q", "src\000sgime_gfx.v:60.23-60.24\000", debug_eval_outline, p_top_2e_gc_2e_q);
+		items->add(path, "top pl clear_n", "src\000sgime_hcount.v:20.47-20.54\000", debug_alias(), p_top_2e_rln_2e_line__n);
+		items->add(path, "top pl q_in", "src\000sgime_hcount.v:20.62-20.66\000", debug_eval_outline, p_top_2e_pl_2e_q__in);
+		items->add(path, "top pl qn_in", "src\000sgime_hcount.v:20.68-20.73\000", debug_eval_outline, p_top_2e_hgt_2e_p__idle);
 		items->add(path, "top ss left", "src\000sgime_semiside.v:12.17-12.21\000", debug_eval_outline, p_top_2e_left);
 		items->add(path, "top ss z_next", "src\000sgime_semiside.v:11.24-11.30\000", debug_eval_outline, p_top_2e_side__next);
 		items->add(path, "top ss z_clk", "src\000sgime_semiside.v:11.17-11.22\000", debug_eval_outline, p_top_2e_side__ck);
@@ -11807,13 +11818,9 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top ss c32", "src\000sgime_semiside.v:9.17-9.20\000", debug_eval_outline, p_top_2e_ss_2e_c32);
 		items->add(path, "top ss ring", "src\000sgime_semiside.v:8.17-8.21\000", debug_eval_outline, p_top_2e_cs_2e_l2);
 		items->add(path, "top ss pulse_n", "src\000sgime_semiside.v:7.17-7.24\000", debug_eval_outline, p_top_2e_ld_2e_pulse__n);
-		items->add(path, "top hgt h", "src\000sgime_hcount.v:7.32-7.33\000", debug_alias(), p_top_2e_h);
-		items->add(path, "top hgt x5", "src\000sgime_hcount.v:7.41-7.43\000", debug_eval_outline, p_top_2e_hgt_2e_x5);
-		items->add(path, "top hgt p_idle", "src\000sgime_hcount.v:7.45-7.51\000", debug_eval_outline, p_top_2e_hgt_2e_p__idle);
-		items->add(path, "top hgt p_start", "src\000sgime_hcount.v:7.60-7.67\000", debug_eval_outline, p_top_2e_p__start);
-		items->add(path, "top hgt p_end", "src\000sgime_hcount.v:7.69-7.74\000", debug_eval_outline, p_top_2e_pl_2e_stop);
-		items->add(path, "top hgt b_start", "src\000sgime_hcount.v:7.76-7.83\000", debug_eval_outline, p_top_2e_bl_2e_start__dly);
-		items->add(path, "top hgt b_end", "src\000sgime_hcount.v:7.85-7.90\000", debug_eval_outline, p_top_2e_bl_2e_stop);
+		items->add(path, "top pl q", "src\000sgime_hcount.v:20.82-20.83\000", debug_eval_outline, p_top_2e_pl_2e_q__in);
+		items->add(path, "top pl qn", "src\000sgime_hcount.v:20.85-20.87\000", debug_eval_outline, p_top_2e_hgt_2e_p__idle);
+		items->add(path, "flatten\\top.\\pl.$gime_hcount.v:21$and$1014_Y", "src\000sgime_hcount.v:21.17-21.42\000", i_flatten_5c_top_2e__5c_pl_2e__24_gime__hcount_2e_v_3a_21_24_and_24_1014__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "top ot d1", "src\000sgime_oldtext.v:39.10-39.12\000", debug_eval_outline, p_top_2e_ot_2e_d1);
 		items->add(path, "top ot d0", "src\000sgime_oldtext.v:38.10-38.12\000", debug_eval_outline, p_top_2e_ot_2e_d0);
 		items->add(path, "top ot c1", "src\000sgime_oldtext.v:34.10-34.12\000", debug_eval_outline, p_top_2e_ot_2e_c1);
@@ -11834,10 +11841,9 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top ot attr_en", "src\000sgime_oldtext.v:9.17-9.24\000", debug_eval_outline, p_top_2e_fa_2e_attr);
 		items->add(path, "top ot text", "src\000sgime_oldtext.v:8.17-8.21\000", debug_eval_outline, p_top_2e_fa_2e_txt);
 		items->add(path, "top ot coco3", "src\000sgime_oldtext.v:7.17-7.22\000", debug_eval_outline, p_top_2e_coco3);
-		items->add(path, "top hgt c", "src\000sgime_hcount.v:8.8-8.9\000", debug_eval_outline, p_top_2e_hgt_2e_c);
-		items->add(path, "top hgt d", "src\000sgime_hcount.v:9.8-9.9\000", debug_eval_outline, p_top_2e_hgt_2e_d);
-		items->add(path, "top hgt a", "src\000sgime_hcount.v:11.8-11.9\000", debug_eval_outline, p_top_2e_hgt_2e_a);
-		items->add(path, "top hgt b", "src\000sgime_hcount.v:12.8-12.9\000", debug_eval_outline, p_top_2e_hgt_2e_b);
+		items->add(path, "top rate c3", "src\000sgime_dotclock.v:28.10-28.12\000", debug_eval_outline, p_top_2e_rate_2e_c3);
+		items->add(path, "top hgt h", "src\000sgime_hcount.v:7.32-7.33\000", debug_alias(), p_top_2e_h);
+		items->add(path, "top hgt x5", "src\000sgime_hcount.v:7.41-7.43\000", debug_eval_outline, p_top_2e_hgt_2e_x5);
 		items->add(path, "top os d_lr", "src\000sgime_oldsemi.v:40.10-40.14\000", debug_eval_outline, p_top_2e_os_2e_d__lr);
 		items->add(path, "top os d_ll", "src\000sgime_oldsemi.v:39.10-39.14\000", debug_eval_outline, p_top_2e_os_2e_d__ll);
 		items->add(path, "top os d_ur", "src\000sgime_oldsemi.v:38.10-38.14\000", debug_eval_outline, p_top_2e_os_2e_d__ur);
@@ -11863,6 +11869,9 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top os r", "src\000sgime_oldsemi.v:9.23-9.24\000", debug_alias(), p_top_2e_rb);
 		items->add(path, "top os ag", "src\000sgime_oldsemi.v:8.17-8.19\000", debug_eval_outline, p_top_2e_os_2e_ag);
 		items->add(path, "top os coco3", "src\000sgime_oldsemi.v:7.17-7.22\000", debug_eval_outline, p_top_2e_coco3);
+		items->add(path, "top hgt p_idle", "src\000sgime_hcount.v:7.45-7.51\000", debug_eval_outline, p_top_2e_hgt_2e_p__idle);
+		items->add(path, "top hgt p_start", "src\000sgime_hcount.v:7.60-7.67\000", debug_eval_outline, p_top_2e_p__start);
+		items->add(path, "top hgt p_end", "src\000sgime_hcount.v:7.69-7.74\000", debug_eval_outline, p_top_2e_pl_2e_stop);
 		items->add(path, "top og0 s1", "src\000sgime_oldgfx.v:15.10-15.12\000", debug_eval_outline, p_top_2e_og0_2e_s1);
 		items->add(path, "top og0 p1", "src\000sgime_oldgfx.v:14.10-14.12\000", debug_eval_outline, p_top_2e_og0_2e_p1);
 		items->add(path, "top og0 two", "src\000sgime_oldgfx.v:13.10-13.13\000", debug_eval_outline, p_top_2e_og0_2e_two);
@@ -11874,6 +11883,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top og0 gm0", "src\000sgime_oldgfx.v:5.17-5.20\000", debug_eval_outline, p_top_2e_og0_2e_gm0);
 		items->add(path, "top og0 graphics", "src\000sgime_oldgfx.v:4.24-4.32\000", debug_eval_outline, p_top_2e_bs_2e_gfx);
 		items->add(path, "top og0 coco3", "src\000sgime_oldgfx.v:4.17-4.22\000", debug_eval_outline, p_top_2e_coco3);
+		items->add(path, "top hgt b_start", "src\000sgime_hcount.v:7.76-7.83\000", debug_eval_outline, p_top_2e_bl_2e_start__dly);
 		items->add(path, "top tc f3", "src\000sgime_textcolor.v:51.10-51.12\000", debug_eval_outline, p_top_2e_tc_2e_f3);
 		items->add(path, "top tc unused_f2x", "src\000sgime_textcolor.v:47.10-47.20\000", debug_eval_outline, p_top_2e_tc_2e_unused__f2x);
 		items->add(path, "top tc unused_b2x", "src\000sgime_textcolor.v:46.10-46.20\000", debug_eval_outline, p_top_2e_tc_2e_unused__b2x);
@@ -11904,34 +11914,41 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top tc coco3", "src\000sgime_textcolor.v:7.17-7.22\000", debug_eval_outline, p_top_2e_coco3);
 		items->add(path, "top tc invert", "src\000sgime_textcolor.v:6.17-6.23\000", debug_eval_outline, p_top_2e_invert);
 		items->add(path, "top tc fg", "src\000sgime_textcolor.v:5.17-5.19\000", debug_eval_outline, p_top_2e_fg);
-		items->add(path, "top bd o ag", "src\000sgime_border.v:13.29-13.31\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_ag);
-		items->add(path, "top bd o gm2", "src\000sgime_border.v:13.33-13.36\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_gm2);
-		items->add(path, "top bd o gm1", "src\000sgime_border.v:13.38-13.41\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_gm1);
-		items->add(path, "top bd o css", "src\000sgime_border.v:13.43-13.46\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_css);
-		items->add(path, "top bd o blue_n", "src\000sgime_border.v:13.55-13.61\000", debug_eval_outline, p_top_2e_bd_2e_bn);
-		items->add(path, "top bd o green_lo_n", "src\000sgime_border.v:13.63-13.73\000", debug_eval_outline, p_top_2e_bd_2e_gln);
-		items->add(path, "top bd o green_hi_n", "src\000sgime_border.v:13.75-13.85\000", debug_eval_outline, p_top_2e_bd_2e_ghn);
-		items->add(path, "top bd o lo", "src\000sgime_border.v:16.8-16.10\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_lo);
-		items->add(path, "top bd o hi", "src\000sgime_border.v:18.8-18.10\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_hi);
-		items->add(path, "top bd sel_n", "src\000sgime_border.v:37.14-37.19\000", debug_eval_outline, p_top_2e_bd_2e_sel__n);
-		items->add(path, "top bd old_n", "src\000sgime_border.v:36.14-36.19\000", debug_eval_outline, p_top_2e_bd_2e_old__n);
-		items->add(path, "top bd ghn", "src\000sgime_border.v:33.17-33.20\000", debug_eval_outline, p_top_2e_bd_2e_ghn);
-		items->add(path, "top bd gln", "src\000sgime_border.v:33.12-33.15\000", debug_eval_outline, p_top_2e_bd_2e_gln);
-		items->add(path, "top bd bn", "src\000sgime_border.v:33.8-33.10\000", debug_eval_outline, p_top_2e_bd_2e_bn);
-		items->add(path, "top bd blank", "src\000sgime_border.v:31.16-31.21\000", debug_eval_outline, p_top_2e_cg_2e_blank);
-		items->add(path, "top bd inside", "src\000sgime_border.v:30.16-30.22\000", debug_eval_outline, p_top_2e_ro_2e_inside);
-		items->add(path, "top bd colour", "src\000sgime_border.v:29.16-29.22\000", debug_eval_outline, p_top_2e_ro_2e_border);
-		items->add(path, "top bd vborder", "src\000sgime_border.v:28.25-28.32\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
-		items->add(path, "top bd hborder", "src\000sgime_border.v:28.16-28.23\000", debug_eval_outline, p_top_2e_bd_2e_hborder);
-		items->add(path, "top bd vblank", "src\000sgime_border.v:27.16-27.22\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
-		items->add(path, "top bd hblank", "src\000sgime_border.v:26.16-26.22\000", debug_eval_outline, p_top_2e_bd_2e_hblank);
-		items->add(path, "top bd old_red_n", "src\000sgime_border.v:25.35-25.44\000", debug_eval_outline, p_top_2e_bd_2e_old__red__n);
-		items->add(path, "top bd css", "src\000sgime_border.v:25.30-25.33\000", debug_eval_outline, p_top_2e_bd_2e_css);
-		items->add(path, "top bd gm1", "src\000sgime_border.v:25.25-25.28\000", debug_eval_outline, p_top_2e_bd_2e_gm1);
-		items->add(path, "top bd gm2", "src\000sgime_border.v:25.20-25.23\000", debug_eval_outline, p_top_2e_bd_2e_gm2);
-		items->add(path, "top bd ag", "src\000sgime_border.v:25.16-25.18\000", debug_eval_outline, p_top_2e_bd_2e_ag);
-		items->add(path, "top bd coco", "src\000sgime_border.v:24.16-24.20\000", debug_eval_outline, p_top_2e_bd_2e_coco);
-		items->add(path, "top bd ff9a", "src\000sgime_border.v:23.16-23.20\000", debug_alias(), p_ff9a);
+		items->add(path, "top bd o ag", "src\000sgime_border.v:12.29-12.31\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_ag);
+		items->add(path, "top bd o gm2", "src\000sgime_border.v:12.33-12.36\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_gm2);
+		items->add(path, "top bd o gm1", "src\000sgime_border.v:12.38-12.41\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_gm1);
+		items->add(path, "top bd o css", "src\000sgime_border.v:12.43-12.46\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_css);
+		items->add(path, "top bd o blue_n", "src\000sgime_border.v:12.55-12.61\000", debug_eval_outline, p_top_2e_bd_2e_bn);
+		items->add(path, "top bd o green_lo_n", "src\000sgime_border.v:12.63-12.73\000", debug_eval_outline, p_top_2e_bd_2e_gln);
+		items->add(path, "top bd o green_hi_n", "src\000sgime_border.v:12.75-12.85\000", debug_eval_outline, p_top_2e_bd_2e_ghn);
+		items->add(path, "top bd o red_n", "src\000sgime_border.v:12.87-12.92\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_red__n);
+		items->add(path, "top bd o lo", "src\000sgime_border.v:15.8-15.10\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_lo);
+		items->add(path, "top bd o hi", "src\000sgime_border.v:17.8-17.10\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_hi);
+		items->add(path, "top bd o r1", "src\000sgime_border.v:19.8-19.10\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_r1);
+		items->add(path, "top bd o r2", "src\000sgime_border.v:20.8-20.10\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_r2);
+		items->add(path, "top hgt b_end", "src\000sgime_hcount.v:7.85-7.90\000", debug_eval_outline, p_top_2e_bl_2e_stop);
+		items->add(path, "top hgt c", "src\000sgime_hcount.v:8.8-8.9\000", debug_eval_outline, p_top_2e_hgt_2e_c);
+		items->add(path, "top hgt d", "src\000sgime_hcount.v:9.8-9.9\000", debug_eval_outline, p_top_2e_hgt_2e_d);
+		items->add(path, "top hgt a", "src\000sgime_hcount.v:11.8-11.9\000", debug_eval_outline, p_top_2e_hgt_2e_a);
+		items->add(path, "top bd sel_n", "src\000sgime_border.v:39.14-39.19\000", debug_eval_outline, p_top_2e_bd_2e_sel__n);
+		items->add(path, "top bd old_n", "src\000sgime_border.v:38.14-38.19\000", debug_eval_outline, p_top_2e_bd_2e_old__n);
+		items->add(path, "top bd rn", "src\000sgime_border.v:35.22-35.24\000", debug_eval_outline, p_top_2e_bd_2e_o_2e_red__n);
+		items->add(path, "top bd ghn", "src\000sgime_border.v:35.17-35.20\000", debug_eval_outline, p_top_2e_bd_2e_ghn);
+		items->add(path, "top bd gln", "src\000sgime_border.v:35.12-35.15\000", debug_eval_outline, p_top_2e_bd_2e_gln);
+		items->add(path, "top bd bn", "src\000sgime_border.v:35.8-35.10\000", debug_eval_outline, p_top_2e_bd_2e_bn);
+		items->add(path, "top bd blank", "src\000sgime_border.v:33.16-33.21\000", debug_eval_outline, p_top_2e_cg_2e_blank);
+		items->add(path, "top bd inside", "src\000sgime_border.v:32.16-32.22\000", debug_eval_outline, p_top_2e_ro_2e_inside);
+		items->add(path, "top bd colour", "src\000sgime_border.v:31.16-31.22\000", debug_eval_outline, p_top_2e_ro_2e_border);
+		items->add(path, "top bd vborder", "src\000sgime_border.v:30.25-30.32\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
+		items->add(path, "top bd hborder", "src\000sgime_border.v:30.16-30.23\000", debug_eval_outline, p_top_2e_bd_2e_hborder);
+		items->add(path, "top bd vblank", "src\000sgime_border.v:29.16-29.22\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
+		items->add(path, "top bd hblank", "src\000sgime_border.v:28.16-28.22\000", debug_eval_outline, p_top_2e_bd_2e_hblank);
+		items->add(path, "top bd css", "src\000sgime_border.v:27.30-27.33\000", debug_eval_outline, p_top_2e_bd_2e_css);
+		items->add(path, "top bd gm1", "src\000sgime_border.v:27.25-27.28\000", debug_eval_outline, p_top_2e_bd_2e_gm1);
+		items->add(path, "top bd gm2", "src\000sgime_border.v:27.20-27.23\000", debug_eval_outline, p_top_2e_bd_2e_gm2);
+		items->add(path, "top bd ag", "src\000sgime_border.v:27.16-27.18\000", debug_eval_outline, p_top_2e_bd_2e_ag);
+		items->add(path, "top bd coco", "src\000sgime_border.v:26.16-26.20\000", debug_eval_outline, p_top_2e_bd_2e_coco);
+		items->add(path, "top bd ff9a", "src\000sgime_border.v:25.16-25.20\000", debug_alias(), p_ff9a);
 		items->add(path, "top ro v", "src\000sgime_rgbout.v:22.14-22.15\000", debug_eval_outline, p_top_2e_cg_2e_pal);
 		items->add(path, "top ro q", "src\000sgime_rgbout.v:20.13-20.14\000", p_top_2e_ro_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top ro b", "src\000sgime_rgbout.v:17.22-17.23\000", debug_eval_outline, p_top_2e_ro_2e_b);
@@ -11942,11 +11959,12 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top ro inside", "src\000sgime_rgbout.v:14.16-14.22\000", debug_eval_outline, p_top_2e_ro_2e_inside);
 		items->add(path, "top ro rst", "src\000sgime_rgbout.v:13.16-13.19\000", debug_alias(), p_rst);
 		items->add(path, "top ro clk", "src\000sgime_rgbout.v:12.16-12.19\000", debug_alias(), p_top_2e_dot);
+		items->add(path, "top hgt b", "src\000sgime_hcount.v:12.8-12.9\000", debug_eval_outline, p_top_2e_hgt_2e_b);
 		items->add(path, "top bg close_n", "src\000sgime_hline.v:49.69-49.76\000", debug_eval_outline, p_top_2e_bu_2e_close__n);
 		items->add(path, "top bg open_n", "src\000sgime_hline.v:49.61-49.67\000", debug_eval_outline, p_top_2e_bu_2e_open__n);
 		items->add(path, "top bg b_idle", "src\000sgime_hline.v:49.46-49.52\000", debug_eval_outline, p_top_2e_bd_2e_hblank);
 		items->add(path, "top bg h", "src\000sgime_hline.v:49.37-49.38\000", debug_alias(), p_top_2e_h);
-		items->add(path, "flatten\\top.\\bu.$gime_hline.v:54$and$1059_Y", "src\000sgime_hline.v:54.19-54.54\000", i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1059__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\top.\\bu.$gime_hline.v:54$and$1065_Y", "src\000sgime_hline.v:54.19-54.54\000", i_flatten_5c_top_2e__5c_bu_2e__24_gime__hline_2e_v_3a_54_24_and_24_1065__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "top bu win", "src\000sgime_hline.v:53.93-53.96\000", debug_eval_outline, p_top_2e_bu_2e_win__in);
 		items->add(path, "top bu shut", "src\000sgime_hline.v:53.87-53.91\000", debug_eval_outline, p_top_2e_bu_2e_shut__in);
 		items->add(path, "top bu win_in", "src\000sgime_hline.v:53.72-53.78\000", debug_eval_outline, p_top_2e_bu_2e_win__in);
@@ -11959,10 +11977,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top so hs_drv", "src\000sgime_hline.v:39.8-39.14\000", debug_alias(), p_top_2e_hs2);
 		items->add(path, "top so both_n", "src\000sgime_hline.v:36.8-36.14\000", debug_eval_outline, p_top_2e_so_2e_both__n);
 		items->add(path, "top so csync", "src\000sgime_hline.v:35.60-35.65\000", debug_eval_outline, p_top_2e_cg_2e_csync);
-		items->add(path, "top vstep u a", "src\000sgime_vcount.v:8.40-8.41\000", debug_eval_outline, p_top_2e_vstep_2e_u_2e_a);
 		items->add(path, "top so vs", "src\000sgime_hline.v:35.31-35.33\000", debug_eval_outline, p_so_2e_vs__drv);
 		items->add(path, "top so hs", "src\000sgime_hline.v:35.27-35.29\000", debug_alias(), p_top_2e_hs2);
-		items->add(path, "flatten\\top.\\hgt.$gime_hcount.v:10$reduce_and$986_Y", "src\000sgime_hcount.v:10.20-10.28\000", i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_986__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "top cg burst", "src\000sgime_composite.v:71.8-71.13\000", debug_eval_outline, p_top_2e_cg_2e_burst);
 		items->add(path, "top cg burst_on", "src\000sgime_composite.v:70.8-70.16\000", debug_eval_outline, p_top_2e_cg_2e_burst__on);
 		items->add(path, "top cg active", "src\000sgime_composite.v:69.8-69.14\000", debug_eval_outline, p_top_2e_cg_2e_active);
@@ -11981,7 +11997,6 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top cg mono", "src\000sgime_composite.v:41.70-41.74\000", debug_eval_outline, p_top_2e_cg_2e_mono);
 		items->add(path, "top cg pal", "src\000sgime_composite.v:41.59-41.62\000", debug_eval_outline, p_top_2e_cg_2e_pal);
 		items->add(path, "top cg line", "src\000sgime_composite.v:41.41-41.45\000", debug_eval_outline, p_top_2e_cg_2e_line);
-		items->add(path, "top vstep u b", "src\000sgime_vcount.v:8.14-8.15\000", debug_eval_outline, p_top_2e_vstep_2e_u_2e_b);
 		items->add(path, "top rc[0].s q", "src\000sgime86_top.v:9.59-9.60\000", p_top_2e_rc_5b_0_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top rc[0].s d", "src\000sgime86_top.v:9.45-9.46\000", debug_eval_outline, p_top_2e_rc_5b_0_5d__2e_s_2e_d);
 		items->add(path, "top rc[0].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_rc_5b_0_5d__2e_s_2e_clr__n);
@@ -11992,6 +12007,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top rc[1].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_rc_5b_1_5d__2e_s_2e_clr__n);
 		items->add(path, "top rc[1].s set_n", "src\000sgime86_top.v:9.31-9.36\000", debug_eval_outline, p_top_2e_rc_5b_1_5d__2e_s_2e_set__n);
 		items->add(path, "top rc[1].s ck", "src\000sgime86_top.v:9.27-9.29\000", debug_eval_outline, p_top_2e_rc_5b_1_5d__2e_s_2e_ck);
+		items->add(path, "top rate c2", "src\000sgime_dotclock.v:27.10-27.12\000", debug_eval_outline, p_top_2e_rate_2e_c2);
 		items->add(path, "top rc[2].s q", "src\000sgime86_top.v:9.59-9.60\000", p_top_2e_rc_5b_2_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top rc[2].s d", "src\000sgime86_top.v:9.45-9.46\000", debug_eval_outline, p_top_2e_rc_5b_2_5d__2e_s_2e_d);
 		items->add(path, "top rc[2].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_rc_5b_2_5d__2e_s_2e_clr__n);
@@ -12012,17 +12028,19 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top ad[4].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_ad_5b_4_5d__2e_s_2e_clr__n);
 		items->add(path, "top ad[4].s set_n", "src\000sgime86_top.v:9.31-9.36\000", debug_eval_outline, p_top_2e_ad_5b_4_5d__2e_s_2e_set__n);
 		items->add(path, "top ad[4].s ck", "src\000sgime86_top.v:9.27-9.29\000", p_top_2e_ad_5b_4_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
-		items->add(path, "top rate c3", "src\000sgime_dotclock.v:28.10-28.12\000", debug_eval_outline, p_top_2e_rate_2e_c3);
+		items->add(path, "top vstep u a", "src\000sgime_vcount.v:8.40-8.41\000", debug_eval_outline, p_top_2e_vstep_2e_u_2e_a);
 		items->add(path, "top ad[5].s q", "src\000sgime86_top.v:9.59-9.60\000", p_top_2e_ad_5b_5_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top ad[5].s d", "src\000sgime86_top.v:9.45-9.46\000", debug_eval_outline, p_top_2e_ad_5b_5_5d__2e_s_2e_d);
 		items->add(path, "top ad[5].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_ad_5b_5_5d__2e_s_2e_clr__n);
 		items->add(path, "top ad[5].s set_n", "src\000sgime86_top.v:9.31-9.36\000", debug_eval_outline, p_top_2e_ad_5b_5_5d__2e_s_2e_set__n);
 		items->add(path, "top ad[5].s ck", "src\000sgime86_top.v:9.27-9.29\000", p_top_2e_ad_5b_5_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\top.\\hgt.$gime_hcount.v:10$reduce_and$992_Y", "src\000sgime_hcount.v:10.20-10.28\000", i_flatten_5c_top_2e__5c_hgt_2e__24_gime__hcount_2e_v_3a_10_24_reduce__and_24_992__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "top ad[6].s q", "src\000sgime86_top.v:9.59-9.60\000", p_top_2e_ad_5b_6_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top ad[6].s d", "src\000sgime86_top.v:9.45-9.46\000", debug_eval_outline, p_top_2e_ad_5b_6_5d__2e_s_2e_d);
 		items->add(path, "top ad[6].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_ad_5b_6_5d__2e_s_2e_clr__n);
 		items->add(path, "top ad[6].s set_n", "src\000sgime86_top.v:9.31-9.36\000", debug_eval_outline, p_top_2e_ad_5b_6_5d__2e_s_2e_set__n);
 		items->add(path, "top ad[6].s ck", "src\000sgime86_top.v:9.27-9.29\000", p_top_2e_ad_5b_6_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
+		items->add(path, "top vstep u b", "src\000sgime_vcount.v:8.14-8.15\000", debug_eval_outline, p_top_2e_vstep_2e_u_2e_b);
 		items->add(path, "top ad[7].s q", "src\000sgime86_top.v:9.59-9.60\000", p_top_2e_ad_5b_7_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top ad[7].s d", "src\000sgime86_top.v:9.45-9.46\000", debug_eval_outline, p_top_2e_ad_5b_7_5d__2e_s_2e_d);
 		items->add(path, "top ad[7].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_ad_5b_7_5d__2e_s_2e_clr__n);
@@ -12048,24 +12066,30 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top ad[11].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_ad_5b_11_5d__2e_s_2e_clr__n);
 		items->add(path, "top ad[11].s set_n", "src\000sgime86_top.v:9.31-9.36\000", debug_eval_outline, p_top_2e_ad_5b_11_5d__2e_s_2e_set__n);
 		items->add(path, "top ad[11].s ck", "src\000sgime86_top.v:9.27-9.29\000", debug_eval_outline, p_top_2e_ad_5b_11_5d__2e_s_2e_ck);
+		items->add(path, "top rate c1", "src\000sgime_dotclock.v:26.10-26.12\000", debug_eval_outline, p_top_2e_rate_2e_c1);
 		items->add(path, "top ad[12].s q", "src\000sgime86_top.v:9.59-9.60\000", p_top_2e_ad_5b_12_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top ad[12].s d", "src\000sgime86_top.v:9.45-9.46\000", debug_eval_outline, p_top_2e_ad_5b_12_5d__2e_s_2e_d);
 		items->add(path, "top ad[12].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_ad_5b_12_5d__2e_s_2e_clr__n);
 		items->add(path, "top ad[12].s set_n", "src\000sgime86_top.v:9.31-9.36\000", debug_eval_outline, p_top_2e_ad_5b_12_5d__2e_s_2e_set__n);
 		items->add(path, "top ad[12].s ck", "src\000sgime86_top.v:9.27-9.29\000", debug_eval_outline, p_top_2e_ad_5b_12_5d__2e_s_2e_ck);
-		items->add(path, "top rate c2", "src\000sgime_dotclock.v:27.10-27.12\000", debug_eval_outline, p_top_2e_rate_2e_c2);
+		items->add(path, "top vl final_", "src\000sgime_vcount.v:48.23-48.29\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_start);
+		items->add(path, "top vl first", "src\000sgime_vcount.v:48.16-48.21\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_stop);
+		items->add(path, "top vl last_n", "src\000sgime_vcount.v:48.8-48.14\000", debug_eval_outline, p_top_2e_vl_2e_last__n);
+		items->add(path, "top vl wide", "src\000sgime_vcount.v:47.86-47.90\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
 		items->add(path, "top ad[13].s q", "src\000sgime86_top.v:9.59-9.60\000", p_top_2e_ad_5b_13_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top ad[13].s d", "src\000sgime86_top.v:9.45-9.46\000", debug_eval_outline, p_top_2e_ad_5b_13_5d__2e_s_2e_d);
 		items->add(path, "top ad[13].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_ad_5b_13_5d__2e_s_2e_clr__n);
 		items->add(path, "top ad[13].s set_n", "src\000sgime86_top.v:9.31-9.36\000", debug_eval_outline, p_top_2e_ad_5b_13_5d__2e_s_2e_set__n);
 		items->add(path, "top ad[13].s ck", "src\000sgime86_top.v:9.27-9.29\000", debug_eval_outline, p_top_2e_ad_5b_13_5d__2e_s_2e_ck);
-		items->add(path, "top vstep u last_n", "src\000sgime_vcount.v:7.27-7.33\000", debug_eval_outline, p_top_2e_vstep_2e_last__n);
+		items->add(path, "top vl vsync", "src\000sgime_vcount.v:47.79-47.84\000", debug_eval_outline, p_so_2e_vs__drv);
+		items->add(path, "top vl border", "src\000sgime_vcount.v:47.71-47.77\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
+		items->add(path, "top vl wide_prev", "src\000sgime_vcount.v:47.53-47.62\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
 		items->add(path, "top ad[14].s q", "src\000sgime86_top.v:9.59-9.60\000", p_top_2e_ad_5b_14_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top ad[14].s d", "src\000sgime86_top.v:9.45-9.46\000", debug_eval_outline, p_top_2e_ad_5b_14_5d__2e_s_2e_d);
 		items->add(path, "top ad[14].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_ad_5b_14_5d__2e_s_2e_clr__n);
 		items->add(path, "top ad[14].s set_n", "src\000sgime86_top.v:9.31-9.36\000", debug_eval_outline, p_top_2e_ad_5b_14_5d__2e_s_2e_set__n);
 		items->add(path, "top ad[14].s ck", "src\000sgime86_top.v:9.27-9.29\000", debug_eval_outline, p_top_2e_ad_5b_14_5d__2e_s_2e_ck);
-		items->add(path, "top vstep u lpf", "src\000sgime_vcount.v:6.61-6.64\000", debug_eval_outline, p_top_2e_vstep_2e_u_2e_lpf);
+		items->add(path, "top vl vsync_prev", "src\000sgime_vcount.v:47.41-47.51\000", debug_eval_outline, p_so_2e_vs__drv);
 		items->add(path, "top xc[6].tick", "src\000sgime86_top.v:109.14-109.18\000", debug_eval_outline, p_top_2e_xc_5b_6_5d__2e_s_2e_ck);
 		items->add(path, "top xc[5].tick", "src\000sgime86_top.v:109.14-109.18\000", debug_eval_outline, p_top_2e_xc_5b_5_5d__2e_s_2e_ck);
 		items->add(path, "top xc[4].tick", "src\000sgime86_top.v:109.14-109.18\000", debug_eval_outline, p_top_2e_xc_5b_4_5d__2e_s_2e_ck);
@@ -12147,6 +12171,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top g2", "src\000sgime86_top.v:149.34-149.36\000", debug_eval_outline, p_top_2e_tc_2e_other2__n);
 		items->add(path, "top g1", "src\000sgime86_top.v:149.25-149.27\000", debug_eval_outline, p_top_2e_tc_2e_other1__n);
 		items->add(path, "top g0", "src\000sgime86_top.v:149.10-149.12\000", debug_eval_outline, p_top_2e_tc_2e_other0__n);
+		items->add(path, "top rate b4", "src\000sgime_dotclock.v:23.10-23.12\000", debug_eval_outline, p_top_2e_rate_2e_b4);
 		items->add(path, "top q", "src\000sgime86_top.v:147.20-147.21\000", debug_alias(), p_top_2e_gs_2e_q);
 		items->add(path, "top gd", "src\000sgime86_top.v:147.16-147.18\000", debug_eval_outline, p_top_2e_bs_2e_d);
 		items->add(path, "top sr_d", "src\000sgime86_top.v:140.46-140.50\000", debug_eval_outline, p_top_2e_sr__d);
@@ -12475,12 +12500,12 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top test_pin", "src\000sgime86_top.v:18.20-18.28\000", debug_alias(), p_test__pin);
 		items->add(path, "top rst", "src\000sgime86_top.v:18.15-18.18\000", debug_alias(), p_rst);
 		items->add(path, "top ck", "src\000sgime86_top.v:18.11-18.13\000", debug_alias(), p_ck);
-		items->add(path, "top hsl ck_n", "src\000sgime_hline.v:24.25-24.29\000", debug_eval_outline, p_top_2e_bl_2e_ck);
-		items->add(path, "top vl final_", "src\000sgime_vcount.v:48.23-48.29\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_start);
-		items->add(path, "top vl first", "src\000sgime_vcount.v:48.16-48.21\000", debug_eval_outline, p_top_2e_vl_2e_b_2e_stop);
-		items->add(path, "top vl last_n", "src\000sgime_vcount.v:48.8-48.14\000", debug_eval_outline, p_top_2e_vl_2e_last__n);
-		items->add(path, "top vl wide", "src\000sgime_vcount.v:47.86-47.90\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
-		items->add(path, "top vl vsync", "src\000sgime_vcount.v:47.79-47.84\000", debug_eval_outline, p_so_2e_vs__drv);
+		items->add(path, "top vl border_prev", "src\000sgime_vcount.v:47.28-47.39\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
+		items->add(path, "top vl g", "src\000sgime_vcount.v:46.79-46.80\000", debug_eval_outline, p_top_2e_p__start);
+		items->add(path, "top vl rst", "src\000sgime_vcount.v:46.74-46.77\000", debug_alias(), p_rst);
+		items->add(path, "top vl lpf", "src\000sgime_vcount.v:46.63-46.66\000", debug_eval_outline, p_top_2e_vl_2e_lpf);
+		items->add(path, "top vl h50", "src\000sgime_vcount.v:46.46-46.49\000", debug_eval_outline, p_top_2e_vl_2e_h50);
+		items->add(path, "top vl line", "src\000sgime_vcount.v:46.34-46.38\000", debug_alias(), p_top_2e_line);
 		items->add(path, "tm g hi_n", "src\000sgime_timer.v:46.45-46.49\000", debug_eval_outline, p_tm_2e_g_2e_hi__n);
 		items->add(path, "tm g mid_n", "src\000sgime_timer.v:46.27-46.32\000", debug_eval_outline, p_tm_2e_g_2e_mid__n);
 		items->add(path, "tm g lo_n", "src\000sgime_timer.v:46.10-46.14\000", debug_eval_outline, p_tm_2e_g_2e_lo__n);
@@ -12495,31 +12520,21 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "tm g wr94", "src\000sgime_timer.v:40.23-40.27\000", debug_eval_outline, p_tm_2e_g_2e_wr94);
 		items->add(path, "tm g reset", "src\000sgime_timer.v:40.16-40.21\000", debug_alias(), p_rst);
 		items->add(path, "tm g tck", "src\000sgime_timer.v:40.11-40.14\000", debug_eval_outline, p_tm_2e_g_2e_tck);
-		items->add(path, "top vl border", "src\000sgime_vcount.v:47.71-47.77\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
-		items->add(path, "top vl wide_prev", "src\000sgime_vcount.v:47.53-47.62\000", debug_eval_outline, p_top_2e_bd_2e_vblank);
-		items->add(path, "top vl vsync_prev", "src\000sgime_vcount.v:47.41-47.51\000", debug_eval_outline, p_so_2e_vs__drv);
-		items->add(path, "top vl border_prev", "src\000sgime_vcount.v:47.28-47.39\000", debug_eval_outline, p_top_2e_bd_2e_vborder);
-		items->add(path, "top vl g", "src\000sgime_vcount.v:46.79-46.80\000", debug_eval_outline, p_top_2e_p__start);
-		items->add(path, "top vl rst", "src\000sgime_vcount.v:46.74-46.77\000", debug_alias(), p_rst);
+		items->add(path, "top rate b3", "src\000sgime_dotclock.v:22.10-22.12\000", debug_eval_outline, p_top_2e_rate_2e_b3);
 		items->add(path, "so vs_drv", "src\000sgime_hline.v:40.8-40.14\000", debug_eval_outline, p_so_2e_vs__drv);
 		items->add(path, "so hs_drv", "src\000sgime_hline.v:39.8-39.14\000", debug_alias(), p_top_2e_hs2);
-		items->add(path, "top vl lpf", "src\000sgime_vcount.v:46.63-46.66\000", debug_eval_outline, p_top_2e_vl_2e_lpf);
 		items->add(path, "tm st[0].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_0_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[0].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_0_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[0].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_0_5d__2e_s_2e_set__n);
 		items->add(path, "tm st[0].s ck", "src\000sgime_timer.v:56.27-56.29\000", debug_eval_outline, p_tm_2e_g_2e_tck);
-		items->add(path, "top vl h50", "src\000sgime_vcount.v:46.46-46.49\000", debug_eval_outline, p_top_2e_vl_2e_h50);
-		items->add(path, "top vl line", "src\000sgime_vcount.v:46.34-46.38\000", debug_alias(), p_top_2e_line);
 		items->add(path, "so vsync_n", "src\000sgime_hline.v:35.51-35.58\000", debug_alias(), p_vsync__n);
 		items->add(path, "so hsync_n", "src\000sgime_hline.v:35.42-35.49\000", debug_alias(), p_hsync__n);
 		items->add(path, "so vs", "src\000sgime_hline.v:35.31-35.33\000", debug_eval_outline, p_so_2e_vs__drv);
 		items->add(path, "so hs", "src\000sgime_hline.v:35.27-35.29\000", debug_alias(), p_top_2e_hs2);
-		items->add(path, "top hsl eol_n", "src\000sgime_hline.v:24.31-24.36\000", debug_eval_outline, p_top_2e_hsl_2e_eol__n);
 		items->add(path, "tm st[1].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_1_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[1].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_1_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[1].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_1_5d__2e_s_2e_set__n);
 		items->add(path, "tm st[1].s ck", "src\000sgime_timer.v:56.27-56.29\000", p_tm_2e_st_5b_1_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
-		items->add(path, "top hsl eight_n", "src\000sgime_hline.v:24.38-24.45\000", debug_eval_outline, p_top_2e_hsl_2e_eight__n);
 		items->add(path, "cells[0].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_0_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[0].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "tm st[2].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_2_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
@@ -12527,8 +12542,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "tm st[2].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_2_5d__2e_s_2e_set__n);
 		items->add(path, "tm st[2].s ck", "src\000sgime_timer.v:56.27-56.29\000", p_tm_2e_st_5b_2_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
 		items->add(path, "cells[0].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_0_5d__2e_p_2e_en);
-		items->add(path, "top hsl reset_n", "src\000sgime_hline.v:24.47-24.54\000", debug_alias(), p_top_2e_rln_2e_line__n);
-		items->add(path, "top hsl sync_in", "src\000sgime_hline.v:24.62-24.69\000", debug_eval_outline, p_top_2e_hsl_2e_sync__in);
+		items->add(path, "top rate b2", "src\000sgime_dotclock.v:21.10-21.12\000", debug_eval_outline, p_top_2e_rate_2e_b2);
 		items->add(path, "tm st[3].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_3_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[3].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_3_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[3].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_3_5d__2e_s_2e_set__n);
@@ -12536,13 +12550,11 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "cells[0].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_0_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[0].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[0].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_0_5d__2e_m_2e_en);
-		items->add(path, "top hsl other_in", "src\000sgime_hline.v:24.71-24.79\000", debug_eval_outline, p_top_2e_hsl_2e_other__in);
 		items->add(path, "tm st[4].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_4_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[4].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_4_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[4].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_4_5d__2e_s_2e_set__n);
 		items->add(path, "tm st[4].s ck", "src\000sgime_timer.v:56.27-56.29\000", p_tm_2e_st_5b_4_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
-		items->add(path, "top hsl sync", "src\000sgime_hline.v:24.88-24.92\000", debug_eval_outline, p_top_2e_hsl_2e_sync__in);
-		items->add(path, "top hsl other", "src\000sgime_hline.v:24.94-24.99\000", debug_eval_outline, p_top_2e_hsl_2e_other__in);
+		items->add(path, "top vstep u last_n", "src\000sgime_vcount.v:7.27-7.33\000", debug_eval_outline, p_top_2e_vstep_2e_last__n);
 		items->add(path, "cells[1].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_1_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[1].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[1].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_1_5d__2e_p_2e_en);
@@ -12550,6 +12562,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "tm st[5].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_5_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[5].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_5_5d__2e_s_2e_set__n);
 		items->add(path, "tm st[5].s ck", "src\000sgime_timer.v:56.27-56.29\000", p_tm_2e_st_5b_5_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
+		items->add(path, "top vstep u lpf", "src\000sgime_vcount.v:6.61-6.64\000", debug_eval_outline, p_top_2e_vstep_2e_u_2e_lpf);
+		items->add(path, "top hsl ck_n", "src\000sgime_hline.v:24.25-24.29\000", debug_eval_outline, p_top_2e_bl_2e_ck);
 		items->add(path, "tm st[6].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_6_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[6].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_6_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[6].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_6_5d__2e_s_2e_set__n);
@@ -12557,19 +12571,28 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "cells[1].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_1_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[1].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[1].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_1_5d__2e_m_2e_en);
+		items->add(path, "top hsl eol_n", "src\000sgime_hline.v:24.31-24.36\000", debug_eval_outline, p_top_2e_hsl_2e_eol__n);
 		items->add(path, "tm st[7].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_7_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[7].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_7_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[7].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_7_5d__2e_s_2e_set__n);
 		items->add(path, "tm st[7].s ck", "src\000sgime_timer.v:56.27-56.29\000", p_tm_2e_st_5b_7_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
+		items->add(path, "top hsl eight_n", "src\000sgime_hline.v:24.38-24.45\000", debug_eval_outline, p_top_2e_hsl_2e_eight__n);
+		items->add(path, "top hsl reset_n", "src\000sgime_hline.v:24.47-24.54\000", debug_alias(), p_top_2e_rln_2e_line__n);
 		items->add(path, "cells[2].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_2_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[2].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[2].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_2_5d__2e_p_2e_en);
-		items->add(path, "top vstep u h50", "src\000sgime_vcount.v:6.44-6.47\000", debug_eval_outline, p_top_2e_vstep_2e_u_2e_h50);
 		items->add(path, "tm st[8].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_8_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[8].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_8_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[8].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_8_5d__2e_s_2e_set__n);
 		items->add(path, "tm st[8].s ck", "src\000sgime_timer.v:56.27-56.29\000", p_tm_2e_st_5b_8_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
-		items->add(path, "flatten\\top.\\hsl.$gime_hline.v:26$and$1036_Y", "src\000sgime_hline.v:26.20-26.46\000", i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1036__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top hsl sync_in", "src\000sgime_hline.v:24.62-24.69\000", debug_eval_outline, p_top_2e_hsl_2e_sync__in);
+		items->add(path, "top hsl other_in", "src\000sgime_hline.v:24.71-24.79\000", debug_eval_outline, p_top_2e_hsl_2e_other__in);
+		items->add(path, "top rd u011", "src\000sgime_rowdecode.v:30.10-30.14\000", debug_eval_outline, p_top_2e_rd_2e_u011);
+		items->add(path, "top rd u11x", "src\000sgime_rowdecode.v:29.10-29.14\000", debug_eval_outline, p_top_2e_rd_2e_u11x);
+		items->add(path, "top rd u10x", "src\000sgime_rowdecode.v:28.10-28.14\000", debug_eval_outline, p_top_2e_rd_2e_u10x);
+		items->add(path, "top rd code110", "src\000sgime_rowdecode.v:24.10-24.17\000", debug_eval_outline, p_top_2e_rd_2e_code110);
+		items->add(path, "top rd e101", "src\000sgime_rowdecode.v:21.10-21.14\000", debug_eval_outline, p_top_2e_rd_2e_e101);
+		items->add(path, "top rd e100", "src\000sgime_rowdecode.v:20.10-20.14\000", debug_eval_outline, p_top_2e_rd_2e_e100);
 		items->add(path, "tm st[9].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_9_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[9].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_9_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[9].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_9_5d__2e_s_2e_set__n);
@@ -12577,24 +12600,25 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "cells[2].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_2_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[2].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[2].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_2_5d__2e_m_2e_en);
-		items->add(path, "top vstep u line", "src\000sgime_vcount.v:6.32-6.36\000", debug_alias(), p_top_2e_line);
-		items->add(path, "top hg h", "src\000sgime_hline.v:6.37-6.38\000", debug_alias(), p_top_2e_h);
-		items->add(path, "top rd u011", "src\000sgime_rowdecode.v:30.10-30.14\000", debug_eval_outline, p_top_2e_rd_2e_u011);
-		items->add(path, "top rd u11x", "src\000sgime_rowdecode.v:29.10-29.14\000", debug_eval_outline, p_top_2e_rd_2e_u11x);
-		items->add(path, "top rd u10x", "src\000sgime_rowdecode.v:28.10-28.14\000", debug_eval_outline, p_top_2e_rd_2e_u10x);
+		items->add(path, "top rd e011", "src\000sgime_rowdecode.v:19.10-19.14\000", debug_eval_outline, p_top_2e_rd_2e_e011);
+		items->add(path, "top rd e010", "src\000sgime_rowdecode.v:18.10-18.14\000", debug_eval_outline, p_top_2e_rd_2e_e010);
+		items->add(path, "top rd e001", "src\000sgime_rowdecode.v:17.10-17.14\000", debug_eval_outline, p_top_2e_rd_2e_e001);
+		items->add(path, "top rd e000", "src\000sgime_rowdecode.v:16.10-16.14\000", debug_eval_outline, p_top_2e_rd_2e_e000);
+		items->add(path, "top rd bn", "src\000sgime_rowdecode.v:13.25-13.27\000", debug_eval_outline, p_top_2e_rd_2e_bn);
+		items->add(path, "top rd b", "src\000sgime_rowdecode.v:13.16-13.17\000", debug_eval_outline, p_top_2e_rd_2e_b);
 		items->add(path, "tm st[10].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_10_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[10].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_10_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[10].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_10_5d__2e_s_2e_set__n);
 		items->add(path, "tm st[10].s ck", "src\000sgime_timer.v:56.27-56.29\000", p_tm_2e_st_5b_10_5d__2e_s_2e_ck, 0, debug_item::DRIVEN_COMB);
-		items->add(path, "top rd code110", "src\000sgime_rowdecode.v:24.10-24.17\000", debug_eval_outline, p_top_2e_rd_2e_code110);
-		items->add(path, "top rd e101", "src\000sgime_rowdecode.v:21.10-21.14\000", debug_eval_outline, p_top_2e_rd_2e_e101);
-		items->add(path, "top rd e100", "src\000sgime_rowdecode.v:20.10-20.14\000", debug_eval_outline, p_top_2e_rd_2e_e100);
-		items->add(path, "top rd e011", "src\000sgime_rowdecode.v:19.10-19.14\000", debug_eval_outline, p_top_2e_rd_2e_e011);
+		items->add(path, "top rd ln", "src\000sgime_rowdecode.v:12.25-12.27\000", debug_eval_outline, p_top_2e_rd_2e_ln);
+		items->add(path, "top rd l", "src\000sgime_rowdecode.v:12.16-12.17\000", debug_eval_outline, p_top_2e_rd_2e_l);
+		items->add(path, "top rd underline", "src\000sgime_rowdecode.v:10.23-10.32\000", debug_eval_outline, p_top_2e_tp_2e_underline);
+		items->add(path, "top rd count11_n", "src\000sgime_rowdecode.v:9.23-9.32\000", debug_eval_outline, p_top_2e_rd_2e_count11__n);
 		items->add(path, "cells[3].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_3_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[3].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[3].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_3_5d__2e_p_2e_en);
-		items->add(path, "top rd e010", "src\000sgime_rowdecode.v:18.10-18.14\000", debug_eval_outline, p_top_2e_rd_2e_e010);
-		items->add(path, "top rd e001", "src\000sgime_rowdecode.v:17.10-17.14\000", debug_eval_outline, p_top_2e_rd_2e_e001);
+		items->add(path, "top rd row_end", "src\000sgime_rowdecode.v:8.23-8.30\000", debug_eval_outline, p_top_2e_row__end);
+		items->add(path, "top rd row", "src\000sgime_rowdecode.v:7.23-7.26\000", debug_eval_outline, p_top_2e_rd_2e_row);
 		items->add(path, "tm st[11].s q", "init\000u\000\000\000\000\000\000\000\000src\000sgime_timer.v:56.56-56.57\000", p_tm_2e_st_5b_11_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "tm st[11].s clr_n", "src\000sgime_timer.v:56.38-56.43\000", debug_eval_outline, p_tm_2e_st_5b_11_5d__2e_s_2e_clr__n);
 		items->add(path, "tm st[11].s set_n", "src\000sgime_timer.v:56.31-56.36\000", debug_eval_outline, p_tm_2e_st_5b_11_5d__2e_s_2e_set__n);
@@ -12605,28 +12629,26 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "tc tck", "src\000sgime_timer.v:67.59-67.62\000", debug_eval_outline, p_tm_2e_g_2e_tck);
 		items->add(path, "tc fast_n", "src\000sgime_timer.v:68.10-68.16\000", debug_eval_outline, p_tc_2e_fast__n);
 		items->add(path, "tc slow_n", "src\000sgime_timer.v:69.10-69.16\000", debug_eval_outline, p_tc_2e_slow__n);
-		items->add(path, "top rd e000", "src\000sgime_rowdecode.v:16.10-16.14\000", debug_eval_outline, p_top_2e_rd_2e_e000);
-		items->add(path, "top rd bn", "src\000sgime_rowdecode.v:13.25-13.27\000", debug_eval_outline, p_top_2e_rd_2e_bn);
-		items->add(path, "top rd b", "src\000sgime_rowdecode.v:13.16-13.17\000", debug_eval_outline, p_top_2e_rd_2e_b);
+		items->add(path, "top rd lpr", "src\000sgime_rowdecode.v:6.23-6.26\000", debug_eval_outline, p_top_2e_rd_2e_l);
+		items->add(path, "top hsl sync", "src\000sgime_hline.v:24.88-24.92\000", debug_eval_outline, p_top_2e_hsl_2e_sync__in);
 		items->add(path, "high en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_high_2e_en);
 		items->add(path, "high d", "src\000sgime86_chip.v:12.64-12.65\000", debug_eval_outline, p_high_2e_d);
 		items->add(path, "high q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_high_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "top rd ln", "src\000sgime_rowdecode.v:12.25-12.27\000", debug_eval_outline, p_top_2e_rd_2e_ln);
-		items->add(path, "top rd l", "src\000sgime_rowdecode.v:12.16-12.17\000", debug_eval_outline, p_top_2e_rd_2e_l);
-		items->add(path, "top rd underline", "src\000sgime_rowdecode.v:10.23-10.32\000", debug_eval_outline, p_top_2e_tp_2e_underline);
-		items->add(path, "top rd count11_n", "src\000sgime_rowdecode.v:9.23-9.32\000", debug_eval_outline, p_top_2e_rd_2e_count11__n);
-		items->add(path, "top rd row_end", "src\000sgime_rowdecode.v:8.23-8.30\000", debug_eval_outline, p_top_2e_row__end);
+		items->add(path, "top hsl other", "src\000sgime_hline.v:24.94-24.99\000", debug_eval_outline, p_top_2e_hsl_2e_other__in);
 		items->add(path, "cells[3].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_3_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[3].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[3].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_3_5d__2e_m_2e_en);
-		items->add(path, "top rd row", "src\000sgime_rowdecode.v:7.23-7.26\000", debug_eval_outline, p_top_2e_rd_2e_row);
-		items->add(path, "top rd lpr", "src\000sgime_rowdecode.v:6.23-6.26\000", debug_eval_outline, p_top_2e_rd_2e_l);
+		items->add(path, "top vstep u h50", "src\000sgime_vcount.v:6.44-6.47\000", debug_eval_outline, p_top_2e_vstep_2e_u_2e_h50);
 		items->add(path, "low en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_low_2e_en);
 		items->add(path, "low d", "src\000sgime86_chip.v:12.64-12.65\000", debug_eval_outline, p_low_2e_d);
 		items->add(path, "low q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_low_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "top hg eol_n", "src\000sgime_hline.v:6.47-6.52\000", debug_eval_outline, p_top_2e_hsl_2e_eol__n);
-		items->add(path, "top hg eight_n", "src\000sgime_hline.v:6.54-6.61\000", debug_eval_outline, p_top_2e_hsl_2e_eight__n);
-		items->add(path, "top bl ck", "src\000sgime_hcount.v:20.26-20.28\000", debug_eval_outline, p_top_2e_bl_2e_ck);
+		items->add(path, "top rl c", "src\000sgime_rowcount.v:12.10-12.11\000", debug_eval_outline, p_top_2e_rl_2e_c);
+		items->add(path, "top rl coco3", "src\000sgime_rowcount.v:11.10-11.15\000", debug_eval_outline, p_top_2e_rl_2e_coco3);
+		items->add(path, "top rl b", "src\000sgime_rowcount.v:9.10-9.11\000", debug_eval_outline, p_top_2e_rl_2e_b);
+		items->add(path, "top rl a", "src\000sgime_rowcount.v:8.10-8.11\000", debug_eval_outline, p_top_2e_rl_2e_a);
+		items->add(path, "top rl clear", "src\000sgime_rowcount.v:7.71-7.76\000", debug_eval_outline, p_top_2e_clear__r);
+		items->add(path, "top rl load", "src\000sgime_rowcount.v:7.65-7.69\000", debug_eval_outline, p_top_2e_load__r);
+		items->add(path, "top rl reset_n", "src\000sgime_rowcount.v:7.49-7.56\000", debug_eval_outline, p_top_2e_rl_2e_reset__n);
 		items->add(path, "cells[4].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_4_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[4].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "tk f1", "src\000sgime_cpurd.v:18.17-18.19\000", debug_eval_outline, p_tk_2e_f1);
@@ -12638,9 +12660,9 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "tk slot", "src\000sgime_cpurd.v:22.10-22.14\000", debug_eval_outline, p_tk_2e_slot);
 		items->add(path, "tk half", "src\000sgime_cpurd.v:23.10-23.14\000", debug_eval_outline, p_tk_2e_half);
 		items->add(path, "cells[4].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_4_5d__2e_p_2e_en);
-		items->add(path, "top rl c", "src\000sgime_rowcount.v:12.10-12.11\000", debug_eval_outline, p_top_2e_rl_2e_c);
-		items->add(path, "top rl coco3", "src\000sgime_rowcount.v:11.10-11.15\000", debug_eval_outline, p_top_2e_rl_2e_coco3);
-		items->add(path, "top rl b", "src\000sgime_rowcount.v:9.10-9.11\000", debug_eval_outline, p_top_2e_rl_2e_b);
+		items->add(path, "top rl vborder", "src\000sgime_rowcount.v:7.40-7.47\000", debug_eval_outline, p_top_2e_load__a);
+		items->add(path, "top rl step", "src\000sgime_rowcount.v:7.34-7.38\000", debug_alias(), p_top_2e_step);
+		items->add(path, "top rl coco", "src\000sgime_rowcount.v:7.28-7.32\000", debug_eval_outline, p_top_2e_rl_2e_coco);
 		items->add(path, "cr a", "src\000sgime_cpurd.v:4.24-4.25\000", debug_alias(), p_a);
 		items->add(path, "cr ram", "src\000sgime_cpurd.v:5.17-5.20\000", debug_eval_outline, p_cr_2e_ram);
 		items->add(path, "cr rw", "src\000sgime_cpurd.v:6.17-6.19\000", debug_alias(), p_rw);
@@ -12652,11 +12674,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "cr i0", "src\000sgime_cpurd.v:11.10-11.12\000", debug_eval_outline, p_cr_2e_i0);
 		items->add(path, "cr i1", "src\000sgime_cpurd.v:12.10-12.12\000", debug_eval_outline, p_cr_2e_i1);
 		items->add(path, "cr own", "src\000sgime_cpurd.v:13.10-13.13\000", debug_eval_outline, p_cr_2e_own);
-		items->add(path, "top rl a", "src\000sgime_rowcount.v:8.10-8.11\000", debug_eval_outline, p_top_2e_rl_2e_a);
-		items->add(path, "top rl clear", "src\000sgime_rowcount.v:7.71-7.76\000", debug_eval_outline, p_top_2e_clear__r);
-		items->add(path, "top rl load", "src\000sgime_rowcount.v:7.65-7.69\000", debug_eval_outline, p_top_2e_load__r);
-		items->add(path, "top rl reset_n", "src\000sgime_rowcount.v:7.49-7.56\000", debug_eval_outline, p_top_2e_rl_2e_reset__n);
-		items->add(path, "top rl vborder", "src\000sgime_rowcount.v:7.40-7.47\000", debug_eval_outline, p_top_2e_load__a);
+		items->add(path, "flatten\\top.\\hsl.$gime_hline.v:26$and$1042_Y", "src\000sgime_hline.v:26.20-26.46\000", i_flatten_5c_top_2e__5c_hsl_2e__24_gime__hline_2e_v_3a_26_24_and_24_1042__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top vstep u line", "src\000sgime_vcount.v:6.32-6.36\000", debug_alias(), p_top_2e_line);
 		items->add(path, "cells[4].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_4_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "sp test_pin", "src\000sgime_devsel.v:27.26-27.34\000", debug_alias(), p_test__pin);
 		items->add(path, "sp code", "src\000sgime_devsel.v:27.48-27.52\000", debug_eval_outline, p_sp_2e_code);
@@ -12688,14 +12707,19 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "ds x1", "src\000sgime_devsel.v:20.10-20.12\000", debug_eval_outline, p_ds_2e_x1);
 		items->add(path, "ds x2", "src\000sgime_devsel.v:21.10-21.12\000", debug_eval_outline, p_ds_2e_x2);
 		items->add(path, "cells[4].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_4_5d__2e_m_2e_en);
-		items->add(path, "top rl step", "src\000sgime_rowcount.v:7.34-7.38\000", debug_alias(), p_top_2e_step);
-		items->add(path, "top rl coco", "src\000sgime_rowcount.v:7.28-7.32\000", debug_eval_outline, p_top_2e_rl_2e_coco);
-		items->add(path, "top bl start_dly", "src\000sgime_hcount.v:20.30-20.39\000", debug_eval_outline, p_top_2e_bl_2e_start__dly);
+		items->add(path, "top hg h", "src\000sgime_hline.v:6.37-6.38\000", debug_alias(), p_top_2e_h);
+		items->add(path, "top hg eol_n", "src\000sgime_hline.v:6.47-6.52\000", debug_eval_outline, p_top_2e_hsl_2e_eol__n);
+		items->add(path, "top sh c", "src\000sgime_semihalf.v:14.10-14.11\000", debug_eval_outline, p_top_2e_sh_2e_c);
 		items->add(path, "cells[5].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_5_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[5].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[5].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_5_5d__2e_p_2e_en);
-		items->add(path, "top hstep h", "src\000sgime_hline.v:12.31-12.32\000", debug_alias(), p_top_2e_h);
-		items->add(path, "top hstep q", "src\000sgime_hline.v:12.40-12.41\000", debug_alias(), p_top_2e_hq);
+		items->add(path, "top sh a", "src\000sgime_semihalf.v:13.10-13.11\000", debug_eval_outline, p_top_2e_sh_2e_a);
+		items->add(path, "top sh not15", "src\000sgime_semihalf.v:12.10-12.15\000", debug_eval_outline, p_top_2e_sh_2e_not15);
+		items->add(path, "top sh code110", "src\000sgime_semihalf.v:11.10-11.17\000", debug_eval_outline, p_top_2e_sh_2e_code110);
+		items->add(path, "top sh d", "src\000sgime_semihalf.v:9.17-9.18\000", debug_eval_outline, p_top_2e_half__d);
+		items->add(path, "top sh d_was", "src\000sgime_semihalf.v:8.17-8.22\000", debug_alias(), p_top_2e_half);
+		items->add(path, "top sh row", "src\000sgime_semihalf.v:7.23-7.26\000", debug_eval_outline, p_top_2e_sh_2e_row);
+		items->add(path, "top sh lpr", "src\000sgime_semihalf.v:6.23-6.26\000", debug_eval_outline, p_top_2e_rd_2e_l);
 		items->add(path, "ro a", "src\000sgime_romsel.v:5.34-5.35\000", debug_alias(), p_a);
 		items->add(path, "ro m", "src\000sgime_romsel.v:5.51-5.52\000", debug_eval_outline, p_ro_2e_m, 14);
 		items->add(path, "ro rw", "src\000sgime_romsel.v:5.60-5.62\000", debug_alias(), p_rw);
@@ -12709,7 +12733,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "ro nfe", "src\000sgime_romsel.v:7.10-7.13\000", debug_eval_outline, p_ro_2e_nfe);
 		items->add(path, "ro ff", "src\000sgime_romsel.v:8.10-8.12\000", debug_eval_outline, p_ro_2e_ff);
 		items->add(path, "ro fe", "src\000sgime_romsel.v:9.10-9.12\000", debug_eval_outline, p_ro_2e_fe);
-		items->add(path, "ro b", "src\000sgime_romsel.v:10.10-10.11\000", debug_alias(), i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y);
+		items->add(path, "ro b", "src\000sgime_romsel.v:10.10-10.11\000", debug_alias(), i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y);
 		items->add(path, "ro h", "src\000sgime_romsel.v:11.10-11.11\000", debug_eval_outline, p_ro_2e_h);
 		items->add(path, "ro n", "src\000sgime_romsel.v:12.10-12.11\000", debug_eval_outline, p_ro_2e_n);
 		items->add(path, "ro e", "src\000sgime_romsel.v:13.10-13.11\000", debug_eval_outline, p_ro_2e_e);
@@ -12723,27 +12747,19 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "ro x1", "src\000sgime_romsel.v:22.10-22.12\000", debug_eval_outline, p_ro_2e_x1);
 		items->add(path, "ro x2", "src\000sgime_romsel.v:23.10-23.12\000", debug_eval_outline, p_ro_2e_x2);
 		items->add(path, "ro x3", "src\000sgime_romsel.v:24.10-24.12\000", debug_eval_outline, p_ro_2e_x3);
-		items->add(path, "top sh c", "src\000sgime_semihalf.v:14.10-14.11\000", debug_eval_outline, p_top_2e_sh_2e_c);
-		items->add(path, "top sh a", "src\000sgime_semihalf.v:13.10-13.11\000", debug_eval_outline, p_top_2e_sh_2e_a);
+		items->add(path, "top hg eight_n", "src\000sgime_hline.v:6.54-6.61\000", debug_eval_outline, p_top_2e_hsl_2e_eight__n);
+		items->add(path, "top vs0 start", "src\000sgime_vstart.v:9.94-9.99\000", debug_eval_outline, p_top_2e_vs0_2e_start, 3);
+		items->add(path, "top vs0 sam_f", "src\000sgime_vstart.v:9.73-9.78\000", debug_eval_outline, p_top_2e_vs0_2e_sam__f);
 		items->add(path, "cells[5].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_5_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[5].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[5].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_5_5d__2e_m_2e_en);
-		items->add(path, "top sh not15", "src\000sgime_semihalf.v:12.10-12.15\000", debug_eval_outline, p_top_2e_sh_2e_not15);
-		items->add(path, "top sh code110", "src\000sgime_semihalf.v:11.10-11.17\000", debug_eval_outline, p_top_2e_sh_2e_code110);
-		items->add(path, "top sh d", "src\000sgime_semihalf.v:9.17-9.18\000", debug_eval_outline, p_top_2e_half__d);
-		items->add(path, "top sh d_was", "src\000sgime_semihalf.v:8.17-8.22\000", debug_alias(), p_top_2e_half);
-		items->add(path, "top sh row", "src\000sgime_semihalf.v:7.23-7.26\000", debug_eval_outline, p_top_2e_sh_2e_row);
-		items->add(path, "top sh lpr", "src\000sgime_semihalf.v:6.23-6.26\000", debug_eval_outline, p_top_2e_rd_2e_l);
-		items->add(path, "top hstep reset_n", "src\000sgime_hline.v:12.43-12.50\000", debug_alias(), p_top_2e_rln_2e_line__n);
-		items->add(path, "top vs0 start", "src\000sgime_vstart.v:9.94-9.99\000", debug_eval_outline, p_top_2e_vs0_2e_start, 3);
-		items->add(path, "top vs0 sam_f", "src\000sgime_vstart.v:9.73-9.78\000", debug_eval_outline, p_top_2e_vs0_2e_sam__f);
 		items->add(path, "top vs0 ff9e", "src\000sgime_vstart.v:9.55-9.59\000", debug_alias(), p_ff9e);
+		items->add(path, "top vs0 ff9d", "src\000sgime_vstart.v:9.49-9.53\000", debug_alias(), p_ff9d);
+		items->add(path, "top vs0 coco3", "src\000sgime_vstart.v:9.30-9.35\000", debug_eval_outline, p_top_2e_coco3);
+		items->add(path, "top bl ck", "src\000sgime_hcount.v:20.26-20.28\000", debug_eval_outline, p_top_2e_bl_2e_ck);
 		items->add(path, "cells[6].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_6_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[6].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[6].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_6_5d__2e_p_2e_en);
-		items->add(path, "top vs0 ff9d", "src\000sgime_vstart.v:9.49-9.53\000", debug_alias(), p_ff9d);
-		items->add(path, "top vs0 coco3", "src\000sgime_vstart.v:9.30-9.35\000", debug_eval_outline, p_top_2e_coco3);
-		items->add(path, "top hstep h_next", "src\000sgime_hline.v:12.65-12.71\000", debug_eval_outline, p_top_2e_h__next);
 		items->add(path, "rsl nff", "src\000sgime_ramsel.v:4.17-4.20\000", debug_eval_outline, p_rsl_2e_nff);
 		items->add(path, "rsl fe", "src\000sgime_ramsel.v:5.17-5.19\000", debug_eval_outline, p_rsl_2e_fe);
 		items->add(path, "rsl m", "src\000sgime_ramsel.v:6.25-6.26\000", debug_eval_outline, p_rsl_2e_m, 15);
@@ -12760,20 +12776,18 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "rsl r6", "src\000sgime_ramsel.v:17.10-17.12\000", debug_eval_outline, p_rsl_2e_r6);
 		items->add(path, "rsl a", "src\000sgime_ramsel.v:18.10-18.11\000", debug_eval_outline, p_rsl_2e_a);
 		items->add(path, "rsl b", "src\000sgime_ramsel.v:19.10-19.11\000", debug_eval_outline, p_rsl_2e_b);
-		items->add(path, "top hstep q_next", "src\000sgime_hline.v:12.80-12.86\000", debug_eval_outline, p_top_2e_hq__next);
-		items->add(path, "top hstep eol_n", "src\000sgime_hline.v:13.8-13.13\000", debug_eval_outline, p_top_2e_hstep_2e_eol__n);
-		items->add(path, "top bl stop", "src\000sgime_hcount.v:20.41-20.45\000", debug_eval_outline, p_top_2e_bl_2e_stop);
+		items->add(path, "top bl start_dly", "src\000sgime_hcount.v:20.30-20.39\000", debug_eval_outline, p_top_2e_bl_2e_start__dly);
+		items->add(path, "top hstep h", "src\000sgime_hline.v:12.31-12.32\000", debug_alias(), p_top_2e_h);
+		items->add(path, "top hstep q", "src\000sgime_hline.v:12.40-12.41\000", debug_alias(), p_top_2e_hq);
 		items->add(path, "cells[6].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_6_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[6].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[6].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_6_5d__2e_m_2e_en);
-		items->add(path, "top hstep clear_n_before", "src\000sgime_hline.v:16.8-16.22\000", debug_eval_outline, p_top_2e_hstep_2e_clear__n__before);
-		items->add(path, "top hstep clear_n_after", "src\000sgime_hline.v:17.8-17.21\000", debug_eval_outline, p_top_2e_hstep_2e_clear__n__after);
-		items->add(path, "top bl clear_n", "src\000sgime_hcount.v:20.47-20.54\000", debug_alias(), p_top_2e_rln_2e_line__n);
 		items->add(path, "mm mmuen", "src\000sgime_mmu.v:27.25-27.30\000", debug_eval_outline, p_mm_2e_mmuen);
 		items->add(path, "mm mc3", "src\000sgime_mmu.v:28.25-28.28\000", debug_eval_outline, p_mm_2e_mc3);
 		items->add(path, "mm d", "src\000sgime_mmu.v:29.25-29.26\000", debug_eval_outline, p_mm_2e_d);
 		items->add(path, "mm cpu", "src\000sgime_mmu.v:30.25-30.28\000", debug_eval_outline, p_mm_2e_cpu, 8);
 		items->add(path, "mm a", "src\000sgime_mmu.v:31.25-31.26\000", debug_eval_outline, p_m, 13);
+		items->add(path, "top hstep reset_n", "src\000sgime_hline.v:12.43-12.50\000", debug_alias(), p_top_2e_rln_2e_line__n);
 		items->add(path, "mm ena2", "src\000sgime_mmu.v:33.10-33.14\000", debug_eval_outline, p_mm_2e_ena2);
 		items->add(path, "cells[7].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_7_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[7].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
@@ -12797,7 +12811,11 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "arw pal_n", "src\000sgime_arrayrw.v:12.10-12.15\000", debug_eval_outline, p_arw_2e_pal__n);
 		items->add(path, "arw mmu_n", "src\000sgime_arrayrw.v:13.10-13.15\000", debug_eval_outline, p_arw_2e_mmu__n);
 		items->add(path, "arw pr", "src\000sgime_arrayrw.v:14.10-14.12\000", debug_eval_outline, p_arw_2e_pr);
-		items->add(path, "top bl q_in", "src\000sgime_hcount.v:20.62-20.66\000", debug_eval_outline, p_top_2e_bl_2e_q__in);
+		items->add(path, "top vsel q", "src\000sgime_vsel.v:7.8-7.9\000", debug_eval_outline, p_top_2e_vsel_2e_q);
+		items->add(path, "top vsel p", "src\000sgime_vsel.v:6.8-6.9\000", debug_eval_outline, p_top_2e_vsel_2e_p);
+		items->add(path, "top vsel m128", "src\000sgime_vsel.v:5.80-5.84\000", debug_eval_outline, p_top_2e_vrow_2e_m128);
+		items->add(path, "top vsel m64", "src\000sgime_vsel.v:5.75-5.78\000", debug_eval_outline, p_top_2e_m64);
+		items->add(path, "top vsel m32", "src\000sgime_vsel.v:5.70-5.73\000", debug_eval_outline, p_top_2e_m32);
 		items->add(path, "cells[7].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_7_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "eq ck", "src\000sgime_eq.v:4.17-4.19\000", debug_alias(), p_ck);
 		items->add(path, "eq f1", "src\000sgime_eq.v:5.17-5.19\000", debug_eval_outline, p_eq_2e_f1);
@@ -12821,19 +12839,15 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "eq er", "init\000u\000\000\000\000\000\000\000\000src\000sgime_eq.v:18.49-18.51\000", p_eq_2e_er, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[7].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[7].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_7_5d__2e_m_2e_en);
-		items->add(path, "top vsel q", "src\000sgime_vsel.v:7.8-7.9\000", debug_eval_outline, p_top_2e_vsel_2e_q);
-		items->add(path, "top vsel p", "src\000sgime_vsel.v:6.8-6.9\000", debug_eval_outline, p_top_2e_vsel_2e_p);
-		items->add(path, "top vsel m128", "src\000sgime_vsel.v:5.80-5.84\000", debug_eval_outline, p_top_2e_vrow_2e_m128);
-		items->add(path, "top vsel m64", "src\000sgime_vsel.v:5.75-5.78\000", debug_eval_outline, p_top_2e_m64);
-		items->add(path, "top vsel m32", "src\000sgime_vsel.v:5.70-5.73\000", debug_eval_outline, p_top_2e_m32);
 		items->add(path, "top vsel m16", "src\000sgime_vsel.v:5.65-5.68\000", debug_eval_outline, p_top_2e_m16);
-		items->add(path, "cells[8].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_8_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "cells[8].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
-		items->add(path, "cells[8].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_8_5d__2e_p_2e_en);
 		items->add(path, "top vsel txt", "src\000sgime_vsel.v:5.53-5.56\000", debug_eval_outline, p_top_2e_fa_2e_txt);
 		items->add(path, "top vsel gfx", "src\000sgime_vsel.v:5.48-5.51\000", debug_eval_outline, p_top_2e_bs_2e_gfx);
 		items->add(path, "top vsel attr", "src\000sgime_vsel.v:5.42-5.46\000", debug_eval_outline, p_top_2e_fa_2e_attr);
 		items->add(path, "top vsel hres", "src\000sgime_vsel.v:5.30-5.34\000", debug_eval_outline, p_top_2e_vsel_2e_hres, 1);
+		items->add(path, "top hstep h_next", "src\000sgime_hline.v:12.65-12.71\000", debug_eval_outline, p_top_2e_h__next);
+		items->add(path, "cells[8].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_8_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "cells[8].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
+		items->add(path, "cells[8].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_8_5d__2e_p_2e_en);
 		items->add(path, "tb n_even", "src\000sgime_regsel.v:80.27-80.33\000", debug_eval_outline, p_tb_2e_n__even);
 		items->add(path, "tb n_odd", "src\000sgime_regsel.v:80.35-80.40\000", debug_eval_outline, p_tb_2e_n__odd);
 		items->add(path, "tb page_n", "src\000sgime_regsel.v:80.42-80.48\000", debug_eval_outline, p_tb_2e_page__n);
@@ -12842,7 +12856,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "tb bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_ro_2e_ty);
 		items->add(path, "tb s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_tb_2e_s0);
 		items->add(path, "tb c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_tb_2e_c0);
-		items->add(path, "flatten\\tb.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\tb.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_tb_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "cells[8].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_8_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[8].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[8].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_8_5d__2e_m_2e_en);
@@ -12852,17 +12866,19 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "sb reset_n", "src\000sgime_regsel.v:88.47-88.54\000", debug_eval_outline, p_c2_2e_rst__n);
 		items->add(path, "sb was", "src\000sgime_regsel.v:88.69-88.72\000", debug_eval_outline, p_sb_2e_was);
 		items->add(path, "sb now", "src\000sgime_regsel.v:88.88-88.91\000", debug_eval_outline, p_sb_2e_now);
-		items->add(path, "top rate c1", "src\000sgime_dotclock.v:26.10-26.12\000", debug_eval_outline, p_top_2e_rate_2e_c1);
+		items->add(path, "top rate b1", "src\000sgime_dotclock.v:20.10-20.12\000", debug_eval_outline, p_top_2e_rate_2e_b1);
 		items->add(path, "sb pg", "src\000sgime_regsel.v:89.10-89.12\000", debug_eval_outline, p_sb_2e_pg);
 		items->add(path, "sb c_n", "src\000sgime_regsel.v:90.10-90.13\000", debug_eval_outline, p_sb_2e_f0_2e_page__n);
 		items->add(path, "sb d_n", "src\000sgime_regsel.v:91.10-91.13\000", debug_eval_outline, p_sb_2e_f5_2e_page__n);
 		items->add(path, "sb n", "src\000sgime_regsel.v:92.17-92.18\000", debug_eval_outline, p_sb_2e_n);
-		items->add(path, "flatten\\sb.$gime_regsel.v:90$and$1746_Y", "src\000sgime_regsel.v:90.18-90.28\000", i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1746__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
-		items->add(path, "flatten\\sb.$gime_regsel.v:91$and$1748_Y", "src\000sgime_regsel.v:91.18-91.28\000", i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1748__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
-		items->add(path, "flatten\\sb.\\v0.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\sb.$gime_regsel.v:90$and$1752_Y", "src\000sgime_regsel.v:90.18-90.28\000", i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_90_24_and_24_1752__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\sb.$gime_regsel.v:91$and$1754_Y", "src\000sgime_regsel.v:91.18-91.28\000", i_flatten_5c_sb_2e__24_gime__regsel_2e_v_3a_91_24_and_24_1754__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top hstep q_next", "src\000sgime_hline.v:12.80-12.86\000", debug_eval_outline, p_top_2e_hq__next);
+		items->add(path, "flatten\\sb.\\v0.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "cells[9].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_9_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "sb v0 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_v0_2e_c0);
 		items->add(path, "sb v0 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_v0_2e_s0);
+		items->add(path, "top add lo[5].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_alias(), p_top_2e_ad_5b_5_5d__2e_s_2e_q);
 		items->add(path, "sb v0 bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_sb_2e_v0_2e_was);
 		items->add(path, "sb v0 was", "src\000sgime_regsel.v:80.65-80.68\000", debug_eval_outline, p_sb_2e_v0_2e_was);
 		items->add(path, "sb v0 reset_n", "src\000sgime_regsel.v:80.50-80.57\000", debug_eval_outline, p_c2_2e_rst__n);
@@ -12871,22 +12887,21 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "sb v0 n_even", "src\000sgime_regsel.v:80.27-80.33\000", debug_eval_outline, p_sb_2e_v0_2e_n__even);
 		items->add(path, "cells[9].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[9].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_9_5d__2e_p_2e_en);
-		items->add(path, "top bl qn_in", "src\000sgime_hcount.v:20.68-20.73\000", debug_eval_outline, p_top_2e_bd_2e_hblank);
-		items->add(path, "flatten\\sb.\\v1.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\sb.\\v1.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "sb v1 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_v1_2e_c0);
 		items->add(path, "sb v1 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_v1_2e_s0);
+		items->add(path, "top vstep lpf", "src\000sgime_vcount.v:63.67-63.70\000", debug_eval_outline, p_top_2e_vstep_2e_lpf);
 		items->add(path, "sb v1 bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_sb_2e_v1_2e_was);
 		items->add(path, "sb v1 was", "src\000sgime_regsel.v:80.65-80.68\000", debug_eval_outline, p_sb_2e_v1_2e_was);
 		items->add(path, "sb v1 reset_n", "src\000sgime_regsel.v:80.50-80.57\000", debug_eval_outline, p_c2_2e_rst__n);
 		items->add(path, "sb v1 page_n", "src\000sgime_regsel.v:80.42-80.48\000", debug_eval_outline, p_sb_2e_f0_2e_page__n);
 		items->add(path, "sb v1 n_odd", "src\000sgime_regsel.v:80.35-80.40\000", debug_eval_outline, p_sb_2e_v1_2e_n__odd);
 		items->add(path, "sb v1 n_even", "src\000sgime_regsel.v:80.27-80.33\000", debug_eval_outline, p_sb_2e_v1_2e_n__even);
-		items->add(path, "flatten\\sb.\\v2.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\sb.\\v2.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_v2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "cells[9].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_9_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[9].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "sb v2 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_v2_2e_c0);
 		items->add(path, "sb v2 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_v2_2e_s0);
-		items->add(path, "top pl clear_n", "src\000sgime_hcount.v:20.47-20.54\000", debug_alias(), p_top_2e_rln_2e_line__n);
 		items->add(path, "sb v2 bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_sb_2e_v2_2e_was);
 		items->add(path, "sb v2 was", "src\000sgime_regsel.v:80.65-80.68\000", debug_eval_outline, p_sb_2e_v2_2e_was);
 		items->add(path, "sb v2 reset_n", "src\000sgime_regsel.v:80.50-80.57\000", debug_eval_outline, p_c2_2e_rst__n);
@@ -12894,7 +12909,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "sb v2 n_odd", "src\000sgime_regsel.v:80.35-80.40\000", debug_eval_outline, p_sb_2e_v2_2e_n__odd);
 		items->add(path, "sb v2 n_even", "src\000sgime_regsel.v:80.27-80.33\000", debug_eval_outline, p_sb_2e_v2_2e_n__even);
 		items->add(path, "cells[9].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_9_5d__2e_m_2e_en);
-		items->add(path, "flatten\\sb.\\f0.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top hstep eol_n", "src\000sgime_hline.v:13.8-13.13\000", debug_eval_outline, p_top_2e_hstep_2e_eol__n);
+		items->add(path, "flatten\\sb.\\f0.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "sb f0 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_f0_2e_c0);
 		items->add(path, "sb f0 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_f0_2e_s0);
 		items->add(path, "sb f0 bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_sb_2e_f0_2e_was);
@@ -12905,7 +12921,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "sb f0 n_even", "src\000sgime_regsel.v:80.27-80.33\000", debug_eval_outline, p_sb_2e_f0_2e_n__even);
 		items->add(path, "cells[10].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_10_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[10].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
-		items->add(path, "flatten\\sb.\\f1.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\sb.\\f1.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "cells[10].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_10_5d__2e_p_2e_en);
 		items->add(path, "sb f1 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_f1_2e_c0);
 		items->add(path, "sb f1 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_f1_2e_s0);
@@ -12915,7 +12931,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "sb f1 page_n", "src\000sgime_regsel.v:80.42-80.48\000", debug_eval_outline, p_sb_2e_f0_2e_page__n);
 		items->add(path, "sb f1 n_odd", "src\000sgime_regsel.v:80.35-80.40\000", debug_eval_outline, p_sb_2e_f1_2e_n__odd);
 		items->add(path, "sb f1 n_even", "src\000sgime_regsel.v:80.27-80.33\000", debug_eval_outline, p_sb_2e_f1_2e_n__even);
-		items->add(path, "flatten\\sb.\\f2.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\sb.\\f2.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f2_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top bl stop", "src\000sgime_hcount.v:20.41-20.45\000", debug_eval_outline, p_top_2e_bl_2e_stop);
 		items->add(path, "sb f2 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_f2_2e_c0);
 		items->add(path, "sb f2 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_f2_2e_s0);
 		items->add(path, "sb f2 bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_sb_2e_f2_2e_was);
@@ -12927,7 +12944,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "cells[10].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_10_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[10].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[10].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_10_5d__2e_m_2e_en);
-		items->add(path, "flatten\\sb.\\f3.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\sb.\\f3.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f3_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "sb f3 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_f3_2e_c0);
 		items->add(path, "sb f3 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_f3_2e_s0);
 		items->add(path, "sb f3 bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_sb_2e_f3_2e_was);
@@ -12936,7 +12953,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "sb f3 page_n", "src\000sgime_regsel.v:80.42-80.48\000", debug_eval_outline, p_sb_2e_f0_2e_page__n);
 		items->add(path, "sb f3 n_odd", "src\000sgime_regsel.v:80.35-80.40\000", debug_eval_outline, p_sb_2e_f3_2e_n__odd);
 		items->add(path, "sb f3 n_even", "src\000sgime_regsel.v:80.27-80.33\000", debug_eval_outline, p_sb_2e_f3_2e_n__even);
-		items->add(path, "flatten\\sb.\\f4.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\sb.\\f4.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f4_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "cells[11].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_11_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[11].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "sb f4 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_f4_2e_c0);
@@ -12948,7 +12965,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "sb f4 page_n", "src\000sgime_regsel.v:80.42-80.48\000", debug_eval_outline, p_sb_2e_f0_2e_page__n);
 		items->add(path, "sb f4 n_odd", "src\000sgime_regsel.v:80.35-80.40\000", debug_eval_outline, p_sb_2e_f4_2e_n__odd);
 		items->add(path, "sb f4 n_even", "src\000sgime_regsel.v:80.27-80.33\000", debug_eval_outline, p_sb_2e_f4_2e_n__even);
-		items->add(path, "flatten\\sb.\\f5.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top hstep clear_n_before", "src\000sgime_hline.v:16.8-16.22\000", debug_eval_outline, p_top_2e_hstep_2e_clear__n__before);
+		items->add(path, "flatten\\sb.\\f5.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f5_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "sb f5 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_f5_2e_c0);
 		items->add(path, "sb f5 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_f5_2e_s0);
 		items->add(path, "sb f5 bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_sb_2e_f5_2e_was);
@@ -12960,18 +12978,25 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "cells[11].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_11_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[11].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[11].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_11_5d__2e_m_2e_en);
-		items->add(path, "flatten\\sb.\\f6.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\sb.\\f6.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_f6_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top hstep clear_n_after", "src\000sgime_hline.v:17.8-17.21\000", debug_eval_outline, p_top_2e_hstep_2e_clear__n__after);
 		items->add(path, "sb f6 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_f6_2e_c0);
 		items->add(path, "sb f6 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_f6_2e_s0);
-		items->add(path, "top bl q", "src\000sgime_hcount.v:20.82-20.83\000", debug_eval_outline, p_top_2e_bl_2e_q__in);
+		items->add(path, "top vrow nx", "src\000sgime_vrow.v:10.8-10.10\000", debug_eval_outline, p_top_2e_vrow_2e_nx);
 		items->add(path, "sb f6 bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_sb_2e_f6_2e_was);
 		items->add(path, "sb f6 was", "src\000sgime_regsel.v:80.65-80.68\000", debug_eval_outline, p_sb_2e_f6_2e_was);
 		items->add(path, "sb f6 reset_n", "src\000sgime_regsel.v:80.50-80.57\000", debug_eval_outline, p_c2_2e_rst__n);
 		items->add(path, "sb f6 page_n", "src\000sgime_regsel.v:80.42-80.48\000", debug_eval_outline, p_sb_2e_f5_2e_page__n);
 		items->add(path, "sb f6 n_odd", "src\000sgime_regsel.v:80.35-80.40\000", debug_eval_outline, p_sb_2e_f6_2e_n__odd);
 		items->add(path, "sb f6 n_even", "src\000sgime_regsel.v:80.27-80.33\000", debug_eval_outline, p_sb_2e_f6_2e_n__even);
-		items->add(path, "flatten\\sb.\\r1.$gime_regsel.v:83$and$1731_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1731__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
-		items->add(path, "top bl qn", "src\000sgime_hcount.v:20.85-20.87\000", debug_eval_outline, p_top_2e_bd_2e_hblank);
+		items->add(path, "top vrow t", "src\000sgime_vrow.v:9.83-9.84\000", debug_eval_outline, p_top_2e_vck_2e_t, 3);
+		items->add(path, "top vrow hven", "src\000sgime_vrow.v:9.64-9.68\000", debug_eval_outline, p_top_2e_vrow_2e_hven);
+		items->add(path, "top vrow x5", "src\000sgime_vrow.v:9.60-9.62\000", debug_eval_outline, p_top_2e_hgt_2e_x5);
+		items->add(path, "top vrow m128", "src\000sgime_vrow.v:9.54-9.58\000", debug_eval_outline, p_top_2e_vrow_2e_m128);
+		items->add(path, "top vrow m64", "src\000sgime_vrow.v:9.49-9.52\000", debug_eval_outline, p_top_2e_m64);
+		items->add(path, "flatten\\sb.\\r1.$gime_regsel.v:83$and$1737_Y", "src\000sgime_regsel.v:83.22-83.43\000", i_flatten_5c_sb_2e__5c_r1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_1737__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top vrow m32", "src\000sgime_vrow.v:9.44-9.47\000", debug_eval_outline, p_top_2e_m32);
+		items->add(path, "top vrow m16", "src\000sgime_vrow.v:9.39-9.42\000", debug_eval_outline, p_top_2e_m16);
 		items->add(path, "sb r1 c0", "src\000sgime_regsel.v:82.10-82.12\000", debug_eval_outline, p_sb_2e_r1_2e_c0);
 		items->add(path, "sb r1 s0", "src\000sgime_regsel.v:81.10-81.12\000", debug_eval_outline, p_sb_2e_r1_2e_s0);
 		items->add(path, "sb r1 bit_o", "src\000sgime_regsel.v:80.77-80.82\000", debug_eval_outline, p_eq_2e_r1);
@@ -12996,9 +13021,8 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "is n2", "src\000sgime_regsel.v:64.10-64.12\000", debug_eval_outline, p_is_2e_n2);
 		items->add(path, "is n3", "src\000sgime_regsel.v:65.10-65.12\000", debug_eval_outline, p_is_2e_n3);
 		items->add(path, "cells[12].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_12_5d__2e_p_2e_en);
-		items->add(path, "top vrow nx", "src\000sgime_vrow.v:10.8-10.10\000", debug_eval_outline, p_top_2e_vrow_2e_nx);
-		items->add(path, "top vrow t", "src\000sgime_vrow.v:9.83-9.84\000", debug_eval_outline, p_top_2e_vck_2e_t, 3);
-		items->add(path, "top vrow hven", "src\000sgime_vrow.v:9.64-9.68\000", debug_eval_outline, p_top_2e_vrow_2e_hven);
+		items->add(path, "top vrow a", "src\000sgime_vrow.v:9.30-9.31\000", debug_eval_outline, p_top_2e_vrow_2e_a, 3);
+		items->add(path, "top bl clear_n", "src\000sgime_hcount.v:20.47-20.54\000", debug_alias(), p_top_2e_rln_2e_line__n);
 		items->add(path, "rs a", "src\000sgime_regsel.v:17.19-17.20\000", debug_alias(), p_a);
 		items->add(path, "rs e", "src\000sgime_regsel.v:18.12-18.13\000", debug_alias(), p_e);
 		items->add(path, "rs rw", "src\000sgime_regsel.v:18.15-18.17\000", debug_alias(), p_rw);
@@ -13012,7 +13036,6 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "rs wr_n", "src\000sgime_regsel.v:26.10-26.14\000", debug_eval_outline, p_rs_2e_wr__n);
 		items->add(path, "rs page9x_n", "src\000sgime_regsel.v:27.10-27.18\000", debug_eval_outline, p_rs_2e_page9x__n);
 		items->add(path, "rs page2x_n", "src\000sgime_regsel.v:28.10-28.18\000", debug_eval_outline, p_rs_2e_page2x__n);
-		items->add(path, "top vrow x5", "src\000sgime_vrow.v:9.60-9.62\000", debug_eval_outline, p_top_2e_hgt_2e_x5);
 		items->add(path, "rs n0", "src\000sgime_regsel.v:31.10-31.12\000", debug_eval_outline, p_rs_2e_n0);
 		items->add(path, "rs n1", "src\000sgime_regsel.v:32.10-32.12\000", debug_eval_outline, p_rs_2e_n1);
 		items->add(path, "rs n2", "src\000sgime_regsel.v:33.10-33.12\000", debug_eval_outline, p_rs_2e_n2);
@@ -13028,29 +13051,22 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "rs nF", "src\000sgime_regsel.v:43.10-43.12\000", debug_eval_outline, p_rs_2e_nF);
 		items->add(path, "rs n22", "src\000sgime_regsel.v:50.10-50.13\000", debug_eval_outline, p_rs_2e_n22);
 		items->add(path, "rs n23", "src\000sgime_regsel.v:51.10-51.13\000", debug_eval_outline, p_rs_2e_n23);
-		items->add(path, "top vrow m128", "src\000sgime_vrow.v:9.54-9.58\000", debug_eval_outline, p_top_2e_vrow_2e_m128);
-		items->add(path, "top vrow m64", "src\000sgime_vrow.v:9.49-9.52\000", debug_eval_outline, p_top_2e_m64);
-		items->add(path, "top vrow m32", "src\000sgime_vrow.v:9.44-9.47\000", debug_eval_outline, p_top_2e_m32);
-		items->add(path, "top vrow m16", "src\000sgime_vrow.v:9.39-9.42\000", debug_eval_outline, p_top_2e_m16);
-		items->add(path, "top vrow a", "src\000sgime_vrow.v:9.30-9.31\000", debug_eval_outline, p_top_2e_vrow_2e_a, 3);
-		items->add(path, "cells[12].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_12_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "cells[12].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
-		items->add(path, "cells[12].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_12_5d__2e_m_2e_en);
+		items->add(path, "top bl q_in", "src\000sgime_hcount.v:20.62-20.66\000", debug_eval_outline, p_top_2e_bl_2e_q__in);
 		items->add(path, "top vck run", "src\000sgime_vrow.v:24.8-24.11\000", debug_eval_outline, p_top_2e_vck_2e_run);
 		items->add(path, "top vck ck", "src\000sgime_vrow.v:23.72-23.74\000", debug_eval_outline, p_top_2e_vck_2e_ck, 3);
 		items->add(path, "top vck row_n", "src\000sgime_vrow.v:23.52-23.57\000", debug_eval_outline, p_top_2e_vck_2e_row__n);
+		items->add(path, "cells[12].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_12_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "cells[12].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
+		items->add(path, "cells[12].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_12_5d__2e_m_2e_en);
 		items->add(path, "top vck hven", "src\000sgime_vrow.v:23.46-23.50\000", debug_eval_outline, p_top_2e_vck_2e_hven);
+		items->add(path, "top vck t", "src\000sgime_vrow.v:23.37-23.38\000", debug_eval_outline, p_top_2e_vck_2e_t, 3);
+		items->add(path, "top bl qn_in", "src\000sgime_hcount.v:20.68-20.73\000", debug_eval_outline, p_top_2e_bd_2e_hblank);
+		items->add(path, "top bl q", "src\000sgime_hcount.v:20.82-20.83\000", debug_eval_outline, p_top_2e_bl_2e_q__in);
+		items->add(path, "top xck b", "src\000sgime_refresh.v:28.10-28.11\000", debug_eval_outline, p_top_2e_xck_2e_b);
 		items->add(path, "cells[13].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_13_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[13].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[13].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_13_5d__2e_p_2e_en);
-		items->add(path, "top vck t", "src\000sgime_vrow.v:23.37-23.38\000", debug_eval_outline, p_top_2e_vck_2e_t, 3);
-		items->add(path, "top hstep g eol_n", "src\000sgime_hline.v:6.47-6.52\000", debug_eval_outline, p_top_2e_hstep_2e_eol__n);
-		items->add(path, "top hstep g h", "src\000sgime_hline.v:6.37-6.38\000", debug_alias(), p_top_2e_h);
-		items->add(path, "top xck b", "src\000sgime_refresh.v:28.10-28.11\000", debug_eval_outline, p_top_2e_xck_2e_b);
 		items->add(path, "top xck a", "src\000sgime_refresh.v:27.10-27.11\000", debug_eval_outline, p_top_2e_xck_2e_a);
-		items->add(path, "cells[13].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_13_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "cells[13].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
-		items->add(path, "cells[13].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_13_5d__2e_m_2e_en);
 		items->add(path, "top xck s2", "src\000sgime_refresh.v:26.24-26.26\000", debug_eval_outline, p_top_2e_xck_2e_s2);
 		items->add(path, "top xck s1", "src\000sgime_refresh.v:26.10-26.12\000", debug_eval_outline, p_top_2e_xck_2e_s1);
 		items->add(path, "top xck step_clk", "src\000sgime_refresh.v:25.74-25.82\000", debug_eval_outline, p_top_2e_xc_5b_0_5d__2e_s_2e_ck);
@@ -13058,50 +13074,53 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top xck q", "src\000sgime_refresh.v:25.37-25.38\000", debug_eval_outline, p_top_2e_xck_2e_q);
 		items->add(path, "top xck p", "src\000sgime_refresh.v:25.34-25.35\000", debug_eval_outline, p_top_2e_xck_2e_p);
 		items->add(path, "top xck vis", "src\000sgime_refresh.v:25.29-25.32\000", debug_eval_outline, p_top_2e_bl_2e_q__in);
-		items->add(path, "top dck f2", "src\000sgime_dotclock.v:36.17-36.19\000", debug_eval_outline, p_top_2e_dck_2e_f2);
-		items->add(path, "cells[14].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_14_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "cells[14].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
-		items->add(path, "cells[14].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_14_5d__2e_p_2e_en);
-		items->add(path, "top dck f1", "src\000sgime_dotclock.v:37.17-37.19\000", debug_eval_outline, p_top_2e_dck_2e_f1);
-		items->add(path, "top dck t", "src\000sgime_dotclock.v:38.17-38.18\000", debug_eval_outline, p_top_2e_dck_2e_t);
+		items->add(path, "top bl qn", "src\000sgime_hcount.v:20.85-20.87\000", debug_eval_outline, p_top_2e_bd_2e_hblank);
+		items->add(path, "cells[13].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_13_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "cells[13].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
+		items->add(path, "cells[13].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_13_5d__2e_m_2e_en);
 		items->add(path, "top xl dn", "src\000sgime_vaddr.v:9.14-9.16\000", debug_eval_outline, p_top_2e_xl_2e_dn);
 		items->add(path, "top xl set_n", "src\000sgime_vaddr.v:8.78-8.83\000", debug_eval_outline, p_top_2e_xl_2e_set__n);
 		items->add(path, "top xl clr_n", "src\000sgime_vaddr.v:8.71-8.76\000", debug_eval_outline, p_top_2e_xclr__n);
 		items->add(path, "top xl d", "src\000sgime_vaddr.v:8.55-8.56\000", debug_eval_outline, p_top_2e_xl_2e_d);
 		items->add(path, "top xl load", "src\000sgime_vaddr.v:8.37-8.41\000", debug_eval_outline, p_top_2e_p__start);
+		items->add(path, "cells[14].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_14_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "cells[14].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
+		items->add(path, "cells[14].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_14_5d__2e_p_2e_en);
 		items->add(path, "top xl reset", "src\000sgime_vaddr.v:8.30-8.35\000", debug_alias(), p_rst);
-		items->add(path, "cells[14].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_14_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "cells[14].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
-		items->add(path, "cells[14].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_14_5d__2e_m_2e_en);
 		items->add(path, "top add hi[18].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_18_5d__2e_s_2e_q);
 		items->add(path, "top add hi[18].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_co);
 		items->add(path, "top add hi[18].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_s);
 		items->add(path, "top add hi[18].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_18_5d__2e_h_2e_co);
-		items->add(path, "top dck n1", "src\000sgime_dotclock.v:39.17-39.19\000", debug_eval_outline, p_top_2e_dck_2e_n1);
-		items->add(path, "top dck sel14", "src\000sgime_dotclock.v:40.17-40.22\000", debug_eval_outline, p_top_2e_dck_2e_sel14);
+		items->add(path, "cells[14].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_14_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "cells[14].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
+		items->add(path, "cells[14].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_14_5d__2e_m_2e_en);
 		items->add(path, "top add hi[17].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_17_5d__2e_s_2e_q);
-		items->add(path, "cells[15].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_15_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
-		items->add(path, "cells[15].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
-		items->add(path, "cells[15].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_15_5d__2e_p_2e_en);
 		items->add(path, "top add hi[17].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_co);
 		items->add(path, "top add hi[17].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_s);
 		items->add(path, "top add hi[17].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_17_5d__2e_h_2e_co);
-		items->add(path, "top dck sel7", "src\000sgime_dotclock.v:40.24-40.28\000", debug_eval_outline, p_top_2e_dck_2e_sel7);
-		items->add(path, "top dck sel3", "src\000sgime_dotclock.v:40.30-40.34\000", debug_eval_outline, p_top_2e_dck_2e_sel3);
 		items->add(path, "top add hi[16].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_16_5d__2e_s_2e_q);
+		items->add(path, "cells[15].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_15_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
+		items->add(path, "cells[15].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
+		items->add(path, "cells[15].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_15_5d__2e_p_2e_en);
 		items->add(path, "top add hi[16].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_co);
+		items->add(path, "top add hi[16].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_s);
+		items->add(path, "top add hi[16].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_co);
+		items->add(path, "top rate a3", "src\000sgime_dotclock.v:17.10-17.12\000", debug_eval_outline, p_top_2e_rate_2e_a3);
+		items->add(path, "top hstep g eol_n", "src\000sgime_hline.v:6.47-6.52\000", debug_eval_outline, p_top_2e_hstep_2e_eol__n);
+		items->add(path, "top add hi[15].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_15_5d__2e_s_2e_q);
+		items->add(path, "top add hi[15].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co);
 		items->add(path, "cells[15].m q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_15_5d__2e_m_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[15].m d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[15].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_15_5d__2e_m_2e_en);
-		items->add(path, "top add hi[16].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_s);
-		items->add(path, "top add hi[16].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_16_5d__2e_h_2e_co);
-		items->add(path, "top dck dot", "src\000sgime_dotclock.v:41.17-41.20\000", debug_alias(), p_top_2e_dot);
-		items->add(path, "top dck none", "src\000sgime_dotclock.v:43.10-43.14\000", debug_eval_outline, p_top_2e_dck_2e_none);
-		items->add(path, "top add hi[15].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_15_5d__2e_s_2e_q);
-		items->add(path, "top add hi[15].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co);
 		items->add(path, "top add hi[15].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_s);
 		items->add(path, "top add hi[15].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_co);
-		items->add(path, "top dck g14", "src\000sgime_dotclock.v:44.10-44.13\000", debug_eval_outline, p_top_2e_dck_2e_g14);
+		items->add(path, "top hstep g h", "src\000sgime_hline.v:6.37-6.38\000", debug_alias(), p_top_2e_h);
+		items->add(path, "top dck f2", "src\000sgime_dotclock.v:36.17-36.19\000", debug_eval_outline, p_top_2e_dck_2e_f2);
+		items->add(path, "top add hi[14].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_14_5d__2e_s_2e_q);
+		items->add(path, "top add hi[14].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_co);
+		items->add(path, "top add hi[14].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_s);
+		items->add(path, "top add hi[14].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co);
+		items->add(path, "top dck f1", "src\000sgime_dotclock.v:37.17-37.19\000", debug_eval_outline, p_top_2e_dck_2e_f1);
 		items->add(path, "port[0].p n_on", "src\000sgime_cpuport.v:25.10-25.14\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_n__on);
 		items->add(path, "port[0].p p_on", "src\000sgime_cpuport.v:24.10-24.14\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_p__on);
 		items->add(path, "port[0].p sn", "src\000sgime_cpuport.v:23.10-23.12\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_sn);
@@ -13117,23 +13136,23 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "port[0].p bus", "src\000sgime_cpuport.v:6.17-6.20\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_bus);
 		items->add(path, "port[0].p pin", "src\000sgime_cpuport.v:5.17-5.20\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_pin);
 		items->add(path, "port[0].p s", "src\000sgime_cpuport.v:4.17-4.18\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_s);
-		items->add(path, "top dck g7", "src\000sgime_dotclock.v:45.10-45.12\000", debug_eval_outline, p_top_2e_dck_2e_g7);
-		items->add(path, "top add hi[14].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_14_5d__2e_s_2e_q);
-		items->add(path, "top add hi[14].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_co);
-		items->add(path, "top add hi[14].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_s);
-		items->add(path, "top add hi[14].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co);
-		items->add(path, "top dck g3", "src\000sgime_dotclock.v:46.10-46.12\000", debug_eval_outline, p_top_2e_dck_2e_g3);
-		items->add(path, "top dck g1", "src\000sgime_dotclock.v:47.10-47.12\000", debug_eval_outline, p_top_2e_dck_2e_g1);
+		items->add(path, "top dck t", "src\000sgime_dotclock.v:38.17-38.18\000", debug_eval_outline, p_top_2e_dck_2e_t);
 		items->add(path, "top add hi[13].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_13_5d__2e_s_2e_q);
 		items->add(path, "top add hi[13].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_co);
 		items->add(path, "top add hi[13].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_s);
 		items->add(path, "top add hi[13].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_co);
+		items->add(path, "top dck n1", "src\000sgime_dotclock.v:39.17-39.19\000", debug_eval_outline, p_top_2e_dck_2e_n1);
+		items->add(path, "top dck sel14", "src\000sgime_dotclock.v:40.17-40.22\000", debug_eval_outline, p_top_2e_dck_2e_sel14);
+		items->add(path, "top add hi[12].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_12_5d__2e_s_2e_q);
+		items->add(path, "top add hi[12].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_co);
+		items->add(path, "top add hi[12].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_s);
+		items->add(path, "top add hi[12].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_co);
 		items->add(path, "port[1].p n_on", "src\000sgime_cpuport.v:25.10-25.14\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_n__on);
 		items->add(path, "port[1].p p_on", "src\000sgime_cpuport.v:24.10-24.14\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_p__on);
 		items->add(path, "port[1].p sn", "src\000sgime_cpuport.v:23.10-23.12\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_sn);
 		items->add(path, "port[1].p i3", "src\000sgime_cpuport.v:22.10-22.12\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_i3);
 		items->add(path, "port[1].p i2", "src\000sgime_cpuport.v:21.10-21.12\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_i2);
-		items->add(path, "top dck gate", "src\000sgime_dotclock.v:48.10-48.14\000", debug_eval_outline, p_top_2e_dck_2e_gate);
+		items->add(path, "top dck sel7", "src\000sgime_dotclock.v:40.24-40.28\000", debug_eval_outline, p_top_2e_dck_2e_sel7);
 		items->add(path, "port[1].p lo", "src\000sgime_cpuport.v:15.10-15.12\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_lo);
 		items->add(path, "port[1].p hi", "src\000sgime_cpuport.v:14.10-14.12\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_hi);
 		items->add(path, "port[1].p dn", "src\000sgime_cpuport.v:13.10-13.12\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_dn);
@@ -13144,17 +13163,20 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "port[1].p bus", "src\000sgime_cpuport.v:6.17-6.20\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_bus);
 		items->add(path, "port[1].p pin", "src\000sgime_cpuport.v:5.17-5.20\000", debug_eval_outline, p_port_5b_1_5d__2e_p_2e_pin);
 		items->add(path, "port[1].p s", "src\000sgime_cpuport.v:4.17-4.18\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_s);
-		items->add(path, "top add hi[12].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_12_5d__2e_s_2e_q);
-		items->add(path, "top add hi[12].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_co);
-		items->add(path, "top add hi[12].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_s);
-		items->add(path, "top add hi[12].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_12_5d__2e_h_2e_co);
+		items->add(path, "top dck sel3", "src\000sgime_dotclock.v:40.30-40.34\000", debug_eval_outline, p_top_2e_dck_2e_sel3);
 		items->add(path, "top add hi[11].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_11_5d__2e_s_2e_q);
+		items->add(path, "top add hi[11].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_co);
+		items->add(path, "top add hi[11].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_s);
+		items->add(path, "top add hi[11].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_co);
+		items->add(path, "top dck dot", "src\000sgime_dotclock.v:41.17-41.20\000", debug_alias(), p_top_2e_dot);
+		items->add(path, "top dck none", "src\000sgime_dotclock.v:43.10-43.14\000", debug_eval_outline, p_top_2e_dck_2e_none);
+		items->add(path, "top add hi[10].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_10_5d__2e_s_2e_q);
 		items->add(path, "port[2].p n_on", "src\000sgime_cpuport.v:25.10-25.14\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_n__on);
 		items->add(path, "port[2].p p_on", "src\000sgime_cpuport.v:24.10-24.14\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_p__on);
 		items->add(path, "port[2].p sn", "src\000sgime_cpuport.v:23.10-23.12\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_sn);
 		items->add(path, "port[2].p i3", "src\000sgime_cpuport.v:22.10-22.12\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_i3);
 		items->add(path, "port[2].p i2", "src\000sgime_cpuport.v:21.10-21.12\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_i2);
-		items->add(path, "top add hi[11].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_co);
+		items->add(path, "top add hi[10].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_c);
 		items->add(path, "port[2].p lo", "src\000sgime_cpuport.v:15.10-15.12\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_lo);
 		items->add(path, "port[2].p hi", "src\000sgime_cpuport.v:14.10-14.12\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_hi);
 		items->add(path, "port[2].p dn", "src\000sgime_cpuport.v:13.10-13.12\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_dn);
@@ -13165,13 +13187,15 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "port[2].p bus", "src\000sgime_cpuport.v:6.17-6.20\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_bus);
 		items->add(path, "port[2].p pin", "src\000sgime_cpuport.v:5.17-5.20\000", debug_eval_outline, p_port_5b_2_5d__2e_p_2e_pin);
 		items->add(path, "port[2].p s", "src\000sgime_cpuport.v:4.17-4.18\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_s);
-		items->add(path, "top add hi[11].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_s);
-		items->add(path, "top add hi[11].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_11_5d__2e_h_2e_co);
-		items->add(path, "top add hi[10].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_10_5d__2e_s_2e_q);
-		items->add(path, "top add hi[10].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_c);
 		items->add(path, "top add hi[10].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_s);
 		items->add(path, "top add hi[10].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_co);
-		items->add(path, "flatten\\top.\\bl.$gime_hcount.v:22$and$1013_Y", "src\000sgime_hcount.v:22.17-22.46\000", i_flatten_5c_top_2e__5c_bl_2e__24_gime__hcount_2e_v_3a_22_24_and_24_1013__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "top dck g14", "src\000sgime_dotclock.v:44.10-44.13\000", debug_eval_outline, p_top_2e_dck_2e_g14);
+		items->add(path, "top dck g7", "src\000sgime_dotclock.v:45.10-45.12\000", debug_eval_outline, p_top_2e_dck_2e_g7);
+		items->add(path, "top add hi[9].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_9_5d__2e_s_2e_q);
+		items->add(path, "top add hi[9].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_c);
+		items->add(path, "top add hi[9].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_s);
+		items->add(path, "top add hi[9].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_c);
+		items->add(path, "top dck g3", "src\000sgime_dotclock.v:46.10-46.12\000", debug_eval_outline, p_top_2e_dck_2e_g3);
 		items->add(path, "port[3].p n_on", "src\000sgime_cpuport.v:25.10-25.14\000", debug_eval_outline, p_port_5b_3_5d__2e_p_2e_n__on);
 		items->add(path, "port[3].p p_on", "src\000sgime_cpuport.v:24.10-24.14\000", debug_eval_outline, p_port_5b_3_5d__2e_p_2e_p__on);
 		items->add(path, "port[3].p sn", "src\000sgime_cpuport.v:23.10-23.12\000", debug_eval_outline, p_port_5b_3_5d__2e_p_2e_sn);
@@ -13187,19 +13211,22 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "port[3].p bus", "src\000sgime_cpuport.v:6.17-6.20\000", debug_eval_outline, p_port_5b_3_5d__2e_p_2e_bus);
 		items->add(path, "port[3].p pin", "src\000sgime_cpuport.v:5.17-5.20\000", debug_eval_outline, p_port_5b_3_5d__2e_p_2e_pin);
 		items->add(path, "port[3].p s", "src\000sgime_cpuport.v:4.17-4.18\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_s);
-		items->add(path, "top add hi[9].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_9_5d__2e_s_2e_q);
-		items->add(path, "top add hi[9].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_c);
-		items->add(path, "top add hi[9].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_s);
-		items->add(path, "top add hi[9].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_10_5d__2e_h_2e_c);
+		items->add(path, "top dck g1", "src\000sgime_dotclock.v:47.10-47.12\000", debug_eval_outline, p_top_2e_dck_2e_g1);
 		items->add(path, "top add hi[8].h a", "src\000sgime_vsum.v:14.29-14.30\000", debug_alias(), p_top_2e_ad_5b_8_5d__2e_s_2e_q);
 		items->add(path, "top add hi[8].h c", "src\000sgime_vsum.v:14.32-14.33\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_8_5d__2e_h_2e_c);
 		items->add(path, "top add hi[8].h s", "src\000sgime_vsum.v:14.47-14.48\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_8_5d__2e_h_2e_s);
 		items->add(path, "top add hi[8].h co", "src\000sgime_vsum.v:14.50-14.52\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_9_5d__2e_h_2e_c);
+		items->add(path, "top dck gate", "src\000sgime_dotclock.v:48.10-48.14\000", debug_eval_outline, p_top_2e_dck_2e_gate);
+		items->add(path, "top add lo[7].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_alias(), p_top_2e_ad_5b_7_5d__2e_s_2e_q);
+		items->add(path, "top add lo[7].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_6_5d__2e_s_2e_q);
+		items->add(path, "top add lo[7].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z);
+		items->add(path, "top add lo[7].f s", "src\000sgime_vsum.v:8.50-8.51\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_s);
 		items->add(path, "port[4].p n_on", "src\000sgime_cpuport.v:25.10-25.14\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_n__on);
 		items->add(path, "port[4].p p_on", "src\000sgime_cpuport.v:24.10-24.14\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_p__on);
 		items->add(path, "port[4].p sn", "src\000sgime_cpuport.v:23.10-23.12\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_sn);
 		items->add(path, "port[4].p i3", "src\000sgime_cpuport.v:22.10-22.12\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_i3);
 		items->add(path, "port[4].p i2", "src\000sgime_cpuport.v:21.10-21.12\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_i2);
+		items->add(path, "top add lo[7].f co", "src\000sgime_vsum.v:8.53-8.55\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_8_5d__2e_h_2e_c);
 		items->add(path, "port[4].p lo", "src\000sgime_cpuport.v:15.10-15.12\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_lo);
 		items->add(path, "port[4].p hi", "src\000sgime_cpuport.v:14.10-14.12\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_hi);
 		items->add(path, "port[4].p dn", "src\000sgime_cpuport.v:13.10-13.12\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_dn);
@@ -13210,12 +13237,6 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "port[4].p bus", "src\000sgime_cpuport.v:6.17-6.20\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_bus);
 		items->add(path, "port[4].p pin", "src\000sgime_cpuport.v:5.17-5.20\000", debug_eval_outline, p_port_5b_4_5d__2e_p_2e_pin);
 		items->add(path, "port[4].p s", "src\000sgime_cpuport.v:4.17-4.18\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_s);
-		items->add(path, "top pl ck", "src\000sgime_hcount.v:20.26-20.28\000", debug_eval_outline, p_top_2e_bl_2e_ck);
-		items->add(path, "top add lo[7].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_alias(), p_top_2e_ad_5b_7_5d__2e_s_2e_q);
-		items->add(path, "top add lo[7].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_6_5d__2e_s_2e_q);
-		items->add(path, "top add lo[7].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z);
-		items->add(path, "top add lo[7].f s", "src\000sgime_vsum.v:8.50-8.51\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_s);
-		items->add(path, "top add lo[7].f co", "src\000sgime_vsum.v:8.53-8.55\000", debug_eval_outline, p_top_2e_add_2e_hi_5b_8_5d__2e_h_2e_c);
 		items->add(path, "top add lo[7].f nxy", "src\000sgime_vsum.v:9.10-9.13\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_nxy);
 		items->add(path, "top add lo[7].f nxz", "src\000sgime_vsum.v:9.26-9.29\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_nxz);
 		items->add(path, "top add lo[7].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_nyz);
@@ -13235,21 +13256,21 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "port[5].p bus", "src\000sgime_cpuport.v:6.17-6.20\000", debug_eval_outline, p_port_5b_5_5d__2e_p_2e_bus);
 		items->add(path, "port[5].p pin", "src\000sgime_cpuport.v:5.17-5.20\000", debug_eval_outline, p_port_5b_5_5d__2e_p_2e_pin);
 		items->add(path, "port[5].p s", "src\000sgime_cpuport.v:4.17-4.18\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_s);
-		items->add(path, "top pl start_dly", "src\000sgime_hcount.v:20.30-20.39\000", debug_alias(), p_top_2e_ps2);
-		items->add(path, "top pl stop", "src\000sgime_hcount.v:20.41-20.45\000", debug_eval_outline, p_top_2e_pl_2e_stop);
+		items->add(path, "top vstep last_n", "src\000sgime_vcount.v:64.8-64.14\000", debug_eval_outline, p_top_2e_vstep_2e_last__n);
+		items->add(path, "top vstep end_next", "src\000sgime_vcount.v:63.103-63.111\000", debug_eval_outline, p_top_2e_end__next);
+		items->add(path, "top vstep line_next", "src\000sgime_vcount.v:63.85-63.94\000", debug_eval_outline, p_top_2e_line__next);
 		items->add(path, "top rate hres", "src\000sgime_dotclock.v:7.23-7.27\000", debug_eval_outline, p_top_2e_rate_2e_hres, 1);
 		items->add(path, "top rate cres", "src\000sgime_dotclock.v:8.23-8.27\000", debug_eval_outline, p_top_2e_rate_2e_cres);
 		items->add(path, "top rate gfx", "src\000sgime_dotclock.v:9.23-9.26\000", debug_eval_outline, p_top_2e_bs_2e_gfx);
 		items->add(path, "top rate txt", "src\000sgime_dotclock.v:10.23-10.26\000", debug_eval_outline, p_top_2e_fa_2e_txt);
-		items->add(path, "top rate sel14", "src\000sgime_dotclock.v:11.23-11.28\000", debug_eval_outline, p_top_2e_dck_2e_sel14);
-		items->add(path, "top rate sel7", "src\000sgime_dotclock.v:12.23-12.27\000", debug_eval_outline, p_top_2e_dck_2e_sel7);
-		items->add(path, "top rate sel3", "src\000sgime_dotclock.v:13.23-13.27\000", debug_eval_outline, p_top_2e_dck_2e_sel3);
+		items->add(path, "top add lo[6].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_alias(), p_top_2e_ad_5b_6_5d__2e_s_2e_q);
+		items->add(path, "top add lo[6].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_5_5d__2e_s_2e_q);
 		items->add(path, "port[6].p n_on", "src\000sgime_cpuport.v:25.10-25.14\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_n__on);
 		items->add(path, "port[6].p p_on", "src\000sgime_cpuport.v:24.10-24.14\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_p__on);
 		items->add(path, "port[6].p sn", "src\000sgime_cpuport.v:23.10-23.12\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_sn);
 		items->add(path, "port[6].p i3", "src\000sgime_cpuport.v:22.10-22.12\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_i3);
 		items->add(path, "port[6].p i2", "src\000sgime_cpuport.v:21.10-21.12\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_i2);
-		items->add(path, "top rate a1", "src\000sgime_dotclock.v:15.10-15.12\000", debug_eval_outline, p_top_2e_rate_2e_a1);
+		items->add(path, "top add lo[6].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z);
 		items->add(path, "port[6].p lo", "src\000sgime_cpuport.v:15.10-15.12\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_lo);
 		items->add(path, "port[6].p hi", "src\000sgime_cpuport.v:14.10-14.12\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_hi);
 		items->add(path, "port[6].p dn", "src\000sgime_cpuport.v:13.10-13.12\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_dn);
@@ -13260,26 +13281,22 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "port[6].p bus", "src\000sgime_cpuport.v:6.17-6.20\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_bus);
 		items->add(path, "port[6].p pin", "src\000sgime_cpuport.v:5.17-5.20\000", debug_eval_outline, p_port_5b_6_5d__2e_p_2e_pin);
 		items->add(path, "port[6].p s", "src\000sgime_cpuport.v:4.17-4.18\000", debug_eval_outline, p_port_5b_0_5d__2e_p_2e_s);
-		items->add(path, "top rate a2", "src\000sgime_dotclock.v:16.10-16.12\000", debug_eval_outline, p_top_2e_rate_2e_a2);
-		items->add(path, "top rate a3", "src\000sgime_dotclock.v:17.10-17.12\000", debug_eval_outline, p_top_2e_rate_2e_a3);
-		items->add(path, "top rate b1", "src\000sgime_dotclock.v:20.10-20.12\000", debug_eval_outline, p_top_2e_rate_2e_b1);
-		items->add(path, "top rate b2", "src\000sgime_dotclock.v:21.10-21.12\000", debug_eval_outline, p_top_2e_rate_2e_b2);
-		items->add(path, "top rate b3", "src\000sgime_dotclock.v:22.10-22.12\000", debug_eval_outline, p_top_2e_rate_2e_b3);
-		items->add(path, "top rate b4", "src\000sgime_dotclock.v:23.10-23.12\000", debug_eval_outline, p_top_2e_rate_2e_b4);
-		items->add(path, "top add lo[6].f x", "src\000sgime_vsum.v:8.29-8.30\000", debug_alias(), p_top_2e_ad_5b_6_5d__2e_s_2e_q);
-		items->add(path, "top add lo[6].f y", "src\000sgime_vsum.v:8.32-8.33\000", debug_alias(), p_top_2e_xc_5b_5_5d__2e_s_2e_q);
-		items->add(path, "top add lo[6].f z", "src\000sgime_vsum.v:8.35-8.36\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_z);
 		items->add(path, "top add lo[6].f s", "src\000sgime_vsum.v:8.50-8.51\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_s);
 		items->add(path, "top add lo[6].f co", "src\000sgime_vsum.v:8.53-8.55\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_7_5d__2e_f_2e_z);
 		items->add(path, "top add lo[6].f nxy", "src\000sgime_vsum.v:9.10-9.13\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_nxy);
 		items->add(path, "top add lo[6].f nxz", "src\000sgime_vsum.v:9.26-9.29\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_nxz);
 		items->add(path, "top add lo[6].f nyz", "src\000sgime_vsum.v:9.42-9.45\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_nyz);
+		items->add(path, "top add lo[6].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_cb);
+		items->add(path, "top rate sel14", "src\000sgime_dotclock.v:11.23-11.28\000", debug_eval_outline, p_top_2e_dck_2e_sel14);
+		items->add(path, "top rate sel7", "src\000sgime_dotclock.v:12.23-12.27\000", debug_eval_outline, p_top_2e_dck_2e_sel7);
+		items->add(path, "top rate sel3", "src\000sgime_dotclock.v:13.23-13.27\000", debug_eval_outline, p_top_2e_dck_2e_sel3);
+		items->add(path, "top rate a1", "src\000sgime_dotclock.v:15.10-15.12\000", debug_eval_outline, p_top_2e_rate_2e_a1);
 		items->add(path, "port[7].p n_on", "src\000sgime_cpuport.v:25.10-25.14\000", debug_eval_outline, p_port_5b_7_5d__2e_p_2e_n__on);
 		items->add(path, "port[7].p p_on", "src\000sgime_cpuport.v:24.10-24.14\000", debug_eval_outline, p_port_5b_7_5d__2e_p_2e_p__on);
 		items->add(path, "port[7].p sn", "src\000sgime_cpuport.v:23.10-23.12\000", debug_eval_outline, p_port_5b_7_5d__2e_p_2e_sn);
 		items->add(path, "port[7].p i3", "src\000sgime_cpuport.v:22.10-22.12\000", debug_eval_outline, p_port_5b_7_5d__2e_p_2e_i3);
 		items->add(path, "port[7].p i2", "src\000sgime_cpuport.v:21.10-21.12\000", debug_eval_outline, p_port_5b_7_5d__2e_p_2e_i2);
-		items->add(path, "top add lo[6].f cb", "src\000sgime_vsum.v:11.10-11.12\000", debug_eval_outline, p_top_2e_add_2e_lo_5b_6_5d__2e_f_2e_cb);
+		items->add(path, "top rate a2", "src\000sgime_dotclock.v:16.10-16.12\000", debug_eval_outline, p_top_2e_rate_2e_a2);
 		items->add(path, "port[7].p lo", "src\000sgime_cpuport.v:15.10-15.12\000", debug_eval_outline, p_port_5b_7_5d__2e_p_2e_lo);
 		items->add(path, "port[7].p hi", "src\000sgime_cpuport.v:14.10-14.12\000", debug_eval_outline, p_port_5b_7_5d__2e_p_2e_hi);
 		items->add(path, "port[7].p dn", "src\000sgime_cpuport.v:13.10-13.12\000", debug_eval_outline, p_port_5b_7_5d__2e_p_2e_dn);

@@ -162,7 +162,7 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
     reg [3:0] cr; always @(posedge dot) cr <= color_d;
     assign pal_row = pal_cpu ? pal_a : ~cr;
     wire blank; wire [5:0] pal = palette[{2'b0, pal_row} * 6 +: 6], bcol;
-    gime_border bd (.ff9a(ff9a), .coco(coco), .ag(ag), .gm2(gm[2]), .gm1(gm[1]), .css(css), .old_red_n(~(css & (ag | gm[2] & ~gm[1]))),
+    gime_border bd (.ff9a(ff9a), .coco(coco), .ag(ag), .gm2(gm[2]), .gm1(gm[1]), .css(css),
                     .hblank(hblank), .vblank(vblank), .hborder(hborder), .vborder(border), .colour(bcol), .inside(inside), .blank(blank));
     gime_rgbout ro (.clk(dot), .rst(rst), .inside(inside), .pal(pal), .border(bcol), .r(r), .g(g), .b(b), .all_same());
 
