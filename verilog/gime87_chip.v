@@ -1,8 +1,8 @@
 // 1987 GIME, both halves joined: the same pins as gime86_chip.v, so the same benches run it (check_chip87.py, boot87.py).
 // The logic is in the modules, each read from the die on its own. This file holds only the wires and the storage between them.
 //
-// TAKEN from the 1986, because on this chip only the function or a part of it is read: the register write strobes (gime_regsel, gime_irqsel), the mapper's
-// address side and its off gates (gime_mmu_addr, gime_mmu), the FF91 test bits' gates (gime_ff91test). The notes list what is read of each.
+// TAKEN from the 1986, because on this chip only the function or a part of it is read: the register write strobes (gime_regsel, gime_irqsel) and
+// the FF91 test bits' gates (gime_ff91test). The notes list what is read of each.
 // NOT READ on either chip: see the head of gime86_chip.v. Also marked TAKEN in gime87_top.v.
 module gime87_chip (
     input ck, rst, test_pin, input [15:0] a, input rw, input [7:0] d_in, input [2:0] il,     // il: the pins, high at rest
@@ -14,8 +14,8 @@ module gime87_chip (
     wire [4:0] div; wire f2 = div[0], f1 = div[1], t = div[2], n1 = div[3], h0 = div[4];
 
     // ---- register writes: latches open while E is high
-    wire [15:0] wr9; wire wr22, wr23, mmu_sel, rd92, rd93; wire [7:0] bus;
-    gime_regsel rs (.a(a), .e(e), .rw(rw), .wr9x(wr9), .wr22(wr22), .wr23(wr23), .mmu_sel(mmu_sel), .pal_sel());
+    wire [15:0] wr9; wire wr22, wr23, rd92, rd93; wire [7:0] bus;
+    gime_regsel rs (.a(a), .e(e), .rw(rw), .wr9x(wr9), .wr22(wr22), .wr23(wr23), .mmu_sel(), .pal_sel());
     gime_irqsel is (.a(a), .e(e), .rw(rw), .rd92(rd92), .rd93(rd93));
     wire wr95 = wr9[5];                                                // one strobe for all eight bits
     reg [7:0] ff90, ff98, ff99, ff9d, ff9e, ff9f, ff95; reg [5:0] ff91, ff92, ff93, ff9a; reg [3:0] ff94, ff9c;
@@ -49,7 +49,7 @@ module gime87_chip (
     gime87_arraysel asl (.a(a), .pal(pal_pg), .map(mmu_pg));
     gime87_palctl pc (.e(e), .q(q), .rw(rw), .t(pal_pg), .e2(e2), .cpu_addr(pal_cpu), .rd(pal_rd), .wr(pal_wr));
     gime87_mapctl mc (.e(e), .q(q), .rw(rw), .map(mmu_pg), .rd(mmu_rd), .wr(mmu_wr));
-    wire [3:0] mrow, prow; gime_mmu_addr mad (.regsel(mmu_sel), .tr(ff91[0]), .cpu(a[15:13]), .a(a[3:0]), .r(mrow));
+    wire [3:0] mrow, prow; gime87_mmu_addr mad (.map(mmu_pg), .tr(ff91[0]), .cpu(a[15:13]), .a(a[3:0]), .r(mrow));
     wire [95:0] palette, mapper;
     genvar i;
     generate for (i = 0; i < 16; i = i + 1) begin : cells
@@ -59,7 +59,7 @@ module gime87_chip (
     wire [5:0] pout = palette[{2'b0, prow} * 6 +: 6], mout = mapper[{2'b0, mrow} * 6 +: 6];
 
     // ---- where the address goes
-    wire [18:13] m; gime_mmu mm (.mmuen(ff90[6]), .mc3(mc3), .d(mout), .cpu(a[15:8]), .a(m));
+    wire [18:13] m; gime87_mmu mm (.mmuen(ff90[6]), .mc3(mc3), .fexx(a[15:8] == 8'hfe), .d(mout), .cpu(a[15:13]), .a(m));
     wire ram, drive; gime87_cpurd cr (.a(a), .m(m[18:15]), .rw(rw), .ty(ty), .mc3(mc3), .rst_n(n_rst), .e1(e1), .e2(e2), .ram(ram), .drive(drive));
     wire rom_int, rom_ext; gime87_romsel ro (.a(a), .m(m[18:14]), .rw(rw), .ty(ty), .mc3(mc3), .mc1(ff90[1]), .mc0(ff90[0]), .rom_int(rom_int), .rom_ext(rom_ext));
     wire [2:0] code, level; gime87_devsel ds (.a(a), .d2(ff90[2]), .rom_en(e), .rom_int(rom_int), .rom_ext(rom_ext), .s(code));

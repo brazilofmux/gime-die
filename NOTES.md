@@ -4402,6 +4402,25 @@ In `gime86_top.v`: burst window, composite sync, the phase line as eight latches
   - **THE CLOCK OF THE LOAD SELECT 36 15578:** 15621 <- V 20398 <- 17192 over 35 -> via (19445,17192) -> short V -> via (19442,17297) -> 17297 = the phase wire, crystal/16. So the select is the border signal one count late: the row step has passed by then. (V 20930, 17193 and 15622 east of column 36 are other wires by use; the tracer's "over" joins there were not looked at.)
   - **HVEN HOLDS A3-A7:** NOT HVEN = strong inverter 36 16152 (output 16250) -> V 21029 / 21033 -> AND2s 37 17734 (A6) and 37 18748 (A4); -> V 20379 / 20384 -> 18448 (NAND8 of A8) -> V 19451 -> AND2s 35 18958 (A5) and 35 19130 (A7); -> 18274 -> V 18767 -> 18204 -> AND2 32 18154 (A3, by what is left). The outputs of the first four meet the +101 pins of their stages. Joints by the tracer.
   - The line counter steps when signal E falls (inverter 16 14520 on the strobe, known before): the latches have used the old number by then.
-- **TAKEN FROM THE 1986, not read here:** double line 0 and last-line gate, start and end line of field sync, row length selects, row / column switch of the RAM address, clear of the text shift register, opening count of the burst window, register write strobes, address side of the mapper. The heads of the two files list them.
+- **TAKEN FROM THE 1986, not read here:** double line 0 and last-line gate, start and end line of field sync, row length selects, row / column switch of the RAM address, clear of the text shift register, opening count of the burst window, register write strobes, address side of the mapper (READ since, see the next section). The heads of the two files list them.
 - **One assumption about order:** the frame latches open just after the flip-flops on the same strobe have taken their data (`strobe_d`). With the load select on the border signal itself, not delayed, the simulation gives the same pictures.
 - **LPRTEST on the 1987** was run by Luc Dion (gime-measurements 1.4, section 14 says so).
+
+## THE 1987 MAPPER'S ADDRESS SIDE AND OFF SWITCHES ARE READ (2026-12-24)
+`gime87_mmu.v`, proved equal to the 1986's in `check_mmu87.py` (five broken copies fail); used in `gime87_chip.v` in place of the 1986 modules. All cells here are in columns 21-26 of the 1987 die. Photos looked at for every step named, unless marked.
+- **Register number, four two-way switches:**
+
+| Bit | Switch | Processor side | Register side |
+|---|---|---|---|
+| 0 | 24 14348 | 14506 = A13 (also 24 13626's off input 13669, V 11281) | 14403 = A0 |
+| 1 | 23 13534 | 13599 = A14 (V 10364, also 23 13324's off input 13495) | 13704 = A1 |
+| 2 | 24 14032 | 14089 = A15 (V 10485, also 23 13882's off input 14053) | 14192 = A2 |
+| 3 | 23 16570 | 16635 = task latch 23 16836 | 16741 = A3 |
+
+- **Their select is one wire = FFA0-FFAF, address only:** 13739, 14228 and 14368 on V 9970 -> step at y 14714 -> V 9942 -> step at 15030 -> V 9972 -> step at 15310 -> V 9947 -> 16776 -> step at 16845 -> V 9973 -> via (9973,17510) -> row 17510, the term of the strong inverter 31 18746. So on the 1987 the palette waits for E OR Q and the mapper does not.
+- **Six off switches:** 24 13626 = A13, 23 13324 = A14, 23 13882 = A15; 22 13324, 22 13858 and 24 13334 = A16-A18 (which is which: not followed). Array inputs go straight up on V 10391, 9399, 9258, 8616, 8645, 10424.
+- **Off value 1 = three tie cells**, the 1986's kind: strips 13565 (from 13495, bend at x 8650), 17756 (from 14019, V 9202 -> 14439 -> V 9091 -> V 9110, by the tracer) and 13599 (from 13494, V 10436) each have ONE contact on the supply side where a passing row has two. Acid photo.
+- **Their select:** row 13529 -> V 9407 / V 11377 -> 14227 = output of NAND2 25 14174. Inputs: 14261 = 14298 of latch 25 14288 (FF90 D6), and 14194 <- V 11926 <- 17510 (left) = output of NAND2 26 17420. Its inputs: 17475 = FF90 D3 (V 12949 -> 17615, the wire of 27 17594, 29 17104 and 29 17866, the gates that take MC3) and 17545 = page FE (via (13095,17650)).
+- **False joins:** row 14996 is NAND6 24 14768's output and not on V 9970; row 15275 is NOT(NOT GM2) and not on V 9947; row 13599 ends at x 10865, the via (10893,13599) is another wire; rows 13355 and 14054 / 14053 are cut at the columns.
+- **Map errors:** 24 13532 (type 313) and 22 13554 are supply strips. 26 17420 starts at about 17460 and has its output in the middle.
+- INFERRED: sense of the selects and of the arrays' outputs, by use, as on the 1986.

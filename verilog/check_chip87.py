@@ -18,6 +18,7 @@ if __name__ == '__main__':
             ('bytes of a pair exchanged on the way to the processor', (TOP, '.late(a[0])', '.late(~a[0])')),
             ('the 1986 palette select (address alone)', ('gime87_palctl.v', 't & (e | q)', 't')),
             ('the timer load waits a clock more', ('gime87_timer.v', 'wire load = c[12] | wr94;', 'wire load = wr94;')),
+            ('mapper not switched to its registers', (TOP, '.map(mmu_pg), .tr(', ".map(1'b0), .tr(")),
             ('timer on the other clock', (TOP, '.tins(ff91[5])', '.tins(~ff91[5])')),
             ('speed bit not connected', (TOP, '.r1(sam[10])', ".r1(1'b0)")),
             ('interrupt flags not cleared by the read', (TOP, '.clr93(~c93_n)', ".clr93(1'b0)")),
