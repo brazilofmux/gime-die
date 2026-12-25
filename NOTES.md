@@ -4554,3 +4554,13 @@ Read from the metal and the transistor photo. All pads of the 1987 were looked a
 - **The 1986 does not have it:** its address pads are the same as its RAMD and IL pads (metal photo, A0, A1 and the whole bottom edge).
 - What it could be for (not from the die): the 6809E lets go of the address bus during HALT, which the disk controller uses for every sector. With pull-ups the chip then sees FFFF, not a floating address.
 - The Verilog has no circuit for it: an input that nothing drives does not occur in the models.
+
+## OS-9 GRAPHICS WINDOWS ON BOTH CHIPS (2026-12-24)
+
+Video and the memory mapper working together: NitrOS-9 boots, `startup` opens two windows on one 320 x 192, 16 colour screen, and OS-9's own `grfdrv` draws.
+- Tool: `tools/os9pics.py` (makes a disk from your own installer image; nothing of OS-9 is in this repo). Run it with `verilog/boot86.py`.
+- **The Christmas tree** (`share/gime87_christmas.png`): 21,840 bytes of display codes in window 1, a live shell in window 2 below it. `echo` typed there answers. Same disk and same keys on both chips.
+- **1986 against 1987, one frame at 28.3 s and the last at 30.8 s:** equal after the 1987's 8 dots of later sync, but for 32 border dots in two lines (the same as with the OS-9 text screen). Both processors had run the same number of instructions (8,002,395).
+- **The portraits** (`share/gime_portraits.png`): each chip shows its own die photo, sent through `grfdrv` as GPLoad / PutBlk blocks. Both screens complete. They are different pictures, so not compared dot by dot. Die photos: Sean Riddle, Erik Gavriluk, Roger Taylor (NOT under the MIT licence).
+- No change to the chip logic or the board. The one failure was in my disk: a leading `1b 24` (close window) on a window that was not open = error 196, which ends the startup file.
+- Not covered: 640-dot and 4 colour window types, overlay windows, mouse, floppy writes.
