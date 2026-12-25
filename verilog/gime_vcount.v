@@ -51,9 +51,10 @@ module gime_vlatches(input [8:0] line, input h50, input [1:0] lpf, input rst, g,
   gime_vlatch b(border_prev, rst, g, final_, first, border);
   // column 7 10302-10591, output V 17633: high for the last line and lines 0 and 1 (four lines: 0 comes twice, see gime_vstep). Vertical sync by its shape; not followed to the pin.
   gime_vlatch v(vsync_prev, rst, g, ~last_n, ~line[8] & line[1], vsync);
-  // column 6 8945-9270, output V 16316: also high the line before and until line 5. Use not known. Its start decode (V 19451) is
-  // written here by the lines it covers, not gate by gate.
-  gime_vlatch w(wide_prev, rst, g, h50 ? line >= 311 : line >= 260, ~line[8] & line[2] & line[0], wide);
+  // column 6 8945-9270, output V 16316: vertical blanking, high from the line before the last until line 5. Its start (V 19451 / 19462):
+  wire w60_n = ~&{~h50, line[8], line[2]};                                              // column 5 NAND3, output 10882: lines 260, 261
+  wire w50_n = ~&{h50, h50, line[8], line[5], line[4], line[2], line[1], line[0]};      // column 4 NAND8, output 11549: line 311; two inputs tied
+  gime_vlatch w(wide_prev, rst, g, ~(w60_n & w50_n), ~line[8] & line[2] & line[0], wide); // column 5 NAND2, output 10635
 endmodule
 
 // One line forward. The last line sets the flip-flop column 6 10471 (end_q), which clears the counter through the AND2

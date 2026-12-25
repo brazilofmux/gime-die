@@ -12,7 +12,7 @@ module gime_textpixel (
     input  wire attr_en,    // V 20511 = V 22541, from gime_mode (column 13 buffer, output 10762)
     input  wire blink_on,   // V 20907, from a buffered flip-flop in column 5 (rows 13390-13835)
     output wire shift_clr_n,// column 8 NOR2, output 11820: clears the pixel shift register when low
-    output wire fg          // column 4 NAND5, output 17062: 1 = foreground (the 1 = foreground sense is inferred)
+    output wire fg          // column 4 NAND5, output 17062: 1 = foreground: it reaches the colour gates through a true XOR, where 1 picks the attribute's foreground bits
 );
     assign shift_clr_n = ~(row3 | ~reset_n);
 

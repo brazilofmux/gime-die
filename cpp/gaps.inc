@@ -2,8 +2,6 @@
 {1986, 1, "INFERRED", "gime86_top.v", 84, "first picture line: the address counter lets go of its load after the row step. The order follows from wire lengths and transistor widths (tools/racepath86.py); the one crystal clock between them is the model's"},
 {1986, 3, "ASSUMED", "gime86_chip.v", 12, "starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them"},
 {1986, 4, "ASSUMED", "gime86_chip.v", 87, "inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win"},
-{1986, 5, "INFERRED", "gime_vcount.v", 56, "vertical blanking: its start is written by the lines it covers, not gate by gate"},
-{1986, 6, "INFERRED", "gime_textpixel.v", 26, "1 = letter colour, 0 = background"},
 {1987, 2, "INFERRED", "gime87_top.v", 81, "the frame latches open one crystal clock after the row step on the same strobe. The order follows from a measurement on a real 1987 (last FF9D write that counts, Luc Dion); the delay is not read"},
 {1987, 3, "ASSUMED", "gime86_chip.v", 12, "starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them"},
 {1987, 4, "ASSUMED", "gime87_chip.v", 78, "inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win"},

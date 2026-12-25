@@ -2436,7 +2436,7 @@ T = the column 0 flip-flop (13573-14231) whose output is NC. F1 = column 1 flip-
   - Those latches have no CPU data bit. Latch 66 stores NC. So B clocks a group that stores state of this logic, and it also gates T's clock. B's driver is not found (column 4 row 15634 is an unread end).
 - **NC's corner is right** (V 16080 -> H 8635 -> V 16284). Every vertical on the path C ... T was drawn as a strip and checked for two wires on one track: none found.
 - **False join on P's track, x 20363 at 17098/17131.** The glyph pixel P ends at 17098. The lower wire starts at 17131 (column 5) and is a different net: **J**, joined through NAND rows 17587 and 18320 to V 21875 and V 22366. Also V 20481 at 17517/17550.
-- **fg (17062) is not sampled at the gate.** V 20421 -> H 20799 -> column 4 row 20659, a cell read as an exclusive-OR (20649-20850): inputs 20659 and 20765, output 20835 = **S**. Read from gate counts (2, 2, 1, output inverter) and VTI's XOR02; only 2 copies, transistors not simulated, XOR or XNOR not decided (XOR, see "THE 1986 TEXT PATH"). Row 20730 passes through. The other input = V 20264 -> column 5 row 21392: the invert control, traced since.
+- **fg (17062) is not sampled at the gate.** V 20421 -> H 20799 -> column 4 row 20659, a cell read as an exclusive-OR (20649-20850): inputs 20659 and 20765, output 20835 = **S**. Read from gate counts (2, 2, 1, output inverter) and VTI's XOR02; only 2 copies, transistors not simulated, XOR or XNOR not decided (XOR, see "THE 1986 TEXT PATH"; read from its transistors since, see "THE START OF VERTICAL BLANKING"). Row 20730 passes through. The other input = V 20264 -> column 5 row 21392: the invert control, traced since.
 - **Colour gates taking S:**
   - column 4 NAND4 -> 18250: C, J, NOT S, latch 9 (attribute bit 0 = background bit 0)
   - column 3 NAND4 -> 19752: C, J, S, latch 8 (attribute bit 3 = foreground bit 0)
@@ -4909,3 +4909,18 @@ Closes two inferred items: which pad wire pulls a data pin high, and that IRQ an
 - That rail (y 2290-2730) feeds the right, wide-transistor side of the cell columns: the positive supply. The narrow band below it (2750-2970) feeds the other side. So the tied block is a pull-up that never conducts.
 - So: interrupt waiting and enabled -> NAND2 low -> driver high -> pull-down on -> pin low. Active low, open drain, as on the 1987.
 - **On the 1986 neighbouring pads are mirror images,** so pull-ups stand next to pull-ups.
+
+## THE START OF VERTICAL BLANKING, GATE BY GATE, AND THE LETTER LEVEL (1986, 2026-12-25)
+Closes two inferred items of the model.
+
+**Start of vertical blanking** (row 9033 of the latch column 6 8945-9270):
+- V 19451 / 19462 -> 10637 = output of **NAND2 column 5** (rows 10601, 10635, 10671; N in series, P in parallel).
+- 10671 -> V 20371 -> 10882 = output of **NAND3 column 5**: 10918 <- V 19823 <- 11057 = inverter of 11095 = **NOT 50 Hz**; 10953 = V 20850 = b2; 10988 = V 20783 = a4. So 60 Hz: **line 260 on** (261 is the last).
+- 10603 -> V 20818 -> 11549 = output of **NAND8 column 4** (eight N gates in series, counted on the acid photo): 11585 = a4 (V 20783), 11620 = a0 (V 21860), 11655 = b2 (V 20850), 11690 = a1 (V 21593), 11727 = b1 (V 20718 -> 11582 -> V 19662), 11760 = b0 (V 20409), 11793 and 11828 both = **50 Hz** (V 20948). So 50 Hz: **line 311**. At line 312 the latch holds by itself.
+- **Two pairs of vias, one row apart in one track, are each ONE wire here** (50x picture, metal between them): (20945, 11793 / 11828) and (20783, 11445 / 11480). The first is a spare input tied to its neighbour.
+- `gime_vcount.v` now has the three gates; the model's result is unchanged (lines 260 and 311 were right).
+
+**Letter level.** S = 1 picks the attribute's foreground bits (read before). The one doubt left was the cell between fg and S, column 4 20649-20850:
+- P side, top to bottom: supply, gate A, **contact n1**, gate B, supply, gate n1, **contact n2**, gate B, no contact, gate A, supply, gate n2, output 20835. A = 20659 (fg), B = 20765 (invert).
+- So n1 = NAND(A, B), n2 = NOT(n1 AND (A OR B)), S = NOT n2 = **A XOR B**. A NOR at the start would give XNOR; its two P gates would have no contact between them.
+- With invert = 0, S = fg. A cleared pixel is background: rows 8-11 are blank and the underline shows, seen by Craig on a 1986.
