@@ -5084,3 +5084,14 @@ Followed on the metal photo from the event and the enable latch to the clock pin
   - Row 19923, column 18: via (4773,19923) = clock of h4; the start flip-flop's output runs right to V 5687.
 - **By eye:** 30 joints and 10 pins, listed in the cells file. The strobe's way (columns 18 to 6) and the reset's (columns 2 to 9) are followed the whole way.
 - **Tools:** `extract86.py` knows OR, a two-way switch, and flip-flops without data pin, without clear, and with outside clock phases.
+
+## FIFTH BLOCK OF THE NETLIST, 1986: THE ROW COUNTER AND THE ROW STEP (2026-12-25)
+`netlist/row86.*`, 60 cells: the four counter stages with their set and clear gates, NOT FF9C, the end-of-row decoder, the underline-row decoder, the lines-per-row code (FF98 and the CoCo 1/2 modes), the step flip-flop, load and clear, and sync through its two flip-flops, the TEST switch and the inverter to the counter's clock.
+- **`check_row86.py`:** every gate equal to `gime_rowdecode.v`, `gime_rowcount.v` and `gime_lines.v` for all inputs; four broken copies fail. Nothing in the hand-read Verilog had to change.
+- **`check_joined86.py` now runs five blocks, 210 cells.** Each of the 64 cases has another mode: all eight FF98 codes and CoCo 1/2 text and graphics (V0-V2 = 0 to 7), with different values in FF9C. On all 33193 picture lines looked at, the counter shows the line of the row it should: rows as high as documented (CoCo 3) and as Luc Dion measured (CoCo 1/2), first row from FF9C, later rows from 0 in CoCo 3 mode and from FF9C in the old modes. Two more broken copies (clear in the old modes too; counter on the wrong clock) fail.
+- **So the order within a line, once inferred, comes out of the wiring:** sync's end counts, the picture start takes the row end, sync clears the step.
+- **Links to the other blocks:** V 7307 (picture start), V 9596 (sync), reset (V 15637 -> 16878 -> V 14345 -> 16808 -> V 13649 -> 6924 -> V 9021 -> 19648 -> V 6404) by shared metal; border V 18177 -> 20438 by eye, one unbroken row over column 7.
+- **Small readings:** the gate for code 010 (16 8102) has five inputs, two of them on counter bit 1 (8202 and 8238, a branch at (6233,8205)). The output of the gate for code 011 (16 7893) is 7922; 7887 is another wire that passes.
+- **Where the tracer had joined two wires:** V 6812 at 8866/8900 (L1 above, bit 2 below), V 4764 at 9003/9037 (clear and set of bit 2), V 4730 at 9456/9490 (FF9C bit 2, NOT FF9C bit 0), V 5229 at 9843/9876 (set of bit 0, clear), and the border's V 7584 with the clock V 7507.
+- **By eye:** 31 joints and 10 pins, listed in the cells file.
+- **Put in, not proved:** when set and clear are both low, clear wins (as in `gime_rowcount.v`). The dot clock comes from outside, four plain rates; its gates are the next block. The register latches are outside too.

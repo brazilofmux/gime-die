@@ -53,7 +53,7 @@ for k, c, *rows in cells:
         pins.append((n[0], max(q.values())) if n else (None, 0))
     P.append((k, int(c), rows, pins))
 root = collections.defaultdict(set); [root[fd(n)].add(n) for n in list(par)]
-SEQ = ('FF', 'TFF', 'DFF', 'RFF', 'LAT')            # TFF inverse Q clear clock (toggles) / DFF inverse Q D clock / RFF inverse Q clear CK NOT-CK D / LAT Q inverse clear two phases D
+SEQ = ('FF', 'TFF', 'DFF', 'RFF', 'LAT', 'SFF')            # TFF inverse Q clear clock (toggles) / DFF inverse Q D clock / RFF inverse Q clear CK NOT-CK D / LAT Q inverse clear two phases D / SFF inverse Q set clear clock (toggles)
 NO = lambda k: range(2) if k in SEQ else range(3, 11) if k == 'DEC8' else range(1)      # which pins drive
 name = {k: max(v, key=lambda n: LEN[n]) for k, v in root.items()}; nm = lambda n: name[fd(n)] if n else '?'
 if __name__ == '__main__':

@@ -1,0 +1,117 @@
+# The row counter of the 1986 (which line of the text row), its end-of-row decoder with the lines-per-row code, the row step flip-flop, load and clear, and the late sync that clocks it.
+# Kinds and pin rows from the transistor photo; wires from netlist86.py (command in row86_wires.cmd). See hcount86.cells and clock86.cells for the format.
+# SFF: toggling flip-flop with set: inverse, Q, set, clear, clock (set and clear act when low).
+# --- the counter, bits 0 to 3
+SFF    17  9494 9564 9843 9878 10087
+SFF    17  8167 8097 7819 7784 7574
+SFF    18  9386 9316 9038 9003 8794
+SFF    19  8616 8685 8965 9001 9211
+NAND   18  8654 8618 8689               # set of bit 0: load AND FF9C bit 0
+AOI21  18  9910 9876 9806 9841          # clear of bit 0: clear OR (load AND NOT FF9C bit 0)
+NAND   18  8060 8025 8094
+AOI21  18  8339 8304 8234 8270
+NAND   18  9492 9456 9527
+AOI21  18  8583 8549 8480 8514
+NAND   19  8408 8372 8443
+AOI21  19  9314 9349 9384 9419
+INV    19  9490 9454                    # NOT FF9C bits 0 to 3
+INV    18  8165 8130
+INV    18  8410 8374
+INV    19  8547 8511
+# --- end of row, one gate per code
+INV    17  8237 8272
+INV    17  8342 8377
+INV    15  7367 7402
+NAND   15  8170 8065 8099 8135          # 000
+NAND   16  8307 8342 8377 8412 8447     # 001
+NAND   16  8273 8097 8132 8168 8202 8238     # 010; bit 1 on two pins
+NAND   16  7922 7957 7993 8028 8064     # 011
+NAND   15  8032 7856 7890 7926 7960 7996     # 100
+NAND   16  8516 8552 8585 8621 8656 8691     # 101
+NOR    16  9146 9041 9075 9112          # 110
+NAND   15  8658 8694 8729 8765 8800     # 110 at count 11 or 15
+NAND   15  8344 8379 8415 8449 8486 8521 8555 8590 8625
+# --- underline row
+NAND   17  7014 7050 7085 7121 7154 7190 7225
+NAND   17  7470 7259 7294 7329 7364 7400 7434
+NAND   16  8725 8760 8796 8830 8866 8902 8935 8971 9006
+NAND   17  8517 8411 8446 8482
+# --- row step, load, clear
+FF     16  9983 9914 9705 9495 9460
+NOR    17  9250 9285 9320               # sync or reset ends the step
+INV    17  9355 9389
+NAND   16  9251 9216 9285               # CoCo 1/2: load at every step
+NAND   16  9356 9320 9391               # CoCo 3: clear at every step
+INV    18  9632 9596
+NAND   18  9701 9667 9737
+NAND   15  10057 10022 10092
+# --- sync, two dot clocks late, to the counter's clock
+DFF    13  11598 11634 11983 12021
+DFF    13  14344 14309 13963 13926
+MUX    16  10683 10509 10649 10544      # select = TEST
+INV    18  11063 11098
+# --- lines-per-row code: FF98 D2-D0 in CoCo 3 mode, else from A/G and the SAM's V2-V0
+INV    16  5582 5618
+INV    15  5026 5061
+INV    15  7052 7087
+INV    15  6179 6144
+INV    16  6840 6876
+NAND   15  7296 7122 7157 7192 7227 7261     # V = 3
+NAND   16  6772 6595 6630 6665 6700 6736     # V = 4
+NAND   15  6528 6562 6598 6634 6668     # V = 0, 1
+NAND   16  6421 6455 6492 6527 6562     # V = 0, 2
+NAND   16  5828 5793 5863               # text
+NAND   16  7364 7399 7330
+NAND   17  5025 4990 5060
+NAND   16  5512 5477 5548
+NAND   16  7539 7434 7469 7503
+NAND   16  5897 5931 5967 6002 6037
+NAND   16  5723 5688 5757
+# --- wires found by eye
+# counter
+pin 18 9316 W9316       # bit 2: V 5258, row 9219, V 6812 below 8900
+pin 16 8902 W9316       # vias (6812,8866) and (6812,8900) face each other: above L1, below bit 2
+pin 16 8866 V6817
+pin 18 9003 W9003       # clear of bit 2: via (4764,9003) - via (4764,8583); below it another wire begins, via (4764,9037) = its set
+pin 18 8583 W9003
+pin 19 9490 W9490       # NOT FF9C bit 0: via (4730,9490) - via (4730,9806); above it FF9C bit 2 ends at via (4730,9456)
+pin 18 9806 W9490
+pin 18 9876 V4796       # clear: its wire to the east is V 5228 9876-9982, below the end of V 5229 (set of bit 0, via (5229,9843))
+pin 17 9982 V4796
+join H9213 V5471        # upper metal bend (4700,9386)-(4700,9421), V 4633
+join V5169 V6353        # bit 3: upper metal bend (4703,8478)-(4703,8446), over column 18
+join H8827 H8833        # NOT bit 3: over column 17, row 8727, V 6263
+join H8234 H8166        # upper metal bend (4803,8165)-(4803,8234)
+join H8305 V4796        # via (4797,8304)
+join H9350 V4796        # via (4797,9350)
+join H9385 V4669        # via (4669,9385)
+join V3806 H8548        # vias (3806,8547) and (3806,9419)
+# decoder
+join H8207 H8554_2      # branch at (6233,8205)
+join H8486 H8169        # code 000 on two pins
+join H8414 H8310        # V 7534
+join H8521 H7925_2      # upper metal V 7699
+# row step
+join H9740 H9738        # over column 17
+join H10160 V4796       # V 6776, over column 17 on row 9984, V 5228
+join H10446 V9888       # over column 14, row 10444
+# code
+join H7089 V7860        # upper metal bend (7858,7089)-(7858,7122)
+join H6877 V7339        # via (7339,6877)
+join H6529 H6634        # upper metal bend (7535,6529), via (7535,6632)
+join H6562 V7464        # upper metal bend (7464,6562)-(7464,6598)
+join H6423 V7252        # via (7252,6424)
+join H5340 H6563        # COCO: upper metal bend (7605,6456)-(7605,6563)
+join H5340 V7311        # via (7312,6456), the wire goes on below
+# border, from column 7 to column 18
+join H21203 V14245      # from V 18177: over column 7 on row 20438, V 16597, over columns 8 and 9 on row 21205
+join V14245 V13681      # over column 10, row 19599
+join V13681 H16456      # over column 11, row 16455
+join H16456 V12408
+join V12408 V11530      # over column 12, row 17185
+pin 18 9596 V11530      # over column 13 (17045), V 10178, 14202 over column 14, bend to 14163 over column 15, V 7584, 13748 over columns 16 and 17, V 5330, 15875 over column 18, V 4618. The tracer mixes V 7584 with the clock V 7507
+# reset, from column 9 to column 16
+join V15637 V13649      # over column 9 on row 16878, V 14345, row 16808
+join V13649 V13668      # over column 10
+join V13668 V9021       # over column 11, row 6924; upper metal bend (12785,6924)-(12785,6887); over column 12
+join V9021 V6404        # over column 16, row 19648
