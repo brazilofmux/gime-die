@@ -3067,7 +3067,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 
 **Doubt about types 342 / 337 / 290 settled: no result changes.** They are the clock inverters beside flip-flops. The middle row has a via in every copy and is the input. The far outer row has none; a wire there belongs to the neighbouring flip-flop (column 5 11791 carries that flip-flop's own inverse output). So V 14790 there ties a pin of the neighbour high. No earlier result used the outer rows as outputs.
 
-- **Not read:** the driver and sense of the register select V 10729; the strobe V 19552; the sense of the array's outputs.
+- **Not read:** the driver and sense of the register select V 10729; the strobe V 19552. (The sense of the array's outputs is READ since: "A BIT COMES OUT OF THE MEMORIES AS IT WAS WRITTEN".)
 - **Next:** the register address decoders in columns 12-16 (they take A0, A1, NOT A1, A2, A3, V 6849): they give each register's number directly, V 10729's driver, and a test of latch 80 = FF91.
 
 ## THE MAPPER'S ADDRESS SIDE IS READ; CORRECTION: with the mapper off, A16-A18 are constants, not gates (2026-12-22)
@@ -3131,7 +3131,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Left array = palette:** its address wire V 17006 comes from a two-way selector (type 186, column 8 15243) whose input V 17253 = row 15248 of column 6 = the inverse output of colour bit 0's flip-flop (D 15736). The other three selectors of that type in columns 7 and 8 (17162, 17842, 18855) share its select wire V 17313. (Corrected 2026-12-23: V 17123 was listed as a second select wire; it is processor A0, the other data input of the bit 0 selector.)
 - **Traps:** V 12555 is two wires, broken between rings at 16838 and 16873 (upper = processor A15, lower = mapped A16). V 13194 is two wires, broken between 16735 and 16771. V 15017 breaks between 16112 and 16145. Row 11315 left of column 14 is two wires (V 9192 stops short of the cell). Row 8781 over column 6 drops to lower metal at x 19257 and runs under another wire to x 19306.
 - **Processor A15:** pad -> 21696 -> column 9 21520 -> V 14919 -> 17470 over column 10 -> V 13280 -> 16838 -> V 12555 (upper) -> 16348 -> V 11046 -> 16231 over column 13 -> V 9742.
-- **Senses:** select READ since, see "WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE". Array outputs (true or inverse) not read.
+- **Senses:** select READ since, see "WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE". Array outputs READ since: true, "A BIT COMES OUT OF THE MEMORIES AS IT WAS WRITTEN".
 - **Next:** the right array's address wires (V 19552 -> column 9 10489 and column 8 11227; V 19581 -> column 6 10882; V 19609 -> 10845; V 19638; V 19702 -> column 8 14098): A13-A15, the task bit and the write address. Then the inputs of the three off-value gates.
 
 ## The video address is a sum: row start + FF9F counter; Z0-Z7 = A1-A8 / A9-A16, Z8 = A17 / A18 (2026-12-22)
@@ -4424,7 +4424,7 @@ In `gime86_top.v`: burst window, composite sync, the phase line as eight latches
 - **Their select:** row 13529 -> V 9407 / V 11377 -> 14227 = output of NAND2 25 14174. Inputs: 14261 = 14298 of latch 25 14288 (FF90 D6), and 14194 <- V 11926 <- 17510 (left) = output of NAND2 26 17420. Its inputs: 17475 = FF90 D3 (V 12949 -> 17615, the wire of 27 17594, 29 17104 and 29 17866, the gates that take MC3) and 17545 = page FE (via (13095,17650)).
 - **False joins:** row 14996 is NAND6 24 14768's output and not on V 9970; row 15275 is NOT(NOT GM2) and not on V 9947; row 13599 ends at x 10865, the via (10893,13599) is another wire; rows 13355 and 14054 / 14053 are cut at the columns.
 - **Map errors:** 24 13532 (type 313) and 22 13554 are supply strips. 26 17420 starts at about 17460 and has its output in the middle.
-- INFERRED: sense of the arrays' outputs, by use, as on the 1986. (Selects: READ since, "WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE".)
+- Sense of the arrays' outputs: READ since, true, "A BIT COMES OUT OF THE MEMORIES AS IT WAS WRITTEN". (Selects: READ since, "WHICH LEVEL OF THE SWITCHES PICKS WHICH SIDE".)
 
 ## THE 1987 REGISTER WRITES ARE READ: ONE GATE TIMES THE WHOLE PAGE (2026-12-24)
 `verilog/gime87_regsel.v`, proved equal to the 1986's gates and to the documented addresses for every address, E and R/W (`check_regsel87.py`, five broken copies fail); used in `gime87_chip.v`.
@@ -4676,7 +4676,7 @@ These were the last two circuits of the 1986 model that came from the 1987's die
 | 1987 mapper, ten (24 14348: 14403 beside 14368; 23 13534: 13704 / 13739; 24 14032: 14192 / 14228; 23 16570: 16741 / 16776; 23 13324: 13495 / 13529 ...) | 1 = FFA0-FFAF, 1 = off | A0-A3, "off" inputs | by use |
 | 1987 palette address (4 9068: 9113 beside 9078; 0 9396, 0 9606, 0 9186) | 1 = processor | A0-A3 | by use |
 
-**All were as assumed; no model changed.** Left by use: that the arrays give back a bit as it was written, and one inversion before the 1987's palette address.
+**All were as assumed; no model changed.** Left by use: that the arrays give back a bit as it was written, and one inversion before the 1987's palette address. **(Both READ since, last sections.)**
 
 ## THE OLD RED DRIVER IS FOUND ON THE 1986 (2026-12-25)
 `gime_oldborder` in `verilog/gime_border.v`. `check_border.py` proves all the border colours with no input left by use (four broken copies fail); `check_border87.py` now proves red equal on both chips too.
@@ -4710,3 +4710,19 @@ The wire itself was followed before ("ONE RESET WIRE, 1987", "THE CLEAR LINE IS 
   - **FALSE JOIN: net n85725 is two wires.** At the staircase y 9730-9870 every track steps one place to the left, and the tracer went straight on. The clear is V 20359-20362 below it and V 20388 above; the crystal clock (output 9669 of inverter 12 9650) is V 20418 above and V 20388-20391 below: pins 9810 (13 9478), 10123, 10472, 11240.
 - **The eight colour phase latches cannot be cleared: they have no clear transistor.** Column 8 8408 (type 328 + 434) beside latch 13 9908 in the acid photo: the core has four gates in a row (data, clock, clock, feedback) where the ordinary latch has a fifth, and only the pins data, two clocks and two outputs. The 1986 uses the ordinary latch there with the clear tied off. Same behaviour, smaller cell.
 - **No counterpart of the 1986's two reset flip-flops** ahead of the line logic: on the 1987 the line logic hangs on the plain reset wire, and the first bits of the position in the line are the divider's own, h0 on the divider's clear, h1 and h2 on reset or line end.
+
+## A BIT COMES OUT OF THE MEMORIES AS IT WAS WRITTEN (both chips, 2026-12-25)
+- `tools/arraysim.py` (transistor list of one bit, both values). Closes "sense of the array's outputs" for the mapper and the palette. The models had it right.
+- **The two arrays are the same block on both chips, turned by 90 degrees: 1986 y = 1987 x - 96, 1986 x = 1987 y + 7820** (upper array). So the 1987's transistors can be read against the 1986's 50x metal. In that overlay the metal sits 5 to 8 px lower than the acid contacts. 1987 positions below, second bit row (y 9380-9520, pitch 140), means of five bit rows and of 32 cell pairs.
+- **Write:** processor data -> gate y 9433 of the upper three-state driver (x 4400-4625) -> output row 9398 -> via (4598,9407) -> row 9405 = upper bit line = NOT data.
+- **Cell (six transistors, pitch 188 in x, mirrored in pairs):** access gate x 4912. Contact 9417 -> via (4903,9406) -> upper line. Contact 9471 -> via (4903,9457) -> row 9460 = lower line. The gate strip y 9396 of the top node goes to contact (4993,9464), the bottom node; the strip y 9493 of the bottom node goes to (5017,9424), the top node. So the two nodes are always opposite: top = NOT data, bottom = data.
+- **Read:** lower line -> via (7906,9453) -> contact 7940 -> gates 9493-9497 -> contact 7992 -> gates 9396 -> row 9412 -> output (8398,9413). Two inversions, so output = lower line = data.
+- **Not settled, and not needed for the sense:**
+  - Row 9497 crosses all cells without a via in any, and ends after the last one. The lower write driver's row 9513 runs into it at x 4800. How that driver reaches the lower line (row 9460) is not seen; by its gate it carries the data upright, which agrees.
+  - Whether the block at x 4780-4850 (gates y 9442, 9472) charges both lines or only the lower one.
+  - The read-back driver: three-state, two inversions from contact (4170,9480), but that contact's way to a bit line is not followed. By use a PEEK returns what was written.
+
+## THE INVERSION BEFORE THE 1987'S PALETTE ADDRESS IS THE FLIP-FLOP'S INVERSE OUTPUT (2026-12-25)
+- **All four colour flip-flops send out the pin 489 px after their data pin:** 5 5218: 5308 -> 5797. 0 7940: 8032 -> 8520. 0 8568: 8659 -> 9148. 2 6718: 6809 -> 7299.
+- **That pin is the inverse output**, shown without the transistors: seven flip-flops of the same cell (7 5166, 8 6004, 10 6212, 10 6718, 16 15986, 21 15744, 25 15220) have it tied to their own data pin, and they are toggling stages of dividers and counters. With the true output they would never move. The same +489 was in the pin list of the line counter.
+- So inverted colour bits -> stored -> inverse output -> upright at the switch. The other input of each switch is the CPU address upright (rows 14403 and 14018 are A0 and A2 of the proved register decoders), and both inputs go through the same cell. `gime87_paladr.v` had the inversion in the right place.

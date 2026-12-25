@@ -6,7 +6,7 @@
 //   GAP 3 ASSUMED (gime86_chip.v:12): starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 //   GAP 4 ASSUMED (gime86_chip.v:87): inner data wires that nothing drives keep their last level (this gives PEEK(&HFF80) = 126, as real machines do). When several drive them, the pins win
 //   GAP 5 ASSUMED (gime86_top.v:14): colour phase line: which half of the crystal clock opens its first latch is not read. Moves burst and picture together, so no colour depends on it
-//   GAP 6 INFERRED (gime_mmu.v:35): mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are). And a bit in the mapper array reads back as it was written, not inverted (the same is taken for the palette array)
+//   GAP 6 INFERRED (gime_mmu.v:35): mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are).
 //   GAP 7 INFERRED (gime_reset.v:22): the two flip-flops that pass reset on to the line logic act on the rising edge of their clock pin
 //   GAP 8 INFERRED (gime_vcount.v:56): vertical blanking: its start is written by the lines it covers, not gate by gate
 //   GAP 9 INFERRED (gime_textpixel.v:26): 1 = letter colour, 0 = background
@@ -5941,7 +5941,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [mm] gime_mmu.v:34   wire sel = ~(mmuen & ena2);
 	// [mm] gime_mmu.v:33   wire ena2 = ~(mc3 & ~top_n);
 	// [mm] gime_mmu.v:32   wire top_n = ~(&cpu[15:9] & ~cpu[8]); // V 5413, low for FE00-FEFF. Eight inputs: 16263 = NOT A8 (first read as seven, FE00-FFFF)
-	// GAP 6 INFERRED: mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are). And a bit in the mapper array reads back as it was written, not inverted (the same is taken for the palette array)
+	// GAP 6 INFERRED: mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are).
 	p_m = (and_uu<1>(p_ff90.curr.slice<6>().val(), not_u<1>(and_uu<1>(p_ff90.curr.slice<3>().val(), and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val()))))) ? p_mm_2e_d : value<3>{0x7u}.concat(p_a.slice<15,13>()).val());
 	// gime86_chip.v:70   wire ram; gime_ramsel rsl (.nff(~&a[15:8]), .fe(&a[15:9] & ~a[8]), .m(m[18:15]), .ty(ty), .mc3(mc3), .ram(ram));
 	p_rsl_2e_fe = and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val()));
@@ -8225,7 +8225,7 @@ void p_gime86__chip::debug_eval() {
 	// [mm] gime_mmu.v:34   wire sel = ~(mmuen & ena2);
 	// [mm] gime_mmu.v:33   wire ena2 = ~(mc3 & ~top_n);
 	// [mm] gime_mmu.v:32   wire top_n = ~(&cpu[15:9] & ~cpu[8]); // V 5413, low for FE00-FEFF. Eight inputs: 16263 = NOT A8 (first read as seven, FE00-FFFF)
-	// GAP 6 INFERRED: mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are). And a bit in the mapper array reads back as it was written, not inverted (the same is taken for the palette array)
+	// GAP 6 INFERRED: mapper off: A18 = 1 like A16 and A17. Its tie to the supply is not found (A16 and A17 are).
 	p_m = (and_uu<1>(p_ff90.curr.slice<6>().val(), p_mm_2e_ena2) ? p_mm_2e_d : value<3>{0x7u}.concat(p_a.slice<15,13>()).val());
 	// gime86_chip.v:70   wire ram; gime_ramsel rsl (.nff(~&a[15:8]), .fe(&a[15:9] & ~a[8]), .m(m[18:15]), .ty(ty), .mc3(mc3), .ram(ram));
 	p_rsl_2e_fe = and_uu<1>(reduce_and<1>(p_a.slice<15,9>().val()), not_u<1>(p_a.slice<8>().val()));
