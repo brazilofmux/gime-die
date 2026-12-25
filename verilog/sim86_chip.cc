@@ -23,7 +23,7 @@ template <size_t N> static void set(cxxrtl::value<N> &v, uint32_t x) { v.data[0]
 struct Board {
     Chip m; std::vector<uint8_t> ram, rom, cart, pic, wave; bool tv = false; std::string out, cap; FILE *log = stdout;
     long half = 0; uint32_t row = 0, col = 0, ras = 1, cas = 1, hs = 0, vs = 0, e = 0, q = 0, pins = 3; uint8_t held = 0, wires = 0;
-    uint8_t (*io)(uint32_t) = 0;                               // the PIAs, if there are any (sim86_coco.cc)
+    uint8_t (*io)(uint32_t) = 0;                               // the PIAs and what the cartridge has at FF40, if there are any (sim86_coco.cc)
     int state = 0; bool logging = false, writing = false, qseen = false; uint8_t wdata = 0;
     void step() {
         set(m.p_ck, half & 1); while (m.eval(), m.commit()) {}
@@ -35,7 +35,7 @@ struct Board {
         // the board's data wires: the processor, the chip, a ROM, or whatever was there
         if (writing && qseen) wires = wdata;
         else if (m.p_d__oe.data[0]) wires = m.p_d__out.data[0];
-        else if (m.p_rw.data[0]) { uint32_t s = m.p_s.data[0], ad = m.p_a.data[0] & 0x7fff; if (s == 0) wires = rom[ad]; else if (s == 1) wires = cart[ad]; else if (s == 2 && io) wires = io(m.p_a.data[0]); }
+        else if (m.p_rw.data[0]) { uint32_t s = m.p_s.data[0], ad = m.p_a.data[0] & 0x7fff; if (s == 0) wires = rom[ad]; else if (s == 1) wires = cart[ad]; else if ((s == 2 || s == 6) && io) wires = io(m.p_a.data[0]); }
         set(m.p_d__in, wires);
         if (!c && !m.p_web__n.data[0]) ram[a] = wires;
         if (!c && !m.p_wea__n.data[0]) ram[a + 1] = wires;

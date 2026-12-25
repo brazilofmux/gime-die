@@ -1,6 +1,8 @@
 # Boots a CoCo 3 ROM on the joined 1986 chip (gime86_chip.v with sim86_coco.cc: board, 6809, PIAs, keyboard) and saves what is on the screen.
 # The ROM is Tandy's and Microsoft's and is not part of this project: give the path of your own image (32768 bytes).
 # usage: YOSYS=path python boot86.py coco3.rom out.png seconds ['keys to type, \n = ENTER' [out2.png seconds2 'keys2' ...]]
+# With DISKROM=disk11.rom (8192 bytes, also your own) and DISK=image (raw, 18 sectors of 256 bytes) there is a floppy controller too, and 'DOS\n' boots OS-9;
+# the image is only read. NitrOS-9 Level 2 has its shell after some 9 s, that is 4 to 5 minutes here. A ~ in the keys waits one second.
 # CHIP=87 boots the 1987 chip (gime87_chip.v) on the same board.
 # With TV=1 the picture is what a composite TV shows (tools/tv86.py), not the RGB pins.
 # One second of the CoCo 3 takes some 20 seconds. Several screens run at the same time. BASIC is ready after 0.75 s; typing starts at 0.9 s, 14 keys a second.

@@ -4489,3 +4489,10 @@ The 1986's circuit, gate for gate. `verilog/gime87_vstep.v`, `check_vstep87.py` 
   - **FALSE JOIN:** row 10719 of cell 2 10266 (a clock pin, own cap at x 10843) is not the reset row that turns up beside it. Joined, the clear looks as if it were gated by the clock.
 - **Pin rule, type 361 (inverter):** the input is the row with the gate contact, +18; the output is +53. Seen in the acid photos of 1 10673, 11 8360, 12 10142.
 - The whole 1987 boots BASIC again with nothing borrowed: WIDTH 80, PEEK(&HFF80) = 126.
+
+## BOTH CHIPS RUN OS-9 LEVEL 2 (2026-12-24)
+`DISKROM=disk11.rom DISK=image CHIP=87 python boot86.py coco3.rom out.png 15.5 'DOS\n~~~~~~~~~sleep 9000&\n~procs\n~~~'`. Image: the 80 track, double sided installer disk of NitrOS-9/6809 Level 2 V3.3.0 (own copy; images and ROMs stay out of the repo).
+- Result on the 1986 and the 1987: kernel, all modules accepted (CRC of each), startup file, Shell+ 2.2a at about 9 s; `sleep 9000&` then `procs` = Shell, Sleep, Procs; `mmap` = 14 blocks used, 50 free, 400K. **No change to the chip logic.**
+- The two screens: equal after a shift of 8 dots (the 1987's later line sync), except 32 dots at x 146-161 in two border lines.
+- **Every fault on the way was in the test's floppy controller, not in the GIME:** (1) the 6809 samples HALT before the last cycle of an instruction, so after a data byte is read its store still runs; without that the last byte of each sector is lost. (2) The HALT enable (FF40 bit 7) stays on until the command ends, a new write per byte is not needed. (3) The side is chosen by the NitrOS-9 boot AFTER the read command, so the controller must look at it when the sector comes, not at the command.
+- `sim86_coco.cc`: WD1773 at FF48-FF4B, latch FF40, NMI, HALT; reads and writes work on a copy in memory, writes and formatting not tested. `CALLS=file` logs OS-9 system calls and disk commands; SYNC, CWAI or HALT that never end stop the run with a message.
