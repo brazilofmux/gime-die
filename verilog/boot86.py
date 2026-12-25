@@ -1,6 +1,7 @@
 # Boots a CoCo 3 ROM on the joined 1986 chip (gime86_chip.v with sim86_coco.cc: board, 6809, PIAs, keyboard) and saves what is on the screen.
 # The ROM is Tandy's and Microsoft's and is not part of this project: give the path of your own image (32768 bytes).
 # usage: YOSYS=path python boot86.py coco3.rom out.png seconds ['keys to type, \n = ENTER' [out2.png seconds2 'keys2' ...]]
+# CHIP=87 boots the 1987 chip (gime87_chip.v) on the same board.
 # With TV=1 the picture is what a composite TV shows (tools/tv86.py), not the RGB pins.
 # One second of the CoCo 3 takes some 20 seconds. Several screens run at the same time. BASIC is ready after 0.75 s; typing starts at 0.9 s, 14 keys a second.
 import os, subprocess, sys, tempfile
@@ -10,7 +11,9 @@ import check_frame86 as F, check_chip86 as C
 sys.path.insert(0, os.path.join(F.root, 'tools')); import tv86
 rom, jobs = os.path.abspath(sys.argv[1]), sys.argv[2:]; jobs = [(jobs[i:i + 3] + [''])[:3] for i in range(0, len(jobs), 3)]
 with tempfile.TemporaryDirectory() as tmp:
-    d = F.build(tmp, 'coco', '', None, 'gime86_chip', C.FILES, 'sim86_coco.cc'); ps = []
+    if os.environ.get('CHIP') == '87': import check_chip87; top, files = 'gime87_chip', check_chip87.FILES
+    else: top, files = 'gime86_chip', C.FILES
+    d = F.build(tmp, 'coco', '', None, top, files, 'sim86_coco.cc'); ps = []
     for k, (out, sec, keys) in enumerate(jobs):
         o = os.path.join(tmp, str(k)); os.mkdir(o)
         ps.append((out, o, subprocess.Popen([d + '/sim', rom, C.FONT, o, sec, keys.replace('\\n', '\n'), '0.9'], stdout=subprocess.PIPE, text=True)))

@@ -5,7 +5,7 @@
 // NOT read, so inputs here or taken from the 1986:
 //  - (all three control inputs ARE followed: mono = latch 37 14114, D4; bpi = latch 37 14664, D5; both on the FF98
 //    strobe, NOR2 36 14208; burst_win = the window latch 8 7138 + 6928, counts 10 to 15)
-//  - whether the burst takes T5 or its inverse, relative to the hues (the wire at the XOR is NOT T5),
+//  - (the burst takes NOT T5: read at the XOR, and it fits Luc Dion's photo of a real 1987, check_video87.py),
 //    (the phase line's clock IS read: V 17230 <- driver 10 9650 <- the crystal/8 stage 13 6291, 3.58 MHz)
 //  - inversions through the selectors and the switch (the same for all hues, so they cannot mix hues up).
 

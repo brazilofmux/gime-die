@@ -16,6 +16,7 @@ HUES = [-133, -140, -177, 145, 120, 106, 78, 52, 44, 26, 8, -37, -59, -91, -118]
 HUES5 = [40, 26, 15, -2, -32, -48, -79, -107, -127, -130, -151, 128, 112, 81, 57]                # D5 = 1
 FINE, FINE5 = [127, 59, -30, -132], [-30, -131, 123, 56]                                         # the four coloured bars from the top; patterns CC 66 33 99 by fit
 US = 57.272727
+FIRST, FRONT, SYNC, LIMIT = 741, 6.15, 5.59, 30                                                   # check_video87.py sets its own. FIRST = first dot of the picture, from the start of sync
 def apart(a, b): return abs((a - b + 180) % 360 - 180)
 def angle(c, b): return float(np.degrees(np.angle(-c / b)))                                      # 0 = B-Y; the burst is at 180
 def shot(d, tag, ram, regs, extra=()):
@@ -30,13 +31,13 @@ def test(d):
     for bits, want in ((0, HUES), (0x20, HUES5), (0x10, None)):
         for i in range(4):
             L, _ = shot(d, 'p%x%d' % (bits, i), ram, dict({'b%x' % k: i * 16 + k for k in range(16)}, **{'98': 0x81 | bits, '99': 0x1e, '9d': 0}))
-            l = L[130]; b, _ = T.burst(l); y, c = T.chroma(l); first = 741                  # first dot of the picture, from the start of sync
+            l = L[130]; b, _ = T.burst(l); y, c = T.chroma(l); first = FIRST
             for k in range(16):
                 p = first + k * 160 + 80; seen = tuple(sorted(set(l[p - 40:p + 40].astype(int)))); flat = k == 0 or i * 16 + k == 63 or bits == 0x10
                 right = (grey[i],) if flat else colour[i]
                 if seen != right: bad.append('FF98 %02x colour %d: levels %s, not %s' % (bits, i * 16 + k, seen, right)); continue
                 if want and not flat: e = apart(angle(c[p], b), want[k - 1]); worst = max(worst, e); 
-                if want and not flat and e > 30: bad.append('FF98 %02x hue %d: %.0f degrees, photo %d' % (bits, k, angle(c[p], b), want[k - 1]))
+                if want and not flat and e > LIMIT: bad.append('FF98 %02x hue %d: %.0f degrees, photo %d' % (bits, k, angle(c[p], b), want[k - 1]))
             if want: jump[bits] = apart(angle(c[first + 11 * 160 + 80], b), angle(c[first + 12 * 160 + 80], b))
             if (abs(b) > .5) != (bits != 0x10): bad.append('burst %.2f with FF98 %02x' % (abs(b), bits))
         if bits == 0x10: continue
@@ -53,7 +54,7 @@ def test(d):
     L, out = shot(d, 'time', np.full(1 << 19, 255, np.uint8), {'b1': 63, '98': 0x81, '99': 0x14, '9d': 0}, ['TEST 0'] + ['R 8000'] * 60)
     l = np.r_[L[130], L[131]]; pic = [r for r in T.runs(l == 7)][0]; sy = [r for r in T.runs(l == 0)][1]; bu = T.burst(L[130])[1]
     front, width = (sy[0] - pic[1]) / US, (sy[1] - sy[0]) / US
-    if abs(front - 6.15) > .1 or abs(width - 5.59) > .1: bad.append('front %.2f us, sync %.2f us' % (front, width))
+    if abs(front - FRONT) > .1 or abs(width - SYNC) > .1: bad.append('front %.2f us, sync %.2f us' % (front, width))
     codes = {int(x[3]) for x in out if x[0] == 'R'}                                                # TEST low: the pins show NOT {c, a, b}
     if not codes <= {7 - 7, 7 - 2, 7 - 0, 7 - 1, 7 - 3} or len(codes) < 2: bad.append('TEST pin: codes %s' % codes)
     field = sum((l == 0).mean() > .5 for l in L)

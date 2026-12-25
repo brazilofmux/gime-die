@@ -11,7 +11,10 @@
 #include <sstream>
 #include <string>
 #include <vector>
-typedef cxxrtl_design::p_gime86__top Top;
+#ifndef TOP
+#define TOP p_gime86__top
+#endif
+typedef cxxrtl_design::TOP Top;
 static std::vector<uint8_t> load(const char *f) { std::ifstream s(f, std::ios::binary); return std::vector<uint8_t>((std::istreambuf_iterator<char>(s)), {}); }
 template <size_t N> static void set(cxxrtl::value<N> &v, uint32_t x) { v.data[0] = x; }
 int main(int argc, char **argv) {

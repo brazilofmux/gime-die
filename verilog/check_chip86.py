@@ -6,6 +6,7 @@
 #    Every dot must equal the documented picture of check_frame86.py.
 # 3. INTERRUPTS AND TIMER: periods and flags as documented and as measured on 1986 chips by Luc Dion (gime-measurements, CC BY 4.0).
 # 4. PALETTE MARK: a palette access in the picture shows for one processor cycle (measured by Luc Dion on a 1986).
+# 5. START ADDRESS: how late in the frame a write to FF9D still counts (measured by Luc Dion).
 # Not tested: that registers open only while E is high. Here all address lines change at once, so an early write leaves the same value.
 # Broken copies must fail. `quick` leaves them out. Needs what check_frame86.py needs.
 import os, random, subprocess, sys, tempfile
@@ -13,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import check_frame86 as F
 C = 'gime86_chip.v'; FILES = [C, 'gime87_irqclr.v'] + F.FILES
+PLUS, MARK = 2, 8                                                              # check_chip87.py sets 1 and 6: timer period N + PLUS, palette mark in dots at 1.79 MHz
 FONT = os.path.join(F.root, 'rom', 'gimecharset.bin')
 
 def sim(d, tag, script, ram):
@@ -109,6 +111,8 @@ def falls(t, bit):                                                              
         if was and not now: r.append(when)
         was = now
     return r
+def period(t, bit):                                                             # the smallest gap, if all are multiples of it: the reading loop here is not always fast enough, and an edge during the clear is lost
+    g = gaps(t, bit); return g if g == 'too few' or any(x % g[0] for x in g) else g[0]
 def gaps(t, bit):                                                               # clocks between interrupts. The first gap is left out: an enable bit set while its event is high gives a flag at once
     x = [int(v) for v in np.diff(falls(t, bit))][1:]; return sorted(set(x)) if len(x) > 1 else 'too few'
 def interrupts(d):
@@ -119,8 +123,8 @@ def interrupts(d):
     for side, (reg, master) in enumerate([('ff92', '20'), ('ff93', '10')]):
         go = ['W ffd9 0', 'W ff90 %s' % master, 'W ff98 80', 'W ff99 1a', 'W ff94 0', 'R ' + reg, 'LOG 1']; poll = ['N 3', 'B ' + reg]
         for n in (6, 100):                                                      # 279 ns clock: 8 crystal clocks; a 1986 takes N + 2
-            _, t = pins(d, 't%d%d' % (side, n), ['W ff91 20'] + go + ['W %s 20' % reg, 'W ff95 %x' % n, 'W ff94 0'] + poll * 300); want('%s timer %d' % (reg, n), gaps(t, side), [(n + 2) * 8])
-        _, t = pins(d, 'tl%d' % side, go + ['W %s 20' % reg, 'W ff95 6', 'W ff94 0'] + poll * 2600); want(reg + ' timer 6 on the line clock', gaps(t, side), [8 * 1824])
+            _, t = pins(d, 't%d%d' % (side, n), ['W ff91 20'] + go + ['W %s 20' % reg, 'W ff95 %x' % n, 'W ff94 0'] + poll * 300); want('%s timer %d' % (reg, n), period(t, side), (n + PLUS) * 8)
+        _, t = pins(d, 'tl%d' % side, go + ['W %s 20' % reg, 'W ff95 6', 'W ff94 0'] + poll * 2600); want(reg + ' timer 6 on the line clock', gaps(t, side), [(6 + PLUS) * 1824])
         _, t = pins(d, 'h%d' % side, go + ['W %s 10' % reg] + poll * 600); want(reg + ' horizontal border', gaps(t, side), [1824])
         _, t = pins(d, 'v%d' % side, go + ['W %s 8' % reg] + poll * 32000); want(reg + ' vertical border', gaps(t, side), [263 * 1824])
         for k in range(3):                                                      # the three pins: falling edge only, one flag a time, cleared by the read
@@ -129,23 +133,33 @@ def interrupts(d):
     out, t = pins(d, 'off', ['W ff90 0', 'W ff92 1', 'W ff93 1', 'LOG 1', 'IL 6', 'N 2', 'R ff92', 'R ff93']); want('master enables off', ([int(x[2], 16) & 63 for x in out if x[0] == 'R'], len(t)), ([1, 1], 0))
     out, t = pins(d, 'lost', ['W ff90 20', 'W ff92 1', 'R ff92', 'IL 6', 'N 2', 'R ff92']); want('edge in the clear pulse is lost', [int(x[2], 16) & 63 for x in out if x[0] == 'R'], [0, 0])
     # Luc Dion, section 1: FF95 alone, timer stopped at 0: it starts, first expiry after N + 2. FF94 clears nothing else.
-    _, t = pins(d, 'alone', ['W ffd9 0', 'W ff90 20', 'W ff91 20', 'W ff95 0', 'W ff94 0', 'W ff92 20', 'N 20', 'R ff92', 'LOG 1', 'N 400', 'W ff95 32'] + ['N 3', 'B ff92'] * 100); want('stopped at 0: nothing, then FF95 alone starts it', gaps(t, 0), [52 * 8])
+    _, t = pins(d, 'alone', ['W ffd9 0', 'W ff90 20', 'W ff91 20', 'W ff95 0', 'W ff94 0', 'W ff92 20', 'N 20', 'R ff92', 'LOG 1', 'N 400', 'W ff95 32'] + ['N 3', 'B ff92'] * 100); want('stopped at 0: nothing, then FF95 alone starts it', gaps(t, 0), [(50 + PLUS) * 8])
     return '; '.join(bad)
 
+def start(d):                                                                   # FF9D written 435 and 480 cycles after field sync (Luc Dion, gime-measurements section 4)
+    ram = np.zeros(1 << 19, np.uint8); ram[0x40000:0x60000] = 255; got = []
+    for wait in (435, 480, 4500):                                               # the last one: inside the picture
+        s = ['W ffd9 0', 'W ffb0 1', 'W ffbf 2', 'W ff98 80', 'W ff99 7e', 'W ff9d 0', 'W ff91 0', 'W ff90 0', 'CAP sync', 'WAIT', 'CAP pic', 'WAIT', 'CAP pic']   # tallest picture, as in Luc's test
+        # field sync begins about 96 cycles before the line sync at which a recording begins and ends; the frame recorded is the one after the next
+        s += ['N %x' % (263 * 114 - 96 + wait), 'W ff9d 80', 'WAIT']
+        _, o = sim(d, 'st%d' % wait, s, ram); f = np.fromfile(o + '/pic.bin', np.uint8); seen = set(f[(f & 64) > 0] & 63); got.append('new' if seen == {2} else 'old' if seen == {1} else 'mixed')
+    return '' if got == START else 'FF9D 435, 480, 4500 cycles after field sync: %s, not %s' % (got, START)
+
+START = ['new', 'new', 'old']                                                   # a 1987: ['new', 'old', 'old']
 def mark(d):
     bad = []
     for fast in (0, 1):
         for what in ('W ffb5 2a', 'B ffb5'):
             tag = 'mark%d%s' % (fast, what[0]); s = ['W ffd9 0'] + ['W ffb%x 0' % i for i in range(16)] + ['W ffb5 2a', 'W ff98 80', 'W ff99 1e', 'W ff9d 0', 'W ff91 0', 'W ff90 0', 'W ffd%d 0' % (8 + fast), 'CAP sync', 'WAIT', 'CAP pic', 'N %x' % (22500 * (1 + fast)), what, 'WAIT']
             _, o = sim(d, tag, s, [0] * (1 << 19)); f = np.fromfile(o + '/pic.bin', np.uint8); on = np.where((f & 64 > 0) & (f & 63 == 0x2a))[0]
-            n = (len(on), int(on[-1] - on[0] + 1) if len(on) else 0); right = 8 if fast else 16
+            n = (len(on), int(on[-1] - on[0] + 1) if len(on) else 0); right = MARK * (2 - fast)
             if n != (right, right): bad.append('%s at %s MHz: %s dots, not %d' % (what, ['0.89', '1.79'][fast], n, right))
     return '; '.join(bad)
 
 pick = [j for j in F.jobs if j[0] in ('gfx_16b_2c', 'gfx_40b_4c', 'gfx_80b_16c', 'gfx_160b_16c', 'text_40_attr', 'text_80_attr', 'text_32_plain', 'height5', 'hven', 'xoff', 'old_90', 'old_e0', 'old_f0', 'oldtext_00', 'oldtext_10', 'oldtext_30')]
 def tests(few=False):
     t = [('memory, seed %d' % k, memory, k) for k in range(1, 2 if few else 5)] + [('picture ' + j[0], frame, j) for j in pick if not few or j[0] in ('text_80_attr', 'old_90')]
-    return t + [('interrupts and timer', interrupts, None), ('palette mark', mark, None)]
+    return t + [('interrupts and timer', interrupts, None), ('palette mark', mark, None), ('start address', start, None)]
 def one(d, t): return t[0], t[1](d, t[2]) if t[2] is not None else t[1](d)
 
 if __name__ == '__main__':

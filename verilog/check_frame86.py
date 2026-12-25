@@ -28,7 +28,7 @@ def build(tmp, tag, params='', change=None, top='gime86_top', files=None, bench=
     r = subprocess.run([yosys, '-q', '-p', 'read_verilog %s; hierarchy -check -top %s %s; proc; flatten; opt_clean; write_cxxrtl top.cc' % (' '.join(files), top, params)], cwd=d, capture_output=True, text=True)
     if r.returncode: sys.exit(r.stdout[-2000:] + r.stderr[-2000:])
     subprocess.run([sys.executable, os.path.join(root, 'tools', 'cxxfix.py'), 'top.cc'], cwd=d, check=True, capture_output=True)
-    subprocess.run([cxx, '-std=c++14', '-O2', '-w', '-I' + include(), '-I' + d, os.path.join(here, bench), '-o', os.path.join(d, 'sim')], check=True)
+    subprocess.run([cxx, '-std=c++14', '-O2', '-w', '-DTOP=p_' + top.replace('_', '__'), '-I' + include(), '-I' + d, os.path.join(here, bench), '-o', os.path.join(d, 'sim')], check=True)
     return d
 def run(d, jobs, side=4):
     parts = [jobs[i::side] for i in range(side)]; ps = []
@@ -47,6 +47,7 @@ OLD = {0x80: (1, 16, 3, 2), 0x90: (1, 16, 3, 1), 0xa0: (2, 32, 3, 2), 0xb0: (3, 
 
 def bits(byte, n):                                                              # n bits per pixel, leftmost first
     return [(byte >> s) & ((1 << n) - 1) for s in range(8 - n, -1, -n)]
+YEAR = 1986                                                                    # check_frame87.py sets 1987
 def picture(r):                                                                 # palette numbers, 640 or 512 dots wide
     g = lambda k: r.get(k, 0)
     lpf = g('ff99') >> 5 & 3; lines = (HEIGHT50 if g('ff98') >> 3 & 1 else HEIGHT)[lpf]; coco = g('coco'); code = g('ff98') & 7
@@ -97,7 +98,8 @@ def picture(r):                                                                 
         if high == 1: step = True
         row = end
         if step:
-            if stride == 40 and addr >> 3 & 31 == 27: addr -= 256               # the 1986's lost carry
+            if YEAR == 1986 and stride == 40 and addr >> 3 & 31 == 27: addr -= 256   # the 1986's lost carry
+            if YEAR == 1987 and stride == 32 and addr >> 3 & 31 == 27: addr += 256   # the 1987's carry too many
             addr += stride; row = (15 if kind == 'old' and not old & 0x80 else 0)
     return out
 

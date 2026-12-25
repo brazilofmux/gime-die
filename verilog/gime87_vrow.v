@@ -24,3 +24,11 @@ module gime87_vrow(input [8:3] a, input m16, m32, m64, m128, x5, hven, output [8
                    ~&{m64, a[6], a[7]}, ~&{m32, c5, a[6], a[7]}, ~&{m16, a[4], a[5], a[6], a[7]}, ~hven};
                                                                          // 35 18152; 35 17736, 35 18468, 35 17934, 36 17654, 36 18504, 36 18294, 35 18702
 endmodule
+
+// HVEN (FF9F D7) keeps A3-A7 still: one AND2 in front of the carry-in of each counter cell, all on NOT HVEN = strong inverter 36 16152 (latch 31 15790).
+// A8 has none; there HVEN turns t[8] on (NAND8 pin 18448, the same wire).
+module gime87_vrow_hven(input [8:3] t, input hven, output [8:3] c);
+  wire run = ~hven;                                                      // 16250 -> V 21029 / 21033, V 20379 / 20384 -> 18448 -> V 19451
+  assign c[7:3] = t[7:3] & {5{run}};                                     // 35 19130 (A7), 37 17734 (A6), 35 18958 (A5), 37 18748 (A4), 32 18154 (A3, by what is left)
+  assign c[8] = t[8];
+endmodule
