@@ -3,11 +3,11 @@
 # 1. every wire named in two blocks is the same metal, and no two different ones are; 2. simulation of 64 cases at once: all 16 settings x 4 random power-on states and moments of RESET, each with another text or graphics mode;
 # 3. compared with what the chip's owners measured and what the hand-read model says. Broken copies must fail. The cell behaviours (flip-flops, ring latches, dec8) are those in NOTES.md.
 # usage: check_joined86.py [show]
-import contextlib, io, os, random, runpy, subprocess, sys, tempfile
+import contextlib, io, os, random, re, runpy, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
-here = os.path.dirname(os.path.abspath(__file__)); BL = ('clock86', 'hcount86', 'hline86', 'vcount86', 'row86', 'dot86', 'vlow86', 'vhigh86'); M = {}; show = sys.argv[1:] == ['show']
+here = os.path.dirname(os.path.abspath(__file__)); BL = ('clock86', 'hcount86', 'hline86', 'vcount86', 'row86', 'dot86', 'vlow86', 'vhigh86', 'regsel86', 'regs86'); M = {}; show = sys.argv[1:] == ['show']
 for b in BL:
-    old, sys.argv = sys.argv, ['x', f'{here}/{b}.cells', f'{here}/{"chip86" if b in ("dot86", "vlow86", "vhigh86") else b}_wires.csv']
+    old, sys.argv = sys.argv, ['x', f'{here}/{b}.cells', f'{here}/{"chip86" if b in ("dot86", "vlow86", "vhigh86", "regsel86", "regs86") else b}_wires.csv']
     with contextlib.redirect_stdout(io.StringIO()): M[b] = runpy.run_path(here + '/../tools/extract86.py')
     sys.argv = old
 key = lambda b, n: (b, M[b]['fd'](n)); seg = {}
@@ -22,12 +22,29 @@ LINK = '''clock86 V22535 hline86 V22535 | clock86 V22837 hline86 V22837 | clock8
  dot86 V11453 row86 V11453
  dot86 V6725 vhigh86 V11514 | dot86 V23413 vlow86 V23413 | dot86 V23530 vlow86 V23530 | dot86 V24638 vlow86 V24638 | dot86 V24638 vlow86 V23629 | dot86 V23501 vlow86 V23501 | dot86 V24243 vlow86 V24243 | dot86 V23740 vlow86 V24574 | dot86 V22551 vlow86 V24458
  clock86 V22645 vlow86 V22645 | clock86 V23238 vlow86 V23238 | clock86 V22732 vlow86 V22732_2 | clock86 V6323 vlow86 V4362 | row86 V6463 vlow86 V6463 | row86 V11530 vhigh86 V13681 | hline86 V6517 vhigh86 V6517
- vlow86 V5504 vhigh86 V5504 | vlow86 V4400 vhigh86 V4400 | vlow86 V4761 vhigh86 V5423'''.replace('\n', '|')
+ vlow86 V5504 vhigh86 V5504 | vlow86 V4400 vhigh86 V4400 | vlow86 V4761 vhigh86 V5423
+ clock86 V20591 regs86 V9021 | dot86 H10374_3 regs86 H10937 | dot86 H11456 regs86 H11456 | dot86 V13156 regs86 V9206 | dot86 V7860 regsel86 V7860 | dot86 V7885 regsel86 V7885
+ dot86 V7888 regs86 V7888 | dot86 V8634 regs86 V8634 | dot86 V9081 regs86 V9081 | dot86 V9767 regs86 V9767 | dot86 V9950 regs86 V9950 | regsel86 H4846 regs86 V3715
+ regsel86 H9994 regs86 H9994 | regsel86 V10133 regs86 V10133 | regsel86 V10255 regs86 V10255 | regsel86 V10749 regs86 V10749 | regsel86 V10889 regs86 V10889 | regsel86 V11002 regs86 V11002
+ regsel86 V11629 regs86 V11629 | regsel86 V12048 regs86 V12048 | regsel86 V12135 regs86 V12135 | regsel86 V13252 regs86 V13252 | regsel86 V13352 regs86 V13352 | regsel86 V13449 regs86 V13449
+ regsel86 V13483 regs86 V13483 | regsel86 V14447 regs86 V14447 | regsel86 V14507 regs86 V14507 | regsel86 V3749 regs86 V3749 | regsel86 V5590 regs86 V5590 | regsel86 V5620 regs86 V5620
+ regsel86 V5677 regs86 V5677 | regsel86 V6556 regs86 V5646 | regsel86 V7348 regs86 V7348 | regsel86 V8767 regs86 V8767 | regsel86 V8894 regs86 V8894 | regsel86 V8922 regs86 V8922
+ regsel86 V9021 regs86 V9021 | regsel86 V9146 regs86 V9146 | regsel86 V9176 regs86 V9176 | regsel86 V9889 regs86 V9889 | row86 H5061 regs86 H5061 | row86 H5549_2 regs86 H5549_2
+ row86 V7339 regsel86 V7339 | row86 V3811 regs86 V3811 | row86 V4186 regs86 V4186 | row86 V4479 regs86 V4479 | row86 V4730 regs86 V4730 | row86 V9021 regs86 V9021
+ row86 V9021 regsel86 V9021 | row86 V6725 regs86 V9206 | row86 V7250 regs86 H7265 | row86 V7860 regsel86 V7860 | row86 V9112 regsel86 V9112 | vcount86 H14768 regs86 H14768
+ vcount86 V18674 regs86 V9021 | vcount86 V20404 regs86 V20404 | vhigh86 H14169_4 regs86 H14169_4 | vhigh86 H15338_2 regsel86 H15338_2 | vhigh86 H16593 regs86 H16593 | vhigh86 H17850 regs86 H17850
+ vhigh86 H18465_2 regsel86 H18465_2 | vhigh86 V11254 regsel86 V11254 | vhigh86 V12140 regs86 V12140 | vhigh86 V12443 regs86 V12443 | vhigh86 V12616 regs86 V12616 | vhigh86 V12673 regsel86 V12673
+ vhigh86 V13813_2 regs86 V13813_2 | vhigh86 V13822_2 regs86 V13822_2 | vhigh86 V13844_2 regs86 V13844_2 | vhigh86 V9713 regsel86 V9713 | vhigh86 V9965 regsel86 V9965 | vlow86 H16679_3 regs86 H16679_3
+ vlow86 H18001_2 regs86 H18001_2 | vlow86 H18948 regs86 H18948 | vlow86 H6734 regs86 H6734 | vlow86 H7017 regs86 H7017 | vlow86 V5260 regs86 V5260 | vlow86 V5300 regs86 V5300
+ vlow86 V5319 regs86 V5319 | vlow86 V5437 regs86 V5437 | vlow86 V5487 regs86 V5487 | vlow86 V5527_2 regs86 V5527_2 | vlow86 V5631 regs86 V5631 | vlow86 V5659 regs86 V5659
+ vlow86 V5697 regs86 V5697 | vlow86 V5715 regs86 V5715'''.replace('\n', '|')
 # followed by eye, NOTES.md has the way of each: crystal/16; blanking; x5; border (the load); reset (two branches); scan line b0-b3; counter bits 3, 5, 6; row start A4-A8
 EYE = '''clock86 V23665 vlow86 V22673 | hline86 V6517 vlow86 V21815 | hline86 V8451b vlow86 V4286 | row86 V11530 vlow86 W4492 | clock86 V18816 vlow86 V6206 | clock86 V18816 vhigh86 V14442
  vcount86 V20409 vhigh86 H15651 | vcount86 V19662 vhigh86 H13542_2 | vcount86 V19817 vhigh86 V11374 | vcount86 V19879 vhigh86 V12002
  vlow86 H7327 vhigh86 V10021 | vlow86 H7746_2 vhigh86 V10904 | vlow86 H7992_2 vhigh86 W9980
- vlow86 V4374 vhigh86 H15162 | vlow86 V4335 vhigh86 H3280_2 | vlow86 V4494 vhigh86 H12926 | vlow86 V4792 vhigh86 H12874 | vlow86 H12458 vhigh86 V10238'''.replace('\n', '|')
+ vlow86 V4374 vhigh86 H15162 | vlow86 V4335 vhigh86 H3280_2 | vlow86 V4494 vhigh86 H12926 | vlow86 V4792 vhigh86 H12874 | vlow86 H12458 vhigh86 V10238
+ regsel86 W12556 regs86 W12556 | regs86 H6882 vcount86 V20948 | regs86 V9767 row86 V7894 | regs86 W14861 dot86 V23413 | regs86 H12961 dot86 H12124 | regs86 H12686 dot86 V13197 | regs86 H12927 dot86 H12686_2 | regs86 W18693 hline86 H18329 | regs86 V16414 row86 V6725
+ regs86 H17793 vlow86 H18176 | regs86 V5652 vlow86 H6244 | regs86 H6875 vlow86 H6804 | regs86 V6618 vlow86 V4713 | regs86 W15735 vlow86 W15733 | regs86 V11623_2 vhigh86 H18644 | regsel86 H18066 vhigh86 H18551_2'''.replace('\n', '|')
 # V18177 = V11530 (border) by eye: row 20438 runs unbroken over column 7 from via (18172,20441) to via (17240,20438); each block's photos show one half of it
 par = {}
 def root(k):
@@ -40,10 +57,15 @@ mix = [(p, q, sorted(seg[p] & seg[q])) for p in pins for q in pins if p[0] < q[0
 cells = [(k, b, c, r[0], [root(key(b, n)) for n, v in P]) for b in BL for k, c, r, P in M[b]['P']]
 NO = M['clock86']['NO']; drv = [p for k, b, c, r, P in cells for p in (P[i] for i in NO(k))]; assert len(drv) == len(set(drv)), 'two drivers'
 at = lambda b, n: root(key(b, n))
-IN = {at('clock86', 'V22383'): 'ck', at('clock86', 'V20591'): 'rst', at('clock86', 'H9765'): 'test', at('clock86', 'V6496'): 'test', at('clock86', 'H10233'): '0', at('hline86', 'H18329'): 'narrow',
-      at('vcount86', 'V20948'): 'h50', at('vcount86', 'V20404'): 'lpf1', at('vcount86', 'H14768'): 'lpf0', at('row86', 'H10510'): 'test', at('row86', 'H10718'): '0'}
-REG = dict(coco3='V6725', nag='V7894', v0='V7860', v1='V9112', v2='V7339', lpr0='V7250', lpr1='H5061', lpr2='H5549_2', f0='V4479', f1='V4186', f2='V4730', f3='V3811'); IN |= {at('row86', n): k for k, n in REG.items()}
-DOT = dict(hr2='V23413', hr1='H12124', cr1='V13197', ncr0='H12686_2', nbp='V9950', dag='V8634', dnag='V9767', ngm2='V7888', ngm1='V9081', ngm0='H10374_3', nv0='V7885', coco='H11456'); IN |= {at('dot86', n): k for k, n in DOT.items()}
+IN = {at('clock86', 'V22383'): 'ck', at('clock86', 'V20591'): 'rst', at('clock86', 'H9765'): 'test', at('clock86', 'V6496'): 'test', at('clock86', 'H10233'): '0', at('row86', 'H10510'): 'test', at('row86', 'H10718'): '0', at('regs86', 'V10252'): '(~test)', at('vhigh86', 'V4780'): '0', at('vhigh86', 'W17062'): '0'}
+# the processor's side: address (some wires inverted), R/W, E, data. Which wire is which: regsel86 is proved against the addresses, regs86 against the data bus
+ADR = {'V6842': 'ab[2]', 'V10919': 'ab[1]', 'V5183': 'ab[4]', 'H12805_2': 'rw', 'V7925': 'ab[6]', 'V11225': 'e', 'V11339': 'ab[3]', 'V17125': 'ab[0]', 'V8785': '~ab[3]', 'V7320': '~ab[1]', 'V8363': '~ab[0]', 'V5381': 'ab[0]', 'V8585': '~ab[2]', 'H10964': 'ab[0]', 'V16206': 'ab[1]', 'V16235': 'ab[2]',
+       'H14869': '~ab[1]', 'V9087': 'ab[0]', 'V6874': 'ab[3]', 'V11407': 'ab[2]', 'V7807': '~ab[5]', 'V7680': 'ff', 'V6360': 'ab[7]', 'V5478': 'ab[5]', 'H12775': '~ab[7]', 'V8617': 'ab[7]'}
+IN |= {at('regsel86', n): f'({v})' for n, v in ADR.items()}
+LB = [re.search(r'# (FF\w\w) D(.)', l).groups() for l in open(here + '/regs86.cells') if l.startswith('LAT')]; LT = [P for k, c, r, P in M['regs86']['P'] if k == 'LAT']
+for (reg, b), P in zip(LB, LT):
+    if reg != 'FF91' or b not in '12': assert IN.get(at('regs86', P[5][0]), f'db[{b}]') == f'db[{b}]', (reg, b, IN[at('regs86', P[5][0])]); IN[at('regs86', P[5][0])] = f'db[{b}]'
+for n, b in (('V11364', 1), ('V8922', 2)): assert IN[at('regs86', n)] == f'db[{b}]'
 MODE = [dict(coco3=1, ag=0, v=0, lpr=c, f=f) for f in (0, 3, 15, 9) for c in range(8)] + [dict(coco3=0, ag=0, v=0, lpr=5, f=f) for f in (15, 0, 5, 12, 8, 11, 10, 3)] + [dict(coco3=0, ag=1, v=v, lpr=2, f=f) for f in (15, 0, 6) for v in range(8)]
 def more(i, m):                                                        # FF99, FF98 bit 7 and the FF22 copy: every documented graphics mode, text of 32/40 and 64/80 columns with and without attributes, the CoCo 1/2 modes; px = dots per line as documented (1024 and 1280 are not: dots = 0, not judged)
     if m['coco3']:
@@ -56,17 +78,29 @@ def video(i, m):                                                       # row len
     m |= dict(d=q.getrandbits(7), hven=int(q.random() < .2), e=q.getrandbits(8), g=q.getrandbits(8), sam=q.getrandbits(7))
     m['start'] = m['g'] >> 5 << 16 | (((m['g'] & 31) << 2 | m['e'] >> 6) if m['coco3'] else m['sam']) << 9 | (m['e'] & 63) << 3; return m
 MODE = [video(i, more(i, m)) for i, m in enumerate(MODE)]
-VID = {('vlow86', n): (f'd{i}', 0) for i, n in enumerate(('H16679_3', 'H18948', 'H18001_2', 'W6383', 'V5319', 'H6734', 'H7017'))} | {('vlow86', n): (f'd{i}', 1) for i, n in enumerate(('V5631', 'V5659', 'H18176', 'H6244', 'V5715', 'H6804', 'V5260'))}
-VID |= {('vlow86', n): (f'e{i}', 1) for i, n in enumerate(('V5487', 'W15733', 'V5697', 'V4713', 'V5527_2', 'V5437'))} | {('vhigh86', n): (f'e{i+6}', 1) for i, n in enumerate(('V12443', 'H14169_4'))} | {('vlow86', 'V5300'): ('hven', 0)}
-VID |= {('vhigh86', n): (f'g{i}', 1) for i, n in enumerate(('V13822_2', 'V12616', 'H17850', 'H16593', 'H18644', 'V12140', 'V13844_2', 'V13813_2'))} | {('vhigh86', n): (f'sam{i}', 1) for i, n in enumerate(('H18551_2', 'V9965', 'H15338_2', 'V12673', 'H18465_2', 'V11254', 'V9713'))}
-VID = {k: v for k, v in VID.items() if any(key(*k) == key(k[0], n) for c in M[k[0]]['P'] for n, v2 in c[3]) and at(*k) not in drv}; IN |= {at(*k): ('n_' if inv else '') + n for k, (n, inv) in VID.items()} | {at('vhigh86', n): '0' for n in ('V4780', 'W17062')}
-mode = lambda lane: MODE[lane * 37 % 64]; bit = lambda k, m: m[k] if k in m else m[k[:-1]] >> int(k[-1]) & 1; word = lambda k: (1 << 64) - 1 - word(k[2:]) if k[:2] == 'n_' else sum(bit(k, mode(l)) << l for l in range(64))
+NAR = lambda lane: lane >> 3 & 1 | 1 - mode(lane)['coco3']                # HRES0 = 0, or an old mode
+KEYS = ['coco3', 'nag', 'v0', 'v1', 'v2', 'lpr0', 'lpr1', 'lpr2', 'f0', 'f1', 'f2', 'f3', 'hr2', 'hr1', 'cr1', 'ncr0', 'nbp', 'dag', 'ngm2', 'ngm1', 'ngm0', 'coco', 'hven'] + [f'd{i}' for i in range(7)] + [f'e{i}' for i in range(8)] + [f'g{i}' for i in range(8)] + [f'sam{i}' for i in range(7)]
+# what the program writes into each register: bit -> value; a bit not named here gets any value
+REGS = {0x90: {7: 'coco'}, 0x91: {}, 0x92: {}, 0x93: {}, 0x94: {}, 0x95: {}, 0x98: {0: 'lpr0', 1: 'lpr1', 2: 'lpr2', 3: 'h50', 7: '~nbp'}, 0x99: {0: '~ncr0', 1: 'cr1', 2: '~narrow', 3: 'hr1', 4: 'hr2', 5: 'lpf0', 6: 'lpf1'}, 0x9A: {}, 0x9C: {i: f'f{i}' for i in range(4)},
+        0x9D: {i: f'g{i}' for i in range(8)}, 0x9E: {i: f'e{i}' for i in range(8)}, 0x9F: {i: f'd{i}' for i in range(7)} | {7: 'hven'}, 0x22: {4: '~ngm0', 5: '~ngm1', 6: '~ngm2', 7: 'dag'}}
+SAMB = ('v0', 'v1', 'v2') + tuple(f'sam{i}' for i in range(7)) + (None, None, 'sr1', None, None, 'sty'); rnd0 = random.Random(1990); VAL = {(r, b): rnd0.getrandbits(64) for r in REGS for b in range(8)}; VS = {k: rnd0.getrandbits(64) for k in ('sr1', 'sty')}
+val = lambda r, b: REGS[r].get(b) or f'{VAL[r, b]}ull'
+PROG = [(0x20 + 2, None), (0x23, 4)] + [(r, 'v') for r in REGS if r != 0x22] + [(0x22, 'v')] + [(0xC0 + 2 * i, 's' + k) for i, k in enumerate(SAMB) if k] + [(0x23, 0), (0x22, None), (0x32, None), (0x33, 4), (0x9B, None), (0x96, None), (0x97, None), (0xA0, None), (0xB9, None), (0x80, None), (0x1F9C, None), (0x99, 'read')]
+def bus():                                                             # one access = 64 half clocks, E high in the middle. The first write to FF22 comes before FF23 bit 2 is set, the last ones must change nothing
+    o = []
+    for i, (r, w) in enumerate(PROG):
+        ad = 0xFF00 | r if r < 256 else r; x = [f'ab[{j}]={"~0ull" if ad >> j & 1 else "0"};' for j in range(16)] + ['rw=' + ('~0ull;' if w == 'read' else '0;')]
+        if isinstance(w, str) and w[0] == 's': x += [f'ab[0]={w[1:]};'] + [f'db[{b}]={rnd0.getrandbits(64)}ull;' for b in range(8)]
+        else: x += [f'db[{b}]=' + (val(r, b) if w == 'v' else f'{VAL[0x22, b] ^ (1 << 64) - 1}ull' if w in (None, 'read') else '~0ull' if w >> b & 1 else '0') + ';' for b in range(8)]
+        o.append(f'if(t=={5000 + 64 * i}){{{"".join(x)}}} if(t=={5016 + 64 * i})e=~0ull; if(t=={5048 + 64 * i})e=0;')
+    return ' '.join(o) + ' ff=ab[8]&ab[9]&ab[10]&ab[11]&ab[12]&ab[13]&ab[14]&ab[15];'
+mode = lambda lane: MODE[lane * 37 % 64]; bit = lambda k, m: m[k] if k in m else m[k[:-1]] >> int(k[-1]) & 1; word = lambda k: sum(bit(k, mode(l)) << l for l in range(64))
 def ends(m, r):                                                        # on which line of the row the row ends: the documented lines per row; CoCo 1/2: lines per row MEASURED by Luc Dion (gime-measurements)
     c = m['lpr'] if m['coco3'] else 6 if not m['ag'] else (2, 2, 2, 1, 1, 0, 0, 0)[m['v']]
     return (1, r & 1, r >> 1 & 1, r >> 3, r >> 3 & r, r >> 3 & r >> 1, r >> 3 & r >> 1 & r, 0)[c] & 1
 both = {p: IN[p] for p in drv if p in IN}; assert not both, ('driven, and given from outside', both)
 free = {p for k, b, c, r, P in cells for p in P} - set(drv) - set(IN); assert not free, free
-print(f'ok: {len(cells)} cells, {len(LINK.split("|"))} wires shared between blocks, each the same metal in both, {len(EYE.split("|")) + 1} more by eye, no other metal shared; one driver per wire; outside only: crystal, RESET, TEST, register bits')
+print(f'ok: {len(cells)} cells, {len(LINK.split("|"))} wires shared between blocks, each the same metal in both, {len(EYE.split("|")) + 1} more by eye, no other metal shared; one driver per wire; outside only: crystal, RESET, TEST and the processor: address, data, E, R/W')
 OUT = dict(ck16=('clock86', 'V22535', 1), ck32=('clock86', 'V22645', 0), load=('clock86', 'V22583', 1), ck64=('clock86', 'V22732', 0), ck128=('clock86', 'V23204', 0), strobe=('vcount86', 'V17515', 0), hsync=('hline86', 'V9596', 0), vsync=('vcount86', 'V19349', 0), border=('vcount86', 'V18177', 0), vblank=('vcount86', 'H8961', 0))
 SF = {b: [[at(b, n) for n, v in P] for k, c, r, P in M[b]['P'] if k == 'SFF'] for b in ('vlow86', 'vhigh86')}
 A = [q[1] for q in SF['vlow86'][7:] + SF['vhigh86']]; X = [q[1] for q in SF['vlow86'][:7]]; assert len(A) == 16                                    # Q of row start A3-A18 and of the FF9F counter
@@ -85,24 +119,29 @@ def code(cells):
             elif k == 'RFF': q.append(f's[{s+1}]=((s[{s+1}]&~{a[3]})|({a[5]}&{a[3]}))&{a[2]}; s[{s}]=((s[{s}]&~{a[4]})|(s[{s+1}]&{a[4]}))&{a[2]};'); Q = f's[{s}]'
             else: q.append(f's[{s}]=((s[{s}]&~{a[3]})|({a[5]}&{a[3]}))&{a[2]};'); Q = f's[{s}]'
             t = (1, 0) if k == 'LAT' else (0, 1); g += [(o(t[0]), '~' + Q), (o(t[1]), Q)]; continue
+        if k == 'DLA': q.append(f's[{ns}]=(s[{ns}]&~{a[2]})|({a[1]}&{a[2]});'); g.append((o(0), f's[{ns}]')); ns += 1; continue
+        if k == 'CKB': g += [(o(0), '~' + a[2]), (o(1), a[2])]; continue
         if k == 'DEC8':
             for i in range(8): g.append((o(3 + i), '~' + J('&', [x if i >> (2 - j) & 1 else '~' + x for j, x in enumerate(a[:3])])))
             g[-8] = (g[-8][0], g[-8][1][1:]); continue                  # output 000 leaves the cell inverted
         g.append((o(0), {'NAND': lambda: '~' + J('&', a[1:]), 'AND': lambda: J('&', a[1:]), 'OR': lambda: J('|', a[1:]), 'NOR': lambda: '~' + J('|', a[1:]), 'INV': lambda: '~' + a[1], 'BUF': lambda: a[1], 'MUX': lambda: f'(({a[1]}&{a[3]})|(~{a[1]}&{a[2]}))', 'MUX4': lambda: f'(({a[2]}&(({a[1]}&{a[3]})|(~{a[1]}&{a[4]})))|(~{a[2]}&(({a[1]}&{a[5]})|(~{a[1]}&{a[6]}))))',
             'AOI21': lambda: f'~({a[1]}|({a[2]}&{a[3]}))', 'AOI211': lambda: f'~(({a[1]}&{a[2]})|{a[3]}|{a[4]})', 'OAI21': lambda: f'~({a[1]}&({a[2]}|{a[3]}))', 'OAI211': lambda: f'~(({a[1]}|{a[2]})&{a[3]}&{a[4]})'}[k]()))
     n = len(ids); w = [('~' if inv else '') + I(root(key(b, x))) for b, x, inv in OUT.values()]; rnd = random.Random(1986); nl = '\n'
+    chk = ''.join(f'if({I(at("regs86", P[0][0]))}!=({val(int(reg[2:], 16), int(b)) if (reg, b) not in (("FF91", "1"), ("FF91", "2")) else "0"})||{I(at("regs86", P[1][0]))}!=~{I(at("regs86", P[0][0]))})printf("P {reg} D{b}\\n");' for (reg, b), P in zip(LB, LT)) + f'if({I(at("regsel86", "H14362"))}!=sr1||{I(at("regsel86", "H19369_2"))}!=sty)printf("P SAM R1 TY\\n");'
     init = nl.join(f's[{i}]={rnd.getrandbits(64)}ull;' for i in range(ns)); rel = [0, 0, 0, 0]
     for i in range(64): rel[i >> 4] |= 1 << i
     return f'''#include <stdio.h>
 #include <string.h>
 typedef unsigned long long u64; static u64 v[{n}],w[{n}],s[{ns}],ck,rst,test=~0ull,dc[10],od,oh,ld[64]; 
-{"".join(f"static const u64 {k}={word(k)}ull;" for k in (*REG, *DOT, *sorted({n for n in IN.values() if n not in REG and n not in DOT and (n[:2] == 'n_' or n in {v[0] for v in VID.values()})})))}
-static const u64 h50=0xAAAAAAAAAAAAAAAAull,lpf0=0xCCCCCCCCCCCCCCCCull,lpf1=0xF0F0F0F0F0F0F0F0ull,narrow=0xFF00FF00FF00FF00ull; static int worst; static u64 va[16],vx[7],vp[16],vl[4],vis,bad,ox;
+{"".join(f"static const u64 {k}={word(k)}ull;" for k in KEYS)}{"".join(f"static const u64 {k}={v}ull;" for k, v in VS.items())}
+static const u64 h50=0xAAAAAAAAAAAAAAAAull,lpf0=0xCCCCCCCCCCCCCCCCull,lpf1=0xF0F0F0F0F0F0F0F0ull,narrow=0xFF00FF00FF00FF00ull; static u64 ab[16],db[8],e,rw=~0ull,ff; static int worst; static u64 va[16],vx[7],vp[16],vl[4],vis,bad,ox;
 static int settle(int first){{int k; for(k=0;k<200;k++){{ {nl.join(q)}
 u64 d=0; {nl.join(f"w[{i}]={e};" + (f" if(first)v[{i}]=w[{i}];" if 1 else "") for i, e in g)}
 d=memcmp(v,w,sizeof v); memcpy(v,w,sizeof v); if(!d) break;}} if(k>worst&&!first)worst=k; return k;}}
 int main(void){{ {init}
 u64 old[{len(w)}]; settle(1); settle(1); long T=4800000; for(long t=0;t<T;t++){{ ck=(t&1)?0:~0ull; if(t==4000)rst|={rel[0]}ull; if(t==4013)rst|={rel[1]}ull; if(t==4040)rst|={rel[2]}ull; if(t==4777)rst|={rel[3]}ull;
+{bus()}
+if(t==20000){{ {chk} }}
 int k=settle(0); if(k>=200){{printf("X %ld\\n",t);return 1;}} u64 now[]={{ {",".join(w)} }}; {{u64 d={I(at('row86','V11453'))},h=now[{list(OUT).index('strobe')}],c=d&~od; od=d; for(int b=0;b<10;b++){{u64 x=dc[b]&c; dc[b]^=c; c=x;}}
 for(u64 z=h&~oh;z;z&=z-1){{int l=__builtin_ctzll(z); u64 n=0; for(int b=0;b<10;b++){{n|=(dc[b]>>l&1)<<b; dc[b]&=~(1ull<<l);}} if(t>1300000&&n!=ld[l]){{ld[l]=n;printf("D %d %d\\n",l,(int)n);}}}} oh=h;}}
 if(t>1300000){{ u64 now0; {"".join(f"va[{i}]={I(p)};" for i, p in enumerate(A))}{"".join(f"vx[{i}]={I(p)};" for i, p in enumerate(X))}{"".join(f"vp[{i}]={I(p)};" for i, p in enumerate(PIN))}{"".join(f"vl[{i}]={I(at('vcount86', n))};" for i, n in enumerate(('V20409', 'V19662', 'V19817', 'V19879')))}vis={I(VIS)};
@@ -123,12 +162,13 @@ def judge(txt, talk=False):
             if l != 'B 0': return [('address at the pins is not row start + counter, or the scan line in blanking; cases', bin(int(l[2:])).count('1'))]
             continue
         if l[0] == 'D': _, lane, x = l.split(); dots.setdefault(int(lane), []).append(int(x)); continue
+        if l[0] == 'P': return [('register after programming', l[2:])]
         if l[0] in 'XW': 
             if l[0] == 'X': return ['does not settle at ' + l]
             deep = l; continue
         i, lane, t, x = map(int, l.split()); ev.setdefault((name[i], lane), []).append((t, x))
     for lane in range(64):
-        h50, l0, l1, nar = (lane >> i & 1 for i in range(4)); E = lambda n: ev.get((n, lane), []); up = lambda n: [t for t, x in E(n) if x and (t > 1300000 or n in name[:5])]
+        h50, l0, l1 = (lane >> i & 1 for i in range(3)); E = lambda n: ev.get((n, lane), []); up = lambda n: [t for t, x in E(n) if x and (t > 1300000 or n in name[:5])]
         def per(n):
             u = up(n); return {b - a for a, b in zip(u, u[1:])}
         def high(n): e = [q for q in E(n) if q[0] > 1300000]; return {b[0] - a[0] for a, b in zip(e, e[1:]) if a[1]}
@@ -147,7 +187,7 @@ def judge(txt, talk=False):
                 r = m['f'] if was[1] else (was[0] + 1) % 16            # sync's end counts; in the border FF9C holds the counter
                 last = ends(m, r)
                 if last: r = 0 if m['coco3'] else m['f']               # the picture start takes the row end
-                x5 = 1 - (lane >> 3 & 1); step = 256 if m['hven'] else 16 if m['base'] == 16 else m['base'] * (4 + x5) // 4             # 20 bytes: the chip steps 16; HVEN: rows of 256
+                x5 = 1 - NAR(lane); step = 256 if m['hven'] else 16 if m['base'] == 16 else m['base'] * (4 + x5) // 4             # 20 bytes: the chip steps 16; HVEN: rows of 256
                 if b: want = m['start']
                 else:
                     want = was[2] + (step if last else 0)
@@ -166,9 +206,9 @@ def judge(txt, talk=False):
         h = {v[0] - u[0] for u, v in zip(c, c[1:]) if not u[1] and not v[1]}
         if h != {32} or w != {p} or len(ref[l]) < 256 or len(set(ref[l])) != 256: return [('counter rate or refresh', l, mode(l), p, w, h, len(ref[l]), len(set(ref[l])))]
     if seen < 20000: return [('too few lines looked at', seen)]
-    if talk: print(f'  line of the row right on all {seen} picture lines, {len({tuple(mode(l).values()) for l in rows})} modes and FF9C values'); print(f'  video address: row start right on every line (loaded in the border, one row further at each row end; {carry} times the lost carry of the 40-byte rows), counter rate right for every row length, address at the pins = sum, all 256 refresh rows in 16 lines'); print('  dot clock pulses per line as documented, the same on every line:', *(f'{n} ({sum(mode(l)["dots"] == n for l in range(64))} cases)' for n in (912, 456, 228, 114)), '; not documented, 1024 or 1280 dots:', *(dots[l][0] for l in range(64) if not mode(l)['dots']))
+    if talk: print(f'  programmed through the data bus from power-on: {len(PROG)} accesses; 91 register latches and 12 SAM bits hold what was written, writes to other addresses, FF22 without FF23 bit 2, and a read change nothing'); print(f'  line of the row right on all {seen} picture lines, {len({tuple(mode(l).values()) for l in rows})} modes and FF9C values'); print(f'  video address: row start right on every line (loaded in the border, one row further at each row end; {carry} times the lost carry of the 40-byte rows), counter rate right for every row length, address at the pins = sum, all 256 refresh rows in 16 lines'); print('  dot clock pulses per line as documented, the same on every line:', *(f'{n} ({sum(mode(l)["dots"] == n for l in range(64))} cases)' for n in (912, 456, 228, 114)), '; not documented, 1024 or 1280 dots:', *(dots[l][0] for l in range(64) if not mode(l)['dots']))
     if len({v[1] for v in tab.values()}) != 1: return [('the strobe falls at different places of crystal/32', {v[1] for v in tab.values()})]
-    d = {n: {v[0] for l, v in tab.items() if (l >> 3 & 1) == n} for n in (0, 1)}
+    d = {n: {v[0] for l, v in tab.items() if NAR(l) == n} for n in (0, 1)}
     if d != {0: {328}, 1: {456}}: return [('picture start after sync', d)]     # sync starts at count 112.5 of 114, the picture at 19 or 27: 20.5 and 28.5 counts of 16
     if talk:
         for l in range(8): print(f'  {"50" if l & 1 else "60"} Hz, size {l >> 2 & 1}{l >> 1 & 1}: frame {tab[l][5]} lines, border {tab[l][4] or "never changes"}, blanking {tab[l][3]}, field sync {tab[l][2]} lines')
@@ -184,7 +224,9 @@ BAD['rows cleared in the old modes too'] = brk('NAND', 'row86', 16, 9356, lambda
 BAD['dot clock without crystal/8'] = brk('NAND', 'dot86', 1, 19411, lambda p: [p[0], p[2], p[2], p[3]]); BAD['one rate gate without HRES2'] = brk('NAND', 'dot86', 0, 20146, lambda p: p[:2] + p[3:])
 BAD['row start loaded with FF9D in the old modes too'] = brk('MUX', 'vhigh86', 11, 18584, lambda p: [p[0], p[1], p[3], p[3]]); BAD['no carry from A5 to A6'] = brk('INV', 'vhigh86', 16, 3275, lambda p: [p[0], at('vlow86', 'V6206')])
 BAD['blanking leaves out the scan line on A6'] = brk('MUX', 'vhigh86', 11, 14116, lambda p: [p[0], p[1], p[3], p[3]])
-with ThreadPoolExecutor(6) as ex: R = list(ex.map(run, [cells] + list(BAD.values())))
+BAD['FF9E written from the page FF20'] = brk('NOR', 'regsel86', 15, 13710, lambda p: p[:3] + [at('regsel86', 'H12835')]); BAD['A4 not decoded for FF9x'] = brk('NAND', 'regsel86', 16, 13253, lambda p: [p[0]] + p[2:])
+BAD['FF22 copied without FF23 bit 2'] = brk('AND', 'regsel86', 14, 12490, lambda p: [p[0], p[1], p[1]]); BAD['FF99 D2 and D3 exchanged'] = z = [list(c) for c in cells]; l2, l3 = (next(c for c in z if c[0] == 'LAT' and c[1] == 'regs86' and c[2] == k and c[3] == r) for k, r in ((9, '15727'), (11, '13173'))); l2[4], l3[4] = list(l2[4]), list(l3[4]); l2[4][5], l3[4][5] = l3[4][5], l2[4][5]
+with ThreadPoolExecutor(12) as ex: R = list(ex.map(run, [cells] + list(BAD.values())))
 r = judge(R[0], True); print('ok: all 64 cases: line, sync, frame, picture height and load pulse as measured, the same for every power-on state and moment of RESET' if not r else ('FAILS', r[:6])); fail = bool(r)
 for n, t in zip(BAD, R[1:]): w = judge(t); print('broken copy', f'({n})', 'fails, as it should' if w else 'NOT CAUGHT'); fail |= not w
 sys.exit(fail)

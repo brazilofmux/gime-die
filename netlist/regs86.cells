@@ -1,0 +1,172 @@
+# The registers of the 1986, FF90-FF9F and the FF22 copy: one latch per bit, 91 in all, the two gates before FF91 D1 and D2, and the inverters and HRES0 gates between the latches and the blocks that use them.
+# Rows from cells86/latches.json and latches16.json (each cell read and checked before), wires from chip86_wires (the whole chip). LAT as in clock86.cells. The clocks come from regsel86.
+# --- FF90
+LAT   16 19055 18985 18879 18844 18810 18775   # FF90 D0
+LAT   16 19825 19755 19649 19614 19580 19545   # FF90 D1
+LAT   14 13224 13294 13400 13435 13469 13504   # FF90 D2
+LAT   16 19510 19440 19334 19299 19265 19230   # FF90 D3
+LAT   15  7018  6948  6842  6807  6773  6738   # FF90 D4
+LAT   16  6105  6175  6281  6316  6350  6385   # FF90 D5
+LAT   15 20910 20840 20734 20699 20665 20630   # FF90 D6
+LAT   15 11245 11315 11421 11456 11490 11525   # FF90 D7
+# --- FF91
+LAT   12 10971 10901 10795 10760 10726 10691   # FF91 D0
+LAT   13  9783  9853  9959  9994 10028 10063   # FF91 D1
+LAT   14  8907  8977  9083  9118  9152  9187   # FF91 D5
+LAT   14  9781  9711  9605  9570  9536  9501   # FF91 D2
+# --- FF92
+LAT   19  5893  5963  6069  6104  6138  6173   # FF92 D0
+LAT   16  7573  7643  7749  7784  7818  7853   # FF92 D1
+LAT   19  3973  4043  4149  4184  4218  4253   # FF92 D2
+LAT   12 16452 16382 16276 16241 16207 16172   # FF92 D3
+LAT   13 13087 13017 12911 12876 12842 12807   # FF92 D4
+LAT   12 15859 15929 16035 16070 16104 16139   # FF92 D5
+# --- FF93
+LAT   11 15966 16036 16142 16177 16211 16246   # FF93 D0
+LAT    9 16180 16250 16356 16391 16425 16460   # FF93 D1
+LAT    9 16704 16774 16880 16915 16949 16984   # FF93 D2
+LAT   10 18029 17959 17853 17818 17784 17749   # FF93 D3
+LAT   11 17608 17538 17432 17397 17363 17328   # FF93 D4
+LAT   10 17575 17505 17399 17364 17330 17295   # FF93 D5
+# --- FF94
+LAT   12  5176  5246  5352  5387  5421  5456   # FF94 D0
+LAT   13  5801  5871  5977  6012  6046  6081   # FF94 D1
+LAT   13  5382  5452  5558  5593  5627  5662   # FF94 D2
+LAT   12  5490  5560  5666  5701  5735  5770   # FF94 D3
+# --- FF95
+LAT   15  5725  5795  5901  5936  5970  6005   # FF95 D0
+LAT   15  6214  6284  6390  6425  6459  6494   # FF95 D1
+LAT   14  5064  5134  5240  5275  5309  5344   # FF95 D2
+LAT   15  5411  5481  5587  5622  5656  5691   # FF95 D3
+LAT    8 13187 13257 13363 13398 13432 13467   # FF95 D4
+LAT    7 13853 13783 13677 13642 13608 13573   # FF95 D5
+LAT    6 13153 13083 12977 12942 12908 12873   # FF95 D6
+LAT    8 13815 13745 13639 13604 13570 13535   # FF95 D7
+# --- FF98
+LAT   16  7190  7120  7014  6979  6945  6910   # FF98 D0
+LAT   17  6003  6073  6179  6214  6248  6283   # FF98 D1
+LAT   14  5972  6042  6148  6183  6217  6252   # FF98 D2
+LAT   14  6881  6811  6705  6670  6636  6601   # FF98 D3
+LAT   13  6953  7023  7129  7164  7198  7233   # FF98 D4
+LAT   13  6115  6185  6291  6326  6360  6395   # FF98 D5
+LAT   13  9574  9504  9398  9363  9329  9294   # FF98 D7
+# --- FF99
+LAT   11 12859 12929 13035 13070 13104 13139   # FF99 D0
+LAT   10 12791 12861 12967 13002 13036 13071   # FF99 D1
+LAT    9 15727 15657 15551 15516 15482 15447   # FF99 D2
+LAT   11 13173 13243 13349 13384 13418 13453   # FF99 D3
+LAT    8 14861 14791 14685 14650 14616 14581   # FF99 D4
+LAT    5 14760 14830 14936 14971 15005 15040   # FF99 D5
+LAT    5 14411 14481 14587 14622 14656 14691   # FF99 D6
+LAT    6 14307 14377 14483 14518 14552 14587   # FF99 D7
+# --- FF9A
+LAT   12  6398  6468  6574  6609  6643  6678   # FF9A D0
+LAT   12  7061  7131  7237  7272  7306  7341   # FF9A D1
+LAT   12 13903 13973 14079 14114 14148 14183   # FF9A D2
+LAT   12  6049  6119  6225  6260  6294  6329   # FF9A D3
+LAT   12  6712  6782  6888  6923  6957  6992   # FF9A D4
+LAT   12 14252 14322 14428 14463 14497 14532   # FF9A D5
+# --- FF9C
+LAT   19  5196  5126  5020  4985  4951  4916   # FF9C D0
+LAT   19  5859  5789  5683  5648  5614  5579   # FF9C D1
+LAT   19  4322  4392  4498  4533  4567  4602   # FF9C D2
+LAT   19  5230  5300  5406  5441  5475  5510   # FF9C D3
+# --- FF9D
+LAT   10 16632 16702 16808 16843 16877 16912   # FF9D D0
+LAT   11 15512 15582 15688 15723 15757 15792   # FF9D D1
+LAT   11 17922 17852 17746 17711 17677 17642   # FF9D D2
+LAT   11 16524 16594 16700 16735 16769 16804   # FF9D D3
+LAT   12 17082 17012 16906 16871 16837 16802   # FF9D D4
+LAT   12 17780 17710 17604 17569 17535 17500   # FF9D D5
+LAT   10 19041 18971 18865 18830 18796 18761   # FF9D D6
+LAT   10 19356 19286 19180 19145 19111 19076   # FF9D D7
+# --- FF9E
+LAT   17 14236 14306 14412 14447 14481 14516   # FF9E D0
+LAT   18 15805 15735 15629 15594 15560 15525   # FF9E D1
+LAT   17 13887 13957 14063 14098 14132 14167   # FF9E D2
+LAT   16 13185 13115 13009 12974 12940 12905   # FF9E D3
+LAT   17  9181  9111  9005  8970  8936  8901   # FF9E D4
+LAT   17  8587  8657  8763  8798  8832  8867   # FF9E D5
+LAT   14 14063 13993 13887 13852 13818 13783   # FF9E D6
+LAT   14 14097 14167 14273 14308 14342 14377   # FF9E D7
+# --- FF9F
+LAT   17 16192 16122 16016 15981 15947 15912   # FF9F D0
+LAT   17 17029 16959 16853 16818 16784 16749   # FF9F D1
+LAT   17 15528 15458 15352 15317 15283 15248   # FF9F D2
+LAT   17  5339  5409  5515  5550  5584  5619   # FF9F D3
+LAT   17  6352  6422  6528  6563  6597  6632   # FF9F D4
+LAT   17  6946  6876  6770  6735  6701  6666   # FF9F D5
+LAT   17  5968  5898  5792  5757  5723  5688   # FF9F D6
+LAT   17 13539 13469 13363 13328 13294 13259   # FF9F D7
+# --- FF22
+LAT   14  6916  6986  7092  7127  7161  7196   # FF22 D2
+LAT   14  7265  7335  7441  7476  7510  7545   # FF22 D3
+LAT   14 10305 10375 10481 10516 10550 10585   # FF22 D4
+LAT   14  8348  8418  8524  8559  8593  8628   # FF22 D5
+LAT   15  7507  7577  7683  7718  7752  7787   # FF22 D6
+LAT   14  8313  8243  8137  8102  8068  8033   # FF22 D7
+# --- the two undocumented bits of FF91 take their data only while TEST is low
+AND   13 10097 10132 10203                                      # D1 and NOT TEST
+AND   13 10831 10866 10936                                      # D2 and NOT TEST
+# --- inverters behind the register outputs
+INV   16  7260  7225                                            # lines per row, bit 0
+INV   17  5094  5130                                            # bit 1
+INV   15  6040  6075                                            # bit 2
+INV   10 12686 12721                                            # CRES1
+INV   17 16680 16715                                            # FF9F D0
+INV   18 18807 18842                                            # D1
+INV   19 18002 18037                                            # D2
+INV   17  4921  4886                                            # D4
+INV   18  6733  6769                                            # D5
+INV   18  7014  6978                                            # D6
+NAND   9 16529 16495 16564                                      # HRES0 inverse, CoCo 3 mode
+NAND   9 18693 18659 18729                                      # so: NOT (HRES0 AND CoCo 3 mode), to the triple inverter 14 17347
+# --- joints by eye: outputs
+join H7227_2 H7124                       # x 7250 -> 7232 -> 7225
+join H7265 V7250
+join V5450 H17793                        # row 17794 over column 18
+join H6875 H6771                         # step x 5435
+pin 17 8901 V6779                        # row 8901 west of x 6780 is a wire of its own (NOTES.md); the tracer has it on the row counter's V 6817
+pin 18 15735 W15735                      # not on the row start's V 4374, which passes
+pin 8 14861 W14861                       # HRES2: row 14861 -> x 16985 -> 14931 over 7
+pin 11 17608 W17608
+pin 11 17328 W17328                      # D4, the lower piece of x 9832; not hline's V 7507
+pin 12 16802 W17328
+pin 14 13294 H13294
+pin 9 18693 W18693
+# --- joints by eye: clocks, both phases
+join H16242 V10889                       # FF92: step at x 11080, row 16232
+join H16069 V10889
+join V7731 V10889                        # FF92 D0-D2: row 11767 over column 15
+pin 16 7818 V11629
+pin 19 6138 V11629                       # the other phase takes the same way; its track carries D1 further down (V 4700)
+pin 19 4218 V11629
+join H16177 V13352                       # FF93
+join H16210 V13252                       # via (13243,16210)
+join H17784_2 V13252
+# FF95 to D4-D7, 9000 px. At x 12054 its wire (up) and FF9A's (down) end face to face, y 6225 and 6260; the tracer has the part from there to column 9 on FF9A's net, so it is not named here.
+join V9176 H5871 V16369 H13642           # way: 5521 over 13, 5875 over 12, x 12054, 6225 over 11, x 13188, 6823 over 10 and 9, down x 16135 to 8570, x 16369 (whole-chip photo, no stitch there)
+join V8767 H5345 H6052 H6716 V16128 V18646   # step x 9800, 5345 over 13, 5631 over 12, x 12142, 6054 over 11, x 13246, 6716 over 10, step to 6789 over 9, straight down x 15953
+join H6213 V10255                        # FF98: through latch 15 6738's cell, V 7845 / V 7888
+join H6948 V10133
+join H13104 V14507                       # FF99
+join H13035 V14507
+join H14661_2 V14507                     # NOTES.md "THE 1986'S SPEED WIRE", V 18515
+join V18800 V14447
+join H4952_2 V3715                       # FF9C
+join H5474 V3715
+join H4846 V3715
+join V5646 V6556                         # FF9E
+join H5549_3 V5620                       # FF9F
+join H10515 V8894                        # FF22
+pin 16 18810 W12556                      # FF90: the tracer runs this wire into NOT E
+pin 16 19580 W12556
+pin 14 13469 W12556
+pin 16 19265 W12556
+pin 15 6773 W12556
+pin 16 6350 W12556
+pin 15 20665 W12556
+pin 15 11490 W12556
+pin 11 16804 V10844                      # D3 comes over x 13587; the tracer joins its row to a D4 wire that ends at x 12755
+# --- reset, one wire (NOTES.md "WHAT RESET CLEARS")
+join V9021 V13649 V13668 V15637 V20591 V18674 V4417 H5021 H5406 H6224 H13888_2 H16701_2 H17746 H17606 H17854 H19337 H13640

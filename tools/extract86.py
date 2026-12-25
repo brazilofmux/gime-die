@@ -1,6 +1,7 @@
 # From a list of cells (kind, column, pin rows: read from the transistor photo) and the wires of netlist86.py to a gate netlist.
 # usage: extract86.py block.cells wires.csv [out.v module [open]]      Prints each cell with the wire on every pin; '?' = no wire found there.
 # MUX4 out select1 select2 and the data for select1,select2 = 11 01 10 00.
+# CKB inverse-output true-output input: two-phase clock buffer.
 # Needs wires.json beside wires.csv.
 # A fifth word 'open' gives every gate output the name o_... and leaves the wire itself an input: for latches, whose gates feed each other.
 # Pieces of wire left and right of a cell on one pin row are one wire (the pin joins them); every such join is printed.
@@ -40,7 +41,7 @@ for v in W.values():
 for t in TXT:                                      # joints read by eye, listed in the cells file
     if t[0] == 'join':
         for n in t[1:]: assert n in LEN, 'no such wire: ' + n
-        par[fd(t[1])] = fd(t[2])
+        for n in t[2:]: par[fd(t[1])] = fd(n)
 PIN = {(t[1], t[2]): t[3] for t in TXT if t[0] == 'pin'}   # pin col row wire: wire found by eye
 for w in PIN.values(): LEN.setdefault(w, 0)
 nj = sum(t[0] == 'join' for t in TXT)
@@ -54,8 +55,8 @@ for k, c, *rows in cells:
         pins.append((n[0], max(q.values())) if n else (None, 0))
     P.append((k, int(c), rows, pins))
 root = collections.defaultdict(set); [root[fd(n)].add(n) for n in list(par)]
-SEQ = ('FF', 'TFF', 'DFF', 'RFF', 'LAT', 'SFF')            # TFF inverse Q clear clock (toggles) / DFF inverse Q D clock / RFF inverse Q clear CK NOT-CK D / LAT Q inverse clear two phases D / SFF inverse Q set clear clock (toggles)
-NO = lambda k: range(2) if k in SEQ else range(3, 11) if k == 'DEC8' else range(1)      # which pins drive
+SEQ = ('FF', 'TFF', 'DFF', 'RFF', 'LAT', 'SFF', 'DLA')            # TFF inverse Q clear clock (toggles) / DFF inverse Q D clock / RFF inverse Q clear CK NOT-CK D / LAT Q inverse clear two phases D / SFF inverse Q set clear clock (toggles) / DLA Q D clock (latch)
+NO = lambda k: range(1) if k == 'DLA' else range(2) if k in SEQ + ('CKB',) else range(3, 11) if k == 'DEC8' else range(1)      # which pins drive
 name = {k: max(v, key=lambda n: LEN[n]) for k, v in root.items()}; nm = lambda n: name[fd(n)] if n else '?'
 if __name__ == '__main__':
     print('joined by a pin:', *(f'{c}:{y} {a}={b}' for c, y, a, b in J))
@@ -78,6 +79,7 @@ if __name__ == '__main__':
                 if k in SEQ: continue
                 a = [nm(n) for n, v in p]
                 if k == 'DEC8': print(f'  dec8 d{c}_{r[0]}({", ".join(a[:3] + [op + x for x in a[3:]])});', file=f); continue
+                if k == 'CKB': print(f'  assign {op}{a[0]} = ~{a[2]}; assign {op}{a[1]} = {a[2]};  // {c} {r[0]}', file=f); continue
                 e = {'NAND': f'~&{{{", ".join(a[1:])}}}', 'AND': f'&{{{", ".join(a[1:])}}}', 'INV': f'~{a[1]}', 'BUF': a[1], 'OR': '|{' + ', '.join(a[1:]) + '}', 'MUX': f'{a[1]} ? {a[-1]} : {a[-2]}', 'MUX4': '{2} ? ({1} ? {3} : {4}) : ({1} ? {5} : {6})'.format(*(a + 7 * [''])), 'NOR': f'~|{{{", ".join(a[1:])}}}', 'AOI21': f'~({a[1]} | ({" & ".join(a[2:])}))', 'AOI211': f'~(({" & ".join(a[1:3])}) | {" | ".join(a[3:])})', 'OAI211': f'~(({" | ".join(a[1:3])}) & {" & ".join(a[3:])})', 'OAI21': f'~({a[1]} & ({" | ".join(a[2:])}))'}[k]
                 print(f'  assign {op}{a[0]} = {e};  // {c} {r[0]}', file=f)
             print('endmodule', file=f)

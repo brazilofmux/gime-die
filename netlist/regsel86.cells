@@ -1,0 +1,162 @@
+# The register writes of the 1986: address decoders, the write gate and clock buffer of every register, the FF22 copy's gate with FF23 bit 2, and the SAM bits V0-V2, F0-F6, R1, TY.
+# Gate kinds as read on the transistor photo (NOTES.md, "THE REGISTER ADDRESS DECODERS ARE READ" and after); wires from chip86_wires (the whole chip). See hcount86.cells for the format.
+# CKB = clock buffer: inverse output (one inverter, next to the input), true output (two inverters, far end), input.  DLA = latch of its own shape: Q, D, clock.
+# --- address wires turned round (the others come from outside, both senses)
+INV    16 12324 12361                    # NOT A2
+INV    15 15701 15737                    # NOT A1
+INV    17 12392 12357                    # NOT A4
+INV    17 12769 12805                    # NOT R/W
+INV    17 13608 13643                    # NOT A6
+INV    12 11632 11738                    # NOT E
+INV     8 19147 19112                    # NOT A3, for numbers 6 and 7
+INV     8 19008 19044                    # NOT A0, for number 6
+# --- register numbers, A0-A3
+NAND   16 11662 11521 11556 11592 11627  # 0
+NAND   16 11310 11345 11381 11417 11452  # 1
+NAND   14 14446 14480 14516 14552 14586  # 2
+NAND   14 14620 14656 14691 14727 14761  # 3
+NAND   16 11869 11905 11941 11976 12011  # 4
+NAND   16 10927 10962 10998 11033 11068  # 5
+NAND    8 18834 18868 18903 18939 18974  # 6
+NAND    8 18624 18659 18694 18729 18764  # 7
+NAND   13 14972 15007 15043 15079 15113  # 8
+NAND   13 14798 14833 14867 14903 14937  # 9
+NAND   13 15741 15776 15811 15847 15881  # A
+NAND   13 15915 15951 15986 16022 16057  # B
+NAND   16 11695 11730 11766 11801 11836  # C
+NAND   12 14880 14915 14950 14985 15020  # D
+NAND   15 13116 12976 13011 13048 13081  # E
+NAND   15 13290 13151 13185 13221 13255  # F
+NAND   15 12522 12363 12397 12432 12468 12486          # FF22, writes only
+NAND   15 12153 11978 12012 12049 12083 12118          # FF23, writes only
+# --- pages
+NAND   16 13253 13288 13323 13359 13394 13436 13464    # FF90-FF9F, writes only
+NAND   16 12659 12483 12519 12553 12588 12623          # FF20-FF2F, for FF22
+NAND   16 12695 12729 12762 12799 12833 12869          # FF20-FF2F again, for FF23
+NAND   16 14722 14553 14588 14622 14658 14687          # FFA0-FFAF
+NAND   16 12081 12116 12151 12186 12221 12256 12290    # FFB0-FFBF
+NAND   15 13849 13885 13919 13954 13989 14025 14059 14093 14130   # FFC0-FFCF, writes, E
+NAND   15 15247 14967 15002 15037 15072 15107 15141 15177 15211   # FFD0-FFDF, writes, E
+INV    13 13400 13295                    # MMU registers selected
+INV    12 11354 11248                    # palette registers selected
+# --- write gates: number, page, NOT E
+NOR    14 11003 10898 10932 10968        # FF90
+NOR    14 11037 11073 11108 11143        # FF91
+NOR    13 13856 13753 13786 13821        # FF92
+NOR    10 15025 14920 14955 14990        # FF93
+NOR    15 10791 10825 10861 10896        # FF94
+NOR    15 11209 11105 11139 11174        # FF95
+NOR    13 13156 13191 13227 13262        # FF98
+NOR    10 13629 13663 13699 13733        # FF99
+NOR    13 15671 15567 15601 15637        # FF9A
+NOR    15 11559 11594 11630 11664        # FF9C
+NOR    10 13768 13802 13837 13872        # FF9D
+NOR    15 13710 13744 13780 13815        # FF9E
+NOR    15 14200 14234 14270 14304        # FF9F
+NOR    15 12802 12835 12872 12906        # FF22
+NOR    15 12292 12188 12222 12258        # FF23
+DLA    14 12664 12909 12978              # FF23 bit 2 (row 12664 = its output inverter)
+AND    14 12490 12525 12595              # FF22 only while FF23 bit 2 is 1
+# --- clock buffers of the latches
+CKB    15 12556 12767 12625              # FF90
+CKB    14  9430  9220  9360              # FF91
+CKB    14 15005 15216 15076              # FF92
+CKB    11 15092 15302 15162              # FF93
+CKB    13  7791  7582  7721              # FF94
+CKB    15 11733 11943 11802              # FF95
+CKB    13  6918  6708  6848              # FF98
+CKB    10 13314 13104 13244              # FF99
+CKB    12 15299 15089 15229              # FF9A
+BUF    13 15464 15532                    # FF9A, before CKB 12 15299
+BUF    19  6243  6313                    # FF9C
+CKB    19  4845  4635  4774
+BUF    10 14012 13942                    # FF9D
+CKB    10 15444 15653 15514
+BUF    15 13605 13676                    # FF9E
+CKB    15 13536 13325 13465
+BUF    16 14232 14169                    # FF9F
+CKB    17 14550 14760 14620
+CKB    14 10828 10619 10759              # FF22
+# --- SAM bits: clear side (OAI211: out, number, page, bit, reset), set side (OAI21: out, inverse, number, page)
+OAI211 15 10546 10581 10616 10475 10511  # V0
+OAI21  15 10301 10336 10267 10232
+OAI211 14 13118 13154 13188 13049 13083  # V1
+OAI21  13 13505 13470 13540 13576
+OAI211 15  9917  9952  9987  9847  9882  # V2
+OAI21  15  9707  9673  9742  9777
+OAI211  7 18347 18313 18278 18419 18383  # F0
+OAI21   7 18488 18454 18523 18558
+OAI211 13 14658 14693 14729 14587 14622  # F1
+OAI21  13 14518 14553 14448 14483
+OAI211 10 15164 15130 15095 15235 15199  # F2
+OAI21  11 15371 15337 15406 15442
+OAI211 11 14569 14534 14499 14639 14604  # F3
+OAI21  11 14849 14884 14813 14778
+OAI211 15 17519 17483 17449 17588 17554  # F4
+OAI21  15 18497 18462 18531 18568
+OAI211 14 11947 11982 12017 11877 11912  # F5
+OAI21  14 11807 11842 11772 11736
+OAI211 14 12401 12437 12471 12332 12366  # F6
+OAI21  14 12260 12296 12226 12191
+OAI211 11 14219 14254 14290 14149 14184  # R1
+OAI21  11 14359 14323 14394 14429
+OAI211 15 19440 19405 19370 19511 19475  # TY
+OAI21  15 19755 19791 19720 19685
+# --- joints and pins by eye
+join V10053 V7416 V13255                 # page FF90 (FF93's and FF99's gates in column 10 on the last piece)
+join V13488 V10267                       # number 3: row 13542 over columns 13 and 12, row 13488 over 11, down x 13488
+join V13356 V7644                        # NOT E, column 10
+join H13698 V13356
+join H14730 V8681 H14721                 # page FFC0: step at x 9098, over column 12 on row 14741 and down to 14778
+join H14721 V17037
+join V8958 H12529_2 V12265               # page FFD0: x 9845 -> row 12525 -> x 10672 -> row 12704
+join H15128 H15198_4 H15198_3 H15638_2   # number A: V 13354 -> row 15197 over columns 11 and 12
+join H14395 H14799_2 H13734              # number 9
+join V12091 H11592                       # number C
+join V13453 H14881                       # number D
+join H11249 H11281 H12081                       # page FFB0
+join H13644_2 V7481                      # page FFA0
+join H13629 H13244                       # FF99
+join H13676_2 H13711_2                   # FF9E
+join H9361 V9731                         # FF91
+join H14200 H14171_2                     # FF9F: V 7285
+join V7279 H7052 H6942_2                 # FF9C: row 7046 over 16, 6975 over 17, 6930 over 18
+join H12487 V8785
+join H12834_2 V5478
+join V16235 H18730_2                     # A2
+join V13649 V9021                        # reset
+join H14605 V13649
+join H9883 V9021
+join H18384 V9021
+join H15213 V11225                       # E
+join H14094 V7680                        # FFxx
+join H13506 V9112
+join H19441 V7950_2
+join H19369_2 H19511_2
+cut V 7947 9935                          # above: V2 inverse, below: number 4
+pin 16 11662 W11662                      # number 0: V 7235 -> row 10581 over 15 -> V 8379. The tracer had it on NOT E
+pin 15 10581 W11662
+pin 14 10968 W11662
+pin 14 11982 W11662
+pin 15 14130 V11225                      # E: the tracer joins it to NOT A4 through this gate's own output strap
+pin 15 12292 W12292                      # FF23: V 9070 / 9064. The tracer had it on A2
+pin 14 12978 W12292
+pin 15 12556 W12556                      # FF90's second phase. The tracer had it on NOT E
+pin 16 12659 H12835                      # V 7230
+pin 16 12695 H12695
+pin 13 14798 H14799_2
+pin 13 15741 H15638_2
+pin 13 13156 V10165
+pin 13 13470 H13470
+pin 10 13802 V13255
+pin 11 15092 V13252
+join H12567 V6765                        # the step from row 12563
+join H12625 V7680                        # FFxx, ends on x 7680
+join H10231_2 V8681
+pin 13 14972 W14972                      # number 8 runs on x 11374 / 11378; the tracer has it on A7's V 11374 as well
+pin 13 13191 W14972
+pin 13 14693 W14972
+pin 11 14254 W14972
+pin 16 13323 V7807                       # NOT A5; x 4653 is another wire's track further up
+pin 15 13919 V7807
+pin 15 15141 V7807
