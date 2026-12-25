@@ -9,7 +9,7 @@
 //
 // NOT READ ON THE 1987, taken over from the 1986 so that it can run ("TAKEN" below):
 //  - the line counter's double line 0 and the last-line gate (gime_vstep), the vertical sync's start and end lines;
-//  - the mode gates (gime_mode; graphics, cres1 and attr_en are read here and equal), row length selects (gime_vsel);
+//  - the mode gates (gime_mode; graphics, cres1 and attr_en are read here and equal);
 //  - the clear of the text shift register on rows 8-15; the count at which the burst window opens;
 //  - `strobe_d`: the frame latches open a moment after the flip-flops on the same strobe have taken their data.
 module gime87_cell16 (input ck, clr_n, sel, ci, dat, output co, output reg q);   // one 795 px counter cell with its flip-flop
@@ -102,7 +102,7 @@ module gime87_top (
 
     // ---- screen address: sixteen counter cells on one clock, the row step. Load = border_d
     wire [18:3] src, a; gime_vstart_src vs0 (.coco3(coco3), .ff9d(ff9d), .ff9e(ff9e), .sam_f(f), .start(src));
-    wire m16, m32, m64, m128; gime_vsel vsel (.hres(hres), .attr(attr_en), .gfx(graphics), .txt(text), .m16(m16), .m32(m32), .m64(m64), .m128(m128));
+    wire m16, m32, m64, m128; gime87_vsel vsel (.hres(hres), .attr(attr_en), .gfx(graphics), .txt(text), .m16(m16), .m32(m32), .m64(m64), .m128(m128));
     wire [8:3] tg, tc; gime87_vrow vrow (.a(a[8:3]), .m16(m16), .m32(m32), .m64(m64), .m128(m128), .x5(x5), .hven(ff9f[7]), .t(tg));
     gime87_vrow_hven vh (.t(tg), .hven(ff9f[7]), .c(tc));
     wire [19:8] co;

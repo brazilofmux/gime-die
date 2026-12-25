@@ -4,14 +4,13 @@
 // The extra gate is column 36 18156, an OAI21: NOT((~a3 | ~a4) & ~a5). Its output (row 18239) loops round at x 20975 to
 // the NAND4 column 36 18294 (row 18413), where the 1986 chip has plain a5.
 // It supplies the carry that 40-byte rows lack on the 1986. But no x5 goes into it, so it also acts on 32-byte rows,
-// where a3 & a4 must NOT carry: from a[7:3] = 11011 the step is 32 + 256. Proved in check_vrow87.v; a PREDICTION, not yet seen on a machine.
+// where a3 & a4 must NOT carry: from a[7:3] = 11011 the step is 32 + 256. Proved in check_vrow87.v; predicted here, then seen on a real 1987 by Luc Dion.
 // READ: all eight inputs of A8's sum, and the gates of A3 to A7 but for what follows.
-// NOT FOLLOWED, taken from the 1986: the m32 input of m32 & a5 (A6, column 36 17106), and x5 & m64 (A4).
-// The names m16..m128 and x5 come from the arithmetic; their drivers are not traced on this chip.
+// Every input is read. m16..m128 come from gime87_vsel.v, traced from its NOR gates to these pins; x5 = HRES0 in CoCo 3 mode.
 module gime87_vrow(input [8:3] a, input m16, m32, m64, m128, x5, hven, output [8:3] t);
   wire nx = ~x5;                                                         // column 35 19838
   assign t[3] = x5 & m32;                                                // column 34 18852
-  assign t[4] = ~&{~&{x5, m64}, ~&{m32, x5, a[3]}, ~m16};                // column 37 18922; column 36 19098, column 37 19202
+  assign t[4] = ~&{~&{x5, m64}, ~&{m32, x5, a[3]}, ~m16};                // column 37 18922; 37 19062, 36 19098, 37 19202
   assign t[5] = ~&{~&{m16, a[4]}, ~&{nx, m32}, ~&{x5, m32, ~a[3] | ~a[4]}, ~&{m64, x5, a[4]}, ~&{m128, x5}};
                                                                          // 35 19434; 35 19270, 36 18852, 36 17978, 36 19480, 35 19654
   assign t[6] = ~&{~&{a[5], x5, m128}, ~&{m64, x5, ~a[4] | ~a[5]}, ~&{m64, nx}, ~&{m32, a[5]},

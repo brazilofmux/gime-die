@@ -4447,3 +4447,20 @@ The switch counted as TAKEN in `gime87_top.v` although its gate had been read th
 - **FALSE JOINS on S2's west side, three:** the output of 25 19804 (row 19814, the buffer of A9, input 19989) bends down at x 12470 to 19849 just before the pin of 26 19408; that buffer's own west pin ends at x 11560 while the row beyond it bends up at x 11540; row 19466 only crosses a supply strip above 20 19478. The wire V 7458 = V 6245 further west is the SAM strobe FFCx.
 - **THE FF91 TEST GATES are read on the 1987 too** (AND2 37 15850, latches 37 16026 and 37 16536, older entries); they were on the TAKEN list by mistake.
 - **Still taken from the 1986:** double line 0 and last-line gate, start and end line of field sync, row length selects, clear of the text shift register, opening count of the burst window; `strobe_d` is an assumption on both.
+
+## THE 1987 ROW LENGTH SELECTS ARE READ, FROM FF99 TO THE ADDER (2026-12-24)
+The same decoder as the 1986's `gime_vsel.v`, gate for gate, in another place. `verilog/gime87_vsel.v`, `check_vsel87.py` (proved equal to the 1986 for every input and to the documented table; five broken copies fail). `gime87_top.v` uses it.
+- **p = short rows (16 or 32)** = NAND2 13 8408, output 8447 -> V 20075 -> V 20100 -> 11589 over 12 and 11 -> V 18299 -> 12189 -> via (20425,12191) -> V 20425 -> 16285, 16495 -> V 20944 -> 17437 = inverter 37 17420, output 17472 = NOT p -> V 21622 -> 17508, 17647.
+  - 8412 <- V 21051 <- 7994 = NAND2 13 7930: 7959 NOT HRES2 (V 20564 <- V 19024 <- V 19356), 8027 graphics (V 20424 <- 7923 <- V 19107).
+  - 8482 <- 8518 = NAND3 13 8500: 8552 text, 8584 NOT HRES2, 8622 NOT CRES0. **8552's text comes up an upper-metal strip** at x 20215 (8580-8840) from row 8796; the lower-metal wire under the strip (V 20183 / 20215) is another one. The end of the strip at the via is by look, and by exclusion: V 20214, the wire below the via, only goes to an input (7715 of 13 7674).
+- **q = 16 or 64** = NAND3 11 9304, output 9425 -> V 18578 (9435-10949) -> 10960 -> V 19183 -> 12426 -> via (20460,12427) -> V 20460 -> 16424 = strong inverter 36 16410, output 16458 = NOT q -> V 21162 -> 16318, 17542. q itself 16529 -> V 21138 -> 17681.
+  - 9320 <- V 18168 <- 9494 = NAND2 11 9432: graphics (9529, V 19106), NOT HRES1 (9460, V 19156).
+  - 9355 <- V 18453 = NAND3 11 8432: text, HRES2, NOT CRES0.
+  - 9390 <- V 18578 (7621-9378, NOT the wire of the same x below it) <- 7609 = NAND3 11 7488: 7505 CRES0, 7539 NOT HRES2 (V 19025), 7574 text (V 19191).
+  - **CRES0 (attributes on) to 7505:** V 14499 -> 9392 over 7 and 8 -> V 16540 -> 9180 over 9 -> bends up at x 17535 -> 9145 over 10 -> via (18398,9145) -> V 18395 -> step at y 8209 -> V 18416.
+- **The four NOR2:** m16 37 17490 (NOT p 17508, NOT q 17542, out 17577); m32 37 17630 (NOT p 17647, q 17681, out 17716); m64 36 16268 (p 16285, NOT q 16318, out 16353); m128 36 16478 (p 16495, q 16529, out 16563).
+- **To the adder:** m16 -> V 21060 / 21054 -> 16878 -> V 20104 -> 18762, 19391; V 21082 -> 19251. m32 -> 17193 = m32 & a5 (36 17106). m64 -> V 20294 -> 16634, 17890 -> **on in the lower metal under the two vias at (20300,17890) and (20300,17924)** -> V 20300 -> 17924, 18553, 19530, 19985; V 21194 -> 19147.
+- **The two adder inputs that were open are closed:** m32 & a5 has m32 (above); x5 & m64 (A4) = NAND2 37 19062 (19078 x5, 19153 m64), output 19111 loops round at x 21597 to 19042 of 37 18922.
+- **So the 32-byte fault is in the carry alone.** The length select is right in every mode.
+- **FALSE JOINS:** V 18416 (7516-8199) and V 18422 (8242-) are two wires: CRES0 steps left to x 18395, NOT CRES0 ends at a via under row 8240. V 19970 only brushes V 19997 at the step (19980,9251). Row 14085 over 35 bends up at x 20435 to 13980 (FF99's strobe); p passes beneath it.
+- **Still taken from the 1986:** double line 0 and last-line gate, start and end line of field sync, clear of the text shift register, opening count of the burst window; `strobe_d` is an assumption on both.
