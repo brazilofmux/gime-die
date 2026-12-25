@@ -1,0 +1,56 @@
+# Horizontal counter of the 1986, cell by cell. Kind and pin rows read from the transistor photo only; the wires come from netlist86.py.
+# kind column rows...    gates: output, inputs (OAI21: output, the input alone, the pair).  flip-flops: inverse Q clear D clock
+# join A B = a joint the tracer missed, looked up on the photo; names A, B as netlist86.py gives them for
+#   tools/netlist86.py netlist/hcount86_wires.csv 13:16700:20500 14:16700:20500 15:16700:20500 16:16700:20500 17:16700:20500 18:16700:20500 19:16700:20500
+FF    15  18777 18848 19055 19266 19300
+FF    15  17868 17938 18146 18357 18392
+FF    14  18569 18499 18291 18081 18046
+FF    17  19680 19611 19403 19187 19152
+FF    19  20445 20375 20167 19957 19923
+FF    19  18866 18948 19158 19366 19400
+FF    19  18246 18317 18525 18735 18770
+NAND  16  17237 17272 17307 17343 17382 17412 17446 17483 17515
+NAND  16  17586 17625 17658 17692 17731 17761 17795 17831 17865
+NAND  16  18181 17901 17939 17972 18005 18043 18081 18112 18146
+NAND  16  18495 18215 18250 18287 18320 18356 18391 18426 18460
+NAND  16  18564 18599 18635 18669 18704 18740
+NAND  16  16712 16747 16781 16818 16852 16886 16922
+NAND  17  18320 18355 18391 18425
+OAI21 17  18496 18461 18530 18565
+NAND  17  18635 18599 18669
+NAND  18  19295 19331 19365 19400
+INV   17  18251 18286
+NAND  15  17622 17657 17693 17729 17764
+NAND  15  20103 20139 20174 20210 20244
+INV   16  17028 16992
+join V7740 H18392_2     # via (7738,18392): h0 inverse clocks h1
+join H18145 H18292_2    # vias (8335,18147) and (8335,18287): the clear
+join V8898 H18009       # via (8898,18009), then through the flip-flop 15 17870 on row 18007
+join H18009 H18007_3    # that crossing
+join H19645_2 H19681    # upper metal bend (5625,19645)-(5625,19680)
+join H19645_2 H19644_2  # through the flip-flop 18 19529 on row 19645
+join H19644_2 H19923    # via (4773,19644): h3 inverse clocks h4
+join H19956 V4188       # via (4188,19956)
+join V4188 H19054       # through 18 18989 on row 19050
+join H19054 H18879      # through 17 18675 on row 18879 ...
+join H18879 H18879_2
+join H18879_2 V6213     # ... to via (6207,18880)
+join H18631 H18392_3    # through the flip-flop 18 18144 on row 18632, bend (5150,18632)-(5150,18392)
+join H18773_3 H19330    # via (4219,18773): h5 inverse clocks h6
+join H19330 V6512       # through 17 19205 on row 19332
+join H18736 V4454       # via (4454,18736)
+join V4454 V7833        # through 17 19205 on row 19367
+join H18317 H18356      # upper metal bend (5150,18321)-(5150,18356)
+join H18356 H18463      # vias (6608,18392) and (6643,18463); the 30 px between them are HIDDEN under row 18425: inferred
+join H18461 H18498      # upper metal bend (6608,18461)-(6608,18498)
+join H17903 V6821       # via (6817,17903), lower metal to 17938: x5 on two pins
+join H18004 H17730      # via (7439,18004)
+join H18319 H17730      # via (7439,18319)
+join H17763 V7542       # via (7542,17763)
+join H17382 H18425      # via (6728,17382)
+join H18292_2 H19403    # V 7437: row 19054 to row 19405
+join H19403 H19610      # through 17 19117 (its clear pin), V 5626
+join H19610 V4160       # through 18 19529 on row 19610
+join H19152 V4160       # via (4160,19152)
+join H20141 V6852      # via (7573,20141), V 7575
+cut V 5628 18267        # two wires on one track: 18250 (the inverse) ends in a via, 18285 (the end pulse) begins in one

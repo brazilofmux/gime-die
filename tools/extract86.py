@@ -1,0 +1,71 @@
+# From a list of cells (kind, column, pin rows: read from the transistor photo) and the wires of netlist86.py to a gate netlist.
+# usage: extract86.py block.cells wires.csv [out.v module]      wires.csv.json is needed for 'cut' lines. Prints each cell with the wire on every pin; '?' = no wire found there.
+# Pieces of wire left and right of a cell on one pin row are one wire (the pin joins them); every such join is printed.
+import os, sys, csv, collections
+SP, WR = sys.argv[1:3]; W = collections.defaultdict(list)
+for r in csv.DictReader(open(WR)): W[int(r['column'])].append((int(r['row']), int(r['from']), int(r['to']), float(r['via']), r['net'], int(r['length'])))
+par = {}; LEN = {}; CC = [24802, 23907, 23013, 22081, 21099, 20062, 19050, 17907, 16784, 15193, 14031, 12943, 11813, 10478, 9368, 8145, 7044, 5897, 4972, 3979]
+def fd(a):
+    par.setdefault(a, a)
+    while par[a] != a: a = par[a]
+    return a
+def on(c, y):                                      # long wires on the row: those that leave the cell
+    q = {}
+    for r, a, b, v, n, l in W[c]:
+        LEN[n] = l
+        if abs(r - y) <= 9 and (a < -150 or b > 150 or l > 260): q[n] = max(q.get(n, 0), v)
+    return q
+TXT = [l.split('#')[0].split() for l in open(SP)]; TXT = [t for t in TXT if t]; P = []; J = []
+cells = [t for t in TXT if t[0] not in ('join', 'cut')]
+for t in TXT:                                      # cut V x y / cut H y x: the tracer ran two wires together there; every piece is put on the side it touches
+    if t[0] != 'cut': continue
+    import json
+    d, c0, m = t[1], int(t[2]), int(t[3]); SEG = json.load(open(WR[:-4] + '.json')); hit = [(n, s) for n, v in SEG.items() for s in v if s[3] == d and abs(s[0] - c0) < 8 and s[1] < m < s[2]]
+    assert len(hit) == 1, ('cut', t, hit)
+    n, s0 = hit[0]; rest = [s for s in SEG[n] if s != s0]; side = [[[s0[0], s0[1], m - 8, d]], [[s0[0], m + 8, s0[2], d]]]
+    tch = lambda a, b: a[3] != b[3] and b[1] - 14 <= a[0] <= b[2] + 14 and a[1] - 14 <= b[0] <= a[2] + 14 or a[3] == b[3] and abs(a[0] - b[0]) < 12 and a[1] < b[2] + 40 and b[1] < a[2] + 40
+    while rest:
+        k = [(s, i) for s in rest for i in (0, 1) if any(tch(s, q) for q in side[i])]
+        if not k: break
+        side[k[0][1]].append(k[0][0]); rest.remove(k[0][0])
+    low = lambda y, a, b: any(s[3] == 'H' and abs(s[0] - y) < 9 and s[1] <= b and a <= s[2] for s in side[1])
+    for c in W: W[c] = [(r, a, b, v, n + 'b' if q == n and low(r, a + CC[c], b + CC[c]) else q, l) for r, a, b, v, q, l in W[c]]
+for v in W.values():
+    for q in v: LEN[q[4]] = q[5]
+for t in TXT:                                      # joints read by eye, listed in the cells file
+    if t[0] == 'join':
+        for n in t[1:]: assert n in LEN, 'no such wire: ' + n
+        par[fd(t[1])] = fd(t[2])
+nj = sum(t[0] == 'join' for t in TXT)
+for k, c, *rows in cells:
+    pins = []
+    for y in map(int, rows):
+        q = on(int(c), y); n = sorted(q, key=lambda n: -LEN[n]); [fd(m) for m in n]
+        for m in n[1:]:
+            if fd(m) != fd(n[0]): J.append((c, y, n[0], m)); par[fd(m)] = fd(n[0])
+        pins.append((n[0], max(q.values())) if n else (None, 0))
+    P.append((k, int(c), rows, pins))
+root = collections.defaultdict(set); [root[fd(n)].add(n) for n in list(par)]
+name = {k: max(v, key=lambda n: LEN[n]) for k, v in root.items()}; nm = lambda n: name[fd(n)] if n else '?'
+if __name__ == '__main__':
+    print('joined by a pin:', *(f'{c}:{y} {a}={b}' for c, y, a, b in J))
+    for k, c, rows, pins in P: print(f'{k:6}{c:3} ' + ' '.join(f'{y}:{nm(n)}' + ('' if v >= .3 else '~') for y, (n, v) in zip(rows, pins)))
+    drv = {fd(p[0]) for k, c, rows, pins in P for p in (pins[:2] if k == 'FF' else pins[:1]) if p[0]}
+    use = collections.defaultdict(list)
+    for k, c, rows, pins in P:
+        for y, (n, v) in list(zip(rows, pins))[2 if k == 'FF' else 1:]: use[fd(n) if n else None].append(f'{c}:{y}')
+    print('used but not driven here:', *(f'{name[f] if f else "?"}({",".join(u)})' for f, u in use.items() if f not in drv))
+    print('driven, no user here:', *(name[f] for f in drv if f not in use))
+    many = collections.Counter(fd(p[0]) for k, c, rows, pins in P for p in (pins[:2] if k == 'FF' else pins[:1]))
+    print('wires with two drivers (must be none):', *(name[f] for f, n in many.items() if n > 1)); print(len(P), 'cells,', nj, 'joints by eye')
+    if len(sys.argv) > 3:                          # structural Verilog: gates only, the flip-flops' outputs and all outside wires are inputs
+        o, mod = sys.argv[3:5]; gd = [name[fd(p[0][0])] for k, c, r, p in P if k != 'FF']; ins = sorted({nm(n) for k, c, r, p in P if k != 'FF' for n, v in p[1:]} - set(gd)); F = [(c, r, [nm(n) for n, v in p]) for k, c, r, p in P if k == 'FF']
+        with open(o, 'w') as f:
+            print(f'// Made by tools/extract86.py from {os.path.basename(SP)}: the wires as traced on the photos of the 1986 chip. Do not edit.\n// Flip-flops (column first row: inverse Q clear D clock):', file=f)
+            for c, r, p in F: print('//  ', c, r[0] + ':', *p, file=f)
+            print(f'module {mod}(input {", ".join(ins)}, output {", ".join(gd)});', file=f)
+            for k, c, r, p in P:
+                if k == 'FF': continue
+                a = [nm(n) for n, v in p]; e = {'NAND': f'~&{{{", ".join(a[1:])}}}', 'INV': f'~{a[1]}', 'OAI21': f'~({a[1]} & ({" | ".join(a[2:])}))'}[k]
+                print(f'  assign {a[0]} = {e};  // {c} {r[0]}', file=f)
+            print('endmodule', file=f)

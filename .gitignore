@@ -9,6 +9,7 @@
 !/tools/
 !/hwtest/
 !/verilog/
+!/netlist/
 !/share/
 !/rom/
 !/maps/

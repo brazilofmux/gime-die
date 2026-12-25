@@ -5031,3 +5031,15 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 | 19 15321 | NAND2 on V 3791 (the clock gate of A6's flip-flop), output 15383 -> x 4791 | not read |
 
 - None of them is storage.
+
+## THE CELL-BY-CELL NETLIST OF THE 1986 HAS ITS FIRST BLOCK: THE HORIZONTAL COUNTER (2026-12-25)
+**21 cells listed pin by pin, wires from the photos, compared with the hand-read Verilog: equal.** Seven flip-flops and 14 gates. Nothing in the Verilog had to change.
+
+- **Files:** `netlist/hcount86.cells` (kind and pin rows of each cell, and every joint made by eye with its place), `hcount86_wires.csv/.json` (all wires on all 135 cells of columns 13-19, y 16700-20500, made by script), `hcount86.v` (made by script), `check_hcount86.py`.
+- **Method:** `tools/netlist86.py` finds the wires on every row of every cell. The kind of a cell and which row is its output come from the transistor photo. `tools/extract86.py` puts the two together and writes the Verilog. `tools/gaps86.py` lists places where the tracer may have lost a wire; each one used was then looked up on the photo.
+- **What is proved:** yosys, all inputs: the eight outputs of `gime_hgates` / `gime_hline_gates` / `gime_burst_gates` that decode the counter (start, end, blanking start and end, end of line, count 8, burst open and close). By script: seven stages, D = own inverse, each clocked by the inverse of the one before, one clear (V 4160), clock V 7507. Three broken copies fail.
+- **What is not independent:** the kinds and pin rows were entered by me, knowing the earlier reading; the wires are the independent part. 30 joints (listed) were made by eye where the tracer had stopped, looking first where the design needs one.
+- **Still inferred:** h6 to column 16 row 18460. 30 px between the vias (6608,18392) and (6643,18463) are hidden under row 18425.
+- **A useful check:** "no wire may have two drivers". It caught V 5628 (two wires on one track, cut at 18267) and an inverter entered upside down (17 18246: input 18286, output 18251).
+- **No unnamed users in the block:** every other via the script sees on a counter wire in columns 13-19, y 16700-20500, is at a cell already in the notes (nine cells). Pins it misses (weak vias, flip-flop edges) could still hide one.
+- **Not in this block's netlist:** the latches after the decoders (picture, outer window, sync, burst), the clear's source, x5's source.
