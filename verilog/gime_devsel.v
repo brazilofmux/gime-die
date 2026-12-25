@@ -1,6 +1,6 @@
 // Device select pins S0-S2 of the 1986 GIME, read from the die, encoder to pads. Numbers are cell column and top edge.
 // Same gates and terms as the 1987 (gime87_devsel.v); check_devsel.py proves them equal.
-// Not from the die: that the pad drivers invert once more. It is set so that the codes fit the board's 74LS138.
+// The pad cells invert once more: one wire feeds the pull-up and the pull-down of each output pad (read on both dies). The codes then fit the board's 74LS138.
 // d2 = FF90 bit 2, the SCS bit (latch 104). rom_en = the E pin. rom_int and rom_ext come from gime_romsel.v.
 module gime_devsel (input [15:0] a, input d2, rom_en, rom_int, rom_ext, output [2:0] s);
     wire ff   = &a[15:8];

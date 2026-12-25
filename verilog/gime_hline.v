@@ -38,7 +38,7 @@ module gime_syncout(input hs, vs, output hsync_n, vsync_n, csync);
   assign csync = ~same;                              // = hs XOR vs. V 16064, on to a NOR and an inverter in column 11 (8124, 8229)
   wire hs_drv = ~~hs;                                // column 7 20809 (type 167): two inverting stages
   wire vs_drv = ~~vs;                                // column 5 16451, the same type
-  assign hsync_n = ~hs_drv;                          // pad 38, pin 56. The inversion in the pad cell is INFERRED: the pins are low during sync
+  assign hsync_n = ~hs_drv;                          // pad 38, pin 56. The pad cell inverts: one wire feeds its pull-up and its pull-down. The pins are low during sync
   assign vsync_n = ~vs_drv;                          // pad 39, pin 55. Same pad cell
 endmodule
 

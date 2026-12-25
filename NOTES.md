@@ -4528,3 +4528,29 @@ All 63 input pins of the fifteen decodes of `gime87_vcount.v` are followed back 
   - Decode 0's fourth input (24 16406, row 16566) goes DOWN V 9839 to 17091. Decode 8's output (row 16602) goes UP V 9868 to 15591. The two vias sit side by side and the tracer swaps them.
   - The true wire of a3 steps sideways at y 14508, one of three neighbours that do so together. The tracer ends it there.
 - **By use:** the two vias of NOT a1 at x 9083 (rows 15241 and 15276) are 35 px apart; whether the lower metal joins them there is not visible. Both carry NOT a1 either way.
+
+## THE PIN CIRCUITS, BOTH CHIPS; THE 1987 HAS PULL-UPS ON THE ADDRESS PINS (2026-12-24)
+
+Read from the metal and the transistor photo. All pads of the 1987 were looked at side by side, turned so that the pad is on top.
+
+**Output pad, 1987.** Two transistor blocks per pad, one on each side of it:
+- Inner block (towards the core): eight gate loops, supplied from the strip next to the core. **Pull-up.**
+- Outer block (towards the edge of the chip): four gate loops, half the size. **Pull-down.** Its gate wire goes past the pad: for CAS, V 6795 -> V 6830 -> via (6835, 1603) -> V 6975 -> 800 -> V 6565.
+- **One wire feeds both blocks on every plain output:** RAS, CAS, E, Q, WE0, WE1, HSYNC, VSYNC, Z0-Z8, S0-S2. Two opposite transistors on one wire = an inverter, so **every output pad inverts once.** The Verilog had this right; for HSYNC / VSYNC and S0-S2 it was an inference from the board until now.
+- **IRQ and FIRQ:** same cell, but the inner block's gate is tied to the wide rail (via (2255, 15890) for IRQ), so the pull-up is always off. Only the pull-down is driven: open drain, as the board needs. This also tells which block is which.
+- **CPU data:** same cell with separate wires for the two gates, plus a third wire from the pad inwards (on plain outputs that third wire is a stub that ends at the cell).
+- **Crystal pins:** the wire that comes in from pad 8358 drives both blocks of pad 9240. So 8358 is the oscillator's input and 9240 its output, as noted for the 1986.
+- **Supply strips on the 1987** (top edge y): 2030-2110 is VSS (the VSS pads' metal joins it), 2120-2180 is VDD (joined to the supply plane beside the VDD pads).
+
+**Output pad, 1986.** Another layout, blocks left and right of the pad, but again one wire that forks to both. HSYNC and VSYNC looked at; RAS, CAS, E, Q before. Inverts too.
+
+**Input pad.** Protection ring only, on RAMD0-7, R/W, RESET, IL0-IL2, TEST and XTAL.
+
+**ADDRESS INPUTS OF THE 1987 HAVE ONE MORE TRANSISTOR.** All sixteen, A0-A15, and no other input. It sits in a notch of the ring (A9: about (22110, 16520)), about as wide as long.
+- One end is on the pad's signal, the other on the metal that comes from the VDD strip.
+- It lies in the same block as the pull-up transistors of the output pads, so it is taken to be of the same kind.
+- The VDD metal is cut back round the gate contact (average of the right-edge copies), so the gate is NOT tied to VDD. A transistor of this kind with its gate on its own supply would be off for good; this one is meant to conduct. **Read as a weak pull-up.**
+- NOT READ: where the gate contact goes (VSS, or the pad side). Both make a pull-up, the second one a weaker one that stops short of 5 V.
+- **The 1986 does not have it:** its address pads are the same as its RAMD and IL pads (metal photo, A0, A1 and the whole bottom edge).
+- What it could be for (not from the die): the 6809E lets go of the address bus during HALT, which the disk controller uses for every sector. With pull-ups the chip then sees FFFF, not a floating address.
+- The Verilog has no circuit for it: an input that nothing drives does not occur in the models.
