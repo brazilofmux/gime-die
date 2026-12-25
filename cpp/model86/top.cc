@@ -14,7 +14,7 @@
 //   GAP 11 INFERRED (gime_cpuport.v:18): which of the two pad wires pulls the data pin high
 // Not modelled at all:
 //   gate delays inside the chip: none. Everything settles at once, twice per crystal clock (every 17.5 ns)
-//   the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1 inferred)
+//   the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1; real chips are nearer 3.5-3.9 : 2.2 : 1)
 //   the 1987 has a weak pull-up on each address pin; where its gate connects is not read. The model needs all its inputs driven
 #include <cxxrtl/cxxrtl.h>
 
@@ -2071,46 +2071,46 @@ struct p_gime86__chip : public module {
 	// gime_hline.v:36   wire both_n = ~(hs & vs);
 	/*outline*/ value<1> p_top_2e_so_2e_both__n;
 	// \hdlname: top cg burst
-	// gime_composite.v:71   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
+	// gime_composite.v:72   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
 	/*outline*/ value<1> p_top_2e_cg_2e_burst;
 	// \hdlname: top cg burst_on
-	// gime_composite.v:70   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
+	// gime_composite.v:71   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
 	/*outline*/ value<1> p_top_2e_cg_2e_burst__on;
 	// \hdlname: top cg active
-	// gime_composite.v:69   wire active = ~(csync | blank); // column 11 8124, V 12100
+	// gime_composite.v:70   wire active = ~(csync | blank); // column 11 8124, V 12100
 	/*outline*/ value<1> p_top_2e_cg_2e_active;
 	// \hdlname: top cg grey
-	// gime_composite.v:68   wire grey = (hue == 4'd0) | (&pal) | mono;
+	// gime_composite.v:69   wire grey = (hue == 4'd0) | (&pal) | mono;
 	/*outline*/ value<1> p_top_2e_cg_2e_grey;
 	// \hdlname: top cg chroma
-	// gime_composite.v:47   reg chroma;
+	// gime_composite.v:48   reg chroma;
 	/*outline*/ value<1> p_top_2e_cg_2e_chroma;
 	// \hdlname: top cg i0
-	// gime_composite.v:44   wire i1 = pal[5], i0 = pal[4];
+	// gime_composite.v:45   wire i1 = pal[5], i0 = pal[4];
 	/*outline*/ value<1> p_top_2e_cg_2e_i0;
 	// \hdlname: top cg i1
-	// gime_composite.v:44   wire i1 = pal[5], i0 = pal[4];
+	// gime_composite.v:45   wire i1 = pal[5], i0 = pal[4];
 	/*outline*/ value<1> p_top_2e_cg_2e_i1;
 	// \hdlname: top cg hue
-	// gime_composite.v:43   wire [3:0] hue = pal[3:0];
+	// gime_composite.v:44   wire [3:0] hue = pal[3:0];
 	/*outline*/ value<4> p_top_2e_cg_2e_hue;
 	// \hdlname: top cg csync
-	// gime_composite.v:41
+	// gime_composite.v:42
 	/*outline*/ value<1> p_top_2e_cg_2e_csync;
 	// \hdlname: top cg blank
-	// gime_composite.v:41
+	// gime_composite.v:42
 	/*outline*/ value<1> p_top_2e_cg_2e_blank;
 	// \hdlname: top cg bpi
-	// gime_composite.v:41
+	// gime_composite.v:42
 	/*outline*/ value<1> p_top_2e_cg_2e_bpi;
 	// \hdlname: top cg mono
-	// gime_composite.v:41
+	// gime_composite.v:42
 	/*outline*/ value<1> p_top_2e_cg_2e_mono;
 	// \hdlname: top cg pal
-	// gime_composite.v:41
+	// gime_composite.v:42
 	/*outline*/ value<6> p_top_2e_cg_2e_pal;
 	// \hdlname: top cg line
-	// gime_composite.v:41
+	// gime_composite.v:42
 	/*outline*/ value<8> p_top_2e_cg_2e_line;
 	// \hdlname: top rc[0].s d
 	// gime86_top.v:9
@@ -5147,25 +5147,25 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_267__Y;
 	// \hdlname: top cg burst_on
-	// gime_composite.v:70   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
+	// gime_composite.v:71   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
 	value<1> p_top_2e_cg_2e_burst__on;
 	// \hdlname: top cg active
-	// gime_composite.v:69   wire active = ~(csync | blank); // column 11 8124, V 12100
+	// gime_composite.v:70   wire active = ~(csync | blank); // column 11 8124, V 12100
 	value<1> p_top_2e_cg_2e_active;
 	// \hdlname: top cg grey
-	// gime_composite.v:68   wire grey = (hue == 4'd0) | (&pal) | mono;
+	// gime_composite.v:69   wire grey = (hue == 4'd0) | (&pal) | mono;
 	value<1> p_top_2e_cg_2e_grey;
 	// \hdlname: top cg chroma
-	// gime_composite.v:47   reg chroma;
+	// gime_composite.v:48   reg chroma;
 	value<1> p_top_2e_cg_2e_chroma;
 	// \hdlname: top cg csync
-	// gime_composite.v:41
+	// gime_composite.v:42
 	value<1> p_top_2e_cg_2e_csync;
 	// \hdlname: top cg blank
-	// gime_composite.v:41
+	// gime_composite.v:42
 	value<1> p_top_2e_cg_2e_blank;
 	// \hdlname: top cg pal
-	// gime_composite.v:41
+	// gime_composite.v:42
 	value<6> p_top_2e_cg_2e_pal;
 	// gime86_top.v:104   gime86_cell s (.ck(tick), .set_n(~(load_a & src[i])), .clr_n(~(rst | load_a & ~src[i])), .d(~a[i]), .q(a[i]));
 	value<1> i_flatten_5c_top_2e__24_gime86__top_2e_v_3a_104_24_or_24_260__Y;
@@ -6127,9 +6127,9 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime_textcolor.v:26   wire pix_n = ~pix; // column 4 inverter, output 20066
 	// [top.tc] gime_textcolor.v:26   wire pix_n = ~pix; // column 4 inverter, output 20066
 	p_top_2e_tc_2e_pix__n = not_u<1>(p_top_2e_tc_2e_pix);
-	// [top.cg] gime_composite.v:68   wire grey = (hue == 4'd0) | (&pal) | mono;
+	// [top.cg] gime_composite.v:69   wire grey = (hue == 4'd0) | (&pal) | mono;
 	p_top_2e_cg_2e_grey = or_uu<1>(or_uu<1>(logic_not<1>(p_top_2e_cg_2e_pal.slice<3,0>().val()), reduce_and<1>(p_top_2e_cg_2e_pal)), p_ff98.curr.slice<4>().val());
-	// [top.cg] gime_composite.v:69   wire active = ~(csync | blank); // column 11 8124, V 12100
+	// [top.cg] gime_composite.v:70   wire active = ~(csync | blank); // column 11 8124, V 12100
 	p_top_2e_cg_2e_active = not_u<1>(or_uu<1>(p_top_2e_cg_2e_csync, p_top_2e_cg_2e_blank));
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	// [top.add.hi[13].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
@@ -6174,7 +6174,7 @@ bool p_gime86__chip::eval(performer *performer) {
 	// gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
 	// [top.vsel] gime_vsel.v:6   wire p = ~&{~&{gfx, ~hres[2]}, ~&{txt, ~hres[2], ~attr}}; // V 18723: 1 = short rows (16 or 32)
 	p_top_2e_vsel_2e_p = logic_not<1>(i_flatten_5c_top_2e__5c_vsel_2e__24_gime__vsel_2e_v_3a_6_24_reduce__and_24_2391__Y);
-	// [top.cg] gime_composite.v:70   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
+	// [top.cg] gime_composite.v:71   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
 	p_top_2e_cg_2e_burst__on = and_uu<1>(p_top_2e_bu_2e_win__in, not_u<1>(p_ff98.curr.slice<4>().val()));
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
@@ -6403,14 +6403,14 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.hstep] gime_hline.v:15   assign q_next = reset_n & ~eol_n; // through the column 4 inverter 16336
 	// [top.hstep.g] gime_hline.v:7   assign eol_n = ~&{h[6], h[5], h[4]}; // low from 112
 	p_top_2e_hq__next = and_uu<1>(p_top_2e_rln_2e_line__n.curr, reduce_and<1>(p_top_2e_h.curr.slice<6,4>().val()));
-	// [top.cg] gime_composite.v:63   4'd15: chroma = ~line[1]; // c10 5892
-	// [top.cg] gime_composite.v:62   4'd14: chroma = ~line[0]; // c9 7746
-	// [top.cg] gime_composite.v:54   4'd6: chroma = ~line[7]; // c9 4395
-	// [top.cg] gime_composite.v:53   4'd5: chroma = ~line[6]; // c9 4151
-	// [top.cg] gime_composite.v:52   4'd4: chroma = ~line[5]; // c9 5093
-	// [top.cg] gime_composite.v:51   4'd3: chroma = ~line[4]; // c9 6384
-	// [top.cg] gime_composite.v:50   4'd2: chroma = ~line[3]; // c9 5582
-	// [top.cg] gime_composite.v:49   4'd1: chroma = ~line[2]; // c10 4274
+	// [top.cg] gime_composite.v:64   4'd15: chroma = ~line[1]; // c10 5892
+	// [top.cg] gime_composite.v:63   4'd14: chroma = ~line[0]; // c9 7746
+	// [top.cg] gime_composite.v:55   4'd6: chroma = ~line[7]; // c9 4395
+	// [top.cg] gime_composite.v:54   4'd5: chroma = ~line[6]; // c9 4151
+	// [top.cg] gime_composite.v:53   4'd4: chroma = ~line[5]; // c9 5093
+	// [top.cg] gime_composite.v:52   4'd3: chroma = ~line[4]; // c9 6384
+	// [top.cg] gime_composite.v:51   4'd2: chroma = ~line[3]; // c9 5582
+	// [top.cg] gime_composite.v:50   4'd1: chroma = ~line[2]; // c10 4274
 	p_top_2e_cg_2e_chroma = (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xfu}) ? not_u<1>(p_top_2e_ph_5b_1_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xeu}) ? not_u<1>(p_top_2e_ph_5b_0_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xdu}) ? p_top_2e_ph_5b_7_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xcu}) ? p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xbu}) ? p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xau}) ? p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x9u}) ? p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x8u}) ? p_top_2e_ph_5b_1_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x7u}) ? p_top_2e_ph_5b_0_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x6u}) ? not_u<1>(p_top_2e_ph_5b_7_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x5u}) ? not_u<1>(p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x4u}) ? not_u<1>(p_top_2e_ph_5b_5_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x3u}) ? not_u<1>(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x2u}) ? not_u<1>(p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x1u}) ? not_u<1>(p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr) : value<1>{0u})))))))))))))));
 	// [c2] gime87_irqclr.v:16   assign sel = ~((num_n | s1_n) | ~e | s2_n); // OR2 24 17524, 25 17104
 	p_c2_2e_sel = not_u<1>(or_uu<1>(i_flatten_5c_is_2e__24_gime__regsel_2e_v_3a_66_24_or_24_1719__Y, not_u<1>(p_e)));
@@ -6624,24 +6624,24 @@ bool p_gime86__chip::eval(performer *performer) {
 	p_top_2e_gs_2e_n_2e_sh.slice<0>() = not_u<1>(and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_gs_2e_n_2e_sixteen, p_top_2e_gs_2e_q.curr.slice<4>().val())), not_u<1>(and_uu<1>(p_top_2e_gs_2e_n_2e_four, p_top_2e_gs_2e_q.curr.slice<2>().val()))), not_u<1>(and_uu<1>(p_top_2e_gs_2e_n_2e_two, p_top_2e_gs_2e_q.curr.slice<1>().val()))));
 	// connection
 	p_top_2e_gs_2e_n_2e_sh.slice<7>() = value<1>{0u};
-	// [top.cg] gime_composite.v:73   assign a = (active & grey & i1 & i0) // c12 7842
-	// [top.cg] gime_composite.v:79   | (active & ~grey & i1 & i0 & chroma); // c12 8189. All seven meet at c12 7563
-	// [top.cg] gime_composite.v:78   | (active & ~grey & ~i1 & i0) // c13 8675
-	// [top.cg] gime_composite.v:77   | (active & ~grey & i1 & ~i0) // c12 8433
-	// [top.cg] gime_composite.v:76   | (active & grey & ~i1) // c12 8015
-	// [top.cg] gime_composite.v:75   | (blank & ~csync & ~burst_on) // c12 7375
-	// [top.cg] gime_composite.v:74   | (burst & burst_on) // c13 7383
-	// [top.cg] gime_composite.v:71   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
+	// [top.cg] gime_composite.v:74   assign a = (active & grey & i1 & i0) // c12 7842
+	// [top.cg] gime_composite.v:80   | (active & ~grey & i1 & i0 & chroma); // c12 8189. All seven meet at c12 7563
+	// [top.cg] gime_composite.v:79   | (active & ~grey & ~i1 & i0) // c13 8675
+	// [top.cg] gime_composite.v:78   | (active & ~grey & i1 & ~i0) // c12 8433
+	// [top.cg] gime_composite.v:77   | (active & grey & ~i1) // c12 8015
+	// [top.cg] gime_composite.v:76   | (blank & ~csync & ~burst_on) // c12 7375
+	// [top.cg] gime_composite.v:75   | (burst & burst_on) // c13 7383
+	// [top.cg] gime_composite.v:72   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
 	p_sp_2e_a = or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), and_uu<1>(not_u<1>(xor_uu<1>(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr, p_ff98.curr.slice<5>().val())), p_top_2e_cg_2e_burst__on)), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_blank, not_u<1>(p_top_2e_cg_2e_csync)), not_u<1>(p_top_2e_cg_2e_burst__on))), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), not_u<1>(p_top_2e_cg_2e_pal.slice<4>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val())), p_top_2e_cg_2e_pal.slice<4>().val())), and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), p_top_2e_cg_2e_chroma));
-	// [top.cg] gime_composite.v:80   assign b = burst_on
-	// [top.cg] gime_composite.v:84   | (active & grey & i1 & ~i0); // c14 7696. All five meet at c14 8708
-	// [top.cg] gime_composite.v:83   | (active & ~grey & ~i1 & ~i0) // c13 9095
-	// [top.cg] gime_composite.v:82   | (active & ~grey & i1) // c13 7874
-	// [top.cg] gime_composite.v:81   | (active & grey & i0) // c14 7867
+	// [top.cg] gime_composite.v:81   assign b = burst_on
+	// [top.cg] gime_composite.v:85   | (active & grey & i1 & ~i0); // c14 7696. All five meet at c14 8708
+	// [top.cg] gime_composite.v:84   | (active & ~grey & ~i1 & ~i0) // c13 9095
+	// [top.cg] gime_composite.v:83   | (active & ~grey & i1) // c13 7874
+	// [top.cg] gime_composite.v:82   | (active & grey & i0) // c14 7867
 	p_sp_2e_b = or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(p_top_2e_cg_2e_burst__on, and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<4>().val())), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val())), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val())), not_u<1>(p_top_2e_cg_2e_pal.slice<4>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<5>().val()), not_u<1>(p_top_2e_cg_2e_pal.slice<4>().val())));
-	// [top.cg] gime_composite.v:85   assign c = (active & grey & i1) // c13 8360
-	// [top.cg] gime_composite.v:87   | (active & ~grey & chroma); // c13 8852. All three meet at c13 8490
-	// [top.cg] gime_composite.v:86   | (active & i1 & i0) // c13 8118
+	// [top.cg] gime_composite.v:86   assign c = (active & grey & i1) // c13 8360
+	// [top.cg] gime_composite.v:88   | (active & ~grey & chroma); // c13 8852. All three meet at c13 8490
+	// [top.cg] gime_composite.v:87   | (active & i1 & i0) // c13 8118
 	p_sp_2e_c = or_uu<1>(or_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<5>().val()), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val())), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_chroma));
 	// [top.cs] gime_ramctl.v:36   assign s1 = (c16 | u) & l2;
 	p_top_2e_zm_2e_s1 = and_uu<1>(or_uu<1>(p_top_2e_dlow.curr.slice<3>().val(), p_top_2e_cs_2e_u), p_top_2e_cs_2e_l2);
@@ -8556,9 +8556,9 @@ void p_gime86__chip::debug_eval() {
 	// gime_textcolor.v:26   wire pix_n = ~pix; // column 4 inverter, output 20066
 	// [top.tc] gime_textcolor.v:26   wire pix_n = ~pix; // column 4 inverter, output 20066
 	p_top_2e_tc_2e_pix__n = not_u<1>(p_top_2e_tc_2e_pix);
-	// [top.cg] gime_composite.v:68   wire grey = (hue == 4'd0) | (&pal) | mono;
+	// [top.cg] gime_composite.v:69   wire grey = (hue == 4'd0) | (&pal) | mono;
 	p_top_2e_cg_2e_grey = or_uu<1>(or_uu<1>(logic_not<1>(p_top_2e_cg_2e_pal.slice<3,0>().val()), reduce_and<1>(p_top_2e_cg_2e_pal)), p_ff98.curr.slice<4>().val());
-	// [top.cg] gime_composite.v:69   wire active = ~(csync | blank); // column 11 8124, V 12100
+	// [top.cg] gime_composite.v:70   wire active = ~(csync | blank); // column 11 8124, V 12100
 	p_top_2e_cg_2e_active = not_u<1>(or_uu<1>(p_top_2e_cg_2e_csync, p_top_2e_cg_2e_blank));
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_nxy = not_u<1>(and_uu<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr));
@@ -8663,9 +8663,9 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_ld_2e_t32 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_fa_2e_txt, not_u<1>(p_ff99.curr.slice<4>().val())), not_u<1>(p_top_2e_dlow.curr.slice<3>().val())), p_top_2e_dlow.curr.slice<4>().val()));
 	// [top.ld] gime_load.v:19   wire g128 = ~(gfx & hres[2] & hres[1]); // column 2 NAND3, output 20452: 128 and 160 bytes, every pulse
 	p_top_2e_ld_2e_g128 = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()));
-	// [top.cg] gime_composite.v:70   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
+	// [top.cg] gime_composite.v:71   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
 	p_top_2e_cg_2e_burst__on = and_uu<1>(p_top_2e_bu_2e_win__in, not_u<1>(p_ff98.curr.slice<4>().val()));
-	// [top.cg] gime_composite.v:71   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
+	// [top.cg] gime_composite.v:72   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
 	p_top_2e_cg_2e_burst = not_u<1>(xor_uu<1>(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr, p_ff98.curr.slice<5>().val()));
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
@@ -9268,14 +9268,14 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_xck_2e_q = or_uu<1>(p_top_2e_m16, p_top_2e_m64);
 	// [rs] gime_regsel.v:36   wire n5 = ~(~a[3] & a[2] & ~a[1] & a[0]); // column 16 10936
 	p_rs_2e_n5 = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_a.slice<3>().val()), p_a.slice<2>().val()), not_u<1>(p_a.slice<1>().val())), p_a.slice<0>().val()));
-	// [top.cg] gime_composite.v:63   4'd15: chroma = ~line[1]; // c10 5892
-	// [top.cg] gime_composite.v:62   4'd14: chroma = ~line[0]; // c9 7746
-	// [top.cg] gime_composite.v:54   4'd6: chroma = ~line[7]; // c9 4395
-	// [top.cg] gime_composite.v:53   4'd5: chroma = ~line[6]; // c9 4151
-	// [top.cg] gime_composite.v:52   4'd4: chroma = ~line[5]; // c9 5093
-	// [top.cg] gime_composite.v:51   4'd3: chroma = ~line[4]; // c9 6384
-	// [top.cg] gime_composite.v:50   4'd2: chroma = ~line[3]; // c9 5582
-	// [top.cg] gime_composite.v:49   4'd1: chroma = ~line[2]; // c10 4274
+	// [top.cg] gime_composite.v:64   4'd15: chroma = ~line[1]; // c10 5892
+	// [top.cg] gime_composite.v:63   4'd14: chroma = ~line[0]; // c9 7746
+	// [top.cg] gime_composite.v:55   4'd6: chroma = ~line[7]; // c9 4395
+	// [top.cg] gime_composite.v:54   4'd5: chroma = ~line[6]; // c9 4151
+	// [top.cg] gime_composite.v:53   4'd4: chroma = ~line[5]; // c9 5093
+	// [top.cg] gime_composite.v:52   4'd3: chroma = ~line[4]; // c9 6384
+	// [top.cg] gime_composite.v:51   4'd2: chroma = ~line[3]; // c9 5582
+	// [top.cg] gime_composite.v:50   4'd1: chroma = ~line[2]; // c10 4274
 	p_top_2e_cg_2e_chroma = (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xfu}) ? not_u<1>(p_top_2e_ph_5b_1_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xeu}) ? not_u<1>(p_top_2e_ph_5b_0_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xdu}) ? p_top_2e_ph_5b_7_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xcu}) ? p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xbu}) ? p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0xau}) ? p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x9u}) ? p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x8u}) ? p_top_2e_ph_5b_1_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x7u}) ? p_top_2e_ph_5b_0_5d__2e_p_2e_q.curr : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x6u}) ? not_u<1>(p_top_2e_ph_5b_7_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x5u}) ? not_u<1>(p_top_2e_ph_5b_6_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x4u}) ? not_u<1>(p_top_2e_ph_5b_5_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x3u}) ? not_u<1>(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x2u}) ? not_u<1>(p_top_2e_ph_5b_3_5d__2e_p_2e_q.curr) : (eq_uu<1>(p_top_2e_cg_2e_pal.slice<3,0>().val(), value<4>{0x1u}) ? not_u<1>(p_top_2e_ph_5b_2_5d__2e_p_2e_q.curr) : value<1>{0u})))))))))))))));
 	// [ds] gime_devsel.v:14   wire f4hi = ~(~a[7] & ~a[5] & ~a[4] & a[6] & a[3] & ff & nfe & ~d2); // 15 15401
 	p_ds_2e_f4hi = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(not_u<1>(p_a.slice<7>().val()), not_u<1>(p_a.slice<5>().val())), not_u<1>(p_a.slice<4>().val())), p_a.slice<6>().val()), p_a.slice<3>().val()), p_ds_2e_ff), p_ds_2e_nfe), not_u<1>(p_ff90.curr.slice<2>().val())));
@@ -9654,24 +9654,24 @@ void p_gime86__chip::debug_eval() {
 	// gime_refresh.v:28   wire b = s1 ? div[4] : div[3]; // pins +140 (V 22643), +175 (V 23257 = N1 through a buffer)
 	// [top.xck] gime_refresh.v:28   wire b = s1 ? div[4] : div[3]; // pins +140 (V 22643), +175 (V 23257 = N1 through a buffer)
 	p_top_2e_xck_2e_b = (p_top_2e_xck_2e_s1 ? p_top_2e_dlow.curr.slice<4>().val() : p_top_2e_dlow.curr.slice<3>().val());
-	// [top.cg] gime_composite.v:73   assign a = (active & grey & i1 & i0) // c12 7842
-	// [top.cg] gime_composite.v:79   | (active & ~grey & i1 & i0 & chroma); // c12 8189. All seven meet at c12 7563
-	// [top.cg] gime_composite.v:78   | (active & ~grey & ~i1 & i0) // c13 8675
-	// [top.cg] gime_composite.v:77   | (active & ~grey & i1 & ~i0) // c12 8433
-	// [top.cg] gime_composite.v:76   | (active & grey & ~i1) // c12 8015
-	// [top.cg] gime_composite.v:75   | (blank & ~csync & ~burst_on) // c12 7375
-	// [top.cg] gime_composite.v:74   | (burst & burst_on) // c13 7383
-	// [top.cg] gime_composite.v:71   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
+	// [top.cg] gime_composite.v:74   assign a = (active & grey & i1 & i0) // c12 7842
+	// [top.cg] gime_composite.v:80   | (active & ~grey & i1 & i0 & chroma); // c12 8189. All seven meet at c12 7563
+	// [top.cg] gime_composite.v:79   | (active & ~grey & ~i1 & i0) // c13 8675
+	// [top.cg] gime_composite.v:78   | (active & ~grey & i1 & ~i0) // c12 8433
+	// [top.cg] gime_composite.v:77   | (active & grey & ~i1) // c12 8015
+	// [top.cg] gime_composite.v:76   | (blank & ~csync & ~burst_on) // c12 7375
+	// [top.cg] gime_composite.v:75   | (burst & burst_on) // c13 7383
+	// [top.cg] gime_composite.v:72   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
 	p_sp_2e_a = or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), and_uu<1>(p_top_2e_cg_2e_burst, p_top_2e_cg_2e_burst__on)), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_blank, not_u<1>(p_top_2e_cg_2e_csync)), not_u<1>(p_top_2e_cg_2e_burst__on))), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), not_u<1>(p_top_2e_cg_2e_pal.slice<4>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val())), p_top_2e_cg_2e_pal.slice<4>().val())), and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), p_top_2e_cg_2e_chroma));
-	// [top.cg] gime_composite.v:80   assign b = burst_on
-	// [top.cg] gime_composite.v:84   | (active & grey & i1 & ~i0); // c14 7696. All five meet at c14 8708
-	// [top.cg] gime_composite.v:83   | (active & ~grey & ~i1 & ~i0) // c13 9095
-	// [top.cg] gime_composite.v:82   | (active & ~grey & i1) // c13 7874
-	// [top.cg] gime_composite.v:81   | (active & grey & i0) // c14 7867
+	// [top.cg] gime_composite.v:81   assign b = burst_on
+	// [top.cg] gime_composite.v:85   | (active & grey & i1 & ~i0); // c14 7696. All five meet at c14 8708
+	// [top.cg] gime_composite.v:84   | (active & ~grey & ~i1 & ~i0) // c13 9095
+	// [top.cg] gime_composite.v:83   | (active & ~grey & i1) // c13 7874
+	// [top.cg] gime_composite.v:82   | (active & grey & i0) // c14 7867
 	p_sp_2e_b = or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(p_top_2e_cg_2e_burst__on, and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<4>().val())), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val())), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val())), not_u<1>(p_top_2e_cg_2e_pal.slice<4>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<5>().val()), not_u<1>(p_top_2e_cg_2e_pal.slice<4>().val())));
-	// [top.cg] gime_composite.v:85   assign c = (active & grey & i1) // c13 8360
-	// [top.cg] gime_composite.v:87   | (active & ~grey & chroma); // c13 8852. All three meet at c13 8490
-	// [top.cg] gime_composite.v:86   | (active & i1 & i0) // c13 8118
+	// [top.cg] gime_composite.v:86   assign c = (active & grey & i1) // c13 8360
+	// [top.cg] gime_composite.v:88   | (active & ~grey & chroma); // c13 8852. All three meet at c13 8490
+	// [top.cg] gime_composite.v:87   | (active & i1 & i0) // c13 8118
 	p_sp_2e_c = or_uu<1>(or_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<5>().val()), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val())), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_chroma));
 	// [ds] gime_devsel.v:20   wire x1 = ~(rom & cts & f4lo & f4hi); // 14 14810
 	// [ds] gime_devsel.v:14   wire f4hi = ~(~a[7] & ~a[5] & ~a[4] & a[6] & a[3] & ff & nfe & ~d2); // 15 15401
@@ -11271,7 +11271,7 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		scopes->add(path, "top bg", "gime_burst_gates", "src\000sgime_hline.v:49.1-52.10\000", "src\000sgime86_top.v:172.22-172.85\000");
 		scopes->add(path, "top bu", "gime_burst", "src\000sgime_hline.v:53.1-56.10\000", "src\000sgime86_top.v:173.16-173.141\000");
 		scopes->add(path, "top so", "gime_syncout", "src\000sgime_hline.v:35.1-43.10\000", "src\000sgime86_top.v:174.18-174.78\000");
-		scopes->add(path, "top cg", "gime_composite_gates", "src\000sgime_composite.v:41.1-88.10\000", "src\000sgime86_top.v:176.26-177.71\000");
+		scopes->add(path, "top cg", "gime_composite_gates", "src\000sgime_composite.v:42.1-89.10\000", "src\000sgime86_top.v:176.26-177.71\000");
 		scopes->add(path, "top rc[0].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:92.21-92.97\000");
 		scopes->add(path, "top", "gime86_top", "src\000sgime86_top.v:17.1-179.10\000", "src\000sgime86_chip.v:102.16-107.65\000");
 		scopes->add(path, "top rc[1].s", "gime86_cell", "src\000sgime86_top.v:9.1-11.10\000", "src\000sgime86_top.v:92.21-92.97\000");
@@ -11979,24 +11979,24 @@ void p_gime86__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "top so csync", "src\000sgime_hline.v:35.60-35.65\000", debug_eval_outline, p_top_2e_cg_2e_csync);
 		items->add(path, "top so vs", "src\000sgime_hline.v:35.31-35.33\000", debug_eval_outline, p_so_2e_vs__drv);
 		items->add(path, "top so hs", "src\000sgime_hline.v:35.27-35.29\000", debug_alias(), p_top_2e_hs2);
-		items->add(path, "top cg burst", "src\000sgime_composite.v:71.8-71.13\000", debug_eval_outline, p_top_2e_cg_2e_burst);
-		items->add(path, "top cg burst_on", "src\000sgime_composite.v:70.8-70.16\000", debug_eval_outline, p_top_2e_cg_2e_burst__on);
-		items->add(path, "top cg active", "src\000sgime_composite.v:69.8-69.14\000", debug_eval_outline, p_top_2e_cg_2e_active);
-		items->add(path, "top cg grey", "src\000sgime_composite.v:68.8-68.12\000", debug_eval_outline, p_top_2e_cg_2e_grey);
-		items->add(path, "top cg chroma", "src\000sgime_composite.v:47.7-47.13\000", debug_eval_outline, p_top_2e_cg_2e_chroma);
-		items->add(path, "top cg i0", "src\000sgime_composite.v:44.21-44.23\000", debug_eval_outline, p_top_2e_cg_2e_i0);
-		items->add(path, "top cg i1", "src\000sgime_composite.v:44.8-44.10\000", debug_eval_outline, p_top_2e_cg_2e_i1);
-		items->add(path, "top cg hue", "src\000sgime_composite.v:43.14-43.17\000", debug_eval_outline, p_top_2e_cg_2e_hue);
-		items->add(path, "top cg c", "src\000sgime_composite.v:41.119-41.120\000", debug_eval_outline, p_sp_2e_c);
-		items->add(path, "top cg b", "src\000sgime_composite.v:41.116-41.117\000", debug_eval_outline, p_sp_2e_b);
-		items->add(path, "top cg a", "src\000sgime_composite.v:41.113-41.114\000", debug_eval_outline, p_sp_2e_a);
-		items->add(path, "top cg csync", "src\000sgime_composite.v:41.99-41.104\000", debug_eval_outline, p_top_2e_cg_2e_csync);
-		items->add(path, "top cg blank", "src\000sgime_composite.v:41.92-41.97\000", debug_eval_outline, p_top_2e_cg_2e_blank);
-		items->add(path, "top cg burst_win", "src\000sgime_composite.v:41.81-41.90\000", debug_eval_outline, p_top_2e_bu_2e_win__in);
-		items->add(path, "top cg bpi", "src\000sgime_composite.v:41.76-41.79\000", debug_eval_outline, p_top_2e_cg_2e_bpi);
-		items->add(path, "top cg mono", "src\000sgime_composite.v:41.70-41.74\000", debug_eval_outline, p_top_2e_cg_2e_mono);
-		items->add(path, "top cg pal", "src\000sgime_composite.v:41.59-41.62\000", debug_eval_outline, p_top_2e_cg_2e_pal);
-		items->add(path, "top cg line", "src\000sgime_composite.v:41.41-41.45\000", debug_eval_outline, p_top_2e_cg_2e_line);
+		items->add(path, "top cg burst", "src\000sgime_composite.v:72.8-72.13\000", debug_eval_outline, p_top_2e_cg_2e_burst);
+		items->add(path, "top cg burst_on", "src\000sgime_composite.v:71.8-71.16\000", debug_eval_outline, p_top_2e_cg_2e_burst__on);
+		items->add(path, "top cg active", "src\000sgime_composite.v:70.8-70.14\000", debug_eval_outline, p_top_2e_cg_2e_active);
+		items->add(path, "top cg grey", "src\000sgime_composite.v:69.8-69.12\000", debug_eval_outline, p_top_2e_cg_2e_grey);
+		items->add(path, "top cg chroma", "src\000sgime_composite.v:48.7-48.13\000", debug_eval_outline, p_top_2e_cg_2e_chroma);
+		items->add(path, "top cg i0", "src\000sgime_composite.v:45.21-45.23\000", debug_eval_outline, p_top_2e_cg_2e_i0);
+		items->add(path, "top cg i1", "src\000sgime_composite.v:45.8-45.10\000", debug_eval_outline, p_top_2e_cg_2e_i1);
+		items->add(path, "top cg hue", "src\000sgime_composite.v:44.14-44.17\000", debug_eval_outline, p_top_2e_cg_2e_hue);
+		items->add(path, "top cg c", "src\000sgime_composite.v:42.119-42.120\000", debug_eval_outline, p_sp_2e_c);
+		items->add(path, "top cg b", "src\000sgime_composite.v:42.116-42.117\000", debug_eval_outline, p_sp_2e_b);
+		items->add(path, "top cg a", "src\000sgime_composite.v:42.113-42.114\000", debug_eval_outline, p_sp_2e_a);
+		items->add(path, "top cg csync", "src\000sgime_composite.v:42.99-42.104\000", debug_eval_outline, p_top_2e_cg_2e_csync);
+		items->add(path, "top cg blank", "src\000sgime_composite.v:42.92-42.97\000", debug_eval_outline, p_top_2e_cg_2e_blank);
+		items->add(path, "top cg burst_win", "src\000sgime_composite.v:42.81-42.90\000", debug_eval_outline, p_top_2e_bu_2e_win__in);
+		items->add(path, "top cg bpi", "src\000sgime_composite.v:42.76-42.79\000", debug_eval_outline, p_top_2e_cg_2e_bpi);
+		items->add(path, "top cg mono", "src\000sgime_composite.v:42.70-42.74\000", debug_eval_outline, p_top_2e_cg_2e_mono);
+		items->add(path, "top cg pal", "src\000sgime_composite.v:42.59-42.62\000", debug_eval_outline, p_top_2e_cg_2e_pal);
+		items->add(path, "top cg line", "src\000sgime_composite.v:42.41-42.45\000", debug_eval_outline, p_top_2e_cg_2e_line);
 		items->add(path, "top rc[0].s q", "src\000sgime86_top.v:9.59-9.60\000", p_top_2e_rc_5b_0_5d__2e_s_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "top rc[0].s d", "src\000sgime86_top.v:9.45-9.46\000", debug_eval_outline, p_top_2e_rc_5b_0_5d__2e_s_2e_d);
 		items->add(path, "top rc[0].s clr_n", "src\000sgime86_top.v:9.38-9.43\000", debug_eval_outline, p_top_2e_rc_5b_0_5d__2e_s_2e_clr__n);

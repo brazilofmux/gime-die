@@ -4,8 +4,9 @@
 // NOT read, so not claimed here:
 //  - the voltages. Weights c : a : b = 4 : 2 : 1 are INFERRED: they give sync 2 steps below
 //    black, white 5 above and a burst of +-1, which at 20 IRE a step is the NTSC standard
-//    (-40, +100, +-20). But the pad's three inputs drive equal numbers of gate stripes, and
-//    how that could give 4 : 2 : 1 is not understood. Provisional measurement by Luc Dion: 0, 1.0, 2.7, 5.0 for
+//    (-40, +100, +-20). The pad's three inputs drive equal switches; on the 1987
+//    three unequal resistors behind them make the weights (NOTES.md "THE ANALOG PADS ARE READ"), not looked at on the 1986.
+//    Luc Dion measured 3.9 : 2.2 : 1 (1986) and 3.5 : 2.3 : 1 (1987). Earlier, provisional: 0, 1.0, 2.7, 5.0 for
 //    palette 0, 16, 32, 48 and sync at -2.5 (1986, after the board's amplifier): a fair fit,
 //  - whether the burst cell inverts. It is written so that FF98 D5 = 0 puts the burst on hue 3. A 1986 on a TV shows this (photo by Luc Dion,
 //    gime-measurements section 11, CC BY 4.0; check_video86.py), and BASIC leaves the bit at 0. On the 1987 the gates themselves say so,

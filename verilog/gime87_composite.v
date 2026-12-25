@@ -58,6 +58,8 @@ module gime87_composite (
 endmodule
 
 // To the CVIDEO pad (16908, 1190): one strong inverter (type 156) each.
+// In the pad each input is inverted again and drives one resistor to the pin: left A, centre B, right C, conductances
+// about 3.4 : 1 : 4.6 as drawn, 2.3 : 1 : 3.5 as measured by Luc Dion. NOTES.md "THE ANALOG PADS ARE READ".
 module gime87_composite_drv (input a, b, c, output pad_left, pad_mid, pad_right);
     assign pad_left  = ~a;  // 35 13556, out 13631 -> V 19676 -> 12837 -> V 21164 -> 2246
     assign pad_mid   = ~b;  // 10 5196, out 5270 -> V 17502 -> 2500

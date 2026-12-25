@@ -914,7 +914,7 @@ Not settled for the rest: whether differences are transcription errors in gimera
             - The bends and rounded ends were looked at in the photo; the crossings over columns 6, 7 and 8 are from the net data.
             - **Two independent checks, no exception:** the colours named from FF9A and the CoCo 1/2 gates arrive at the pins of the same colour, and the three high bits at the double wire (centre and right joined, two of three inputs, as on the 1986). This also settles D1 and D3, which were INFERRED by elimination.
             - **(WRONG in its form, see "THE BORDER COLOUR CELL IS READ": no AND-OR gate but three gates.)** **Blanking in the cell, from the mean transistor picture:** z = NOT(a AND b, OR blank): N strip GND 415 - a 432 - b 452 - 468 z - blank 485 - GND 503; P strip 415 - a 427 - 440 VDD - b 455 - 465 - blank 480 - 495 z. Then an inverter (N gate 557, P gates 545 and 565) and the driver. So blank = 1 puts the pad input at the same level as colour 0: black, as on the 1986. Metal 1 joints inside the cell and the active-low sense of a and b are inferred.
-            - Not followed: other loads of the six wires (rows 9112 and 7156 go on east, V 16165 also leaves driver 8 3346's input) = probably the composite circuit. Pad circuit not read.
+            - Not followed: other loads of the six wires (rows 9112 and 7156 go on east, V 16165 also leaves driver 8 3346's input) = probably the composite circuit. Pad circuit: "THE ANALOG PADS ARE READ".
           - **THE 1987 COMPOSITE IS READ: SAME FUNCTION AS THE 1986, BUILT ANOTHER WAY (2026-12-23).** `verilog/gime87_composite.v`, `check_composite87.py`: proved equal to the 1986 gates for every input; six broken copies fail.
             - **The delay line of eight is the colour phase line, the two 8-to-1 selectors are the hue selectors.** The 1986 has fifteen 5-input NANDs for that job.
               - Selects: D2 = 7471 / 8239, D1 = 7541 / 8309, D0 = 8344 / 9112 (copy 2 / copy 1), the wires to the R, G, B drivers. I had noted those rows as "over 7" and "over 8"; they are the pins.
@@ -2683,8 +2683,8 @@ Luc's own 1986 CoCo 3, at the composite jack, so after the motherboard's video a
   | HSYNC width | 5.59 us (10.0 counts) | 5.03 us (9.0 counts) |
   - By the three-wire reading the steps are a, b, c - a, a. So **c : a : b = 3.9 : 2.2 : 1 (1986) and 3.5 : 2.3 : 1 (1987)**, Luc's figures, checked here (3.85 : 2.25 and 3.45 : 2.31 with a from the sync).
   - **Settled:** three unequal weights in the order c > a > b, near 4 : 2 : 1. Equal weights would make 16 -> 32 zero. Sync depth and 32 -> 48 should both be a: they agree within 5% on both chips (0.96, 0.95).
-  - **Not exact:** 16 -> 32 should equal the sync depth with 4 : 2 : 1, and is 0.72 of it on the 1986, 0.50 on the 1987. The amplifier squeezing one end of the range does not explain this easily, since the bottom step (sync) and the top step (32 -> 48) agree. Luc cannot tell whether it is the GIME or the board; open.
-  - The code for each level is read on the 1986 die only; using it for the 1987 is an assumption that the 0.95 supports. How the pad makes the weights is still not understood.
+  - **Not exact:** 16 -> 32 should equal the sync depth with 4 : 2 : 1, and is 0.72 of it on the 1986, 0.50 on the 1987. The amplifier squeezing one end of the range does not explain this easily, since the bottom step (sync) and the top step (32 -> 48) agree. Luc cannot tell whether it is the GIME or the board. **(Answered 2026-12-25: it is the GIME, see "THE ANALOG PADS ARE READ".)**
+  - The code for each level is read on the 1986 die only; using it for the 1987 is an assumption that the 0.95 supports. How the pad makes the weights: "THE ANALOG PADS ARE READ".
 - **1987, same scope and settings (Luc, 2026-12-22):** HSYNC 5.03 us = 9 counts. The difference is at the start: from the end of the picture, sync starts at 6.15 us on the 1986 and 6.71 us on the 1987, and ends at about 11.7 us on both.
   - Against the die: a count is 0.5587 us and the 320-pixel window ends at 101. 6.15 us = 11.0 counts = 112, the set decode read on the 1986. 6.71 us = 12.0 counts = 113. 11.7 us = 20.9 counts = 8 of the next line (count 0 comes twice), the clear decode. All three fit.
   - **PREDICTION for the 1987 die (Luc's and ours): the sync latch is set at 113, not 112, and cleared at 8.** The numbers are in 1986 counting. On the 1987 die count 0 is not doubled, so the same moment would be count 114. **ANSWERED 2026-12-23: the latch is read; set at 113, cleared at 8, in the 1987's own counting (0 to 113).**
@@ -2764,7 +2764,7 @@ Read with the tracer, checked on the metal and transistor photos. `verilog/gime_
 | colour, intensity 0-3 | 5/1, 6/2, 7/3, 7/5 |
 
   So the brightest colours swing less, which fits their pale look, and black equals blank.
-- **OPEN, and it matters (partly answered above):** the voltages. In the pad (RGB pads are the same cell) the three inputs drive equal amounts of transistor: 4 gates x one half, 4 x the other half, 2 x both. Three equal units give only 4 levels, so either there is another block between a, b, c and the pad, or the units differ in a way not seen. a, b and c are each followed to column 9-16 cells but not joined to the pad's three wires. Do not read the code as a voltage.
+- **(ANSWERED on the 1987, "THE ANALOG PADS ARE READ": the switches are equal, three unequal resistors follow them.) OPEN, and it matters:** the voltages. In the pad (RGB pads are the same cell) the three inputs drive equal amounts of transistor: 4 gates x one half, 4 x the other half, 2 x both. Three equal units give only 4 levels, so either there is another block between a, b, c and the pad, or the units differ in a way not seen. a, b and c are each followed to column 9-16 cells but not joined to the pad's three wires. Do not read the code as a voltage.
 - **Joined by elimination, not seen:** the vias at (12106, 8146) and (12106, 8180) must be one wire (all other ends are inputs).
 - **Traps found:** V 12755 joins c12 5911 to c11 5774 only, not to c11 5911 (that error first put the burst on hue 7). V 9677 at c12 11003 is a separate wire from V 9794 at c13 11006.
 - **Craig, CRESTEST.BAS, 1986 GIME:** screen 4 (CRES = 3) is one solid colour; screens 2, 3 and 5 show white, green and blue. Fits CRES = 3 = palette 0.
@@ -4751,7 +4751,7 @@ Closes the inferred senses in `gime87_step.v` and `gime87_xcount.v`, and correct
 - **What the old reading had wrong:** it took rows 415-515 as one AND-OR-INVERT gate with ground at 507 and the output at 498. A bar of metal at 507 joins those two contacts, so they are one node: the output of the blank inverter. Supply contacts of this cell sit on the outer side of each strip, signals on the inner side; that fits everywhere.
 - **Metal joints:** m1 leaves by row 92 to a via at the right edge and comes down there to the gates 285 / 296. The first border gate (265, left) and the last (344, right) are joined by row 299. z goes from its contact 354 down the left edge to 432. The bar 387 joins the two halves of NOT border, which goes up to gate 350. Seen in the mean metal picture. Of the short links in the middle (NOT blank up to its NAND gate 458, nn down to the output gates 548 / 557) only the ends are clear.
   - No other way round works: with blank on 458 and nn on 490 the cell would show colour only while blanked.
-- **So the cell's output is the colour UPRIGHT, 0 when blanked.** Agrees with the composite circuit, which takes the same six wires as D0-D5 and finds hue 0 when all four low ones are 0. The strong drivers (156, 154) invert once, so the pads get the inverted colour; the pads must turn it round again (RGB pad circuit not read).
+- **So the cell's output is the colour UPRIGHT, 0 when blanked.** Agrees with the composite circuit, which takes the same six wires as D0-D5 and finds hue 0 when all four low ones are 0. The strong drivers (156, 154) invert once, so the pads get the inverted colour; the pads turn it round again ("THE ANALOG PADS ARE READ").
 
 ## THE PALETTE MARK ON THE RULER: THE TWO EXTRA DOTS ARE THE STRIPE BESIDE IT (2026-12-25)
 - **Open point closed:** Daniel Spears (gime-data, GPALGAP5, 1987) saw the old colour for 5.8-6.7 dots on a slow palette write; the gates give 4. The write is not late.
@@ -4799,3 +4799,24 @@ Closes the inferred senses in `gime87_step.v` and `gime87_xcount.v`, and correct
 - **Reset of the sixth, 3 9530:** 9742 -> V 12102 -> 8554 over 3 -> V 11409 -> 8659 over 2 -> V 10613, the chip reset. All six have it.
 - **False joins the tracer makes here:** 9846 over column 5 to V 13504, and 10160 over column 6 to V 14416. In both cases the wire already ends at a via before the cell, and the row on the far side is another wire.
 - **Left:** the processor's side of the array, that is which data line enters which row. By the colour order it must be D5 at the top.
+
+## THE ANALOG PADS ARE READ: three equal switches, three unequal resistors (1987, 2026-12-25)
+R, G, B and CVIDEO are one circuit, copied four times. Coordinates are for CVIDEO; R is -4674 in x, G -3081, B -1541. Read on the median of the four copies and checked on single ones.
+- **The circuit:** each of the three inputs drives a pair of switches, one in the block on the die edge side of the bond pad (y 380-660), one in the block on the core side (y 1510-2000). The pair shares one output wire, so it is an inverter. From there one resistor goes to the bond pad. The three resistors meet at the pad metal.
+- **So the level is a weighted mean:** each input pulls its resistor to one supply or the other, and counts by the resistor's conductance.
+- **The switches are equal,** 4 gate stripes per input on the core side (three rings per half, the centre input has the top ring of both), 2 on the edge side. That is why the 1986 notes found equal transistors and no weights.
+- **The resistors** are long devices with their gate plate tied to a supply by metal, so always on:
+
+| input | resistor | plate | width / length | contacts to the pad |
+|---|---|---|---|---|
+| left = a | A | x 16355-16403, y 1370-1442 | 43.5 / 42 = 1.04 | right side |
+| centre = b | B | x 17403-17450, y 1085-1222 | 41 / 133 = 0.31 | bottom |
+| right = c | C | x 17438-17487, y 1305-1395 | 67.5 / 47.5 = 1.42 | left side |
+
+- **Against Luc Dion's composite levels** (`tools/padlevels87.py`), steps sync-black, black-1, 1-2, 2-3 in % of the whole: drawn sizes 37.5, 11.1, 13.9, 37.5; measured 1987 34.1, 14.8, 17.0, 34.1; an even 4 : 2 : 1 would be 28.6, 14.3, 28.6, 28.6. **So the small step from colour 16 to 32 is in the chip,** not in the board: C is only 1.4 times A, not twice.
+- **Not exact:** B carries more than its drawn size (weights 4.6 : 3.4 : 1 drawn, 3.5 : 2.3 : 1 measured). Plate edges are good to about 10 %, a transistor is not a straight resistor, and the switches' own resistance and the board's load are not counted.
+- **R, G and B:** the high bit drives centre and right together (B + C), the low bit the left (A). Expected levels 0, 37, 63, 100 % from the drawn sizes, or 0, 34, 66, 100 % with Luc's composite weights. **So nearly even steps, INFERRED;** nobody has measured these pins that we know of.
+- **Polarity:** the strong drivers invert and the pad inverter turns it back, so colour 3 is the high level. Which of the two blocks is P is not read; the other way round would show a negative picture.
+- **Routes, centre and right cross once:** B's lower metal comes down x 17558 to y 1430, passes left under C's upper metal at y 1402-1433, down x 17525, left at y 1470-1500 and down x 17460 to the top ring. C's upper metal comes down x 17530, takes C at the vias (17490, 1423 / 1450), and goes through the vias (17560, 1447 / 1475) to the lower metal, left at y 1505-1535 and down x 17492 to the lower two rings.
+- **Trap:** in the metal photo this looks like two nested bends without a crossing, which gives C to the centre input and contradicts the edge side block. The second acid photo (a2) shows the print of the lower metal: the piece from x 17558 to x 17525 is one shape. The edge side block has no such crossing: row 557 (centre) -> V 17505 -> B, row 490 right (right) -> V 17540 -> C, row 490 left -> V 16340 -> A.
+- **Not read:** which supply each gate plate and each block has. **The 1986:** its pads have the same count of switches; its resistors were not looked at, and Luc's levels (3.9 : 2.2 : 1) say they are there with slightly other sizes.

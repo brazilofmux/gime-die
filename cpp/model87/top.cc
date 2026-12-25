@@ -9,7 +9,7 @@
 //   GAP 11 INFERRED (gime_cpuport.v:18): which of the two pad wires pulls the data pin high
 // Not modelled at all:
 //   gate delays inside the chip: none. Everything settles at once, twice per crystal clock (every 17.5 ns)
-//   the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1 inferred)
+//   the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1; real chips are nearer 3.5-3.9 : 2.2 : 1)
 //   the 1987 has a weak pull-up on each address pin; where its gate connects is not read. The model needs all its inputs driven
 #include <cxxrtl/cxxrtl.h>
 
