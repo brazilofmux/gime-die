@@ -1,0 +1,148 @@
+# Vertical timing of the 1986: the line counter (nine stages), its decodes, first and last picture line for the six settings, end of frame, the three frame latches.
+# Kinds and pin rows from the transistor photo; wires from netlist86.py (command in vcount86_wires.cmd). See hcount86.cells for the format.
+# AOI21: output, the input alone, the pair.  AOI211: output, the pair, the two alone.
+# DEC8 = the 3-to-8 decoder column 4 12986, taken as ONE cell: its inside is not followed wire by wire. Pins: h50 lpf1 lpf0, then the outputs 000 (high) 001 010 011 100 101 110 111 (low).
+FF      6  11860 11791 11581 11371 11336   # b0
+FF      5  12282 12211 12002 11791 11758   # b1
+FF      5  8968 9035 9245 9455 9489        # b2
+FF      4  9492 9422 9212 9003 8968        # b3
+FF      1  9777 9707 9497 9289 9253        # a0
+FF      1  10890 10819 10611 10400 10366   # a1
+FF      0  9709 9637 9431 9221 9183        # a2
+FF      2  10469 10400 10189 9980 9945     # a3
+FF      3  10572 10502 10292 10082 10047   # a4
+FF      6  10464 10535 10742 10953 10988   # end of frame
+INV     6  11128 11092
+INV     6  11197 11232
+AND     6  11966 12001 12070
+NAND    2  9078 8940 8974 9009 9043        # A = 4
+NAND    2  9288 9149 9183 9219 9253        # A = 2
+NAND    2  10714 10574 10609 10645 10678   # A = 14
+NAND    2  10923 10784 10819 10854 10889   # A = 15
+NAND    1  10051 9876 9911 9946 9980 10016 # A = 3
+NAND    3  9042 8868 8903 8938 8972 9008   # A = 16
+NAND    3  9250 9111 9146 9181 9214        # A = 1
+NAND    3  9460 9286 9321 9356 9390 9425   # A = 17
+NAND    5  9763 9798 9834 9870 9903        # B = 8
+NAND    5  10183 10218 10253 10288 10323   # B = 0
+NAND    5  10533 10392 10427 10464 10498   # B = 9
+NAND    5  11652 11512 11547 11583 11617   # B = 14
+NAND    5  10113 9973 10008 10044 10077    # B = 4
+NAND    4  10605 10466 10501 10536 10570   # B = 3
+NAND    4  10675 10710 10745 10781 10815   # B = 7
+NOR     3  9593 9523 9558                  # end 50/225
+NOR     3  9836 9767 9802                  # first 60/199
+NOR     3  9943 9873 9908                  # first 60/192
+NOR     3  10713 10642 10678               # first 50/225
+NOR     3  10782 10818 10854               # end 60/225
+NOR     3  11202 11132 11167               # end 60/192
+NOR     3  11971 11902 11936               # end 60/199
+NOR     4  9661 9591 9626                  # first 60/225
+NOR     4  9976 9906 9941                  # first 50/192
+NOR     4  10115 10044 10080               # first 50/201
+NOR     4  10256 10185 10221               # end 50/192
+NOR     4  10396 10325 10361               # end 50/201
+NAND    3  9663 9629 9699                  # first 60/199
+NAND    3  10922 10887 10957               # first 60/192
+NAND    3  11062 11027 11097               # first 50/225
+NAND    3  11306 11271 11342               # end 60/192
+NAND    3  11411 11376 11447               # end 50/225
+NAND    3  11552 11516 11587               # end 60/225
+NAND    3  12042 12006 12077               # end 60/199
+NAND    4  11200 11165 11235               # first 50/201
+NAND    4  11935 11899 11970               # first 60/225
+NAND    4  12074 12040 12110               # first 50/192
+NAND    4  12215 12180 12250               # end 50/192
+NAND    4  12460 12424 12495               # end 50/201
+NAND    4  10885 10920 10955 10991 11026 11060 11094   # first line of the picture
+NAND    3  11832 11621 11657 11692 11727 11762 11797   # line after the picture
+DEC8    4  12984 13506 13995 13052 13156 13297 13437 13611 13681 13856 13890
+INV     4  12564 12599                     # 50/192
+INV     4  12879 12914                     # 60/225
+INV     4  14099 14134                     # 60/199
+INV     4  12319 12354                     # 50/225
+INV     5  12387 12422                     # 50/201
+NAND    4  11304 11340 11375 11410 11445 11480   # line 312
+NAND    5  11302 11337 11372 11408 11442   # line 261
+NAND    5  11197 11163 11232               # end of frame
+INV     5  11057 11093                     # NOT 50 Hz
+NAND    5  10883 10918 10953 10988         # blanking, 60 Hz: line 260
+NAND    4  11549 11585 11620 11655 11690 11727 11760 11793 11828   # blanking, 50 Hz: line 311
+NAND    5  10638 10603 10673
+NOR     5  9589 9623 9659 9693             # line 5
+NOR     5  10742 10778 10814               # line 2
+AOI211  6  8998 9032 9068 8928 8962        # vertical blanking
+AOI21   6  9138 9174 9207 9242
+AOI211  6  9382 9418 9453 9312 9346        # border
+AOI21   6  9520 9555 9590 9626
+AOI211  7  10356 10286 10321 10427 10392   # field sync
+AOI21   7  10567 10531 10461 10497
+# --- wires found by eye. A name starting with W = a wire the tracer has only as part of a false join; pins with the same W are one wire
+# the four stages above y 9509 are on the photo romsram86c only, no traced wires there
+pin 5 8968 H10500_2     # b2: inverse, via (20500,8967), also via (20500,9455)
+pin 5 9035 V19817       # via (20857,9037)
+pin 5 9245 V19430       # clear, via (19431,9245)
+pin 5 9455 H10500_2
+pin 5 9489 V20283       # via (20297,9489)
+pin 4 8968 H10500_2     # b3: clock = the row of b2's inverse
+pin 4 9003 V20950       # via (20957,9003)
+pin 4 9492 V20950       # via (20957,9492)
+pin 4 9422 V19879       # via (20445,9422)
+pin 4 9212 V19430       # clear: b2's row 9245, upper metal jog (20920,9245)-(20920,9212), on to via (21365,9213) = V 21361
+join V21361 V19430
+pin 1 9253 V20950       # a0: row 9250, jog (23250,9250)-(23250,9493), via (21330,9493), via (21330,9003)
+pin 1 9289 V23675       # via (23678,9289)
+pin 1 9497 V19430       # via (23647,9497)
+pin 0 9431 V19430       # a2: the same row, jog (24660,9497)-(24660,9431)
+pin 0 9221 V22653       # via (24695,9221), via (24695,9709)
+pin 0 9183 V24135       # via (24139,9183)
+# end to end on one track
+pin 5 9589 W9589        # x 19395, upper piece: via (19395,9592) - via (19395,9243)
+pin 6 9242 W9589
+pin 4 10885 W10885      # via (20496,10885), row 10567, via (19397,10570) - via (19397,9627)
+pin 6 9626 W10885
+pin 5 10742 H10497      # via (19397,10742) - via (19397,10603), V 18812
+pin 5 11302 W11302      # via (19793,11302) - via (19793,11232)
+pin 5 11232 W11302
+pin 4 11200 W11200      # V 20886 upper piece, to 10955
+pin 4 10955 W11200
+pin 3 9250 H9592        # V 21923
+pin 3 11411 W11411      # V 22353 lower piece, to 11797
+pin 3 11797 W11411
+pin 3 11552 W11552      # via (22297,11552) - via (22297,11657)
+pin 3 11657 W11552
+pin 3 12042 W12042      # via (22297,11692) down
+pin 3 11692 W12042
+pin 4 11094 V21509      # west of the cell another wire ends: via (20945,11094) = 50 Hz
+pin 4 9976 V21476       # the same: via (20950,9976)
+pin 7 10356 H10531      # the same: via (17757,10356). In the cell: via (18223,10356) - via (18223,10531)
+pin 4 11549 W11549      # V 20818
+pin 5 10603 W11549
+pin 4 11690 V21597      # row 11690 east of the cell
+pin 4 9906 V22779       # via (21391,9905)
+pin 4 10675 V21329      # via (21329,10675)
+pin 4 10605 H10677      # row 10605, upper metal step (21890,10605)-(21890,10677)
+pin 4 11060 H11935      # via (21318,11935) - via (21318,11060)
+pin 1 10890 V24135      # west of the cell another wire ends: via (23758,10890) = a0
+pin 4 10325 V21891      # the same: via (20950,10324) = NOT b3
+# joints
+join V23757 H10888      # a0: V 23757 runs on under row 10577 to via (23758,10890)
+join H11127 H11339      # vias (19247,11128) and (19247,11335)
+join V23517 V24656      # a2: over column 1, row 10577
+join H8975 V23517       # via (23523,8974)
+join H9010 V23583       # NOT a1: via (23588,9009)
+join H9219 V21597       # a1: via (23705,9216)
+join H9358 V22653       # NOT a2: via (22653,9356)
+join H10017 H10083      # NOT a4: vias (23733,10016) and (23733,10085), over column 2 on row 10083
+join H9769 V22389       # over the edge of column 3
+join H9873 V22389
+join H10184 H10080      # vias (20915,10184) and (20915,10080)
+join H10080 H10083_2
+join H12600 V21413      # over the edge of column 4
+join H12355 V21383
+join H12878 H11971      # vias (21356,12880) and (21352,11970), one wire V 21356 ...
+join H11971 H11588      # ... on to via (21352,11585), row 11585
+join V19251 H9000       # vias (19250,9175) and (19247,8998)
+join V19278 V21535      # over column 5, row 10358
+join H9346 V18177       # upper metal bend (18410,9346)-(18410,9382)
+join H9384 H9556        # vias (18874,9382) and (18874,9556)

@@ -41,37 +41,41 @@ for t in TXT:                                      # joints read by eye, listed 
         for n in t[1:]: assert n in LEN, 'no such wire: ' + n
         par[fd(t[1])] = fd(t[2])
 PIN = {(t[1], t[2]): t[3] for t in TXT if t[0] == 'pin'}   # pin col row wire: wire found by eye
+for w in PIN.values(): LEN.setdefault(w, 0)
 nj = sum(t[0] == 'join' for t in TXT)
 for k, c, *rows in cells:
     pins = []
     for y in map(int, rows):
         q = on(int(c), y); n = sorted(q, key=lambda n: -LEN[n]); [fd(m) for m in n]
+        if (c, str(y)) in PIN: q = {PIN[c, str(y)]: 1}; n = list(q); fd(n[0])
         for m in n[1:]:
             if fd(m) != fd(n[0]): J.append((c, y, n[0], m)); par[fd(m)] = fd(n[0])
-        if (c, str(y)) in PIN: q = {PIN[c, str(y)]: 1}; n = list(q); fd(n[0])
         pins.append((n[0], max(q.values())) if n else (None, 0))
     P.append((k, int(c), rows, pins))
 root = collections.defaultdict(set); [root[fd(n)].add(n) for n in list(par)]
+NO = lambda k: range(2) if k == 'FF' else range(3, 11) if k == 'DEC8' else range(1)      # which pins drive
 name = {k: max(v, key=lambda n: LEN[n]) for k, v in root.items()}; nm = lambda n: name[fd(n)] if n else '?'
 if __name__ == '__main__':
     print('joined by a pin:', *(f'{c}:{y} {a}={b}' for c, y, a, b in J))
     for k, c, rows, pins in P: print(f'{k:6}{c:3} ' + ' '.join(f'{y}:{nm(n)}' + ('' if v >= .3 else '~') for y, (n, v) in zip(rows, pins)))
-    drv = {fd(p[0]) for k, c, rows, pins in P for p in (pins[:2] if k == 'FF' else pins[:1]) if p[0]}
+    drv = {fd(p[0]) for k, c, rows, pins in P for p in (pins[i] for i in NO(k)) if p[0]}
     use = collections.defaultdict(list)
     for k, c, rows, pins in P:
-        for y, (n, v) in list(zip(rows, pins))[2 if k == 'FF' else 1:]: use[fd(n) if n else None].append(f'{c}:{y}')
+        for y, (n, v) in [q for i, q in enumerate(zip(rows, pins)) if i not in NO(k)]: use[fd(n) if n else None].append(f'{c}:{y}')
     print('used but not driven here:', *(f'{name[f] if f else "?"}({",".join(u)})' for f, u in use.items() if f not in drv))
     print('driven, no user here:', *(name[f] for f in drv if f not in use))
-    many = collections.Counter(fd(p[0]) for k, c, rows, pins in P for p in (pins[:2] if k == 'FF' else pins[:1]))
+    many = collections.Counter(fd(p[0]) for k, c, rows, pins in P for p in (pins[i] for i in NO(k)))
     print('wires with two drivers (must be none):', *(name[f] for f, n in many.items() if n > 1)); print(len(P), 'cells,', nj, 'joints by eye')
     if len(sys.argv) > 3:                          # structural Verilog: gates only, the flip-flops' outputs and all outside wires are inputs
-        o, mod = sys.argv[3:5]; gd = [name[fd(p[0][0])] for k, c, r, p in P if k != 'FF']; op = 'o_' if len(sys.argv) > 5 else ''; ins = sorted({nm(n) for k, c, r, p in P if k != 'FF' for n, v in p[1:]} - (set() if op else set(gd))); F = [(c, r, [nm(n) for n, v in p]) for k, c, r, p in P if k == 'FF']
+        o, mod = sys.argv[3:5]; gd = [nm(p[i][0]) for k, c, r, p in P if k != 'FF' for i in NO(k)]; op = 'o_' if len(sys.argv) > 5 else ''; ins = sorted({nm(n) for k, c, r, p in P if k != 'FF' for i, (n, v) in enumerate(p) if i not in NO(k)} - (set() if op else set(gd))); F = [(c, r, [nm(n) for n, v in p]) for k, c, r, p in P if k == 'FF']
         with open(o, 'w') as f:
             print(f'// Made by tools/extract86.py from {os.path.basename(SP)}: the wires as traced on the photos of the 1986 chip. Do not edit.\n// Flip-flops (column first row: inverse Q clear D clock):', file=f)
             for c, r, p in F: print('//  ', c, r[0] + ':', *p, file=f)
             print(f'module {mod}(input {", ".join(ins)}, output {", ".join(op + g for g in gd)});', file=f)
             for k, c, r, p in P:
                 if k == 'FF': continue
-                a = [nm(n) for n, v in p]; e = {'NAND': f'~&{{{", ".join(a[1:])}}}', 'AND': f'&{{{", ".join(a[1:])}}}', 'INV': f'~{a[1]}', 'BUF': a[1], 'OAI211': f'~(({" | ".join(a[1:3])}) & {" & ".join(a[3:])})', 'OAI21': f'~({a[1]} & ({" | ".join(a[2:])}))'}[k]
+                a = [nm(n) for n, v in p]
+                if k == 'DEC8': print(f'  dec8 d{c}_{r[0]}({", ".join(a[:3] + [op + x for x in a[3:]])});', file=f); continue
+                e = {'NAND': f'~&{{{", ".join(a[1:])}}}', 'AND': f'&{{{", ".join(a[1:])}}}', 'INV': f'~{a[1]}', 'BUF': a[1], 'NOR': f'~|{{{", ".join(a[1:])}}}', 'AOI21': f'~({a[1]} | ({" & ".join(a[2:])}))', 'AOI211': f'~(({" & ".join(a[1:3])}) | {" | ".join(a[3:])})', 'OAI211': f'~(({" | ".join(a[1:3])}) & {" & ".join(a[3:])})', 'OAI21': f'~({a[1]} & ({" | ".join(a[2:])}))'}[k]
                 print(f'  assign {op}{a[0]} = {e};  // {c} {r[0]}', file=f)
             print('endmodule', file=f)

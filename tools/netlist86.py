@@ -15,15 +15,16 @@ def tracks(job):
     import latchnets86 as N; F = N.F; c, y0, y1 = job; x = CC[c]; R = []      # wires: stitch net, row, x range inside the cell
     for n, s in F.S.items():
         e = s['ext']
-        if not (e[1] + 10 < y0 - 12 and y1 + 12 < e[3] - 10): continue
+        t0, t1 = max(y0 - 12, e[1] + 10), min(y1 + 12, e[3] - 10)                # a photo may show only a part of a tall cell
+        if t1 - t0 < min(40, y1 - y0): continue
         lo, hi = max(x - 188, e[0] + 10), min(x + 188, e[2] - 10)                 # column 16 lies on a seam: each photo shows a part of it
         if hi - lo < 120: continue
-        ya, yb = (int((y - s['oy']) * s['PH']) for y in (y0 - 12, y1 + 12)); xs = ((np.arange(lo, hi, 4) - s['ox']) * s['PH']).astype(int); w = s['Hl'][ya:yb][:, xs]
+        ya, yb = (int((y - s['oy']) * s['PH']) for y in (t0, t1)); xs = ((np.arange(lo, hi, 4) - s['ox']) * s['PH']).astype(int); w = s['Hl'][ya:yb][:, xs]
         for h in np.unique(w):
             if not h: continue
             p, q = np.nonzero(w == h)
             if len(np.unique(q)) < 7: continue
-            r = int(s['root'][h]); N.close(n, r); R.append((n, r, y0 - 12 + float(np.median(p)) / s['PH'], lo + 4 * int(q.min()), lo + 4 * int(q.max())))
+            r = int(s['root'][h]); N.close(n, r); R.append((n, r, t0 + float(np.median(p)) / s['PH'], lo + 4 * int(q.min()), lo + 4 * int(q.max())))
     g = collections.defaultdict(list); [g[N.find(N.key(n, r))].append((n, int(r))) for n, r in N._done]
     seg = {k: [tuple(map(float, t[1:])) + (t[0],) for n, r in v for t in F.segs(n, r)] for k, v in g.items()}
     return job, R, [(sorted({f'{n}:{r}' for n, r in v}), sorted(set(seg[k]))) for k, v in g.items()]

@@ -5056,3 +5056,12 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **By eye:** 48 joints and one pin, all listed in the cells file with their places. Most are where one of the four long wires (clock, end of line, clear, reset) crosses a column; there the tracer shows a wire on the same row on both sides. The bends and jogs were looked at.
 - **Fixed in `netlist86.py`:** wire names could change from run to run (equal lengths). They are stable now; a few names in `hcount86` changed with it.
 - **Not in it:** the two reset flip-flops in column 2, the gates of HRES0 before 14 17359, and where the latches' outputs go.
+
+## THIRD BLOCK OF THE NETLIST, 1986: THE VERTICAL COUNTER, ITS DECODES AND THE FRAME LATCHES (2026-12-25)
+`netlist/vcount86.*`, 75 cells: nine counter stages, the end-of-frame flip-flop, all decodes, the lines-per-field decoder, first and last line, end of frame, and the vertical blanking, border and field sync latches. `check_vcount86.py` proves first line, end line, end of frame and the three latches equal to `gime_vcount.v` for every line, setting and state; four broken copies fail.
+- **New, seen on `romsram86c`:** the clear of the high five stages is the same wire as the low four's (inferred before). V 19430 -> row 9245 (b2) -> jog at x 20920 -> row 9212 (b3) -> V 21361 -> row 9497 (a0) -> jog at x 24660 -> row 9431 (a2). The clocks of b2, b3, a0 and a2 are seen the same way: each is the inverse output of the stage before.
+- **By eye:** 21 joints and 44 pins, listed in the cells file with their places. The untraced photo above y 9509 accounts for many of the pins; most of the rest are two wires ending end to end on one track or on both sides of a cell, which the tracer had made one.
+- **Not followed inside:** the lines-per-field decoder (4 12984) is ONE cell here, `dec8`. Which setting drives which output is taken from the hand-read model, so the proof does not test it; the measured line counts do. Its inputs D6 (13506) and D5 (13995) are from the earlier trace of the FF99 latches.
+- **Seen again:** the decoder's outputs for LPF = 10 (13297 and 13856) have no user, at 60 Hz and at 50 Hz.
+- **Outside wires, not joined to the first two blocks yet:** strobe V 17515, reset V 18674, latch reset V 18816, 50 Hz V 20948, the two size bits.
+- **Tools:** `netlist86.py` also uses photos that show only part of a tall cell; `extract86.py` writes NOR, AOI21, AOI211 and `dec8`. `hline86_wires` was made again with it, the Verilog of the first two blocks comes out identical.
