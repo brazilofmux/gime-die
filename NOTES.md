@@ -4551,7 +4551,9 @@ Read from the metal and the transistor photo. All pads of the 1987 were looked a
 - One end is on the pad's signal, the other on the metal that comes from the VDD strip.
 - It lies in the same block as the pull-up transistors of the output pads, so it is taken to be of the same kind.
 - The VDD metal is cut back round the gate contact (average of the right-edge copies), so the gate is NOT tied to VDD. A transistor of this kind with its gate on its own supply would be off for good; this one is meant to conduct. **Read as a weak pull-up.**
-- NOT READ: where the gate contact goes (VSS, or the pad side). Both make a pull-up, the second one a weaker one that stops short of 5 V.
+- **The gate is on VSS (READ 2026-12-25, `tools/addrpad87.py`, median of A5-A15, coordinates of A9).** Transistor: upper contact (22175, 16522) on the finger from the VDD strip, lower contact (22175, 16587) on the pad's metal, gate contact (22131, 16563) on a small tongue of metal (22118-22165, 16543-16570). Round the tongue there is a gap to the VDD finger (bare poly shows bright in it) and one to the pad's metal. The only metal left for it is the sheet on its left, which is the VSS strip (x 21925-22020 and on to 22125).
+  - How sure: the two gaps are plain to see. The joint on the left lies on top of the edge of the notch and of the poly, so it is dark in the picture; it is read by elimination.
+  - So it is a P transistor with its gate on ground: **always on, a true weak pull-up to VDD,** channel about 43 wide and 33 long. How many ohms is not known from this.
 - **The 1986 does not have it:** its address pads are the same as its RAMD and IL pads (metal photo, A0, A1 and the whole bottom edge).
 - What it could be for (not from the die): the 6809E lets go of the address bus during HALT, which the disk controller uses for every sector. With pull-ups the chip then sees FFFF, not a floating address.
 - The Verilog has no circuit for it: an input that nothing drives does not occur in the models.

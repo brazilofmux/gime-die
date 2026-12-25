@@ -17,7 +17,7 @@ GAPS = [
 ]
 WHOLE = ['gate delays inside the chip: none. Everything settles at once, twice per crystal clock (every 17.5 ns)',
          'the pads: outputs are 0 or 1. Voltages of R, G, B and of the composite pin are not modelled (composite = a level 0-7, weights 4:2:1; real chips are nearer 3.5-3.9 : 2.2 : 1)',
-         'the 1987 has a weak pull-up on each address pin; where its gate connects is not read. The model needs all its inputs driven']
+         'the 1987 has a weak pull-up on each address pin, always on (gate on ground). The model leaves it out and needs all its inputs driven']
 sys.path.insert(0, V); os.environ['YOSYS'] = yosys
 out = {}; table = []
 for year in ('86', '87'):
