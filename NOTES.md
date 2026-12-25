@@ -4809,14 +4809,29 @@ R, G, B and CVIDEO are one circuit, copied four times. Coordinates are for CVIDE
 
 | input | resistor | plate | width / length | contacts to the pad |
 |---|---|---|---|---|
-| left = a | A | x 16355-16403, y 1370-1442 | 43.5 / 42 = 1.04 | right side |
-| centre = b | B | x 17403-17450, y 1085-1222 | 41 / 133 = 0.31 | bottom |
-| right = c | C | x 17438-17487, y 1305-1395 | 67.5 / 47.5 = 1.42 | left side |
+| left = a | A | x 16355-16403, y 1370-1442 | 56.6 / 54.5 = 1.04 | right side |
+| centre = b | B | x 17403-17450, y 1085-1222 | 56.3 / 145.6 = 0.39 | bottom |
+| right = c | C | x 17438-17487, y 1305-1395 | 80.4 / 55.5 = 1.45 | left side |
 
-- **Against Luc Dion's composite levels** (`tools/padlevels87.py`), steps sync-black, black-1, 1-2, 2-3 in % of the whole: drawn sizes 37.5, 11.1, 13.9, 37.5; measured 1987 34.1, 14.8, 17.0, 34.1; an even 4 : 2 : 1 would be 28.6, 14.3, 28.6, 28.6. **So the small step from colour 16 to 32 is in the chip,** not in the board: C is only 1.4 times A, not twice.
-- **Not exact:** B carries more than its drawn size (weights 4.6 : 3.4 : 1 drawn, 3.5 : 2.3 : 1 measured). Plate edges are good to about 10 %, a transistor is not a straight resistor, and the switches' own resistance and the board's load are not counted.
-- **R, G and B:** the high bit drives centre and right together (B + C), the low bit the left (A). Expected levels 0, 37, 63, 100 % from the drawn sizes, or 0, 34, 66, 100 % with Luc's composite weights. **So nearly even steps, INFERRED;** nobody has measured these pins that we know of.
+- **Against Luc Dion's composite levels** (`tools/padlevels.py`), steps sync-black, black-1, 1-2, 2-3 in % of the whole: drawn sizes 36.1, 13.5, 14.3, 36.1 (measured again the same day, first 37.5, 11.1, 13.9, 37.5 from widths taken too narrow); measured 1987 34.1, 14.8, 17.0, 34.1; an even 4 : 2 : 1 would be 28.6, 14.3, 28.6, 28.6. **So the small step from colour 16 to 32 is in the chip,** not in the board: C is only 1.4 times A, not twice.
+- **Not exact:** weights 3.7 : 2.7 : 1 drawn, 3.5 : 2.3 : 1 measured. Plate edges are good to about 10 %, a transistor is not a straight resistor, and the switches' own resistance and the board's load are not counted.
+- **R, G and B:** the high bit drives centre and right together (B + C), the low bit the left (A). Expected levels 0, 36, 64, 100 % from the drawn sizes, or 0, 34, 66, 100 % with Luc's composite weights. **So nearly even steps, INFERRED;** nobody has measured these pins that we know of.
 - **Polarity:** the strong drivers invert and the pad inverter turns it back, so colour 3 is the high level. Which of the two blocks is P is not read; the other way round would show a negative picture.
 - **Routes, centre and right cross once:** B's lower metal comes down x 17558 to y 1430, passes left under C's upper metal at y 1402-1433, down x 17525, left at y 1470-1500 and down x 17460 to the top ring. C's upper metal comes down x 17530, takes C at the vias (17490, 1423 / 1450), and goes through the vias (17560, 1447 / 1475) to the lower metal, left at y 1505-1535 and down x 17492 to the lower two rings.
 - **Trap:** in the metal photo this looks like two nested bends without a crossing, which gives C to the centre input and contradicts the edge side block. The second acid photo (a2) shows the print of the lower metal: the piece from x 17558 to x 17525 is one shape. The edge side block has no such crossing: row 557 (centre) -> V 17505 -> B, row 490 right (right) -> V 17540 -> C, row 490 left -> V 16340 -> A.
-- **Not read:** which supply each gate plate and each block has. **The 1986:** its pads have the same count of switches; its resistors were not looked at, and Luc's levels (3.9 : 2.2 : 1) say they are there with slightly other sizes.
+- **Not read:** which supply each gate plate and each block has. **The 1986:** next section.
+
+## THE 1986's ANALOG PADS HAVE THE SAME THREE RESISTORS (2026-12-25)
+The pads lie outside the cell stitches. `tools/padstitch86.py R|G|B|V` puts one together from the raw 50x frames (columns 0-6 of the raster); the plates and contact boxes were measured in the acid2 photo, median of the four pads. Same method on the 1987 (acid photo a5).
+
+| resistor | 1986 width / length | 1987 width / length |
+|---|---|---|
+| A (input a) | 60.8 / 57.6 = 1.06 | 56.6 / 54.5 = 1.04 |
+| B (input b) | 60.4 / 148.8 = 0.41 | 56.3 / 145.6 = 0.39 |
+| C (input c) | 86.5 / 63.2 = 1.37 | 80.4 / 55.5 = 1.45 |
+
+- **Same layout, turned by a quarter:** A alone on one side of the bond pad, B and C on the other, the same contacts (2, 2 and 3), the same gate bar across B, the same knot of wires beside C. So one drawing for both chips; the size differences are within what the edges allow. CVIDEO's A is at about (26520, 16825), B (26770, 17848), C (26575, 17880).
+- **Inputs by the matching layout, not followed again** on the 1986. The measured order c > a > b agrees.
+- **What it explains:** a small step from colour 16 to 32 on both chips: 11 to 14 % of the whole as drawn, against 29 % for an even 4 : 2 : 1.
+- **What it does NOT explain:** why Luc's two chips differ in that step, 23 % on the 1986 and 17 % on the 1987. The drawing is the same, so that is manufacture, supply or board. This step is C minus A, a small difference of two large numbers: 10 % more or less on one resistor moves it by about 5 % of the whole.
+- **Correction:** the page said for about an hour that slightly different resistors on the 1986 would explain the difference between the chips. They are not different.
