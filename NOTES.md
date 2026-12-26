@@ -5218,6 +5218,17 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **Two wires taken as one by the tracer** (each looked at, or told apart by the vias at the row ends): row 19114 at column 7 (A3 ends at a via left of the cell, "left half" comes from the right); row 9022 at column 9 (row counter bit 1 ends at x 15022, palette data begins at 15055); x 14507 (CSS, no via on row 12443; the FF99 strobe is at x 14607); x 16605 row 8853; x 17749 row 15906 / 15942; x 15877 and x 15621, each several wires. All are `pin` lines in the cells file.
 - **Outside still:** the fetch registers, font, text and graphics shifters, half of the character: the next block.
 
+## SEVENTEENTH BLOCK OF THE NETLIST, 1986: THE FETCH OF SCREEN MEMORY (2026-12-25)
+`netlist/fetch86.*`, 87 cells: the gates that pick the 16-clock slots, the clocks of the two screen registers (first byte at the strobe, second at p), the load pulse, the second stage (character on the screen and its attribute) and the left / right half of a semigraphics block. 32 latches, one flip-flop.
+- **`check_fetch86.py`:** clocks, clear and data of every latch; all gates equal to `gime_fetch.v`, `gime_load.v`, `gime_semiside.v` and the strobe and p of `gime86_top.v` for all inputs; 14 broken copies fail.
+- **`check_joined86.py`: seventeen blocks, 1129 cells, now with RAM on the pins.** Every byte of the model RAM is a scrambled function of its address; it comes back as on the board, even byte while CAS is low, odd byte after. **The n-th character of a line is the n-th byte of the row; with attributes byte 2n, its attribute byte 2n + 1.** Right at 1.5 million looks, 32 to 80 columns, CoCo 1/2 and 3. 7 new broken copies fail (58 in all).
+- **One number for all text modes:** character n is on the screen from 23 crystal clocks after the picture start strobe ends, plus n times 32 clocks (32/40 columns) or 16 (64/80). Found by looking, the same in every mode.
+- **Which level opens the second stage (was open): it is open while LOAD and the dot clock are high and the ring's first latch is low.** The latch pin 104 rows from the data end is the opening phase, as in the registers FF90-FF9F.
+- **The four "unlit" inputs of semigraphics bit 3** come from inverters of their own (column 8 17857, 18346, 15452, column 9 20613), not from the inverse outputs of the latches.
+- **New cell kind in `tools/extract86.py`:** AOI22.
+- **Wires run together by the tracer:** x 23413 (HRES2 and buffered crystal/128), x 25051 (two gate outputs), x 25081, row 15510 / 15580, x 20371 (text and D2 of the first register), x 23203, x 22606, x 17386. All are `pin` lines in the cells file.
+- **Outside still:** the font address, the text and graphics shifters, the RAM byte for the processor.
+
 ## THE TEST BOARD'S 6809 NOTICES INTERRUPTS 2 CYCLES LATER (2026-12-25)
 `sim86_coco.cc` only; nothing about the chip changes. Reported by Daniel Spears (Discord): his CoCo 3 test programs match the 1987 model dot for dot, but SYNC went on 2 cycles too early against photos of a real GIME87 (that machine has a 6309 in 6809 mode); one test is still one cycle off.
 - **Fault:** the model looked at the interrupt pins at the end of each cycle and acted at once.

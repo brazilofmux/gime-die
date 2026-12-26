@@ -1,0 +1,237 @@
+# 1986 GIME (TCC1014 / VC2645QC): the fetch of screen memory, cell by cell. Which 16-clock slots bring bytes, the clocks of the two registers behind the
+# RAM data pins, the load pulse, the second stage (the character on the screen) and the left / right half of a semigraphics block.
+# Rows are the rows of the metal photo. Signals at the right: h1 h2 = HRES1, HRES2; cr0 = CRES0 (attributes); n in front = inverse; c32 .. c128 = crystal / 32 .. / 128; g0-g3 = taps
+# of the start-up ring; f = first register, t = third register (the second one is the processor's), a and r = second stage; da, dc = RAM data. LAT: open while the FOURTH pin is high.
+# Read: NOTES.md, "SEVENTEENTH BLOCK"; routes in "The fetch slots are read", "THE 1986'S SECOND SET IS READ", "The load timing is read".
+# --- buffered timing wires, and the turned-over mode wires that are not in dot86.cells
+BUF     2  15744 15674                                                  # nc32b: nc32
+BUF     2  17591 17520                                                  # c64i: c64n
+BUF     1  16650 16578                                                  # c128t: c128q
+# --- the strobe of a slot (its first byte) and p, 4 crystal clocks later (its second byte)
+NAND    1  15577 15403 15438 15473 15508 15543                          # stb: n1 g1 g0 g3 g2
+INV     0  15719 15684                                                  # stb1: stb
+INV     0  16162 16127                                                  # stb2: stb
+NAND    2  13301 13196 13231 13267                                      # pn: nn1a g1 nl2
+INV     0  15160 15125                                                  # p1: pn
+INV     0  15475 15440                                                  # p2: pn
+# --- which slots: first register, first byte
+NAND    0  16580 16615 16650 16685 16720 16755 16791                    # a16: c128t c64i nc32b nh2 nh1 gfx
+NAND    0  16824 16861 16896 16931 16965 17000                          # a32: gfx nh2 h1 nc32b c64i
+NAND    0  17069 17105 17140 17176 17210                                # a64: gfx h2 nh1 nc32b
+NAND    0  16406 16441 16477 16513                                      # s1a: a32 a64 a16
+# --- third register, first byte
+NAND    0  18118 18153 18189 18223                                      # a128: gfx h2 h1
+NAND    1  18467 18502 18539 18572 18606 18642                          # t32: txt nh2 ncr0 c64i nc32b
+NAND    0  17664 17700 17735 17770 17804                                # t32a: txt nh2 cr0 nc32b
+NAND    0  17388 17245 17280 17316 17352                                # t64: nc32b ncr0 h2 txt
+NAND    3  17031 16924 16959 16995                                      # t64a: cr0 h2 txt
+NAND    0  17454 17489 17527 17560 17594 17630                          # s3a: t64a a128 t64 t32a t32
+# --- first register, second byte
+NAND    2  17240 17276 17311 17346 17382 17417 17451                    # b16: c128i c64i c32 nh2 nh1 gfx
+NAND    1  17418 17453 17489 17523 17557 17592                          # b32: gfx nh2 h1 c32 c64t
+NAND    1  19096 19131 19166 19201                                      # b128: gfx h2 h1
+NAND    1  17069 16928 16963 17000 17033                                # u32: c32 cr0 nh2 txt
+NAND    0  15614 15510 15545 15580                                      # u64: cr0 h2 txt
+NAND    1  17137 17172 17208 17244 17278 17313 17348                    # s1b: b16 u32 u64 a64 b128 b32
+# --- third register, second byte
+NAND    1  16334 16369 16405 16439 16474 16509                          # v32: txt nh2 ncr0 c64t c32
+NAND    2  16088 15952 15987 16019 16052                                # v64: nc32b ncr0 h2 txt
+NAND    1  16229 16194 16264                                            # s3b: v64 v32
+# --- the two registers' clocks
+AOI22   0  16336 16231 16266 16302 16371                                # k1n: p2 s1b stb2 s1a
+AOI22   0  15860 15754 15790 15824 15895                                # k3n: p1 s3b stb1 s3a
+BUF     1  16859 16719                                                  # k1: k1n
+BUF     0  16092 15963                                                  # k3: k3n
+CKB     2  18255 18290 18221                                            # k1a: k1b k1
+CKB     4  19962 19997 19927                                            # k3a: k3b k3
+# --- load: which of the ring's pulses bring a new byte to the screen
+NAND    2  17837 17625 17661 17694 17732 17766 17801                    # l16: gfx nh1 nh2 nn1 c32 c64i
+NAND    1  17838 17662 17697 17732 17767 17803                          # l32: c32 nn1 h1 nh2 gfx
+NAND    1  18082 18117 18152 18187 18222                                # lt32: txt nh2 nn1 c32
+NAND    1  18921 18956 18991 19027 19061                                # l64: gfx h2 nh1 nn1
+NAND    2  18779 18674 18708 18744                                      # lt64: h2 txt nn1
+NAND    2  20452 20487 20523 20558                                      # l128: gfx h2 h1
+NAND    1  18012 17907 17942 17977                                      # la: l16 l32 lt32
+NAND    1  18782 18817 18852 18888                                      # lb: l128 lt64 l64
+NOR     1  18746 18677 18711                                            # len: la lb
+NOR     3  18147 18078 18112                                            # ld0: len pls
+BUF     5  20379 20239                                                  # load: ld0
+# --- second stage's clock: load, dot clock, and not the ring's first latch
+NAND    6  14062 13957 13992 14027                                      # kn: dot nl1 load
+CKB     4  17936 17971 17901                                            # k2a: k2b kn
+CKB     6  17653 17618 17688                                            # k2c: k2d kn
+# --- left or right half of a semigraphics block
+NOR     2  16822 16752 16787                                            # zck: pls l2
+FF      1  21194 21124 20914 20704 20669                                # zn: z rst nc32b zck
+NAND    3  19928 19963 19998 20033                                      # left: nh2 txt z
+# --- first register: attributes, or the first byte of graphics. Bits 0 to 7
+LAT     2  17870 17941 18046 18081 18115 18150                          # f0: fn0 rst k1a k1b da0
+LAT     4  19577 19648 19753 19789 19823 19858                          # f1: fn1 rst k1a k1b da1
+LAT     4  19263 19334 19439 19474 19508 19543                          # f2: fn2 rst k1a k1b da2
+LAT     2  16891 16961 17067 17102 17136 17171                          # f3: fn3 rst k1a k1b da3
+LAT     2  18359 18429 18535 18569 18604 18639                          # f4: fn4 rst k1a k1b da4
+LAT     3  19475 19404 19300 19265 19229 19195                          # f5: fn5 rst k1a k1b da5
+LAT     3  18844 18915 19021 19055 19090 19125                          # f6: fn6 rst k1a k1b da6
+LAT     3  18531 18601 18706 18741 18775 18810                          # f7: fn7 rst k1a k1b da7
+# --- third register: the screen byte. Bits 0 to 7
+LAT     5  19086 19156 19261 19297 19330 19366                          # t0: tn0 rst k3a k3b dc0
+LAT     5  20414 20484 20589 20625 20659 20694                          # t1: tn1 rst k3a k3b dc1
+LAT     5  18771 18841 18946 18982 19016 19052                          # t2: tn2 rst k3a k3b dc2
+LAT     5  17026 17096 17202 17237 17271 17305                          # t3: tn3 rst k3a k3b dc3
+LAT     5  18212 18283 18388 18423 18457 18492                          # t4: tn4 rst k3a k3b dc4
+LAT     5  20832 20902 21008 21045 21078 21113                          # t5: tn5 rst k3a k3b dc5
+LAT     4  20346 20416 20522 20557 20591 20626                          # t6: tn6 rst k3a k3b dc6
+LAT     5  16676 16745 16851 16887 16920 16956                          # t7: tn7 rst k3a k3b dc7
+# --- second stage: attribute of the character on the screen
+LAT     3  18182 18252 18356 18392 18427 18462                          # a0: an0 rst k2a k2b f0
+LAT     3  21184 21113 21009 20975 20939 20904                          # a1: an1 rst k2a k2b f1
+LAT     2  19686 19615 19511 19476 19441 19406                          # a2: an2 rst k2a k2b f2
+LAT     3  18008 17938 17834 17799 17765 17729                          # a3: an3 rst k2a k2b f3
+LAT     2  20000 19929 19824 19789 19754 19720                          # a4: an4 rst k2a k2b f4
+LAT     3  20591 20519 20416 20381 20346 20312                          # a5: an5 rst k2a k2b f5
+LAT     4  17202 17273 17378 17414 17447 17482                          # a6: an6 rst k2a k2b f6
+LAT     3  17414 17484 17590 17625 17659 17694                          # a7: an7 rst k2a k2b f7
+# --- second stage: screen byte of the character on the screen
+LAT     6  17549 17478 17374 17339 17304 17269                          # r0: rn0 rst k2c k2d t0
+LAT     7  19777 19706 19602 19567 19534 19497                          # r1: rn1 rst k2c k2d t1
+LAT     6  17757 17828 17931 17967 18000 18036                          # r2: rn2 rst k2c k2d t2
+LAT     6  16921 16991 17095 17131 17165 17200                          # r3: rn3 rst k2c k2d t3
+LAT     7  17337 17407 17512 17547 17581 17616                          # r4: rn4 rst k2c k2d t4
+LAT     6  19291 19221 19117 19082 19047 19012                          # r5: rn5 rst k2c k2d t5
+LAT     7  19150 19220 19325 19360 19394 19429                          # r6: rn6 rst k2c k2d t6
+LAT     7  17059 16989 16883 16849 16814 16779                          # r7: rn7 rst k2c k2d t7
+# --- screen byte bits 0 to 3 turned over, for the unlit quarters of a semigraphics block
+INV     8  17857 17893                                                  # nr0: r0
+INV     9  20613 20649                                                  # nr1: r1
+INV     8  18346 18382                                                  # nr2: r2
+INV     8  15452 15487                                                  # nr3: r3
+# --- one signal on several traced wires: joints by eye or by the routes in NOTES.md
+join V23599 V23483 H16687 H20704                                                                     # nc32b
+join V23261 V24367 H17311 H17593_2                                                                   # c64i
+join H15684 H16126                                                                                   # stb
+join V23752_2 V24412                                                                                 # g0
+join V24283 H13305 H15125                                                                            # pn
+join V24679 H16231                                                                                   # p2
+join H16581 H16512                                                                                   # a16
+join V24243 V22766 H17735 H19965 H17696 H17385 H16406 H16723                                         # nh2
+join V23530 V24432 H17664_2 H17416_2 H16757                                                          # nh1
+join V23501 V24401 H18957_2 H18959 H19132                                                            # gfx
+join V23713 V24490 H17736 H17524                                                                     # h1
+join V23413 V24616 H20529 H16960 H19166                                                              # h2
+join V21666 V23629 V24638 V22638 H16055_3 H17032 H18119                                              # txt
+join V24574 V23740 H18572                                                                            # ncr0
+join V22551 V24458                                                                                   # cr0
+join H17035 H17489                                                                                   # t64a
+join V25084 H15896                                                                                   # s3a
+join H17242 H17173 H17173_2                                                                          # b16
+join V23231 H17275                                                                                   # c128i
+join V22645 V23446 H17348 H17663 H16928 H17662                                                       # c32
+join H17349 H17418                                                                                   # b32
+join V23568 H17593 H17594_2                                                                          # c64t
+join V24274 V24282                                                                                   # u64
+join V24214 H16267                                                                                   # s1b
+join H16266 V24121                                                                                   # v32
+join H16194 H16090 H16196                                                                            # v64
+join H16230 H15790 H15791                                                                            # s3b
+join H16335 H16338                                                                                   # k1n
+join V23324 H16859                                                                                   # k1
+join V23296 V21757 H19929 H16092                                                                     # k3
+join V22373 H17103 H18256                                                                            # k1a
+join V22828 V21515 H19822 H19508 H19231 H19091 H17140 H18605 H18116 H18290                           # k1b
+join V20604 H19965_2                                                                                 # k3a
+join V20671 H20001 H19017 H18459 H16921 H19331 H17271 H20663 H20592                                  # k3b
+join H17908 H17837 H17907                                                                            # l16
+join V22535 H17697 H17700                                                                            # nn1
+join V24151 H17839_2                                                                                 # l32
+join H18780 H18852 H18852_2                                                                          # lt64
+join V23441 H18817                                                                                   # l128
+join V24147 H18676                                                                                   # la
+join H18781 H18712                                                                                   # lb
+join H18746 H18079                                                                                   # len
+join V21576 H20244 H20243                                                                            # ld0
+join V22583 H16752                                                                                   # pls
+join V19875 H17688 H17902                                                                            # kn
+join H13928 H13994_2                                                                                 # nl1
+join V21847 V22518 H17447 H18427 H20940_2 H19756 H19442                                              # k2b
+join V18508 H17653                                                                                   # k2c
+join V18639 H19393 H18001 H17619 H17165                                                              # k2d
+join V22281 H21615 H21125_3                                                                          # z
+join V20591 V22470 V18674 V23471 H19754 H17833 H17096 H17836 H19301 H20423 H19511 H17374 H19117 H17934_2 # rst
+join H18464_2 V22732                                                                                 # f0
+join H17941 H17942_3 H17942_2                                                                        # fn0
+join V22318 H20905                                                                                   # f1
+join H19338 H19409 H19410_2                                                                          # f2
+join V21758 H16892_2                                                                                 # f3
+join V22666 H19721                                                                                   # f4
+join H18431_2 H18431                                                                                 # fn4
+join V23259 H18673                                                                                   # da4
+join V21605 H20312                                                                                   # f5
+join H19405 H19407                                                                                   # fn5
+join V21311 H17483                                                                                   # f6
+join H18915 H18916                                                                                   # fn6
+join V21726 H18812                                                                                   # da7
+join V20254 H17270                                                                                   # t0
+join H19369 H19367                                                                                   # dc0
+join V20268 H19499                                                                                   # t1
+join H20487_2 H20486                                                                                 # tn1
+join H18842 H18842_2                                                                                 # tn2
+join V22558 H17200                                                                                   # t3
+join H17098 H17098_2                                                                                 # tn3
+join H17862_2 H18212 H18216                                                                          # t4
+join H18281 H18284_2 H18284                                                                          # tn4
+join H18671 H18456                                                                                   # dc4
+join V19861 H20835                                                                                   # t5
+join H20908 H20902                                                                                   # tn5
+join V20934 V18701 H20350                                                                            # t6
+join H20416 H20417                                                                                   # tn6
+join H16676 H16781                                                                                   # t7
+join H16747 H16748_2                                                                                 # tn7
+join V20344 H16957                                                                                   # dc7
+join H19690 H19686                                                                                   # a2
+join H19619 H19618                                                                                   # an2
+join H20529_2 H20520                                                                                 # an5
+join V18824 V16058 V17002                                                                            # r0
+join H17480 H17478                                                                                   # rn0
+join V17213 V15709 H20650_2                                                                          # r1
+join H18381 H18383 H17758                                                                            # r2
+join H17828_4 H17828_3                                                                               # rn2
+join V17500 V18791 H15488                                                                            # r3
+join H16991_2 H16992                                                                                 # rn3
+join V17386 H17337                                                                                   # r4
+join H19225 H19221                                                                                   # rn5
+join V18755 H19149                                                                                   # r6
+join V14856_2 H20613                                                                                 # nr1
+join H15735_2 H15451                                                                                 # nr3
+# --- pins where the tracer has several wires as one. Vias at the row ends tell them apart (x of the wire: NOTES.md)
+pin 1 16650 H16616             # c128t
+pin 0 16162 H16302             # stb2
+pin 0 16615 H16616             # c128t
+pin 0 16824 Wa32               # a32
+pin 0 16406 Ws1a               # s1a
+pin 0 16441 Wa32               # a32
+pin 0 17664 H17594             # t32a
+pin 0 17388 H17560             # t64
+pin 1 17069 H17208             # u32
+pin 0 15510 V22551             # cr0
+pin 0 15580 V21666             # txt
+pin 1 17313 V24118             # b128
+pin 2 15987 V24574             # ncr0
+pin 0 16371 Ws1a               # s1a
+pin 1 18082 H17977             # lt32
+pin 1 18921 H18889_2           # l64
+pin 1 21194 Wzn                # zn
+pin 4 19858 V22825             # da1
+pin 4 19263 H19338             # f2
+pin 4 19543 V21340             # da2
+pin 2 17171 H17171             # da3
+pin 2 18359 V22666             # f4
+pin 3 19195 H19198             # da5
+pin 3 19125 V22489             # da6
+pin 5 20694 H20694_2           # dc1
+pin 5 19052 H19052             # dc2
+pin 4 20626 H20627             # dc6
+pin 3 17414 Wa7                # a7
+pin 7 19497 V20268             # t1
+pin 6 18036 V19866             # t2
+pin 7 17547 V18508             # k2c
+pin 6 19012 V19861             # t5
