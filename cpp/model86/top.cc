@@ -2073,7 +2073,7 @@ struct p_gime86__chip : public module {
 	// gime_hcount.v:12   wire b = ~&{~x5, h[0], ~h[1], h[2], ~h[5], h[3], h[4], h[6]}; // column 16, output 18495 (V 6609)
 	/*outline*/ value<1> p_top_2e_hgt_2e_b;
 	// \hdlname: top cg burst
-	// gime_composite.v:72   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
+	// gime_composite.v:72   wire burst = ~line[4] ^ bpi; // column 12 5783, V 11648
 	/*outline*/ value<1> p_top_2e_cg_2e_burst;
 	// \hdlname: top cg burst_on
 	// gime_composite.v:71   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
@@ -6624,8 +6624,8 @@ bool p_gime86__chip::eval(performer *performer) {
 	// [top.cg] gime_composite.v:77   | (active & grey & ~i1) // c12 8015
 	// [top.cg] gime_composite.v:76   | (blank & ~csync & ~burst_on) // c12 7375
 	// [top.cg] gime_composite.v:75   | (burst & burst_on) // c13 7383
-	// [top.cg] gime_composite.v:72   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
-	p_sp_2e_a = or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), and_uu<1>(not_u<1>(xor_uu<1>(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr, p_ff98.curr.slice<5>().val())), p_top_2e_cg_2e_burst__on)), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_blank, not_u<1>(p_top_2e_cg_2e_csync)), not_u<1>(p_top_2e_cg_2e_burst__on))), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), not_u<1>(p_top_2e_cg_2e_pal.slice<4>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val())), p_top_2e_cg_2e_pal.slice<4>().val())), and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), p_top_2e_cg_2e_chroma));
+	// [top.cg] gime_composite.v:72   wire burst = ~line[4] ^ bpi; // column 12 5783, V 11648
+	p_sp_2e_a = or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), and_uu<1>(xor_uu<1>(not_u<1>(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr), p_ff98.curr.slice<5>().val()), p_top_2e_cg_2e_burst__on)), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_blank, not_u<1>(p_top_2e_cg_2e_csync)), not_u<1>(p_top_2e_cg_2e_burst__on))), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), not_u<1>(p_top_2e_cg_2e_pal.slice<4>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val())), p_top_2e_cg_2e_pal.slice<4>().val())), and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), p_top_2e_cg_2e_chroma));
 	// [top.cg] gime_composite.v:81   assign b = burst_on
 	// [top.cg] gime_composite.v:85   | (active & grey & i1 & ~i0); // c14 7696. All five meet at c14 8708
 	// [top.cg] gime_composite.v:84   | (active & ~grey & ~i1 & ~i0) // c13 9095
@@ -8654,8 +8654,8 @@ void p_gime86__chip::debug_eval() {
 	p_top_2e_ld_2e_g128 = not_u<1>(and_uu<1>(and_uu<1>(p_top_2e_bs_2e_gfx, p_ff99.curr.slice<4>().val()), p_top_2e_bs_2e_hres.slice<0>().val()));
 	// [top.cg] gime_composite.v:71   wire burst_on = burst_win & ~mono; // column 13 10980, inverse on V 9794
 	p_top_2e_cg_2e_burst__on = and_uu<1>(p_top_2e_bu_2e_win__in, not_u<1>(p_ff98.curr.slice<4>().val()));
-	// [top.cg] gime_composite.v:72   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
-	p_top_2e_cg_2e_burst = not_u<1>(xor_uu<1>(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr, p_ff98.curr.slice<5>().val()));
+	// [top.cg] gime_composite.v:72   wire burst = ~line[4] ^ bpi; // column 12 5783, V 11648
+	p_top_2e_cg_2e_burst = xor_uu<1>(not_u<1>(p_top_2e_ph_5b_4_5d__2e_p_2e_q.curr), p_ff98.curr.slice<5>().val());
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.vlow.adder.lo[7].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb = and_uu<1>(and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_nxy, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_nxz), p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_nyz);
@@ -9645,7 +9645,7 @@ void p_gime86__chip::debug_eval() {
 	// [top.cg] gime_composite.v:77   | (active & grey & ~i1) // c12 8015
 	// [top.cg] gime_composite.v:76   | (blank & ~csync & ~burst_on) // c12 7375
 	// [top.cg] gime_composite.v:75   | (burst & burst_on) // c13 7383
-	// [top.cg] gime_composite.v:72   wire burst = ~(line[4] ^ bpi); // column 12 5783, V 11648
+	// [top.cg] gime_composite.v:72   wire burst = ~line[4] ^ bpi; // column 12 5783, V 11648
 	p_sp_2e_a = or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(or_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), and_uu<1>(p_top_2e_cg_2e_burst, p_top_2e_cg_2e_burst__on)), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_blank, not_u<1>(p_top_2e_cg_2e_csync)), not_u<1>(p_top_2e_cg_2e_burst__on))), and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, p_top_2e_cg_2e_grey), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), not_u<1>(p_top_2e_cg_2e_pal.slice<4>().val()))), and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), not_u<1>(p_top_2e_cg_2e_pal.slice<5>().val())), p_top_2e_cg_2e_pal.slice<4>().val())), and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(p_top_2e_cg_2e_active, not_u<1>(p_top_2e_cg_2e_grey)), p_top_2e_cg_2e_pal.slice<5>().val()), p_top_2e_cg_2e_pal.slice<4>().val()), p_top_2e_cg_2e_chroma));
 	// [top.cg] gime_composite.v:81   assign b = burst_on
 	// [top.cg] gime_composite.v:85   | (active & grey & i1 & ~i0); // c14 7696. All five meet at c14 8708

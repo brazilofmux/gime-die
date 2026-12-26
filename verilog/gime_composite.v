@@ -8,9 +8,9 @@
 //    unequal resistors behind them make the weights, drawn 3.4 : 2.6 : 1 (NOTES.md "THE 1986's ANALOG PADS").
 //    Luc Dion measured 3.9 : 2.2 : 1 (1986) and 3.5 : 2.3 : 1 (1987). Earlier, provisional: 0, 1.0, 2.7, 5.0 for
 //    palette 0, 16, 32, 48 and sync at -2.5 (1986, after the board's amplifier): a fair fit,
-//  - whether the burst cell inverts. It is written so that FF98 D5 = 0 puts the burst on hue 3. A 1986 on a TV shows this (photo by Luc Dion,
-//    gime-measurements section 11, CC BY 4.0; check_video86.py), and BASIC leaves the bit at 0. On the 1987 the gates themselves say so,
 //  - where the two blanking wires come from. The burst window is in gime_hline.v (gime_burst).
+// Read since: the burst cell is an XOR of FF98 D5 and the INVERSE of line[4], so D5 = 0 puts the burst on hue 3. A 1986 on a TV shows the same
+// (photo by Luc Dion, gime-measurements section 11, CC BY 4.0; check_video86.py). NOTES.md "NINETEENTH BLOCK".
 
 // The colour clock runs down eight latches, open on alternate halves of the crystal clock.
 // "half" stands for one half of a crystal period (1/16 of a colour cycle, 22.5 degrees).
@@ -69,7 +69,7 @@ module gime_composite_gates(input [7:0] line, input [5:0] pal, input mono, bpi, 
   wire grey   = (hue == 4'd0) | (&pal) | mono;
   wire active = ~(csync | blank);              // column 11 8124, V 12100
   wire burst_on = burst_win & ~mono;           // column 13 10980, inverse on V 9794
-  wire burst  = ~(line[4] ^ bpi);                 // column 12 5783, V 11648
+  wire burst  = ~line[4] ^ bpi;                   // column 12 5783, V 11648
 
   assign a = (active & grey & i1 & i0)         // c12 7842
            | (burst & burst_on)                // c13 7383

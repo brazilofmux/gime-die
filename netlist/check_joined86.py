@@ -5,9 +5,9 @@
 # usage: check_joined86.py [show]
 import contextlib, io, os, random, re, runpy, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
-here = os.path.dirname(os.path.abspath(__file__)); BL = ('clock86', 'hcount86', 'hline86', 'vcount86', 'row86', 'dot86', 'vlow86', 'vhigh86', 'regsel86', 'regs86', 'ram86', 'mmu86', 'timer86', 'irq86', 'rgb86', 'colour86', 'fetch86', 'font86'); M = {}; show = sys.argv[1:] == ['show']
+here = os.path.dirname(os.path.abspath(__file__)); BL = ('clock86', 'hcount86', 'hline86', 'vcount86', 'row86', 'dot86', 'vlow86', 'vhigh86', 'regsel86', 'regs86', 'ram86', 'mmu86', 'timer86', 'irq86', 'rgb86', 'colour86', 'fetch86', 'font86', 'video86'); M = {}; show = sys.argv[1:] == ['show']
 for b in BL:
-    old, sys.argv = sys.argv, ['x', f'{here}/{b}.cells', f'{here}/{"chip86" if b in ("dot86", "vlow86", "vhigh86", "regsel86", "regs86", "ram86", "mmu86", "timer86", "irq86", "rgb86", "colour86", "fetch86", "font86") else b}_wires.csv']
+    old, sys.argv = sys.argv, ['x', f'{here}/{b}.cells', f'{here}/{"chip86" if b in ("dot86", "vlow86", "vhigh86", "regsel86", "regs86", "ram86", "mmu86", "timer86", "irq86", "rgb86", "colour86", "fetch86", "font86", "video86") else b}_wires.csv']
     with contextlib.redirect_stdout(io.StringIO()): M[b] = runpy.run_path(here + '/../tools/extract86.py')
     sys.argv = old
 key = lambda b, n: (b, M[b]['fd'](n)); seg = {}
@@ -72,7 +72,8 @@ LINK = '''clock86 V22535 hline86 V22535 | clock86 V22837 hline86 V22837 | clock8
  colour86 V22551 font86 V22551 | colour86 V16480 font86 V16480 | dot86 V11453 font86 V13804 | dot86 V21316 font86 V21316 | dot86 V22535 font86 V22535 | dot86 V22551 font86 V22551 | dot86 V23376 font86 V12749 | dot86 V23413 font86 V23413 | dot86 V14286 font86 V14286 | fetch86 H16366_2 font86 H16366_2
  fetch86 H16676 font86 H16676 | fetch86 V22558 font86 V22558 | fetch86 V20254 font86 V20254 | fetch86 V22535 font86 V22535 | fetch86 V20591 font86 V20591 | fetch86 H17862_2 font86 H17862_2 | fetch86 V23501 font86 V14286 | fetch86 V18755 font86 V18755 | fetch86 V23413 font86 V23413 | fetch86 V20268 font86 V21616
  fetch86 V20934 font86 V18701 | fetch86 V22318 font86 V22318 | fetch86 V19498 font86 V19498 | fetch86 H18464_2 font86 H18464_2 | fetch86 V22551 font86 V22551 | hline86 V22535 font86 V22535 | irq86 V15637 font86 V20591 | regs86 V9021 font86 V20591 | rgb86 V13804 font86 V13804 | rgb86 V15637 font86 V20591
- row86 V9021 font86 V20591 | timer86 V15637 font86 V20591 | vlow86 V23413 font86 V23413 | vlow86 V23501 font86 V14286'''.replace('\n', '|')
+ row86 V9021 font86 V20591 | timer86 V15637 font86 V20591 | vlow86 V23413 font86 V23413 | vlow86 V23501 font86 V14286
+ hline86 V9931 video86 V9931 | regs86 V10316 video86 V10316 | rgb86 V14590 video86 V14590 | rgb86 V14784 video86 V14784 | rgb86 V14331 video86 V14331 | rgb86 V13844 video86 V13844 | rgb86 H8176 video86 H8176 | rgb86 V10229 video86 V10229 | rgb86 H7481 video86 H7481 | vcount86 V19349 video86 V19349'''.replace('\n', '|')
 # followed by eye, NOTES.md has the way of each: crystal/16; blanking; x5; border (the load); reset (two branches); scan line b0-b3; counter bits 3, 5, 6; row start A4-A8
 EYE = '''clock86 V23665 vlow86 V22673 | hline86 V6517 vlow86 V21815 | hline86 V8451b vlow86 V4286 | row86 V11530 vlow86 W4492 | clock86 V18816 vlow86 V6206 | clock86 V18816 vhigh86 V14442
  vcount86 V20409 vhigh86 H15651 | vcount86 V19662 vhigh86 H13542_2 | vcount86 V19817 vhigh86 V11374 | vcount86 V19879 vhigh86 V12002
@@ -89,7 +90,8 @@ EYE = '''clock86 V23665 vlow86 V22673 | hline86 V6517 vlow86 V21815 | hline86 V8
  clock86 H13964 fetch86 H13928 | fetch86 H19931 colour86 V18357 | fetch86 H19690 colour86 H19510 | fetch86 H18381 colour86 H18207 | fetch86 V19521 colour86 H21558
  colour86 V21551 font86 H16084 | regs86 V9081 font86 H21679 | row86 H9325 font86 Wunder | timer86 V12175 font86 H12104 | row86 V6353 font86 V16314 | fetch86 V21758 font86 H16329 | fetch86 H19338 font86 H18317 | fetch86 V22666 font86 H17234 | fetch86 V21605 font86 H18280
  fetch86 V21311 font86 H16819_2 | fetch86 V21345 font86 H16780 | fetch86 V19866 font86 Wt2 | fetch86 V19861 font86 Wt5 | fetch86 H20908 font86 V18477 | fetch86 H20416 font86 H20757 | fetch86 V19521 font86 H21324 | fetch86 H17485 font86 V22346 | fetch86 Wa7 font86 Wa7
- font86 H12758 colour86 V19594 | font86 V13701 colour86 V18324 | font86 V13801 colour86 V16387 | font86 H11080 colour86 V16512'''.replace('\n', '|')
+ font86 H12758 colour86 V19594 | font86 V13701 colour86 V18324 | font86 V13801 colour86 V16387 | font86 H11080 colour86 V16512
+ clock86 V22383 video86 H6473_2 | dot86 V20319 video86 V12662 | row86 V9888 video86 H15175 | regs86 H6115 video86 H6014'''.replace('\n', '|')
 # V18177 = V11530 (border) by eye: row 20438 runs unbroken over column 7 from via (18172,20441) to via (17240,20438); each block's photos show one half of it
 par = {}
 def root(k):
@@ -117,6 +119,7 @@ IRQ = runpy.run_path(here + '/check_irq86.py', run_name='names'); IN |= {at('irq
 RGB = runpy.run_path(here + '/check_rgb86.py', run_name='names'); IN |= {at('rgb86', n): f'pm[{i}]' for i, n in enumerate(RGB['MEM'])}      # the palette memory, a model too
 FET = runpy.run_path(here + '/check_fetch86.py', run_name='names'); IN |= {at('fetch86', n): f'rb[{i & 7}]' for i, n in enumerate(FET['RAMD'])}      # RAM data D0-D7 at both screen registers
 FON = runpy.run_path(here + '/check_font86.py', run_name='names'); IN |= {at('font86', n): f'fp[{i}]' for i, n in enumerate(FON['DOTS'])} | {at('font86', FON['TIE']): '0', at('font86', 'V16043'): '0'}      # five dots of the font ROM; the tie to ground; the test bit FF91 D1 (its gate with R/W is not here yet): off
+VID = [root(key('video86', n)) for n in ('H19254_2', 'V25058_2', 'H14029', 'V18504', 'V19743')]; IN[at('video86', 'Wtie')] = '(~0ull)'      # drivers of level wires a, b, c (inverted), HSYNC and VSYNC; the tied clear of the colour clock's latches: off
 SCR = {i: at('fetch86', n) for i, n in enumerate(FET['OUTQ']['r'] + FET['OUTQ']['a'][:6])} | {19: at('fetch86', 'H19931')} | {i: at('font86', n) for i, n in zip((14, 15, 16, 17, 18, 20), ('H12758', 'V13701', 'V13801', 'H11080', 'V20422', 'H20769_3'))}; AT7 = [at('fetch86', q[0]) for q in FET['ATTR']]      # the character on the screen, its attributes; left half; graphics pixel 0-3, dot of the letter, inverse letter
 BLK = at('font86', FON['BLINK']); FA = [at('fetch86', n) for n in FET['OUTQ']['t'][:5]] + [at('font86', n) for n in ('H17687', 'H14793')]      # address of the font ROM: the row, then letter bits 0-6 (this list)
 rnd2 = random.Random(8); MASK = [rnd2.getrandbits(19) | 1 << b % 3 for b in range(8)]; PAIR = [rnd2.sample(range(19), 2) for b in range(8)]      # contents of the RAM: bit b of the byte at A = parity(A & MASK) ^ two address bits multiplied
@@ -180,8 +183,10 @@ LOAD = at('row86', 'V11530')                                            # the lo
 def no_such_wire(p): raise KeyError(p)
 def code(cells):
     NET = {p for c in cells for p in c[4]}
-    ids = {}; I = lambda p: IN.get(p) or f'v[{ids.setdefault(p, len(ids)) if p in NET else no_such_wire(p)}]'; J = lambda op, a: '(' + op.join(a) + ')'; g = []; q = []; ns = 0
+    ids = {}; I = lambda p: IN.get(p) or f'v[{ids.setdefault(p, len(ids)) if p in NET else no_such_wire(p)}]'; J = lambda op, a: '(' + op.join(a) + ')'; G = ([], []); Q2 = ([], []); ns = 0
+    leaf = {p for k, b, c, r, P in cells if b == 'video86' for p in (P[i] for i in NO(k))}; assert not any(p in leaf for k, b, c, r, P in cells if b != 'video86' for p in P)      # nothing reads the composite block, so it settles by itself after the rest
     for k, b, c, r, P in cells:
+        g, q = G[b == 'video86'], Q2[b == 'video86']
         a = ['(' + I(p) + '|late)' if p == LOAD and b in ('vlow86', 'vhigh86') else I(p) for p in P]; o = lambda i: int(I(P[i])[2:-1])
         if k in ('FF', 'TFF', 'DFF', 'RFF', 'LAT', 'SFF'):
             s = ns; ns += 2                                             # s[] = value held, s[+1] = clock before (or first half)
@@ -199,7 +204,7 @@ def code(cells):
             g[-8] = (g[-8][0], g[-8][1][1:]); continue                  # output 000 leaves the cell inverted
         g.append((o(0), {'NAND': lambda: '~' + J('&', a[1:]), 'AND': lambda: J('&', a[1:]), 'OR': lambda: J('|', a[1:]), 'NOR': lambda: '~' + J('|', a[1:]), 'INV': lambda: '~' + a[1], 'XOR': lambda: J('^', a[1:]), 'BUF': lambda: a[1], 'MUX': lambda: f'(({a[1]}&{a[3]})|(~{a[1]}&{a[2]}))', 'MUX4': lambda: f'(({a[2]}&(({a[1]}&{a[3]})|(~{a[1]}&{a[4]})))|(~{a[2]}&(({a[1]}&{a[5]})|(~{a[1]}&{a[6]}))))',
             'AOI21': lambda: f'~({a[1]}|({a[2]}&{a[3]}))', 'AOI22': lambda: f'~(({a[1]}&{a[2]})|({a[3]}&{a[4]}))' if k == 'AOI22' else '', 'AOI211': lambda: f'~(({a[1]}&{a[2]})|{a[3]}|{a[4]})', 'OAI21': lambda: f'~({a[1]}&({a[2]}|{a[3]}))', 'OAI211': lambda: f'~(({a[1]}|{a[2]})&{a[3]}&{a[4]})'}[k]()))
-    n = len(ids); w = [('~' if inv else '') + I(root(key(b, x))) for b, x, inv in OUT.values()]; rnd = random.Random(1986); nl = '\n'
+    g, q = G[0], Q2[0]; n = len(ids); w = [('~' if inv else '') + I(root(key(b, x))) for b, x, inv in OUT.values()]; rnd = random.Random(1986); nl = '\n'
     chk = ''.join(f'if({I(at("regs86", P[0][0]))}!=({val(int(reg[2:], 16), int(b)) if (reg, b) not in (("FF91", "1"), ("FF91", "2")) else "0"})||{I(at("regs86", P[1][0]))}!=~{I(at("regs86", P[0][0]))})printf("P {reg} D{b}\\n");' for (reg, b), P in zip(LB, LT)) + f'if({I(at("regsel86", "H14362"))}!=sr1||{I(at("regsel86", "H19369_2"))}!=sty)printf("P SAM R1 TY\\n");'
     init = nl.join(f's[{i}]={rnd.getrandbits(64)}ull;' for i in range(ns)); rel = [0, 0, 0, 0]
     for i in range(64): rel[i >> 4] |= 1 << i
@@ -207,12 +212,14 @@ def code(cells):
 #include <string.h>
 typedef unsigned long long u64; static u64 v[{n}],w[{n}],s[{ns}],ck,rst,test=~0ull,dc[10],od,oh,ld[64]; 
 {"".join(f"static const u64 {k}={word(k)}ull;" for k in KEYS)}{"".join(f"static const u64 {k}={v}ull;" for k, v in VS.items())}
-static const u64 h50=0xAAAAAAAAAAAAAAAAull,lpf0=0xCCCCCCCCCCCCCCCCull,lpf1=0xF0F0F0F0F0F0F0F0ull,narrow=0xFF00FF00FF00FF00ull; static u64 il[3]={{~0ull,~0ull,~0ull}},IF[12],IK[12],IE[12],IS[2],ich,ich1; static long te[12][64],tc[2][64]; static long icn[2][2]; static u64 ibad; static u64 ab[16],db[8],e,rw=~0ull,ff,am[6],nram,md[6],mm[16][6],mo[11],oR,oC,rd,pw,zb[4],rh[12]; static int nr[64][2]; static u64 cn[4],nx[4],sg[21],lh,rb[8],fp[5],ad[19],late,sbad,zr[9],pR,pC,pm[6],pp[16][6],po[11],qe[6],qk,odt,opal[5],rbad,bw[2],bseen; static long bt[2][64],rl[3]; static const u64 px[16][6]={{ {",".join("{" + ",".join(f"{x}ull" for x in q[:6]) + "}" for q in PX)} }}; static const int tn[64]={{ {",".join(map(str, TN))} }}, tp[64]={{ {",".join(map(str, TP))} }}; static long tl[64],ns[4],nt[2],ng[3]; static int bk[64],be[64]; static u64 oB,oT; static int ts[64]; static u64 oe; static const u64 mx[16][6]={{ {",".join("{" + ",".join(f"{x}ull" for x in q[:6]) + "}" for q in MX)} }}; static u64 rs=88172645463325252ull; static u64 rn(void){{rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return rs*2685821657736338717ull;}} static int worst; static u64 va[16],vx[7],vp[16],vl[4],vis,bad,ox;
+static const u64 h50=0xAAAAAAAAAAAAAAAAull,lpf0=0xCCCCCCCCCCCCCCCCull,lpf1=0xF0F0F0F0F0F0F0F0ull,narrow=0xFF00FF00FF00FF00ull; static long vk[6]; static u64 il[3]={{~0ull,~0ull,~0ull}},IF[12],IK[12],IE[12],IS[2],ich,ich1; static long te[12][64],tc[2][64]; static long icn[2][2]; static u64 ibad; static u64 ab[16],db[8],e,rw=~0ull,ff,am[6],nram,md[6],mm[16][6],mo[11],oR,oC,rd,pw,zb[4],rh[12]; static int nr[64][2]; static u64 cn[4],nx[4],sg[21],lh,rb[8],fp[5],ad[19],late,vbad,sbad,zr[9],pR,pC,pm[6],pp[16][6],po[11],qe[6],qk,odt,opal[5],rbad,bw[2],bseen; static long bt[2][64],rl[3]; static const u64 px[16][6]={{ {",".join("{" + ",".join(f"{x}ull" for x in q[:6]) + "}" for q in PX)} }}; static const int tn[64]={{ {",".join(map(str, TN))} }}, tp[64]={{ {",".join(map(str, TP))} }}; static long tl[64],ns[4],nt[2],ng[3]; static int bk[64],be[64]; static u64 oB,oT; static int ts[64]; static u64 oe; static const u64 mx[16][6]={{ {",".join("{" + ",".join(f"{x}ull" for x in q[:6]) + "}" for q in MX)} }}; static u64 rs=88172645463325252ull; static u64 rn(void){{rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return rs*2685821657736338717ull;}} static int worst; static u64 va[16],vx[7],vp[16],vl[4],vis,bad,ox;
 static int settle(int first){{int k; for(k=0;k<200;k++){{ {nl.join(q)}
 {{ u64 z[11]={{ {",".join(I(p) for p in NUM)},{I(at('mmu86', 'H10139'))},db[0],db[1],db[2],db[3],db[4],db[5] }}; if(first||memcmp(z,mo,sizeof z)){{ memcpy(mo,z,sizeof z); u64 o[6]={{0}}; for(int i=0;i<16;i++){{ u64 y=~0ull; for(int j=0;j<4;j++)y&=i>>j&1?z[j]:~z[j]; for(int b=0;b<6;b++){{ mm[i][b]=(mm[i][b]&~(y&z[4]))|(z[5+b]&y&z[4]); o[b]|=y&mm[i][b]; }} }} memcpy(md,o,sizeof o); }} }}
 {{ u64 z[11]={{ {",".join(I(p) for p in PN)},db[0],db[1],db[2],db[3],db[4],db[5] }}; if(first||memcmp(z,po,sizeof z)){{ memcpy(po,z,sizeof z); u64 o[6]={{0}}; for(int i=0;i<16;i++){{ u64 y=~0ull; for(int j=0;j<4;j++)y&=i>>j&1?z[j]:~z[j]; for(int b=0;b<6;b++){{ pp[i][b]=(pp[i][b]&~(y&z[4]))|(z[5+b]&y&z[4]); o[b]|=y&pp[i][b]; }} }} memcpy(pm,o,sizeof o); }} }}
 u64 d=0; {nl.join(f"w[{i}]={e};" + (f" if(first)v[{i}]=w[{i}];" if 1 else "") for i, e in g)}
 d=memcmp(v,w,sizeof v); memcpy(v,w,sizeof v); if(!d) break;}} if(k>worst&&!first)worst=k; return k;}}
+static void settle2(void){{ for(int k=0;k<200;k++){{ if(k){{ {nl.join(Q2[1])} }}      // the first round turns only the gates over: the clock pair of the delay line before the data
+u64 d=0; {nl.join(f"{{u64 y={e}; d|=y^v[{i}]; w[{i}]=y;}}" for i, e in G[1])} {nl.join(f"v[{i}]=w[{i}];" for i, e in G[1])} if(k&&!d)break; }} }}
 int main(void){{ {init}
 u64 old[{len(w)}]; settle(1); settle(1); long T=4800000; for(long t=0;t<T;t++){{ ck=(t&1)?0:~0ull; if(t==4000)rst|={rel[0]}ull; if(t==4013)rst|={rel[1]}ull; if(t==4040)rst|={rel[2]}ull; if(t==4777)rst|={rel[3]}ull;
 {bus()}
@@ -223,7 +230,7 @@ for(int i=0;i<16;i++){{ u64 y=~0ull; u64 z[4]={{ab[13],ab[14],ab[15],tr}}; for(i
 for(int b=0;b<6;b++)am[b]=(on&o[b])|(~on&(b<3?ab[13+b]:~0ull));
 nram=fp|(am[3]&am[4]&am[5]&am[2]&~sty&~(fe&k3)); }}
 if(t==20000){{ {chk} }}
-if(!(t&65535)&&(rbad|sbad|ibad|bad|zb[0]|zb[1]|zb[2]|zb[3]))break;                                                   // already wrong: a broken copy need not run to the end
+if(!(t&8191)&&(vbad|rbad|sbad|ibad|bad|zb[0]|zb[1]|zb[2]|zb[3]))break;                                                   // already wrong: a broken copy need not run to the end
 int k=settle(0); if(late!={I(LOAD)}){{ late={I(LOAD)}; if(t>30000)settle(0); }} if(k>=200){{printf("X %ld\\n",t);return 1;}} {{ u64 e1={I(at('timer86','V12175'))}; if(t>{5000 + 64 * [r for r, w in PROG].index(0x95) + 50}) for(u64 z=e1&~oe;z;z&=z-1){{ int l=__builtin_ctzll(z); if(ts[l]&&t-tl[l]!=tp[l])sbad++,printf("I %d %ld %d\\n",l,t-tl[l],tp[l]); ts[l]++; tl[l]=t; }} oe=e1; }}
 if(t>=2000000&&t<3998720){{ static const u64 en[12]={{ {",".join(val(0x92 + (i > 5), i % 6) for i in range(12))} }}, me[2]={{ {val(0x90, 5)},{val(0x90, 4)} }}; u64 all=~0ull; for(int i=4;i<16;i++)all&=(0xFF90>>i&1)?ab[i]:~ab[i]; all&=~ab[3]&~ab[2]&ab[1]&rw&e;
 u64 ev[6]={{ ~il[0],~il[1],~il[2],{I(at('vcount86', 'V18177'))},{I(at('hline86', 'H17275_2'))},{I(at('timer86', 'V12175'))} }}, rs[2]={{all&~ab[0],all&ab[0]}};
@@ -247,6 +254,15 @@ if(t>=2000000&&t<3998720){{ static const u64 c9[6]={{ {",".join(val(0x9A, b) for
 u64 bc[6]={{(m3&c9[0])|wht, (m3&c9[1])|wht|grn|org, (m3&c9[2])|wht|org, (m3&c9[3])|wht, (m3&c9[4])|wht|grn, (m3&c9[5])|wht|org}};       // border: CoCo 3 = FF9A; CoCo 1/2: green 12, white 3F, orange 26 (hex), text black but for GM2 without GM1
 u64 vb={I(at('vcount86', 'H8961'))}, hb={I(at('hline86', 'V6186'))}, in=~{I(at('vcount86', 'V18177'))}&~{I(at('rgb86', 'V11469'))}, bl=hb|vb, pd[6]={{ {",".join(I(p) for p in RP)} }};
 for(int b=0;b<6;b++) rbad|=(in&~bl&qk&(pd[b]^~qe[b]))|(~in&bl&~pd[b])|(~in&~bl&(pd[b]^~bc[b])); if(in&bl)rbad|=in&bl&hb; rl[0]+=__builtin_popcountll(in&~bl&qk); rl[1]+=__builtin_popcountll(~in&bl); rl[2]+=__builtin_popcountll(~in&~bl);
+#ifdef COMP
+settle2();
+{{ static u64 TH[16]; static long hf[64]; static u64 oh2; u64 T={I(at('clock86','V24621'))}, H={I(at('hline86','V9596'))}, hs={I(VID[3])}, vs={I(VID[4])}, cs=hs^vs, c[6], w=0, gy, mono={val(0x98, 4)}, bpi={val(0x98, 5)}, wn=0, bu, C, A, B;      // composite video, as documented: hue h = the colour clock h + 10 half clocks late (h + 11 from 12 on), burst like hue 3, or half a turn on with FF98 D5
+for(u64 z=oh2&~H;z;z&=z-1)hf[__builtin_ctzll(z)]=t; oh2=H; for(int l=0;l<64;l++)wn|=(u64)(t-hf[l]>=64&&t-hf[l]<224)<<l; for(int i=15;i;i--)TH[i]=TH[i-1]; TH[0]=T;                              // burst: from 2 to 7 counts of 32 half clocks after the end of sync
+for(int b=0;b<6;b++)c[b]=~pd[b]; for(int h=1;h<16;h++)w|=TH[(h+(h<12?10:11))&15]&(h&1?c[0]:~c[0])&(h&2?c[1]:~c[1])&(h&4?c[2]:~c[2])&(h&8?c[3]:~c[3]); gy=mono|~(c[0]|c[1]|c[2]|c[3])|(c[0]&c[1]&c[2]&c[3]&c[4]&c[5]);
+wn&=~mono; bu=(bpi&TH[5])|(~bpi&TH[13]); u64 on=~bl&~cs, i0=c[4], i1=c[5], bk=(bl&~cs)|(cs&wn);                                           // the burst comes in the lines of field sync too, over the sync level (as read; no gate stops it). Codes c a b: sync 0, black 2, burst 3 and 1, grey 2 3 5 7, colours 5/1 6/2 7/3 7/5
+C=on&((gy&i1)|(~gy&(w|(i0&i1)))); A=(bk&(~wn|bu))|(on&((gy&(~i1|i0))|(~gy&((i0^i1)|(i0&i1&w))))); B=(bk&wn)|(on&((gy&(i0|i1))|(~gy&~(i0&~i1))));
+if(t>2010000){{ vbad|=(C^~{I(VID[2])})|(A^~{I(VID[0])})|(B^~{I(VID[1])}); vk[0]+=__builtin_popcountll(on&gy); vk[1]+=__builtin_popcountll(on&~gy); vk[2]+=__builtin_popcountll(bk&~wn); vk[3]+=__builtin_popcountll(bk&wn); vk[4]+=__builtin_popcountll(cs&~wn); vk[5]+=__builtin_popcountll(cs&wn); }} }}
+#endif
 u64 q2[2]={{in,hb}}; for(int j=0;j<2;j++){{ for(u64 z=q2[j]&~bw[j];z;z&=z-1){{int l=__builtin_ctzll(z); bt[j][l]=t;}} for(u64 z=bw[j]&~q2[j];z;z&=z-1){{int l=__builtin_ctzll(z); if(bt[j][l]&&bseen<64*8&&t>3000000){{bseen++; printf("Y %d %d %ld\\n",l,j,t-bt[j][l]);}}}} bw[j]=q2[j]; }} }} }}
 u64 now[]={{ {",".join(w)} }}; {{u64 d={I(at('row86','V11453'))},h=now[{list(OUT).index('strobe')}],c=d&~od; od=d; for(int b=0;b<10;b++){{u64 x=dc[b]&c; dc[b]^=c; c=x;}}
 for(u64 z=h&~oh;z;z&=z-1){{int l=__builtin_ctzll(z); u64 n=0; for(int b=0;b<10;b++){{n|=(dc[b]>>l&1)<<b; dc[b]&=~(1ull<<l);}} if(t>1300000&&n!=ld[l]){{ld[l]=n;printf("D %d %d\\n",l,(int)n);}}}} oh=h;}}
@@ -273,10 +289,10 @@ long A=0; for(int j=0;j<16;j++)A|=(va[j]>>l&1)<<(j+3); A=(A+(((X0[l]+(x>>4))&127
 ng[BP[l]>>1]++; if(q!=e&&sbad++<3)printf("T %d %ld %ld %d %d %d %d\\n",l,n,-1l,q,e,0,0); }} }}
 now0=ox^vx[0]; ox=vx[0]; if(t>3000000&&t<3000000+3648*17) for(int l=0;l<64;l++){{ if(now0>>l&1) printf("C %d %ld %d\\n",l,t,(int)(vis>>l&1)); if(t%32==7&&!(vis>>l&1)){{int q=vx[0]>>l&1|(vx[1]>>l&1)<<1; for(int i=0;i<6;i++)q|=(vp[i]>>l&1)<<(i+2); printf("F %d %d\\n",l,q);}} }} }} 
 for(int i={0};i<{len(w)};i++){{u64 c=t?(now[i]^old[i]):0; old[i]=now[i]; if(i=={list(OUT).index('strobe')}&&t>1300000) for(u64 z=c&~now[i];z;z&=z-1){{int l=__builtin_ctzll(z);int A=0,X=0;for(int j=0;j<16;j++)A|=(va[j]>>l&1)<<(j+3);for(int j=0;j<7;j++)X|=(vx[j]>>l&1)<<j; printf("R %d %d %d %d %d\\n",l,(int)({"|".join(f"(({I(p)}>>l&1)<<{j})" for j, p in enumerate(ROW))}),(int)(now[{list(OUT).index('border')}]>>l&1),A,X);}} if(i<5&&(t<12000||t>28000))continue; while(c){{int l=__builtin_ctzll(c);c&=c-1;printf("%d %d %ld %d\\n",i,l,t,(int)(now[i]>>l&1));}}}}}}
-if(zb[0]|zb[1]|zb[2]|zb[3])printf("Z %d%d%d%d\\n",!!zb[0],!!zb[1],!!zb[2],!!zb[3]); for(int l=0;l<64;l++)if(tn[l]?ts[l]<2:ts[l]!=1||!(oe>>l&1))printf("I %d %d 0\\n",l,ts[l]); {{int q=0; for(int l=0;l<64;l++)q+=ts[l]>1?ts[l]-1:0; printf("J %d\\n",q);}} printf("Q %d %ld %ld %ld %ld\\n",!!ibad,icn[0][0],icn[0][1],icn[1][0],icn[1][1]); printf("U %ld %ld %ld %ld\\n",ns[0],ns[1],ns[2],ns[3]); for(int l=0;l<64;l++) if(labs(bk[l]-be[l]/2)>1)printf("T %d 0 -2 %d %d 0 0\\n",l,bk[l],be[l]); printf("O %ld %ld %ld %ld %ld\\n",nt[0],nt[1],ng[0],ng[1],ng[2]); printf("K %d %ld %ld %ld\\n",!!rbad,rl[0],rl[1],rl[2]); printf("B %llu\\n",bad); printf("W %d\\n",worst); }}'''
-def run(cells):
+if(vk[0])printf("V %d %ld %ld %ld %ld %ld %ld\\n",!!vbad,vk[0],vk[1],vk[2],vk[3],vk[4],vk[5]); if(zb[0]|zb[1]|zb[2]|zb[3])printf("Z %d%d%d%d\\n",!!zb[0],!!zb[1],!!zb[2],!!zb[3]); for(int l=0;l<64;l++)if(tn[l]?ts[l]<2:ts[l]!=1||!(oe>>l&1))printf("I %d %d 0\\n",l,ts[l]); {{int q=0; for(int l=0;l<64;l++)q+=ts[l]>1?ts[l]-1:0; printf("J %d\\n",q);}} printf("Q %d %ld %ld %ld %ld\\n",!!ibad,icn[0][0],icn[0][1],icn[1][0],icn[1][1]); printf("U %ld %ld %ld %ld\\n",ns[0],ns[1],ns[2],ns[3]); for(int l=0;l<64;l++) if(labs(bk[l]-be[l]/2)>1)printf("T %d 0 -2 %d %d 0 0\\n",l,bk[l],be[l]); printf("O %ld %ld %ld %ld %ld\\n",nt[0],nt[1],ng[0],ng[1],ng[2]); printf("K %d %ld %ld %ld\\n",!!rbad,rl[0],rl[1],rl[2]); printf("B %llu\\n",bad); printf("W %d\\n",worst); }}'''
+def run(cells, comp=True):                                             # comp: look at the composite video too
     with tempfile.TemporaryDirectory() as d:
-        open(d + '/a.c', 'w').write(code(cells[0]).replace('|late)', ')') if type(cells) is tuple else code(cells)); subprocess.run(['cc', '-O2', '-w', '-o', d + '/a', d + '/a.c'], check=True); return subprocess.run([d + '/a'], capture_output=True, text=True).stdout
+        open(d + '/a.c', 'w').write(code(cells[0]).replace('|late)', ')') if type(cells) is tuple else code(cells)); subprocess.run(['cc', '-O2', '-w'] + ['-DCOMP'] * comp + ['-o', d + '/a', d + '/a.c'], check=True); return subprocess.run([d + '/a'], capture_output=True, text=True).stdout
 def judge(txt, talk=False):
     ev = {}; bad = []; name = list(OUT); tab = {}; rows = {}; seen = 0; dots = {}; cnt = {}; ref = {}; carry = 0; wide = {}
     for l in txt.splitlines():
@@ -305,6 +321,10 @@ def judge(txt, talk=False):
         if l[0] == 'K':
             pix = l.split()[2:]
             if l[2] != '0' or min(map(int, pix)) < 10000000: return [('a colour at the R, G, B drivers; looks', l[2:])]
+            continue
+        if l[0] == 'V':
+            comp = l.split()[2:]
+            if l[2] != '0' or min(map(int, comp)) < 10000: return [('composite level at the CVIDEO drivers; looks', l[2:])]
             continue
         if l[0] == 'J': periods = int(l[2:]); continue
         if l[0] == 'N': return [('RAM: number of cycles in 3840 crystal clocks: lane, picture, processor, wanted', l[2:])]
@@ -357,6 +377,7 @@ def judge(txt, talk=False):
     if talk: print(f'  characters: the n-th of a line is the n-th byte of the row in the RAM, its attribute the byte after it, both held in step with the screen; left half of a block in the first half of a character. Looks: 32/40 columns {chars[0]}, with attributes {chars[1]}, 64/80 columns {chars[2]}, with attributes {chars[3]}')
     if talk: print(f'  dots: every one looked at is the dot of the font ROM for that letter and line, with underline, blink, small and inverse letters ({dot[0]} and {dot[1]} inverse), or the graphics bits in the RAM ({dot[2]} of two colours, {dot[3]} of four, {dot[4]} of sixteen); the blink phase changes at every second event of the timer')
     if talk: print(f'  R, G, B drivers: right at every look in the picture ({pix[0]}: the palette register of the colour number, worked out as documented from screen byte, attributes and pixels two rises of the dot clock before, or of the address while FFB0-FFBF is on the bus), in blanking ({pix[1]}: black) and in the border ({pix[2]}: FF9A, or green, white, orange, black of the CoCo 1/2 modes); picture 1024 or 1280 crystal clocks of a line, side blanking 336')
+    if talk: print(f'  composite video: the level code is the documented one at every look: greys {comp[0]}, colours {comp[1]} with the phase of their hue, black {comp[2]}, burst {comp[3]} (counts 2 to 7 after sync, phase of hue 3, or the opposite with FF98 D5), sync {comp[4]}, burst in the field sync lines {comp[5]}; monochrome with FF98 D4')
     if talk: print(f'  interrupts: IRQ and FIRQ right each time looked at (not asserted, asserted: {looks[0]}, {looks[1]} and {looks[2]}, {looks[3]}): six events, any enable bits, a read of FF92 clears the IRQ flags and only those, FF93 the FIRQ flags'); print(f'  timer: {periods} periods, each N + 2 clocks: {sum(VAL[0x91, 5] >> l & 1 for l in range(64) if TN[l])} cases on crystal/8, {sum(1 - (VAL[0x91, 5] >> l & 1) for l in range(64) if TN[l])} on the line clock, {TN.count(0)} with N = 0: one interrupt, then stopped'); print(f'  programmed through the data bus from power-on: {len(PROG)} accesses; 91 register latches and 12 SAM bits hold what was written, writes to other addresses, FF22 without FF23 bit 2, and a read change nothing'); print(f'  line of the row right on all {seen} picture lines, {len({tuple(mode(l).values()) for l in rows})} modes and FF9C values'); print(f'  video address: row start right on every line (loaded in the border, one row further at each row end; {carry} times the lost carry of the 40-byte rows), counter rate right for every row length, address at the pins = sum, all 256 refresh rows in 16 lines'); print('  RAM: 243 random processor addresses in each case, mapped by the 16 registers written before (or not: mapper off, page FE fixed); row at RAS and column during CAS right for picture and processor, RAS low 5 clocks, CAS 2 clocks later for 3.5, one picture access every 16 clocks, processor accesses every 32 or 16 (R1) and only for RAM, write enables only for a processor write, the one of the byte'); print('  dot clock pulses per line as documented, the same on every line:', *(f'{n} ({sum(mode(l)["dots"] == n for l in range(64))} cases)' for n in (912, 456, 228, 114)), '; not documented, 1024 or 1280 dots:', *(dots[l][0] for l in range(64) if not mode(l)['dots']))
     if len({v[1] for v in tab.values()}) != 1: return [('the strobe falls at different places of crystal/32', {v[1] for v in tab.values()})]
     d = {n: {v[0] for l, v in tab.items() if NAR(l) == n} for n in (0, 1)}
@@ -394,7 +415,10 @@ BAD['load of the start address lets go before the row step'] = (cells,); BAD['sm
 BAD['two dots of the letter exchanged'] = brk('MUX', 'font86', 6, 10359, lambda p: p[:3] + [at('font86', 'V19836')]); BAD['underline does not blink'] = brk('NAND', 'font86', 4, 16293, lambda p: p[:2] + [p[3]] + p[3:]); BAD['blink at every event'] = brk('TFF', 'font86', 5, 13818, lambda p: p[:3] + [at('font86', 'H12104')])
 BAD['graphics byte always from the first register'] = brk('NAND', 'font86', 3, 17205, lambda p: p[:4] + [at('font86', 'V16344')]); BAD['graphics register cleared in graphics modes'] = brk('NOR', 'font86', 8, 12309, lambda p: [p[0], at('font86', 'V14286'), p[2]]); BAD['four colours moved on by one bit'] = brk('NOR', 'font86', 11, 8425, lambda p: p[:2] + [at('font86', 'V12749')])
 BAD['one palette flip-flop on the other clock phase'] = brk('RFF', 'rgb86', 9, 8536, lambda p: p[:3] + [p[4], p[3], p[5]])
-with ThreadPoolExecutor(17) as ex: R = list(ex.map(run, [cells] + list(BAD.values())))
+VN = set(); VB = lambda n, *a: (VN.add(n), BAD.__setitem__(n, brk(*a))); vat = lambda n: at('video86', n)
+VB('burst with the other phase of the colour clock', 'XOR', 'video86', 12, 5838, lambda p: [p[0], vat('V14312'), p[2]]); VB('hue 12 without the skipped step', 'NAND', 'video86', 10, 4240, lambda p: p[:5] + [vat('H3123')]); VB('delay line: one latch on the wrong half', 'LAT', 'video86', 10, 5531, lambda p: p[:3] + [p[4], p[3], p[5]])
+VB('burst in monochrome too', 'NAND', 'video86', 13, 11006, lambda p: [p[0], p[2], p[2]]); VB('no composite sync during field sync', 'XOR', 'video86', 8, 14998, lambda p: [p[0], p[2], at('row86', 'H10718')]); VB('colour 63 not white', 'NAND', 'video86', 11, 7656, lambda p: [p[0], p[2], p[2], p[3]]); VB('brightest colours swing like the others', 'NAND', 'video86', 13, 8210, lambda p: [p[0], p[1], p[2], vat('H5285')])
+with ThreadPoolExecutor(17) as ex: R = list(ex.map(run, [cells] + list(BAD.values()), [True] + [n in VN for n in BAD]))
 r = judge(R[0], True); print('ok: all 64 cases: line, sync, frame, picture height and load pulse as measured, the same for every power-on state and moment of RESET' if not r else ('FAILS', r[:6])); fail = bool(r)
 for n, t in zip(BAD, R[1:]): w = judge(t); print('broken copy', f'({n})', 'fails, as it should' if w else 'NOT CAUGHT'); fail |= not w
 sys.exit(fail)

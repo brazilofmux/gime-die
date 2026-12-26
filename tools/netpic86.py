@@ -29,7 +29,7 @@ def BUS():                                                              # the pr
         if k is None: continue
         v = [(jobs[l][1].get('v', 0) >> int(k[1]) & 1) if k[0] == 'v' else (jobs[l][1].get('f', 0) >> int(k[3:]) & 1) if k.startswith('sam') else 0 for l in range(3)]; t = t.replace(f'ab[0]={k};', f'ab[0]={sum(x << l for l, x in enumerate(v))}ull;')
     return t
-J['BUS'] = BUS; exec(src[src.index('def code(cells):'):src.index('def run(cells):')], J)
+J['BUS'] = BUS; exec(src[src.index('def code(cells):'):src.index('def run(cells')], J)
 c = J['code'](J['cells'])
 def s(a, b, n=1):
     global c

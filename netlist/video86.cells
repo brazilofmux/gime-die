@@ -1,0 +1,158 @@
+# 1986 GIME (TCC1014 / VC2645QC): composite video and the sync pins, cell by cell. The colour clock's delay line, one gate per hue, burst, composite sync,
+# the three level wires, and the strong drivers of CVIDEO, HSYNC and VSYNC.
+# Rows are the rows of the metal photo. Signals at the right: h0-h3 i0 i1 = the six bits of the colour on the screen (rgb86.cells), n in front = inverse; l0-l7 = delay line, l0n = its inverse;
+# o1-o15 = the gate of each hue; hs vs = sync, on = 1; act = neither sync nor blank; nbon = NOT (burst window and colour); a b c = level wires; tie = the clear of these latches is joined to a supply strip.
+# Read: NOTES.md, "NINETEENTH BLOCK"; routes in "COMPOSITE VIDEO READ", "COMPOSITE VIDEO JOINED TO THE PIN", "HSYNC AND VSYNC FOLLOWED TO THEIR PINS".
+# --- the low four colour bits turned over (h0 to h3 = palette bits 0 to 3 after the border switch, rgb86.cells)
+INV    10  4972 5007                                                    # n0: h0
+INV     9  4626 4661                                                    # n1: h1
+INV    10  3506 3471                                                    # n2: h2
+INV    10  3541 3576                                                    # n3: h3
+# --- the colour clock's delay line: crystal / 8 through eight latches, open on alternate halves of the crystal clock (pa, pb). Clear is tied off
+CKB    11  6610 6262 6473                                               # pa: pb ck
+LAT    11  5912 5982 6087 6122 6156 6191                                # l0: l0n tie pb pa t8
+LAT    11  4236 4307 4413 4447 4481 4517                                # l1: l1n tie pa pb l0
+LAT    11  4098 4028 3923 3888 3854 3817                                # l2: l2n tie pb pa l1
+LAT    10  5531 5458 5355 5321 5287 5251                                # l3: l3n tie pa pb l2
+LAT    10  5564 5636 5740 5775 5809 5845                                # l4: l4n tie pb pa l3
+LAT    10  3121 3191 3297 3332 3366 3402                                # l5: l5n tie pa pb l4
+LAT     9  3474 3404 3299 3264 3230 3194                                # l6: l6n tie pb pa l5
+LAT     9  3824 3752 3648 3613 3579 3543                                # l7: l7n tie pa pb l6
+# --- one gate per hue, two collecting gates, chroma
+NAND   10  4448 4274 4309 4344 4378 4414                                # o1: h0 n1 n2 n3 l2n
+NAND    9  5567 5602 5638 5673 5707 5742                                # o2: n3 n2 h1 n0 l3n
+NAND    9  6369 6405 6441 6474 6510 6545                                # o3: l4n n3 n2 h1 h0
+NAND    9  5255 5079 5114 5148 5184 5219                                # o4: l5n n0 n1 h2 n3
+NAND    9  4311 4137 4171 4206 4242 4277                                # o5: h0 n1 h2 n3 l6n
+NAND    9  4556 4381 4415 4450 4485 4521                                # o6: n0 h1 h2 n3 l7n
+NAND    9  5323 5358 5394 5428 5462 5498                                # o7: n3 h2 h1 h0 l0
+NAND   11  5318 5354 5390 5424 5458 5493                                # o8: l1 h3 n2 n1 n0
+NAND   10  4727 4762 4798 4832 4867 4902                                # o9: l2 h3 n2 n1 h0
+NAND   10  3819 3645 3679 3714 3750 3785                                # o10: n0 h1 n2 h3 l3
+NAND   10  4693 4518 4552 4588 4623 4658                                # o11: h0 h1 n2 h3 l4
+NAND   10  4240 4065 4099 4134 4169 4204                                # o12: n0 n1 h2 h3 l6
+NAND    9  3892 3928 3963 3998 4033 4068                                # o13: l7 h3 h2 n1 h0
+NAND    9  7906 7731 7766 7800 7836 7871                                # o14: n0 h1 h2 h3 l0n
+NAND   10  5879 5913 5949 5983 6018 6053                                # o15: h0 l1n h3 h2 h1
+NAND   11  4551 4586 4620 4655 4691 4725 4760 4795 4830                 # ch1: o8 o9 o10 o8 o11 o12 o14 o15
+NAND    9  5010 4730 4764 4799 4834 4870 4905 4940 4975                 # ch2: o13 o7 o6 o5 o1 o4 o3 o2
+OR     11  5284 5213 5248                                               # chroma: ch2 ch1
+# --- no colour: hue 0, all six bits on, or FF98 D4
+NAND   10  5182 5042 5076 5112 5145                                     # nh0: n0 n1 n2 n3
+NAND   10  7693 7728 7763 7799 7833 7868 7903                           # n63: h0 h1 h2 i1 h3 i0
+NAND   11  7656 7552 7586 7622                                          # grey: n63 nh0 nmono
+INV    13  8281 8246                                                    # ngrey: grey
+INV    13  6603 6638                                                    # nmono: mono
+# --- burst: colour clock, turned over by FF98 D5, inside the window and not in monochrome
+XOR    12  5838 5911 6014                                               # burst: l4n bpi
+NAND   13  11006 10971 11041                                            # nbon: nmono win
+INV    13  7512 7547                                                    # bon: nbon
+# --- composite sync and "not sync, not blank"
+XOR     8  14998 15069 15173                                            # csync: vs hs
+INV    11  8215 8250                                                    # ncsync: csync
+NOR    11  8180 8110 8145                                               # act: blank csync
+INV    13  8000 8036                                                    # ni0: i0
+INV    13  9050 9014                                                    # ni1: i1
+# --- level wire a, seven terms
+NAND   12  7829 7863 7899 7935 7969                                     # a1: i1 i0 act grey
+NAND   13  7407 7372 7443                                               # a2: burst bon
+NAND   12  7374 7409 7446 7481                                          # a3: ncsync nbon blank
+NAND   12  8038 8073 8108 8143                                          # a4: ni1 grey act
+NAND   12  8421 8457 8491 8527 8562                                     # a5: ni0 i1 ngrey act
+NAND   13  8664 8700 8735 8770 8805                                     # a6: i0 ni1 ngrey act
+NAND   12  8176 8212 8248 8282 8317 8352                                # a7: chroma i0 i1 ngrey act
+NAND   12  7549 7584 7619 7654 7688 7723 7759 7794                      # a: a3 a2 a1 a4 a5 a6 a7
+# --- level wire b, five terms
+NAND   14  7999 7893 7928 7964                                          # b1: act grey i0
+NAND   13  7966 7861 7896 7931                                          # b2: act ngrey i1
+NAND   13  9084 9119 9154 9189 9224                                     # b3: ni0 ni1 ngrey act
+NAND   14  7824 7684 7718 7754 7788                                     # b4: grey act ni0 i1
+NAND   14  8871 8696 8731 8767 8802 8837                                # b: nbon b1 b3 b2 b4
+# --- level wire c, three terms
+NAND   13  8455 8351 8385 8420                                          # c1: act grey i1
+NAND   13  8210 8105 8140 8175                                          # c2: act i1 i0
+NAND   13  8839 8874 8910 8945                                          # c3: chroma ngrey act
+NAND   13  8596 8490 8525 8561                                          # c: c1 c2 c3
+# --- pin drivers: the three resistors of the CVIDEO pin, HSYNC and VSYNC
+INV     8  19286 19181                                                  # pa_top: a
+INV     0  15300 15194                                                  # pb_mid: b
+INV     5  14027 13922                                                  # pc_bot: c
+BUF     7  20893 20788                                                  # HSYNC: hs
+BUF     5  16536 16432                                                  # VSYNC: vs
+# --- one signal on several traced wires: joints by eye or by the routes in NOTES.md
+join V14557 H7731 H4973                                                                              # n0
+join V14590 H7726 H4067 H4137 H5915_2                                                                # h0
+join V13710 H5149                                                                                    # n1
+join V14784 H4664                                                                                    # h1
+join V13677 H6475 H3718 H4347 H4591                                                                  # n2
+join V14331 H7804 H4454 H4210                                                                        # h2
+join V13844 H7836 H3963 H3580                                                                        # h3
+join V13510 V15042 H6156 H5810                                                                       # pa
+join V13379 H3264 H3579 H4481 H5287                                                                  # pb
+join V13248 H5497 H5499                                                                              # l0
+join V14366 H6402                                                                                    # l0n
+join V12662 H6265                                                                                    # t8
+join V12787 H4237                                                                                    # l1
+join V13441 H5252                                                                                    # l2
+join H6406 H5635 H5911                                                                               # l4n
+join H3123 H3196 H3194                                                                               # l5
+join V14855 H5079                                                                                    # l5n
+join V14280 H3474                                                                                    # l6
+join H3928 H3823                                                                                     # l7
+join V15038 H4942 H6370                                                                              # o3
+join H4905 H5255                                                                                     # o4
+join V15042_2 H4313                                                                                  # o5
+join V15416_2 H4800                                                                                  # o6
+join V12760 H4586 H4586_2 H5318                                                                      # o8
+join H4728 H4622 H4727                                                                               # o9
+join H4692 H4694                                                                                     # o11
+join V14275 H7908                                                                                    # o14
+join V13580 H5879 H5951                                                                              # o15
+join V12729 H4551 H5250                                                                              # ch1
+join V10229 H7940                                                                                    # i1
+join H8176 H8037_2 H8039                                                                             # i0
+join H7685 H7658 H8106                                                                               # grey
+join V11154 V12191 H6604                                                                             # nmono
+join V11548 H8771_3                                                                                  # ngrey
+join V10316 H6641                                                                                    # mono
+join V11648 H5840                                                                                    # burst
+join H6014 H6016                                                                                     # bpi
+join V9794 H7550 H7445 H7446                                                                         # nbon
+join H7443 H7511 H7512                                                                               # bon
+join V16071 H8392 H14999                                                                             # csync
+join V19349 H15069_2                                                                                 # vs
+join H8351 H8182 H7719                                                                               # act
+join H7481 H8112                                                                                     # blank
+join H7655 H7827                                                                                     # a1
+join H7619_2 H7620                                                                                   # a2
+join V15750 V12075                                                                                   # a
+join V24648 V8411 H8873_2                                                                            # b
+join V19848 H8806                                                                                    # c
+join H19254_2 H19289                                                                                 # pa_top
+join H14029 H14027                                                                                   # pc_bot
+join V19743 H16536                                                                                   # VSYNC
+# --- pins where the tracer has several wires as one. Vias at the row ends tell them apart (x of the wire: NOTES.md)
+pin 11 6087 Wtie               # tie
+pin 11 4413 Wtie               # tie
+pin 11 3923 Wtie               # tie
+pin 10 5355 Wtie               # tie
+pin 10 5740 Wtie               # tie
+pin 10 3297 Wtie               # tie
+pin 9 3299 Wtie                # tie
+pin 9 3648 Wtie                # tie
+pin 9 3892 Wo13                # o13
+pin 10 5913 V14590             # h0
+pin 9 5010 H5215               # ch2
+pin 9 4730 Wo13                # o13
+pin 11 5284 H5285              # chroma
+pin 10 7763 V14784             # h1
+pin 8 15173 H15175             # hs
+pin 11 8250 V16071             # csync
+pin 12 7374 H7374              # a3
+pin 12 8176 H7795              # a7
+pin 12 8212 H5285              # chroma
+pin 12 7549 V15750             # a
+pin 12 7584 H7374              # a3
+pin 12 7794 H7795              # a7
+pin 13 8874 H5285              # chroma
+pin 7 20788 H15175             # hs

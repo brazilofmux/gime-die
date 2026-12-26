@@ -2752,7 +2752,7 @@ Read with the tracer, checked on the metal and transistor photos. `verilog/gime_
 - **Hue = colour bits D3-D0.** Fifteen five-input NANDs, each with four colour bits and one phase wire. Hues 1-11 are 11-21 half steps late (h + 10), hues 12-15 are 23-26 (h + 11). **One step of the 16 is skipped, between hues 11 and 12.** Two wide NANDs collect them, then a cell at c11 5191; its output is V 12254.
 - **No colour** (c11 7563, V 12281): hue 0, colour 63 (six-input NAND c10 7697, so it detects all ones), or FF98 D4.
 - **FF98 D4 = monochrome, confirmed by use.** Latch 90 -> inverter c13 6616 -> V 11154 -> V 12191. It stops both the colour and the burst.
-- **Burst:** c12 5783 takes the phase wire V 13276 (hue 11's; the inverse is hue 3's) and FF98 D5 (latch 89), so D5 = burst phase invert as documented. Whether D5 = 0 gives hue 3 or hue 11 is not read (inversions of that cell); by use it is hue 3, see "COMPOSITE VIDEO IS JOINED". Hue 3 fits a CoCo 3: yellow, which is close to the burst phase, is hue 4. The window comes on V 9933 from low in the chip, not followed.
+- **Burst:** c12 5783 takes the phase wire V 13276 (hue 11's; the inverse is hue 3's) and FF98 D5 (latch 89), so D5 = burst phase invert as documented. Whether D5 = 0 gives hue 3 or hue 11 was not read at first (**READ since: hue 3, see "NINETEENTH BLOCK"**); by use it is hue 3, see "COMPOSITE VIDEO IS JOINED". Hue 3 fits a CoCo 3: yellow, which is close to the burst phase, is hue 4. The window comes on V 9933 from low in the chip, not followed.
 - **Three outputs** a (c12 7563, V 12073), b (c14 8708, V 7305), c (c13 8490 / 8594, V 10908), each an OR of products. As a code {c,a,b}:
 
 | | code |
@@ -5217,6 +5217,18 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **New cell kind in `tools/extract86.py`:** XOR (column 4 20836; XOR rather than XNOR by use, see `gime_textcolor.v`).
 - **Two wires taken as one by the tracer** (each looked at, or told apart by the vias at the row ends): row 19114 at column 7 (A3 ends at a via left of the cell, "left half" comes from the right); row 9022 at column 9 (row counter bit 1 ends at x 15022, palette data begins at 15055); x 14507 (CSS, no via on row 12443; the FF99 strobe is at x 14607); x 16605 row 8853; x 17749 row 15906 / 15942; x 15877 and x 15621, each several wires. All are `pin` lines in the cells file.
 - **Outside still:** the fetch registers, font, text and graphics shifters, half of the character: the next block.
+
+## NINETEENTH BLOCK OF THE NETLIST, 1986: COMPOSITE VIDEO AND THE SYNC PINS; WHICH BURST PHASE FF98 D5 GIVES IS READ (2026-12-25)
+`netlist/video86.*`, 66 cells: the colour clock's delay line with its clock buffer, one gate per hue, the "no colour" gates, burst, composite sync, the three level wires a b c, the strong drivers of CVIDEO, HSYNC and VSYNC.
+- **`check_video86.py`:** eight latches in a row, open on alternate halves of the crystal clock; all gates equal to `gime_composite.v` and `gime_syncout` for all inputs; 23 broken copies fail.
+- **`check_joined86.py`: nineteen blocks, 1293 cells.** The level code at the drivers is the documented one at every look: greys, all hues with their phase, black, burst, sync, monochrome. 7 new broken copies fail (75 in all). This block settles by itself after the rest, since no other cell reads it; the run gives the same output either way.
+- **SOLVED, the burst cell column 12 5776 (was: "inversions of that cell not read").** It is the same drawing as the composite sync gate 8 14968, an XOR, contact for contact. By that match its inputs are rows **5911 and 6014**; rows 5874 and 5944 only pass over.
+  - 5911 -> x 12755 -> 5774 over column 11 -> x 13276 -> 5636 = the INVERSE output of latch 10 5564, the wire of hue 3 (6405). 6014 -> 6115 = the true output of FF98 D5's latch.
+  - So **FF98 D5 = 0 puts the burst on hue 3, by the wires.** It was set by use before (Luc Dion's TV photo); both agree.
+- **The burst also comes in the four lines of field sync.** Its gate takes only the window and the monochrome bit. There the code is 1 / 3 for ten colour cycles in place of sync's 0. Read, not measured: a scope on CVIDEO would show it.
+- **The collecting gates:** NAND8 column 9 5010 takes hues 1-7 and 13, NAND8 column 11 4551 takes 8-12, 14, 15; its spare input 4586 doubles hue 8.
+- **Tracks with two wires, by eye:** x 12695 / 12254 (blanking; chroma), x 11645 (chroma below 8199, colour term a7 above), x 17281 (timer reset ends at 15137, HSYNC starts at 15172), x 15284 at column 9 4729-5013 (metal of the cell itself, no wire).
+- **Still outside:** reading registers back, the processor's RAM byte, the test gates of FF91 D1 and D2.
 
 ## EIGHTEENTH BLOCK OF THE NETLIST, 1986: LETTERS, TEXT AND GRAPHICS SHIFT REGISTERS; THE CELLS DRAW A PICTURE (2026-12-25)
 `netlist/font86.*`, 98 cells: the letter for the font ROM, inverse letters, the text shift register, underline and blink, the graphics byte switch, the graphics shift register. 17 flip-flops.
