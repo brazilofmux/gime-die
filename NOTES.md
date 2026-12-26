@@ -5166,7 +5166,7 @@ Followed on the metal photo from the event and the enable latch to the clock pin
   - 21602 = A17: 21220 over 16 -> 21225 over 15 -> x 8927.
   - 21636 = A18: x 6540 -> via (6535,21184), missed by the tracer -> 21186 over 16 -> 21190 over 15 and 14 -> 21192 over 13 -> 20844.
 - **NEW: the driver of "page FF" for the register decoders** is the strong inverter 17 20738-20894 (two fingers): in 20797 (x 5260, the "not page FF" wire), out 20869 -> x 5508 -> x 7680. Row 20833 in the middle of the cell is Z8's wire and only passes.
-- **NOT A0's input at 13 15951 is A0,** on x 9838; the tracer had joined it to "not page FF" (14 15948), which ends on the next track.
+- **Input 15951 of the register decoder NAND 13 15915 is A0,** on x 9838; the tracer had joined it to "not page FF" (14 15948), which ends on the next track.
 - **Two wires in one track:** x 12106 (NOT R/W above, data bit D7 below 9330); x 12555 (A15 above, mapped A16 below 16873); x 14633 (break at 16597-16612); mapped A13 (9 15935) and data bit D0.
 - **By eye:** 20 joints and the pins in the cells file, and 10 wires to the other blocks.
 - **Outside now:** only the crystal, RESET, TEST and the processor. A few inverted address branches to the register decoders are still given from outside.
