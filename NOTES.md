@@ -5218,6 +5218,18 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **Two wires taken as one by the tracer** (each looked at, or told apart by the vias at the row ends): row 19114 at column 7 (A3 ends at a via left of the cell, "left half" comes from the right); row 9022 at column 9 (row counter bit 1 ends at x 15022, palette data begins at 15055); x 14507 (CSS, no via on row 12443; the FF99 strobe is at x 14607); x 16605 row 8853; x 17749 row 15906 / 15942; x 15877 and x 15621, each several wires. All are `pin` lines in the cells file.
 - **Outside still:** the fetch registers, font, text and graphics shifters, half of the character: the next block.
 
+## EIGHTEENTH BLOCK OF THE NETLIST, 1986: LETTERS, TEXT AND GRAPHICS SHIFT REGISTERS; THE CELLS DRAW A PICTURE (2026-12-25)
+`netlist/font86.*`, 98 cells: the letter for the font ROM, inverse letters, the text shift register, underline and blink, the graphics byte switch, the graphics shift register. 17 flip-flops.
+- **`check_font86.py`:** clocks, clears and data of every flip-flop; all gates equal to `gime_oldfont.v`, `gime_textshift.v`, `gime_textpixel.v`, `gime_blink.v`, `gime_gfx.v` and `gime_bytesel` for all inputs; 21 broken copies fail.
+- **`check_joined86.py`: eighteen blocks, 1227 cells. Nothing between the RAM and the RGB pin drivers is random any more.** The font ROM is a model like the RAM (a scrambled function of its address). 7.1 million dots looked at, all as documented: letters with underline, blink, small and inverse letters; graphics of 2, 4 and 16 colours. The blink phase changes at every second timer event. 10 new broken copies fail (68 in all). Not judged: 32, 40, 1024 and 1280 pixels per line, for which there is no dot clock.
+- **`tools/netpic86.py`** draws the three screens of `demo86.py` with these cells: `share/gime86_netlist.png`. Programmed over the data bus from power-on. Not cells: RAM, font ROM, the mapper and palette memories.
+- **Text and graphics start at the same moment,** 23 crystal clocks after the picture start strobe ends.
+- **SOLVED, the clear of the graphics register (V 13639, was "source not traced"):** NOR2 column 8 12309 of NOT graphics (inverter 14929, V 16609) and reset -> 12307 -> V 15510 (missed by the tracer from 10945 to 12307) -> 10943 over column 9. So the register is held at 0 whenever no graphics mode is on. `gime86_top.v` corrected; no dot changes by it.
+- **SOLVED, its clock:** the dot clock V 13804 on row 8602 of column 10. Row 8567 beside it is NOT R/W passing over.
+- **The test bit FF91 D1 (E1) reaches all seven text flip-flops, not three:** V 17615 (9088-12174) is joined to V 16043 at row 12169 and enables four more drivers, column 7 9100, 9727, 10950, 11997. As on the 1987. Their data wires are not followed yet.
+- **The race at the first picture line** ("A RACE at the first picture line") shows in this run too: without delays the first text row is skipped when FF9C = $0F. The check had taken that for right. Now the load of the start address holds half a crystal clock longer, the order estimated from the wires and seen on real machines, and the check asks for it.
+- **Still outside:** composite video and sync pins, reading registers back, the processor's RAM byte.
+
 ## SEVENTEENTH BLOCK OF THE NETLIST, 1986: THE FETCH OF SCREEN MEMORY (2026-12-25)
 `netlist/fetch86.*`, 87 cells: the gates that pick the 16-clock slots, the clocks of the two screen registers (first byte at the strobe, second at p), the load pulse, the second stage (character on the screen and its attribute) and the left / right half of a semigraphics block. 32 latches, one flip-flop.
 - **`check_fetch86.py`:** clocks, clear and data of every latch; all gates equal to `gime_fetch.v`, `gime_load.v`, `gime_semiside.v` and the strobe and p of `gime86_top.v` for all inputs; 14 broken copies fail.
@@ -5236,3 +5248,4 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **Measured in the model:** from HSYNC falling to the next fetch 1.36 cycles before, 3.36 now, on every line looked at. A pin that falls after Q did, in the last quarter of the cycle, waits one cycle more than that: this may be the test that is still one cycle off. Not confirmed.
 - **Applies to all interrupts,** not only SYNC: an instruction starts an interrupt if the pin was low two cycles before (it was one).
 - BASIC boots on both chips as before; NitrOS-9 Level 2 on the 1987.
+- **Agrees with real chips (Luc Dion, Discord, 2026-12-25; the interrupt section of the gime-measurements README):** on real 6809s in a 1986 and a 1987 CoCo 3, SYNC wakes 4 cycles after the edge, and a normal instruction takes the interrupt if it ends at least 2 cycles after it. The same at both speeds.

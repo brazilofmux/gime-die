@@ -9,7 +9,7 @@ module gime_gfxnext (
     input  wire [7:0] d,       // screen byte, d[7] = leftmost pixel
     input  wire cres1,         // from gime_mode
     input  wire attr_en,       // from gime_mode; in graphics this is CRES0
-    input  wire shift,         // 1 = shift, 0 = load. H 8988, V 13184. Its source is not traced
+    input  wire shift,         // 1 = shift, 0 = load. H 8988, V 13184: column 8 inverter 9062 behind the load signal
     input  wire fill,          // V 16344, enters q[7] behind the byte; not named
     output wire [7:0] next
 );
@@ -44,8 +44,8 @@ endmodule
 // The register itself. Flip-flop outputs: q[0] column 11 row 11985, q[1] column 11 9788, q[2] column 11 10347,
 // q[3] column 11 11080, q[4] column 10 9161, q[5] column 10 9717, q[6] column 10 9893, q[7] column 9 11150.
 module gime_gfxshift (
-    input  wire clk,           // V 13364/13572 pair, from the column 10 inverters 8637 and 8567. Which clock drives them is not traced
-    input  wire clear_n,       // V 13633, one clear for all eight; its source is not traced
+    input  wire clk,           // V 13364/13572 pair, column 10 8637 and 8427, from row 8602 = V 13804, the dot clock
+    input  wire clear_n,       // V 13633, one clear for all eight: NOR2 column 8 12309 of NOT graphics (column 8 14929) and reset, so 0 all the time outside the graphics modes
     input  wire [7:0] d,
     input  wire cres1, attr_en, shift, fill,
     output reg  [7:0] q

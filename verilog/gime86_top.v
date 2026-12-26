@@ -145,7 +145,7 @@ module gime86_top #(parameter HB = 2, parameter LATE = 1) (
 
     // ---- graphics
     wire [7:0] gd, q; wire gsel; gime_bytesel bs (.n1(n1), .hres(hres), .gfx(graphics), .first(first), .third(third), .sel(gsel), .d(gd));
-    gime_gfxshift gs (.clk(dot), .clear_n(~rst), .d(gd), .cres1(cres1), .attr_en(attr_en), .shift(~load), .fill(1'b0), .q(q));
+    gime_gfxshift gs (.clk(dot), .clear_n(~rst & graphics), .d(gd), .cres1(cres1), .attr_en(attr_en), .shift(~load), .fill(1'b0), .q(q));
     wire g0; wire [1:0] g1; wire g2, g3;
     gime_gfxcolor gc (.q(q[3:0]), .graphics(graphics), .coco3(coco3), .cres1(cres1), .attr_en(attr_en), .gfx0_n(g0), .gfx1_n(g1), .gfx2_n(g2), .gfx3_n(g3));
 

@@ -1,0 +1,263 @@
+# 1986 GIME (TCC1014 / VC2645QC): from the screen byte to the dot, cell by cell. The letter for the font ROM, inverse letters, the text shift register,
+# underline and blink, and the graphics byte switch with its shift register.
+# Rows are the rows of the metal photo. Signals at the right: f t = first and third register behind the RAM pins, r a = character and attribute on the screen (all in fetch86.cells);
+# n in front = inverse; p0-p4 = dots of the font ROM, p4 the left one; s0-s6 = text shift register, s6 the dot shown; q0-q7 = graphics register; tb = FF91 D1, a test bit.
+# MUX: the first input at select 0. MUX4: data for (sa, sb) = 11, 01, 10, 00. Read: NOTES.md, "EIGHTEENTH BLOCK"; routes in "THE 1986 TEXT PATH", "THE TEXT SHIFT REGISTER ARE READ", "Graphics pixels".
+# --- screen byte to letter of the font: bits 6 and 5 (bits 4 to 0 go straight from the third register to the ROM)
+NAND    7  15419 15385 15455                                            # fa: co3 t6
+NAND    7  15594 15628 15664 15699                                      # fb: old ag t6
+NAND    8  17927 17963 17998 18033                                      # fc: old txt nt5
+NAND    6  14793 14828 14864 14899                                      # font6: fc fb fa
+NAND    6  20894 20720 20754 20789 20824 20859                          # low: nt5 nt6 gm0 txt old
+NAND    7  17686 17651 17721                                            # font5: low nt5
+# --- inverse letters
+INV     6  21452 21487                                                  # gm1: ngm1
+INV     6  21138 21174                                                  # nr5: r5
+INV     6  21661 21697                                                  # nr6: r6
+NAND    6  20928 20964 21000 21033 21068 21104                          # i0: old txt gm1 ngm0 nr6
+NAND    5  21358 21147 21183 21218 21253 21287 21323                    # i1: old gm1 txt gm0 nr6 r5
+NAND    6  21208 21243 21279 21314 21347 21382 21418                    # i2: nr5 nr6 gm0 txt ngm1 old
+NAND    5  21566 21601 21637 21672 21707                                # i3: old txt ngm1 r6
+NAND    5  21391 21426 21462 21498 21532                                # inv: i1 i0 i2 i3
+# --- text shift register: clock pair, clear (rows 8 to 15 of a letter are blank), load (also while the test bit FF91 D1 is on), five switches, seven flip-flops
+CKB     8  12030 11994 12065                                            # ph1: ph2 dot
+INV     8  12414 12450                                                  # rstb: rst
+NOR     8  11820 11855 11890                                            # tclr: row3 rstb
+OR      8  12134 12169 12204                                            # tld: tb load
+MUX     8  10181 10005 10145 10040                                      # d1: tld s0 p0
+MUX     6  10359 10184 10325 10218                                      # d2: tld s1 p1
+MUX     6  9695 9871 9730 9836                                          # d3: tld s2 p2
+MUX     6  10115 9940 10080 9974                                        # d4: tld s3 p3
+MUX     7  10811 10636 10777 10671                                      # d5: tld s4 p4
+MUX     8  11611 11785 11646 11751                                      # d6: tld s5 zero
+RFF     8  9796 9725 9519 9447 9376 9306                                # s0n: s0 tclr ph1 ph2 zero
+RFF     8  10703 10634 10424 10354 10283 10215                          # s1n: s1 tclr ph1 ph2 d1
+RFF     7  9727 9799 10007 10077 10148 10216                            # s2n: s2 tclr ph1 ph2 d2
+RFF     7  9100 9170 9378 9448 9518 9587                                # s3n: s3 tclr ph1 ph2 d3
+RFF     7  11997 11929 11718 11649 11578 11509                          # s4n: s4 tclr ph1 ph2 d4
+RFF     8  11367 11298 11089 11019 10947 10879                          # s5n: s5 tclr ph1 ph2 d5
+RFF     7  10950 11019 11230 11300 11370 11439                          # s6n: s6 tclr ph1 ph2 d6
+# --- the text pixel: letter dot or underline, each with its blink; attributes off = the dot alone
+NAND    3  16890 16785 16819 16855                                      # x1: na7 s6 cr0
+NAND    4  15877 15912 15947 15983 16019                                # x2: s6 cr0 blink a7
+NAND    4  17133 17098 17168                                            # x3: s6 noat
+NAND    3  16470 16330 16365 16401 16434                                # u1: na7 a6 under cr0
+NAND    4  16293 16119 16153 16189 16223 16259                          # u2: under blink a6 a7 cr0
+NAND    4  17063 16888 16922 16959 16992 17028                          # fg: x1 x2 u1 x3 u2
+# --- blink: two halvings of the timer's event
+TFF     5  13050 12981 12773 12527                                      # bk0n: bk0 rst tev
+TFF     5  13818 13747 13538 13295                                      # blink: bk1 rst bk0n
+# --- graphics: byte of the first or the third register
+NAND    3  17205 17240 17275 17310 17345                                # sel3: gfx h1 h2 nn1
+MUX     5  17375 17550 17410 17516                                      # g0: sel3 t0 f0
+MUX     4  18041 18215 18075 18180                                      # g1: sel3 t1 f1
+MUX     7  17825 17999 17859 17965                                      # g2: sel3 t2 f2
+MUX     6  16188 16363 16224 16328                                      # g3: sel3 t3 f3
+MUX     7  17093 17268 17128 17233                                      # g4: sel3 t4 f4
+MUX     7  18033 18208 18069 18175                                      # g5: sel3 t5 f5
+MUX     6  16677 16852 16712 16817                                      # g6: sel3 t6 f6
+MUX     6  16433 16607 16467 16573                                      # g7: sel3 t7 f7
+# --- graphics: colours per pixel (CRES1, CRES0), shift or load
+INV    11  9507 9541                                                    # ncr1: cr1
+INV    11  8530 8565                                                    # nc0: cr0
+NOR    11  8948 8982 9019                                               # two: cr1 cr0
+NOR    11  8425 8459 8496                                               # four: cr1 nc0
+NOR    11  9437 9367 9401                                               # sixt: cr0 ncr1
+INV     8  9062 9100                                                    # shift: load
+OR     11  8808 8843 8878                                               # sa: shift cr0
+OR     12  8701 8735 8770                                               # sb: cr1 shift
+# --- graphics: the byte moved on by 1, 2 or 4
+NAND   10  10695 10661 10731                                            # m0a: sixt q4
+NAND   10  11463 11428 11497                                            # m0b: four q2
+NAND   10  11741 11707 11777                                            # m0c: two q1
+NAND   10  11638 11533 11566 11603                                      # m0: m0a m0b m0c
+NAND   10  10939 10905 10975                                            # m1a: sixt q5
+NAND   10  11044 11009 11079                                            # m1b: q3 four
+NAND   10  11183 11149 11218                                            # m1c: two q2
+NAND   10  11358 11254 11288 11323                                      # m1: m1a m1b m1c
+NAND   10  10556 10521 10591                                            # m2a: q6 sixt
+NAND    9  12234 12199 12269                                            # m2b: q4 four
+NAND    9  12373 12339 12409                                            # m2c: two q3
+NAND    9  12584 12479 12513 12549                                      # m2: m2a m2b m2c
+NAND    9  11500 11466 11535                                            # m3a: sixt q7
+NAND   10  10800 10766 10835                                            # m3b: four q5
+NAND    9  11639 11605 11675                                            # m3c: two q4
+NAND    9  11291 11326 11362 11396                                      # m3: m3c m3b m3a
+NAND   11  7866 7831 7901                                               # m4a: four q6
+NAND   11  7203 7168 7238                                               # m4b: two q5
+NAND   11  7343 7308 7377                                               # m4: m4b m4a
+NAND   10  8323 8288 8358                                               # m5a: four q7
+NAND   11  8320 8284 8355                                               # m5b: q6 two
+NAND   10  8218 8183 8253                                               # m5: m5b m5a
+AND    10  10485 10381 10451                                            # m6: two q7
+# --- graphics: what goes into each flip-flop: moved on, or the byte in one of three patterns
+MUX4   10  11882 12196 11811 12162 12092 12057 12021                    # e0: sa sb m0 g4 g6 g7
+MUX4   10  12581 12267 12651 12301 12371 12406 12440                    # e1: sa sb m1 g5 g7 g6
+MUX4    9  13108 13421 13037 13387 13316 13281 13246                    # e2: sa sb m2 g6 g4 g5
+MUX4    9  13806 13491 13876 13525 13597 13629 13666                    # e3: sa sb m3 g7 g5 g4
+MUX4    9  9861 9546 9930 9580 9652 9687 9723                           # e4: sa sb m4 g0 g2 g3
+MUX4    9  10594 10279 10663 10313 10385 10420 10456                    # e5: sa sb m5 g1 g3 g2
+MUX4    9  12059 11745 12129 11779 11850 11885 11921                    # e6: sa sb m6 g2 g0 g1
+MUX4    9  9163 9477 9093 9443 9372 9337 9302                           # e7: sa sb zero g3 g1 g0
+# --- graphics: clock pair, clear (all the time while there is no graphics mode) and eight flip-flops; the pixel is q0 to q3
+INV     8  14929 14964                                                  # ngfx: gfx
+NOR     8  12309 12343 12380                                            # grst: ngfx rstb
+CKB    10  8637 8427 8602                                               # gp1: gp2 dot
+RFF    11  12055 11985 11777 11705 11634 11566                          # q0n: q0 grst gp1 gp2 e0
+RFF    11  9717 9787 9995 10066 10139 10205                             # q1n: q1 grst gp1 gp2 e1
+RFF    11  10277 10345 10554 10624 10698 10763                          # q2n: q2 grst gp1 gp2 e2
+RFF    11  11007 11078 11286 11357 11431 11496                          # q3n: q3 grst gp1 gp2 e3
+RFF    10  9230 9159 8950 8881 8811 8741                                # q4n: q4 grst gp1 gp2 e4
+RFF    10  9788 9718 9509 9439 9368 9298                                # q5n: q5 grst gp1 gp2 e5
+RFF    10  9823 9893 10102 10172 10243 10311                            # q6n: q6 grst gp1 gp2 e6
+RFF     9  11221 11152 10941 10872 10802 10732                          # q7n: q7 grst gp1 gp2 e7
+# --- one signal on several traced wires: joints by eye or by the routes in NOTES.md
+join V18701 H16991                                                                                   # t6
+join V15877 V18235 H21602                                                                            # old
+join V18390 H17927                                                                                   # fc
+join V17062 H21349 H21223 H21348 H21000 H17998                                                       # txt
+join V18477 H17719 H18034 H20720                                                                     # nt5
+join V18448 H20894 H17651                                                                            # low
+join V19369 H20789                                                                                   # gm0
+join H21035 H21451 H21041                                                                            # gm1
+join H21679 H21488 H21383                                                                            # ngm1
+join H21138 H21243_2 H21243                                                                          # nr5
+join H21324 H21174 H21173                                                                            # r5
+join H21279 V19223_2 H21104 H21660                                                                   # nr6
+join H20930 H20927_2                                                                                 # i0
+join H21358 H21426                                                                                   # i1
+join H21533_2 H21566_2 H21566_3                                                                      # i3
+join H20769_3 H21396                                                                                 # inv
+join V17761 H9448 H9449 H11299 H10078 H11649                                                         # ph1
+join V17140 H9520 H11373                                                                             # ph2
+join V13804 V15988 V17139                                                                            # dot
+join V20591 V15637 H13541 H12453                                                                     # rst
+join V17332 H11720                                                                                   # tclr
+join V17109 H10637 H9870 H9942                                                                       # tld
+join H10215 H10181                                                                                   # d1
+join H10218 H10360_2                                                                                 # d2
+join H10325 H10635 H10325_2                                                                          # s1
+join V19364 H10217                                                                                   # p1
+join V19836 H9837                                                                                    # p2
+join V19770 H9973                                                                                    # p3
+join H11612 H11611                                                                                   # d6
+join V16344 H9444 H9308 H11752                                                                       # zero
+join H17099 H11025                                                                                   # s6
+join H16890 H16889                                                                                   # x1
+join V22551 V20512 V12689 H9544 H16440 H8879                                                         # cr0
+join V20908 H13820                                                                                   # blink
+join V21464 H16298                                                                                   # u2
+join V20422 H17065                                                                                   # fg
+join V20311_3 H13295 H13050                                                                          # bk0n
+join H12982 H12981                                                                                   # bk0
+join H13753_2 H13753                                                                                 # bk1
+join V18577 V21883 H18217                                                                            # sel3
+join V14286 V23501                                                                                   # gfx
+join V19442 V15432                                                                                   # g0
+join H18464_2 H17517_2                                                                               # f0
+join V20779 H10385 H11921 H9337 H18042                                                               # g1
+join V21616 V20268                                                                                   # t1
+join V22318 H18185                                                                                   # f1
+join V17447 H11853 H10456 H9687                                                                      # g2
+join V18860 H9371_2 H9723 H10420                                                                     # g3
+join V22558 H16223_2                                                                                 # t3
+join H16329 H16330_2                                                                                 # f3
+join V17099 H13676 H12090 H13281_2 H13283                                                            # g4
+join V18209 H13325 H12438_2                                                                          # g6
+join H16819_2 H16819_3                                                                               # f6
+join V18454 H13598                                                                                   # g7
+join H16676 H16781                                                                                   # t7
+join H16780 H16575                                                                                   # f7
+join H9402 H9508 H9507                                                                               # ncr1
+join V12749 H8737 H8461 H8984                                                                        # cr1
+join V13605 H8948 H8358 H10382 H11153                                                                # two
+join V13537 V14647 H11429 H11083                                                                     # four
+join H8771 H8988 H9062                                                                               # shift
+join V13400 H13421 H13493 H10281 H13423_2                                                            # sa
+join V13241 H9721                                                                                    # q5
+join H10628 H11187                                                                                   # m1c
+join V13469 H9896                                                                                    # q6
+join H12235 H12514                                                                                   # m2b
+join V14935 H13388                                                                                   # m2
+join H11396 H11501_2 H11398 H11504                                                                   # m3a
+join V14711 H10450_2 H11151                                                                          # q7
+join H11361_2 H11363                                                                                 # m3b
+join H11326 H11326_2 H11641                                                                          # m3c
+join H7309 H7202 H7204                                                                               # m4b
+join V14945 H7450 H9582_2                                                                            # m4
+join V14779 H10316                                                                                   # m5
+join V14775 H11778 H11781                                                                            # m6
+join V14321 H13637 H13247                                                                            # g5
+join V15031 H10733_2                                                                                 # e7
+join V16609 H14929_2                                                                                 # ngfx
+join V13639 H9581 H12308 H8953 H10943                                                                # grst
+join V13572 H10802_3                                                                                 # gp2
+join V13367 V14810 H8881_2 H10873 H9439_2                                                            # gp1
+# --- pins where the tracer has several wires as one. Vias at the row ends tell them apart (x of the wire: NOTES.md)
+pin 6 21138 H21138             # nr5
+pin 5 21323 H21324             # r5
+pin 8 12169 V16043             # tb
+pin 6 9695 H9696_2             # d3
+pin 6 9730 H9730               # s2
+pin 6 10115 H10115_2           # d4
+pin 6 10080 H10081             # s3
+pin 8 9796 Ws0n                # s0n
+pin 8 10703 Ws1n               # s1n
+pin 7 9727 Ws2n                # s2n
+pin 7 9799 H9730               # s2
+pin 7 9100 Ws3n                # s3n
+pin 7 9170 H10081              # s3
+pin 7 9587 H9696_2             # d3
+pin 7 11997 Ws4n               # s4n
+pin 7 11509 H10115_2           # d4
+pin 8 11367 Ws5n               # s5n
+pin 8 11019 V17761             # ph1
+pin 7 10950 Ws6n               # s6n
+pin 7 11019 H17099             # s6
+pin 7 11439 H11612             # d6
+pin 4 15912 H17099             # s6
+pin 4 16019 Wa7                # a7
+pin 4 17133 H17133             # x3
+pin 4 17098 H17099             # s6
+pin 3 16470 Wu1                # u1
+pin 3 16401 Wunder             # under
+pin 4 16119 Wunder             # under
+pin 4 16223 Wa7                # a7
+pin 4 16959 Wu1                # u1
+pin 4 16992 H17133             # x3
+pin 5 17550 V18577             # sel3
+pin 7 17859 Wt2                # t2
+pin 7 18033 V14321             # g5
+pin 7 18069 Wt5                # t5
+pin 11 9437 H10594             # sixt
+pin 10 10661 H10594            # sixt
+pin 10 11497 V13801            # q2
+pin 10 11566 H11466            # m0b
+pin 10 10905 H10594            # sixt
+pin 10 11009 H11080            # q3
+pin 10 11323 H10628            # m1c
+pin 10 10591 H10594            # sixt
+pin 9 12409 H11080             # q3
+pin 9 11466 H10594             # sixt
+pin 9 11291 H13526             # m3
+pin 11 7901 V13469             # q6
+pin 10 8323 Wm5a               # m5a
+pin 11 8320 H8185              # m5b
+pin 10 8253 Wm5a               # m5a
+pin 10 11882 We0               # e0
+pin 10 12057 V18209            # g6
+pin 10 12021 V18454            # g7
+pin 10 12581 We1               # e1
+pin 10 12406 V18454            # g7
+pin 10 12440 V18209            # g6
+pin 9 13316 V18209             # g6
+pin 9 13525 H13526             # m3
+pin 9 13666 V17099             # g4
+pin 9 10594 We5                # e5
+pin 9 12059 We6                # e6
+pin 10 8637 V13367             # gp1
+pin 11 11566 We0               # e0
+pin 11 9717 Wq1n               # q1n
+pin 11 10205 We1               # e1
+pin 10 9298 We5                # e5
+pin 10 10311 We6               # e6
