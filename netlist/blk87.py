@@ -40,6 +40,7 @@ def expr(k,a,o):                               # value of output o of a cell wit
     if k=='N87_GRP': return '~('+('~' if o<2 else '')+a[5]+' & '+('~' if o%2==0 else '')+a[4]+')'              # A2, A3 -> group of four numbers: gime87_group
     if k=='N87_NUM': return f'~(~{a[4]} & '+('~' if o<2 else '')+a[5]+' & '+('~' if o%2==0 else '')+a[6]+')'      # A0, A1, enable -> number: gime87_numdec
     if k=='N87_SEL': return f'~{a[7]} & ({a[2]} ? ({a[1]} ? {a[3]} : {a[4]}) : ({a[1]} ? {a[5]} : {a[6]}))'      # four-way selector with a wire that forces 0: 1 8001, see gime87_color.v
+    if k=='N87_M8': return f'{{{a[11]}, {a[10]}, {a[9]}, {a[8]}, {a[7]}, {a[6]}, {a[5]}, {a[4]}}} >> {{{a[3]}, {a[2]}, {a[1]}}}'      # eight-way selector: selects s0 s1 s2, data 0-7 (tools/mux87.py)
     raise KeyError(k)
 def INP(i):                                    # the input wires of a gate
     k=CL[i]['kind']; a=CL[i]['net']
@@ -52,7 +53,7 @@ def cone(goals,given):                         # -> cells in use, wires without 
         done.add(n); d=DRV.get(n)
         if d is None: miss[n]='no driver'; continue
         i,j=d; k=CL[i]['kind']
-        if k in('FF','TFF','DFF','RFF','LAT','SFF','DLA','N87_FONT','N87_PAL','N87_MAP') or k in('N87_CNT','N87_DIV') and j!=3: miss[n]=f"{k} {CL[i]['col']} {CL[i]['rows'][0]} pin {j}"; continue
+        if k in('FF','TFF','DFF','RFF','LAT','SFF','DLA','N87_PH','N87_FONT','N87_PAL','N87_MAP') or k in('N87_CNT','N87_DIV') and j!=3: miss[n]=f"{k} {CL[i]['col']} {CL[i]['rows'][0]} pin {j}"; continue
         use.append((n,i,j)); todo+=INP(i)
     return G,use,miss
 def run(name,ports,body,goals,given,files,extra='',mut=6,cnt=(),lat=()):
