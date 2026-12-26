@@ -3,7 +3,7 @@
 import sys
 from blk87 import *
 given={'22,13676':'gfx','24,14338':'attr_en','37,15091':'cres1','36,13564,LAT':'hres2','27,13775,LAT':'coco3','27,14193,LAT':'~ag','25,13426,LAT':'~gm[0]','26,14089,LAT':'~gm[1]','29,13458,LAT':'~css',
- '3,8266':'shift','6,9602,FF':'z','3,10612':'pixel','3,8732,LAT':'at[6]','3,9150,LAT':'at[7]','18,13392,FF':'blink','21,17406':'lower','6,3452':"1'b0",'5,3459':"1'b0"}      # the last two: ties to ground
+ '3,8266':'shift','6,9602,FF':'z','3,10612':'pixel','3,8732,LAT':'at[6]','3,9150,LAT':'at[7]','18,13392,TFF':'blink','21,17406':'lower','6,3452':"1'b0",'5,3459':"1'b0"}      # the last two: ties to ground
 for i,p in enumerate(('2,8347','1,8001','2,7930','1,7336','0,3949','2,5798','2,6217','3,6008')): given[p+',LAT']=f'r[{i}]'          # screen byte, second register
 for i,p in enumerate(('1,4638','3,7861','3,7441','0,4371','0,3535','1,3499')): given[p+',LAT']=f'at[{i}]'                             # attribute byte: paper, ink
 for i,(p,n) in enumerate((('33,14573','33,14643'),('32,13907','32,13977'),('28,14958','28,15028'),('26,15101','26,15171'))): given[p+',SFF']=f'row[{i}]'; given[n+',SFF']=f'~row[{i}]'
