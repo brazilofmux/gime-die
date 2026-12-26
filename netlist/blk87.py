@@ -32,6 +32,9 @@ def expr(k,a,o):                               # value of output o of a cell wit
     if k=='OAI21': return f'~({a[1]} & ({a[2]} | {a[3]}))'
     if k=='OAI211': return f'~(({a[1]} | {a[2]}) & {a[3]} & {a[4]})'
     if k=='N87_CNT' and o==3: return f'{a[4]} & {a[1]}'
+    if k=='N87_ADD1': a_,b_,c_=a[2:5]; return f'{a_} ^ {b_} ^ {c_}' if o==0 else f'({a_} & {b_}) | ({c_} & ({a_} | {b_}))'          # sum, carry, a, b, carry in: gime87_adder.v
+    if k=='N87_ADD2':                          # two bits: sums, carry, a0, b0, carry in, a1, b1
+        a_,b_,c_,d_,e_=a[3:8]; m=f'(({a_} & {b_}) | ({c_} & ({a_} | {b_})))'; return f'{a_} ^ {b_} ^ {c_}' if o==0 else f'{d_} ^ {e_} ^ {m}' if o==1 else f'({d_} & {e_}) | ({m} & ({d_} | {e_}))'
     raise KeyError(k)
 def cone(goals,given):                         # -> cells in use, wires without a source
     G={N_(k):v for k,v in given.items()}; todo=[N_(g) if isinstance(g,str) else g for g in goals]; use=[]; miss={}; done=set()
@@ -43,7 +46,7 @@ def cone(goals,given):                         # -> cells in use, wires without 
         i,j=d; k=CL[i]['kind']
         if k in('FF','TFF','DFF','RFF','LAT','SFF','DLA') or k=='N87_CNT' and j!=3: miss[n]=f"{k} {CL[i]['col']} {CL[i]['rows'][0]} pin {j}"; continue
         use.append((n,i,j)); a=CL[i]['net']
-        todo+=[a[1],a[4]] if k=='N87_CNT' else a[2:3] if k in('CKB','N87_CLK') else a[1:]
+        todo+=[a[1],a[4]] if k=='N87_CNT' else a[2:3] if k in('CKB','N87_CLK') else a[2:] if k=='N87_ADD1' else a[3:] if k=='N87_ADD2' else a[1:]
     return G,use,miss
 def run(name,ports,body,goals,given,files,extra='',mut=6,cnt=()):
     """ports: free inputs of the test (Verilog text); body: hand-read side; goals: {pin or tuple: expected expression}; cnt: {CNT pin1 : expected next state}"""
