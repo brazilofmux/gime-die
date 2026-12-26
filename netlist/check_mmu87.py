@@ -2,7 +2,7 @@
 # internal or external ROM, device select pins. Script-made netlist against verilog/gime87_mmu.v, gime87_palctl.v, gime87_paladr.v, gime87_cpurd.v, gime87_romsel.v, gime87_devsel.v.
 import sys
 from blk87 import *
-A={'16,19917':0,'27,15101':1,'15,19400':2,'20,19110':3,'36,20678':4,'37,20506':5,'32,18477':6,'34,19984':6,'32,19493':7,'28,16630':8,'28,16594':9,'28,16559':10,'28,16524':11,'28,16490':12,'28,16420':13,'28,16454':14,'28,16384':15}
+A={'16,19917':0,'27,15101':1,'15,19400':2,'20,19110':3,'36,20678':4,'37,20506':5,'32,18477':6,'34,19984':6,'32,19493':7,'28,16630':8,'28,16594':9,'28,16559':10,'28,16524':11,'28,16490':14,'28,16420':13,'28,16454':12,'28,16384':15}      # A12, A14: which is which is read from their pads (37 17333, 37 13527); the page gate has all of A8-A15 and cannot tell
 given={p:f'a[{b}]' for p,b in A.items()}
 given.update({'28,16707':'rw','25,16809':'rw','9,11666':'e','8,10860':'q'})
 OUT=['24,13774','23,13389','23,13947','22,13386','24,13384','22,13913']      # memory rows D0-D5 at the six off switches, in the order A13-A18

@@ -860,9 +860,9 @@ Not settled for the rest: whether differences are transcription errors in gimera
               | Selector | FF9A latch | Bit | CoCo 1/2 input |
               |---|---|---|---|
               | 6 8114 | 8 10292 | D0, blue low | V 14741 (shared) |
-              | 5 8224 | 4 11282 | D1, green low (INFERRED: its data wire leads to D2's row 11556 at column 6, not resolvable by eye; D1 is what is left) | 8589 -> V 13019 |
+              | 5 8224 | 4 11282 | D1, green low (FOLLOWED 2026-12-26, see "The plain registers"; was inferred: its data wire leads to D2's row 11556 at column 6, not resolvable by eye; D1 is what is left) | 8589 -> V 13019 |
               | 6 10772 | 6 11268 | D2, red low | V 13645 (shared) |
-              | 7 9406 | 8 9864 | D3, blue high (INFERRED: what is left, and it shares blue's old wire) | V 14741 (shared) |
+              | 7 9406 | 8 9864 | D3, blue high (FOLLOWED 2026-12-26, was inferred: what is left, and it shares blue's old wire) | V 14741 (shared) |
               | 5 10004 | 3 11270 | D4, green high | 10370 <- 10579 = NAND2 5 10526 |
               | 5 9237 | 5 11260 | D5, red high | V 13645 (shared) |
             - **The pairs are an independent check:** both red bits share one CoCo 1/2 wire, both blue bits share one, the greens have one each. The same as on the 1986.
@@ -5364,6 +5364,13 @@ Followed on the metal photo from the event and the enable latch to the clock pin
   - *Correction:* the data pins of the flags are not tied inside the cell. Four wires carry them to supply taps: V 5462 / 4671 (taps such as 18 18874) for six flags, V 6660, V 9110 and V 2892. That the level is 1 follows from use, and for V 2892 from the timer, whose first stage has its carry input on the same wire.
   - *False joins cut:* data bits D1 and D2 (corner at (10530, 19550)), D4 and the reset (hidden corner at (18140, 15150)), D5 and the FIRQ sum (4078, 18666), D0 and the IRQ select (4550, 18715).
   - The eleven blocks before this were run again: all still proved.
+- **The plain registers** (`netlist/check_regs87.py`, 91 latches in 14 registers, 2026-12-26): FF90-FF9F and the FF22 copy, exactly the documented bits. Walked in the script-made list for every bit: the register's write gate -> buffers and inverters -> the small clock cell beside the latch -> both phases of the latch; clear on the one reset wire; data pin on its data wire. All 368 broken copies caught. No latch with a reset is left over in the lower field. The hand tables above were right in every bit.
+  - *The eight CPU data wires are now each one wire* from the lower field through the bus to the upper field, and only latches, read gates and the text test drivers hang on them.
+  - *Read now, was inferred:* FF9A D1 = latch 4 11282 (row 11382 steps down to 11417 at x 13780, the wire of column 6 dives under it) and FF9A D3 = latch 8 9864 (10021 -> V 12213 -> V 12184 -> 11103 -> 11277 -> 11452 -> 11627 -> V 9299 -> 12159).
+  - *Read now, was one wire in the list:* the palette's read gates 9 3567 = D4 and 9 4121 = D5. At (16370, 6480) the lower metal wires all move one lane to the right.
+  - *Swaps of two wires that look like one wire with a branch:* D0 over D5 at (10370, 17340); FF98's strobe under A14 at (13040, 13949); D7's row 12486 runs on over the reset's bend at x 9490, up to V 15706 and the palette read gate 8 11357.
+  - *One reset wire in the list too:* the left edge of the upper field (V 9324) and the lower field are joined by the bend (9329, 12468) -> V 9490, clear in the acid photo.
+  - *Corrected in the check of the processor's side:* A12 and A14 were swapped at the page gate 28 16594 (all of A8-A15 high). The proof cannot see that; the pads can: 28 16454 comes from buffer 37 17333 = A12, 28 16490 from 37 13527 = A14.
 - **Carry A16 -> A17:** 28 15099 -> V 13836 -> 15344 -> V 12864, step right at y 15490 -> V 12891 -> step left under row 15660 -> V 12865 -> 26 16183.
 - **Inverted step clock of A10, A11, A12:** 31 15447 -> via (17478,15447) -> V 17481, which passes under a strip -> 15238.
 - **The usual mistake:** a row that turns a corner runs on as a vertical strip in the upper metal, right over a lower wire that has nothing to do with it. Taken as one wire it joins two signals. A4 and A6 were joined that way at x 20188.
