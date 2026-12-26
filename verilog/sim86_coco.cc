@@ -68,17 +68,29 @@ struct Fdc {
 static Fdc fdc;
 static uint8_t ioread(uint32_t a) { return (a & 0xffe0) == 0xff40 ? ((a & 0x18) == 8 ? fdc.peek(a & 3, cycles) : 0xff) : piaread(a); }
 static uint32_t hs_was = 1, vs_was = 1; static FILE *calls = 0;
+static void piaedges() {
+    uint32_t h = b.m.p_hsync__n.data[0], s = b.m.p_vsync__n.data[0];
+    if (h != hs_was && h == (pia[0].cr[0] >> 1 & 1)) pia[0].flag[0] = true;    // CA1 = horizontal, CB1 = field sync
+    if (s != vs_was && s == (pia[0].cr[1] >> 1 & 1)) pia[0].flag[1] = true;
+    hs_was = h; vs_was = s;
+}
+// The 6809 samples IRQ and FIRQ when Q falls and passes them through two registers clocked when E falls: a pin that is low at the fall of Q in cycle n is
+// noticed in cycle n + 2 (MC6809E data sheet, figures 8 and 16). The same in github.com/cavnex/mc6809 (Greg Miller), by a logic analyzer on a real 6809. Found by Daniel Spears:
+// without it SYNC went on 2 cycles too early for the photos of a real machine.
+static bool ints[3][2];                                        // [0] sampled, [1] on the way, [2] what the processor sees; IRQ, FIRQ
+static void sample() {
+    piaedges();
+    ints[0][0] = !b.m.p_irq__n.data[0] || (pia[0].flag[0] && pia[0].cr[0] & 1) || (pia[0].flag[1] && pia[0].cr[1] & 1);
+    ints[0][1] = !b.m.p_firq__n.data[0] || (pia[1].flag[0] && pia[1].cr[0] & 1) || (pia[1].flag[1] && pia[1].cr[1] & 1);
+}
+static bool irq() { return ints[2][0]; }
+static bool firq() { return ints[2][1]; }
 static uint8_t bus(uint32_t a, bool rd, uint8_t d = 0) {
     fdc.held = fdc.latch & 0x80 && !fdc.drq;                    // HALT is sampled before the last cycle of an instruction: after the read of a byte its store still runs
     uint8_t v = b.cycle(a & 0xffff, rd, d); cycles++; piadone(a & 0xffff, rd, d);
     if (fdc.on) { if ((a & 0xfff8) == 0xff48) { fdc.access(a & 3, rd, d, cycles); if (calls && !rd && !(a & 3)) fprintf(calls, "%ld FDC %02x track %d sector %d latch %02x head %d\n", cycles, d, fdc.track, fdc.sector, fdc.latch, fdc.head); } else if (!rd && (a & 0xfff8) == 0xff40) { fdc.latch = d; if (fdc.intrq) fdc.latch &= 0x7f; } fdc.run(cycles); }
-    uint32_t h = b.m.p_hsync__n.data[0], s = b.m.p_vsync__n.data[0];
-    if (h != hs_was && h == (pia[0].cr[0] >> 1 & 1)) pia[0].flag[0] = true;    // CA1 = horizontal, CB1 = field sync
-    if (s != vs_was && s == (pia[0].cr[1] >> 1 & 1)) pia[0].flag[1] = true;
-    hs_was = h; vs_was = s; return v;
+    piaedges(); memcpy(ints[2], ints[1], 2); memcpy(ints[1], ints[0], 2); return v;
 }
-static bool irq() { return !b.m.p_irq__n.data[0] || (pia[0].flag[0] && pia[0].cr[0] & 1) || (pia[0].flag[1] && pia[0].cr[1] & 1); }
-static bool firq() { return !b.m.p_firq__n.data[0] || (pia[1].flag[0] && pia[1].cr[0] & 1) || (pia[1].flag[1] && pia[1].cr[1] & 1); }
 
 // ---- the 6809
 enum { C = 1, V = 2, Z = 4, N = 8, I = 16, H = 32, F = 64, E = 128 };
@@ -232,7 +244,7 @@ static void insn() {
     }
     switch (op) {
     case 0x12: rd(PC); return;
-    case 0x13: rd(PC); while (!irq() && !firq()) waiting(w, "SYNC"); idle(); return;
+    case 0x13: { rd(PC); bool go; do { go = irq() || firq(); waiting(w, "SYNC"); } while (!go); idle(); return; }        // the cycle that sees the interrupt is a waiting one, then one more
     case 0x16: { uint16_t o = f16(); idle(2); PC += o; return; }
     case 0x17: { uint16_t o = f16(); idle(3); rd(PC + o); push16(S, PC); PC += o; idle(); return; }
     case 0x19: { rd(PC); int c = 0, l = A & 15, h = A >> 4; if (l > 9 || CC & H) c = 6; if (h > 9 || CC & C || (h > 8 && l > 9)) c |= 0x60; int r = A + c; if (r & 256) CC |= C; A = r; nz8(A); return; }
@@ -271,7 +283,7 @@ static void key(char c) {                                      // the CoCo 3 mat
 int main(int argc, char **argv) {
     b.rom = load(argv[1]); auto font = load(argv[2]); b.out = argv[3]; double until = atof(argv[4]); std::string keys = argc > 5 ? argv[5] : ""; double from = argc > 6 ? atof(argv[6]) : 2.5;
     if (b.rom.size() != 32768) { fprintf(stderr, "the ROM must have 32768 bytes\n"); return 1; }
-    b.cart.assign(32768, 0xff); b.ram.assign(1 << 19, 0); b.io = ioread;
+    b.cart.assign(32768, 0xff); b.ram.assign(1 << 19, 0); b.io = ioread; b.at_q = sample;
     if (getenv("DISK") && getenv("DISKROM")) {
         auto dr = load(getenv("DISKROM")); fdc.disk = load(getenv("DISK")); fdc.on = true; fdc.sides = fdc.disk.size() > 80 * 18 * 256 ? 2 : 1;
         if (dr.size() != 8192 || fdc.disk.empty()) { fprintf(stderr, "DISKROM must have 8192 bytes, and DISK must exist\n"); return 1; }

@@ -23,6 +23,7 @@ template <size_t N> static void set(cxxrtl::value<N> &v, uint32_t x) { v.data[0]
 struct Board {
     Chip m; std::vector<uint8_t> ram, rom, cart, pic, wave; bool tv = false; std::string out, cap; FILE *log = stdout;
     long half = 0; uint32_t row = 0, col = 0, ras = 1, cas = 1, hs = 0, vs = 0, e = 0, q = 0, pins = 3; uint8_t held = 0, wires = 0;
+    void (*at_q)() = 0;                                        // called when Q falls: there the 6809 samples its interrupt pins (sim86_coco.cc)
     uint8_t (*io)(uint32_t) = 0;                               // the PIAs and what the cartridge has at FF40, if there are any (sim86_coco.cc)
     int state = 0; bool logging = false, writing = false, qseen = false; uint8_t wdata = 0;
     void step() {
@@ -31,7 +32,7 @@ struct Board {
         if (ras && !r) row = z;
         if (cas && !c) col = z;
         uint32_t a = ((row & 255) | (col & 255) << 8 | (row >> 8 & 1) << 16 | (col >> 8 & 1) << 17) * 2 & (ram.size() - 1);
-        uint32_t nq = m.p_q.data[0]; if (nq && !q) qseen = true; q = nq;
+        uint32_t nq = m.p_q.data[0]; if (nq && !q) qseen = true; if (!nq && q && at_q) at_q(); q = nq;
         // the board's data wires: the processor, the chip, a ROM, or whatever was there
         if (writing && qseen) wires = wdata;
         else if (m.p_d__oe.data[0]) wires = m.p_d__out.data[0];

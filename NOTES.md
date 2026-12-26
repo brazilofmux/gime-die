@@ -5207,3 +5207,11 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **Wires run together by the tracer:** x 12427, green high (12 5107 -> x 12053 -> 11 5737) and IL0 (row 5593, no via at x 12053); row 4538, a timer wire that ends at x 9205 and NOT A/G in column 14; x 15035, clear of the D0 flip-flop and output of D4; x 14507 (row 7336 = CSS).
 - **Ways to the pads** and the other joints by eye are in the cells file.
 - **Outside still:** the colour number (character fetch and colour gates), the read back of the palette.
+
+## THE TEST BOARD'S 6809 NOTICES INTERRUPTS 2 CYCLES LATER (2026-12-25)
+`sim86_coco.cc` only; nothing about the chip changes. Reported by Daniel Spears (Discord): his CoCo 3 test programs match the 1987 model dot for dot, but SYNC went on 2 cycles too early against photos of a real GIME87 (that machine has a 6309 in 6809 mode); one test is still one cycle off.
+- **Fault:** the model looked at the interrupt pins at the end of each cycle and acted at once.
+- **Now:** pins sampled when Q falls, then two registers clocked when E falls, so a pin low at the fall of Q in cycle n is noticed in cycle n + 2. SYNC then takes that cycle and one more; the next instruction starts in cycle n + 4. Source: the Motorola MC6809E data sheet, figure 16 (SYNC: pin sampled in cycle n, last cycle of SYNC n + 3, next fetch n + 4) and figure 8 (IRQ: sampled in cycle m - 2, the sequence starts in m). The same in Greg Miller's core github.com/cavnex/mc6809, which reports a logic analyzer check on a real 6809.
+- **Measured in the model:** from HSYNC falling to the next fetch 1.36 cycles before, 3.36 now, on every line looked at. A pin that falls after Q did, in the last quarter of the cycle, waits one cycle more than that: this may be the test that is still one cycle off. Not confirmed.
+- **Applies to all interrupts,** not only SYNC: an instruction starts an interrupt if the pin was low two cycles before (it was one).
+- BASIC boots on both chips as before; NitrOS-9 Level 2 on the 1987.
