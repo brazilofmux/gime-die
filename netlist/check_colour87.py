@@ -7,7 +7,7 @@ given={'22,13676':'gfx','24,14338':'attr_en','37,15091':'cres1','36,13564,LAT':'
 for i,p in enumerate(('2,8347','1,8001','2,7930','1,7336','0,3949','2,5798','2,6217','3,6008')): given[p+',LAT']=f'r[{i}]'          # screen byte, second register
 for i,p in enumerate(('1,4638','3,7861','3,7441','0,4371','0,3535','1,3499')): given[p+',LAT']=f'at[{i}]'                             # attribute byte: paper, ink
 for i,(p,n) in enumerate((('33,14573','33,14643'),('32,13907','32,13977'),('28,14958','28,15028'),('26,15101','26,15171'))): given[p+',SFF']=f'row[{i}]'; given[n+',SFF']=f'~row[{i}]'
-given.update({'20,15380':'lpr[0]','21,15626':'lpr[1]','23,15727':'lpr[2]'})
+given.update({'20,15380':'lpr[0]','22,14443':'lpr[1]','23,15727':'lpr[2]'})
 Q=['3,4225','3,5179','4,4780','4,5337','6,5341','5,4399','5,6181','6,6631']                                                          # pixel register
 for i,p in enumerate(Q): given[p]=f'q[{i}]'
 given['6,6701,RFF']='~q[7]'
