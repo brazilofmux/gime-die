@@ -3,6 +3,8 @@
 // drawn and is lit, and that colour bit is on in the screen byte. Bit 3 works the other way round: it fires when the
 // quarter is NOT lit, which gives palette 8.
 // Several gates have a spare input tied to the supply (V 17029, V 14790) or doubled; those are left out.
+// The four gates of bit 0 also have the text wire as an input. It changes nothing (CoCo 1/2 with A/G off is always text), so it is left out here;
+// it is in netlist/colour86.cells.
 module gime_oldsemi (
     input  wire coco3,       // from gime_mode
     input  wire ag,          // latch 99, FF22 bit 7

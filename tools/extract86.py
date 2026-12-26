@@ -80,6 +80,6 @@ if __name__ == '__main__':
                 a = [nm(n) for n, v in p]
                 if k == 'DEC8': print(f'  dec8 d{c}_{r[0]}({", ".join(a[:3] + [op + x for x in a[3:]])});', file=f); continue
                 if k == 'CKB': print(f'  assign {op}{a[0]} = ~{a[2]}; assign {op}{a[1]} = {a[2]};  // {c} {r[0]}', file=f); continue
-                e = {'NAND': f'~&{{{", ".join(a[1:])}}}', 'AND': f'&{{{", ".join(a[1:])}}}', 'INV': f'~{a[1]}', 'BUF': a[1], 'OR': '|{' + ', '.join(a[1:]) + '}', 'MUX': f'{a[1]} ? {a[-1]} : {a[-2]}', 'MUX4': '{2} ? ({1} ? {3} : {4}) : ({1} ? {5} : {6})'.format(*(a + 7 * [''])), 'NOR': f'~|{{{", ".join(a[1:])}}}', 'AOI21': f'~({a[1]} | ({" & ".join(a[2:])}))', 'AOI211': f'~(({" & ".join(a[1:3])}) | {" | ".join(a[3:])})', 'OAI211': f'~(({" | ".join(a[1:3])}) & {" & ".join(a[3:])})', 'OAI21': f'~({a[1]} & ({" | ".join(a[2:])}))'}[k]
+                e = {'XOR': f'{a[1]} ^ {a[2]}' if k == 'XOR' else '', 'NAND': f'~&{{{", ".join(a[1:])}}}', 'AND': f'&{{{", ".join(a[1:])}}}', 'INV': f'~{a[1]}', 'BUF': a[1], 'OR': '|{' + ', '.join(a[1:]) + '}', 'MUX': f'{a[1]} ? {a[-1]} : {a[-2]}', 'MUX4': '{2} ? ({1} ? {3} : {4}) : ({1} ? {5} : {6})'.format(*(a + 7 * [''])), 'NOR': f'~|{{{", ".join(a[1:])}}}', 'AOI21': f'~({a[1]} | ({" & ".join(a[2:])}))', 'AOI211': f'~(({" & ".join(a[1:3])}) | {" | ".join(a[3:])})', 'OAI211': f'~(({" | ".join(a[1:3])}) & {" & ".join(a[3:])})', 'OAI21': f'~({a[1]} & ({" | ".join(a[2:])}))'}[k]
                 print(f'  assign {op}{a[0]} = {e};  // {c} {r[0]}', file=f)
             print('endmodule', file=f)

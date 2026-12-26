@@ -637,7 +637,7 @@ struct p_gime87__chip : public module {
 	// GAP 3 ASSUMED: starts at 0 (palette, mapper registers, inner data wires). On a real chip they power up with anything; reset does not clear them
 	wire<6> p_cells_5b_14_5d__2e_m_2e_q;
 	// gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
-	wire<1> i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3653__Y;
+	wire<1> i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3659__Y;
 	// \init: 0
 	// \hdlname: cells[15].p q
 	// gime86_chip.v:12
@@ -5175,7 +5175,7 @@ struct p_gime87__chip : public module {
 		if (p_rs_2e_dc_2e_n.commit(observer)) changed = true;
 		if (p_cells_5b_14_5d__2e_p_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_14_5d__2e_m_2e_q.commit(observer)) changed = true;
-		if (i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3653__Y.commit(observer)) changed = true;
+		if (i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3659__Y.commit(observer)) changed = true;
 		if (p_cells_5b_15_5d__2e_p_2e_q.commit(observer)) changed = true;
 		if (p_cells_5b_15_5d__2e_m_2e_q.commit(observer)) changed = true;
 		if (i_flatten_5c_top_2e__5c_hbl_2e__24_gime87__blank_2e_v_3a_10_24_and_24_411__Y.commit(observer)) changed = true;
@@ -6180,7 +6180,7 @@ bool p_gime87__chip::eval(performer *performer) {
 	// gime_cpuport.v:8   output wire out, // and what it puts out
 	value<1> p_port_5b_2_5d__2e_p_2e_out;
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	value<1> i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y;
+	value<1> i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y;
 	// \hdlname: port[3].p p_on
 	// gime_cpuport.v:24   wire p_on = ~s & ~i3; // two transistors in line: S itself on 8878, data on 8858
 	value<1> p_port_5b_3_5d__2e_p_2e_p__on;
@@ -6425,7 +6425,7 @@ bool p_gime87__chip::eval(performer *performer) {
 	// [top.vc] gime87_vcount.v:45   ~(~(a14 | b14) & s1), // 24 15884, 24 16094 -> 16183
 	// [top.vc] gime87_vcount.v:33   wire b14 = ~&{ b[3], b[2], b[1], ~b[0]}; // 24 16232
 	// [top.vc] gime87_vcount.v:44   ~(~(a14 | b9) & s0), // 25 16408, 25 16268 -> 16253
-	p_top_2e_bl_2e_prev = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_bl_2e_g, logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a14, p_top_2e_vc_2e_b9)), p_top_2e_vc_2e_s0)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a14, logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<3,1>().concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), p_top_2e_vc_2e_s1))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<7,4>().val())), p_top_2e_vc_2e_b9)), p_top_2e_vc_2e_s3))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a16, p_top_2e_vc_2e_b4)), p_top_2e_vc_2e_s4))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a16, p_top_2e_vc_2e_b9)), p_top_2e_vc_2e_s5))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<8>().concat(not_u<1>(p_top_2e_line.curr.slice<7>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<5>().val())).concat(p_top_2e_line.curr.slice<4>()).val())), p_top_2e_vc_2e_b4)), p_top_2e_vc_2e_s7))).val())))), i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3653__Y.curr);
+	p_top_2e_bl_2e_prev = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_bl_2e_g, logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a14, p_top_2e_vc_2e_b9)), p_top_2e_vc_2e_s0)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a14, logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<3,1>().concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), p_top_2e_vc_2e_s1))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<7,4>().val())), p_top_2e_vc_2e_b9)), p_top_2e_vc_2e_s3))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a16, p_top_2e_vc_2e_b4)), p_top_2e_vc_2e_s4))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a16, p_top_2e_vc_2e_b9)), p_top_2e_vc_2e_s5))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<8>().concat(not_u<1>(p_top_2e_line.curr.slice<7>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<5>().val())).concat(p_top_2e_line.curr.slice<4>()).val())), p_top_2e_vc_2e_b4)), p_top_2e_vc_2e_s7))).val())))), i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3659__Y.curr);
 	// [top.bl] gime_vcount.v:43   assign out = rst | (g & start) | (prev & ~(g & stop));
 	// [top.vc] gime87_vcount.v:35   assign first = ~&{
 	// [top.vc] gime87_vcount.v:41   ~(~(a3 | b3) & s7) }; // 20 16862, 20 16758 -> 17022
@@ -6440,7 +6440,7 @@ bool p_gime87__chip::eval(performer *performer) {
 	// [top.vc] gime87_vcount.v:37   ~(~(a2 | b7) & s1), // 22 17210, 22 17070 -> 16917
 	// [top.vc] gime87_vcount.v:30   wire b7 = ~&{~b[3], b[2], b[1], b[0]}; // 22 17350
 	// [top.vc] gime87_vcount.v:36   ~(~(a2 | b9) & s0), // 24 15990, 24 15536 -> 16847
-	i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3653__Y.next = and_uu<1>(p_top_2e_bl_2e_prev, not_u<1>(and_uu<1>(p_top_2e_bl_2e_g, logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a2, p_top_2e_vc_2e_b9)), p_top_2e_vc_2e_s0)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a2, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(p_top_2e_line.curr.slice<2,0>()).val())))), p_top_2e_vc_2e_s1))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<7>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<5>().val())).concat(p_top_2e_line.curr.slice<4>()).val())), logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<1>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), p_top_2e_vc_2e_s3))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a4, p_top_2e_vc_2e_b4)), p_top_2e_vc_2e_s4))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a4, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<1>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), p_top_2e_vc_2e_s5))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<7>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(p_top_2e_line.curr.slice<5,4>()).val())), logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(p_top_2e_line.curr.slice<1,0>()).val())))), p_top_2e_vc_2e_s7))).val())))));
+	i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3659__Y.next = and_uu<1>(p_top_2e_bl_2e_prev, not_u<1>(and_uu<1>(p_top_2e_bl_2e_g, logic_not<1>(reduce_and<1>(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a2, p_top_2e_vc_2e_b9)), p_top_2e_vc_2e_s0)).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a2, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(p_top_2e_line.curr.slice<2,0>()).val())))), p_top_2e_vc_2e_s1))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<7>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<5>().val())).concat(p_top_2e_line.curr.slice<4>()).val())), logic_not<1>(reduce_and<1>(p_top_2e_line.curr.slice<3>().concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<1>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), p_top_2e_vc_2e_s3))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a4, p_top_2e_vc_2e_b4)), p_top_2e_vc_2e_s4))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(p_top_2e_vc_2e_a4, logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<1>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<0>().val())).val())))), p_top_2e_vc_2e_s5))).concat(not_u<1>(and_uu<1>(not_u<1>(or_uu<1>(logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<8>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<7>().val())).concat(not_u<1>(p_top_2e_line.curr.slice<6>().val())).concat(p_top_2e_line.curr.slice<5,4>()).val())), logic_not<1>(reduce_and<1>(not_u<1>(p_top_2e_line.curr.slice<3>().val()).concat(not_u<1>(p_top_2e_line.curr.slice<2>().val())).concat(p_top_2e_line.curr.slice<1,0>()).val())))), p_top_2e_vc_2e_s7))).val())))));
 	// connection
 	p_rs_2e_d8_2e_n.next.slice<2,0>() = p_rs_2e_n.slice<10,8>().val();
 	// connection
@@ -6588,12 +6588,12 @@ bool p_gime87__chip::eval(performer *performer) {
 	p_top_2e_lines_2e_txt__n = not_u<1>(and_uu<1>(p_ff90.curr.slice<7>().val(), not_u<1>(p_vdg.curr.slice<5>().val())));
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top.vlow.adder.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y = and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y = and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
 	// gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	// [top.vlow] gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr, p_top_2e_vis.curr);
 	// connection
-	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y;
+	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y;
 	// [top.mode] gime_mode.v:35   assign attr_en = ~(old1_n & old2_n & cres_n);
 	// [top.mode] gime_mode.v:31   wire cres_n = ~(coco3 & ff99[0]);
 	// [top.mode] gime_mode.v:34   wire old2_n = ~(coco & ~gm[2] & ag & ~gm[1] & v0 & ~gm[0]); // column 15 NAND6, output 9568
@@ -7025,7 +7025,7 @@ bool p_gime87__chip::eval(performer *performer) {
 	p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_cb = and_uu<1>(and_uu<1>(not_u<1>(and_uu<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr, p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr)), not_u<1>(and_uu<1>(p_top_2e_ad_5b_7_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z))), not_u<1>(and_uu<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z)));
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top.vlow.adder.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_cb = not_u<1>(i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y);
+	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_cb = not_u<1>(i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y);
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	// [top.add.hi[15].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	p_top_2e_add_2e_hi_5b_15_5d__2e_h_2e_co = and_uu<1>(p_top_2e_ad_5b_15_5d__2e_s_2e_q.curr, p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co);
@@ -8572,9 +8572,9 @@ void p_gime87__chip::debug_eval() {
 	// gime87_sam.v:6   assign g_n[0] = ~(~a3 & ~a2); // row 14437 -> column 27: numbers 0-3
 	value<1> i_flatten_5c_rs_2e__5c_grp_2e__24_gime87__sam_2e_v_3a_6_24_and_24_1333__Y;
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	value<1> i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y;
+	value<1> i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y;
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	value<1> i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y;
+	value<1> i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y;
 	// gime87_vstep.v:8   wire h60 = ~h50; // inverter 16 16616. h50 = Q of latch 19 15256, FF98 D3
 	// [top.vstep] gime87_vstep.v:8   wire h60 = ~h50; // inverter 16 16616. h50 = Q of latch 19 15256, FF98 D3
 	p_top_2e_vstep_2e_h60 = not_u<1>(p_ff98.curr.slice<3>().val());
@@ -8847,7 +8847,7 @@ void p_gime87__chip::debug_eval() {
 	// [top.vc] gime87_vcount.v:45   ~(~(a14 | b14) & s1), // 24 15884, 24 16094 -> 16183
 	// [top.vc] gime87_vcount.v:33   wire b14 = ~&{ b[3], b[2], b[1], ~b[0]}; // 24 16232
 	// [top.vc] gime87_vcount.v:44   ~(~(a14 | b9) & s0), // 25 16408, 25 16268 -> 16253
-	p_top_2e_bl_2e_prev = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_bl_2e_g, p_top_2e_bl_2e_start)), i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3653__Y.curr);
+	p_top_2e_bl_2e_prev = or_uu<1>(or_uu<1>(p_rst, and_uu<1>(p_top_2e_bl_2e_g, p_top_2e_bl_2e_start)), i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3659__Y.curr);
 	// [top.pl] gime_hcount.v:22   assign qn = ~((ck | ~stop) & clear_n & q_in); // column 17, 17168 (V 6208): 1 = idle
 	// [top.pl] gime_hcount.v:21   assign q = ~(qn_in & (ck | ~start_dly)); // column 17, 17972 (V 5572): 1 = picture
 	// [top] gime87_top.v:71   gime_hlatch pl (.ck(sb_n), .start_dly(ps3), .stop(p_end), .clear_n(~rst), .q_in(pic), .qn_in(p_idle), .q(pic), .qn(p_idle)); // 8 4172 + 4310
@@ -8949,13 +8949,13 @@ void p_gime87__chip::debug_eval() {
 	p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_3_5d__2e_s_2e_q.curr, p_top_2e_vis.curr);
 	// [top.add.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top] gime87_top.v:121   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
-	i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y = and_uu<1>(p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y = and_uu<1>(p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
 	// gime87_top.v:121   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
 	// [top] gime87_top.v:121   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
 	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr, p_top_2e_vis.curr);
 	// [top.add.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top] gime87_top.v:121   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
-	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y;
+	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y;
 	// [top.add.lo[4].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_nxz = not_u<1>(and_uu<1>(p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_x, p_top_2e_add_2e_lo_5b_4_5d__2e_f_2e_z));
 	// [top.add.lo[4].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
@@ -9015,7 +9015,7 @@ void p_gime87__chip::debug_eval() {
 	p_top_2e_lines_2e_b__n = not_u<1>(and_uu<1>(and_uu<1>(and_uu<1>(and_uu<1>(i_flatten_5c_sb_2e__5c_v0_2e__24_gime__regsel_2e_v_3a_83_24_and_24_3104__Y.curr, i_flatten_5c_sb_2e__5c_v1_2e__24_gime__regsel_2e_v_3a_83_24_and_24_3104__Y.curr), p_sb_2e_v2_2e_was), p_vdg.curr.slice<5>().val()), p_ff90.curr.slice<7>().val()));
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top.vlow.adder.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y = and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
+	i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y = and_uu<1>(p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_x, p_top_2e_xc_5b_2_5d__2e_s_2e_q.curr);
 	// [top.add.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nyz = not_u<1>(and_uu<1>(p_top_2e_xc_5b_4_5d__2e_s_2e_q.curr, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_z));
 	// [top.mode] gime_mode.v:31   wire cres_n = ~(coco3 & ff99[0]);
@@ -9030,7 +9030,7 @@ void p_gime87__chip::debug_eval() {
 	// [top.vlow] gime_refresh.v:11   wire [18:3] st = {start[18:5], start[4] & (vis | (GATE_A4 == 0)), start[3] & vis};
 	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_x = and_uu<1>(p_top_2e_ad_5b_4_5d__2e_s_2e_q.curr, p_top_2e_vis.curr);
 	// connection
-	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y;
+	p_top_2e_vlow_2e_adder_2e_lo_5b_4_5d__2e_f_2e_z = i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y;
 	// [top.add.lo[5].f] gime_vsum.v:10   assign co = ~(nxy & nxz & nyz); // type 163: a NAND4 with two inputs tied, and an inverter for cb
 	// [top.add.lo[5].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_cb = and_uu<1>(and_uu<1>(p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nxy, p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nxz), p_top_2e_add_2e_lo_5b_5_5d__2e_f_2e_nyz);
@@ -9698,7 +9698,7 @@ void p_gime87__chip::debug_eval() {
 	p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_nyz = not_u<1>(and_uu<1>(p_top_2e_xc_5b_6_5d__2e_s_2e_q.curr, p_top_2e_vlow_2e_adder_2e_lo_5b_7_5d__2e_f_2e_z));
 	// gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top.vlow.adder.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
-	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_nxy = not_u<1>(i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y);
+	p_top_2e_vlow_2e_adder_2e_lo_5b_3_5d__2e_f_2e_nxy = not_u<1>(i_flatten_5c_top_2e__5c_vlow_2e__5c_adder_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y);
 	// gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	// [top.add.hi[14].h] gime_vsum.v:15   assign co = a & c; // types 260 / 266
 	p_top_2e_add_2e_hi_5b_14_5d__2e_h_2e_co = and_uu<1>(p_top_2e_ad_5b_14_5d__2e_s_2e_q.curr, p_top_2e_add_2e_hi_5b_13_5d__2e_h_2e_co);
@@ -11421,7 +11421,7 @@ void p_gime87__chip::debug_eval() {
 	p_top_2e_step__d = (p_top_2e_border__d.curr ? p_so_2e_vs__drv.curr : p_top_2e_st_2e_row__end);
 	// [top.add.lo[3].f] gime_vsum.v:9   wire nxy = ~(x & y), nxz = ~(x & z), nyz = ~(y & z);
 	// [top] gime87_top.v:121   gime_vsum add ({a[18:5], a[4] & vis, a[3] & vis}, x, sum);
-	p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_nxy = not_u<1>(i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3854__Y);
+	p_top_2e_add_2e_lo_5b_3_5d__2e_f_2e_nxy = not_u<1>(i_flatten_5c_top_2e__5c_add_2e__5c_lo_5b_3_5d__2e_f_2e__24_gime__vsum_2e_v_3a_9_24_and_24_3860__Y);
 	// gime87_timer.v:18   wire nand_n = ~(ci & q);
 	// [top.xc[0].s.c] gime87_timer.v:18   wire nand_n = ~(ci & q);
 	p_top_2e_xc_5b_0_5d__2e_s_2e_c_2e_nand__n = not_u<1>(p_top_2e_xc_5b_0_5d__2e_s_2e_q.curr);
@@ -15278,7 +15278,7 @@ void p_gime87__chip::debug_info(debug_items *items, debug_scopes *scopes, std::s
 		items->add(path, "cells[14].m en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_14_5d__2e_m_2e_en);
 		items->add(path, "top vstep e50", "src\000sgime87_vstep.v:10.8-10.11\000", debug_eval_outline, p_top_2e_vstep_2e_e50);
 		items->add(path, "top vstep clr_n", "src\000sgime87_vstep.v:14.8-14.13\000", debug_eval_outline, p_top_2e_vstep_2e_clr__n);
-		items->add(path, "flatten\\top.\\bl.$gime_vcount.v:43$and$3653_Y", "src\000sgime_vcount.v:43.37-43.55\000", i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3653__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
+		items->add(path, "flatten\\top.\\bl.$gime_vcount.v:43$and$3659_Y", "src\000sgime_vcount.v:43.37-43.55\000", i_flatten_5c_top_2e__5c_bl_2e__24_gime__vcount_2e_v_3a_43_24_and_24_3659__Y, 0, debug_item::GENERATED|debug_item::DRIVEN_COMB);
 		items->add(path, "cells[15].p q", "init\000u\000\000\000\000\000\000\000\000src\000sgime86_chip.v:12.86-12.87\000", p_cells_5b_15_5d__2e_p_2e_q, 0, debug_item::DRIVEN_SYNC);
 		items->add(path, "cells[15].p d", "src\000sgime86_chip.v:12.64-12.65\000", debug_alias(), p_low_2e_q);
 		items->add(path, "cells[15].p en", "src\000sgime86_chip.v:12.46-12.48\000", debug_eval_outline, p_cells_5b_15_5d__2e_p_2e_en);

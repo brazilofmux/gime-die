@@ -5208,6 +5208,16 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **Ways to the pads** and the other joints by eye are in the cells file.
 - **Outside still:** the colour number (character fetch and colour gates), the read back of the palette.
 
+## SIXTEENTH BLOCK OF THE NETLIST, 1986: THE COLOUR NUMBER OF A DOT (2026-12-25)
+`netlist/colour86.*`, 77 cells: the ink of a dot (font pixel XOR inverse letter), attribute colours, CoCo 3 graphics, letters, semigraphics and graphics of the CoCo 1/2, the "lower half of a block" latch, four collecting gates, four NOR2s and the four flip-flops before the palette.
+- **`check_colour86.py`:** flip-flops (phases, clear, data); the data of all four and the latch equal to `gime_textcolor.v`, `gime_oldtext.v`, `gime_oldsemi.v`, `gime_oldgfx.v`, `gime_gfxcolor` and `gime_semihalf.v` for all inputs; 18 broken copies fail.
+- **`check_joined86.py`: sixteen blocks, 1042 cells.** Screen byte, attributes, font and graphics pixel are random, new after every dot clock edge (their registers are not in the netlist yet). The colour number is no longer given: it is worked out by documented rules (attributes 0-7 / 8-15, 2, 4, 16 colours, blocks 0-7 and 8 when not lit, letters 12-15 ...) and compared at the RGB drivers. Right at all 39 million looks in the picture. 7 new broken copies fail (51 in all). A broken copy now stops once it is wrong: 55 s instead of 92 with the same results.
+- **One gate missing from the Verilog, added:** NAND5 column 7, output 15943, inputs 15769 (screen byte D7), 15804 (attributes on), 15838 (NOT A/G), 15872 (ink), 15908 (NOT CoCo 3) -> column 8 row 16080. It is the colour bit 3 partner of the four attribute terms on bits 1 and 2 that can never switch on. No picture changes.
+- **Text wire on the semigraphics gates of bit 0** (rows 16602, 18379, 16639, 17613): called spare before. It is a real input that changes nothing, because CoCo 1/2 with A/G off is always text. The proof takes that as its one condition.
+- **New cell kind in `tools/extract86.py`:** XOR (column 4 20836; XOR rather than XNOR by use, see `gime_textcolor.v`).
+- **Two wires taken as one by the tracer** (each looked at, or told apart by the vias at the row ends): row 19114 at column 7 (A3 ends at a via left of the cell, "left half" comes from the right); row 9022 at column 9 (row counter bit 1 ends at x 15022, palette data begins at 15055); x 14507 (CSS, no via on row 12443; the FF99 strobe is at x 14607); x 16605 row 8853; x 17749 row 15906 / 15942; x 15877 and x 15621, each several wires. All are `pin` lines in the cells file.
+- **Outside still:** the fetch registers, font, text and graphics shifters, half of the character: the next block.
+
 ## THE TEST BOARD'S 6809 NOTICES INTERRUPTS 2 CYCLES LATER (2026-12-25)
 `sim86_coco.cc` only; nothing about the chip changes. Reported by Daniel Spears (Discord): his CoCo 3 test programs match the 1987 model dot for dot, but SYNC went on 2 cycles too early against photos of a real GIME87 (that machine has a 6309 in 6809 mode); one test is still one cycle off.
 - **Fault:** the model looked at the interrupt pins at the end of each cycle and acted at once.

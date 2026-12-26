@@ -8,13 +8,13 @@ module gime_textcolor (
     input  wire text,
     input  wire attr_en,
     input  wire [5:0] attr,  // attribute byte: 2-0 background (latches 5, 14, 9), 5-3 foreground (latches 13, 6, 8)
-    input  wire k, m, n,     // enables of a second, identical pair of terms on bits 1 and 2: k = screen byte bit 7 (V 19830, column 6 row 21558),
+    input  wire k, m, n,     // enables of a second, identical set of terms on bits 1, 2 and 3: k = screen byte bit 7 (V 19830, column 6 row 21558),
                              // m = NOT A/G (V 17057 -> column 7 row 21380 -> V 19701), n = NOT coco3 (V 18235). They also need attr_en, which
                              // in CoCo 1/2 mode needs A/G on, so the pair can never act (proved in check_oldgfx.v)
     input  wire       other0_n, // column 4 row 17830: gfx0_n
     input  wire [1:0] other1_n, // column 2 rows 20070, 20104: gfx1_n
     input  wire       other2_n, // column 4 row 20137: gfx2_n
-    input  wire [3:0] other3_n, // column 8 rows 16010 ([0]: gfx3_n), 16084, 16115, 16150
+    input  wire [3:0] other3_n, // column 8 rows 16010 ([0]: gfx3_n), 16115, 16150; the others are spare here
     input  wire [3:0] old,   // 1 = turn this colour bit on, whatever the other terms say. From four wide gates that make the
                              // CoCo 1/2 colours. Column 5 rows 17654, 20764, 18597; column 8 row 17752
     output wire [3:0] color, // palette number: 0-7 background, 8-15 foreground with attributes; 1 on 0 without
@@ -49,7 +49,8 @@ module gime_textcolor (
 
     // bit 3 has no attribute latch: any foreground pixel sets it, which is why attribute foregrounds use palettes 8-15
     wire f3 = ~(coco3 & text & attr_en & pix);                   // column 8 NAND4, output 15940
-    assign color[3] = ~(f3 & (&other3_n));                       // column 8 NAND5, output 16183
+    wire unused_f3x = ~(k & m & n & attr_en & pix);              // column 7 NAND5, output 15943 (15769, 15804, 15838, 15872, 15908) -> column 8 row 16080
+    assign color[3] = ~(f3 & unused_f3x & (&other3_n));          // column 8 NAND5, output 16183
 
     // NOR2s: column 5 outputs 17619 (bit 0), 20792 (bit 1), 18560 (bit 2); column 8 output 17789 (bit 3)
     // register D rows, column 6: bit 0 from H 15736, bit 1 20337, bit 2 18490, bit 3 19326

@@ -1,0 +1,262 @@
+# 1986 GIME (TCC1014 / VC2645QC): the colour number of a dot, cell by cell. Letters, semigraphics and graphics of the CoCo 1/2, attributes and
+# graphics of the CoCo 3, four collecting gates and the four flip-flops in front of the palette (rgb86.cells).
+# Rows are the rows of the metal photo. Signals at the right; R0-R7 = the screen byte, S = ink, two / four = colours of the CoCo 1/2 graphics.
+# Read: NOTES.md, "SIXTEENTH BLOCK"; routes in "CoCo 1/2 colours" and "Colour bits 1-3".
+# --- inverters, and the ink of a text pixel
+INV     7  15525 15560                                                  # nG: G
+INV     7  19951 19986                                                  # nP: P
+INV     6  21522 21557                                                  # U: R7
+INV     6  15909 15806                                                  # nC: C
+INV     8  20961 20996                                                  # up: low
+INV     7  19080 19115                                                  # right: left
+INV     6  21591 21627                                                  # two: four
+XOR     4  20836 20660 20765                                            # S: fg inv
+INV     4  20067 20103                                                  # nS: S
+INV    13  7337 7302                                                    # Q: nQ
+# --- lower half of a semigraphics block: set and reset latch beside the row counter
+NAND   11  9228 9088 9122 9158 9192                                     # c15: l0 l1 l2 l3
+NAND    8  8853 8887 8922 8959 8992                                     # hs: c15 l0 l2 six
+NAND    8  9237 9132 9167 9202                                          # hr: six c15 low
+NAND    7  8891 8856 8926                                               # low: hs hr
+# --- attributes, and one colour out of two
+NAND    4  18249 18285 18320 18356 18391                                # b0: C J nS a0
+NAND    3  19753 19788 19823 19859 19893                                # f0: C J S a3
+NAND    4  17657 17517 17552 17588 17622                                # plain: S G J nC
+NAND    2  21079 21116 21152 21186 21220 21256                          # b1: G C J nS a1
+NAND    2  21290 21326 21361 21396 21430 21465                          # f1: G C J S a4
+NAND    2  20802 20592 20627 20662 20697 20732 20767                    # u1: nG C P nS a1 R7
+NAND    2  20836 20871 20906 20941 20976 21011 21047                    # u2: R7 a4 S P C nG
+NAND    3  19684 19509 19544 19579 19614 19649                          # b2: a2 J nS C G
+NAND    3  20102 20137 20172 20207 20241 20277                          # f2: G C S J a5
+NAND    4  20870 20905 20940 20976 21010 21046 21081                    # u3: R7 a2 C P nS nG
+NAND    3  20660 20695 20730 20765 20800 20835 20869                    # u4: R7 a5 C P S nG
+NAND    8  15940 15801 15836 15872 15905                                # f3: C J S G
+NAND    7  15943 15769 15804 15838 15872 15908                          # u5: R7 C P S nG
+# --- graphics
+NAND    5  18701 18666 18736                                            # g0: q0 gfx
+NAND    2  19023 18883 18918 18954 18988                                # g1a: q1 C gfx G
+NAND    2  19371 19232 19267 19302 19336                                # g1b: q1 CR1 gfx G
+NAND    8  18589 18450 18485 18520 18554                                # g2: q2 CR1 gfx G
+NAND    8  16707 16742 16777 16812 16848                                # g3: G gfx CR1 q3
+NAND    6  20510 20371 20406 20442 20476                                # p1: four gfx nG q1
+NAND    6  20684 20545 20580 20617 20652                                # q1s: Q two gfx nG
+NAND    9  18624 18483 18519 18554 18588                                # gx2: four Q gfx nG
+NAND    8  20820 20855 20891 20926                                      # gx3: nG gfx two
+# --- letters of the CoCo 1/2
+NAND    7  16256 16291 16327 16362 16396                                # la0: nC J U S
+NAND    6  15979 16015 16050 16085 16119                                # la1: nC J nP S
+NAND    7  20160 20020 20055 20091 20124                                # lb0: U Q J nG
+NAND    7  20405 20265 20300 20336 20369                                # lb1: nP Q J nG
+NAND   11  12333 12229 12264 12299                                      # lc0: U J nG
+NAND    9  19601 19636 19671 19706                                      # lc1: nG J nP
+NAND   11  12088 12123 12159 12195                                      # ld0: nG J U
+NAND    8  16219 16254 16290 16325                                      # ld1: nG J nP
+# --- semigraphics: one gate for each quarter of a block and each colour bit. Left out where there is one: an input tied to the supply
+NAND    8  16393 16429 16463 16498 16533 16567 16602 16637 16673        # s0ul: R3 R7 left R4 up J P nG
+NAND    9  18169 18205 18240 18274 18310 18345 18379 18414 18449        # s0ur: R2 R7 right R4 up J P nG
+NAND    7  16430 16466 16501 16534 16570 16605 16639 16674 16709        # s0ll: R1 R7 left R4 low J P nG
+NAND    8  17404 17440 17474 17508 17544 17578 17613 17650 17683        # s0lr: R0 R7 right R4 low J P nG
+NAND    8  20438 20158 20193 20228 20262 20298 20334 20368              # s1ul: nG P up left R3 R7 R5
+NAND    8  20751 20471 20506 20541 20576 20611 20647 20681              # s1ur: nG P up right R2 R7 R5
+NAND    7  21625 21346 21380 21415 21449 21485 21520 21555              # s1ll: nG P low left R1 R7 R5
+NAND    7  21032 21102 21136 21171 21206 21241 21276 21311              # s1lr: R5 R7 R0 right low P nG
+NAND    8  19810 19879 19915 19950 19984 20019 20054 20090              # s2ul: R6 R7 R3 left up P nG
+NAND    9  20299 20369 20404 20440 20473 20508 20543 20579              # s2ur: R6 R7 R2 right up P nG
+NAND    9  19741 19811 19845 19880 19915 19950 19985 20020              # s2ll: R6 R7 R1 left low P nG
+NAND    9  19286 19357 19392 19427 19461 19496 19531 19567              # s2lr: R6 R7 R0 right low P nG
+NAND    8  15767 15557 15592 15627 15661 15696 15731                    # s3ul: nG up P left R7 nR3
+NAND    8  18101 18136 18171 18206 18242 18276 18312                    # s3ur: nR2 R7 right P up nG
+NAND    9  20054 20090 20125 20160 20195 20229 20265                    # s3ll: nR1 R7 left P low nG
+NAND    8  17125 16916 16951 16986 17021 17056 17091                    # s3lr: nG low P right R7 nR0
+# --- the four colour bits
+NAND    4  17691 17726 17762 17797 17831                                # c0: plain f0 b0 g0
+NAND    2  20033 20069 20104 20139 20174 20209 20243                    # c1: g1a g1b b1 f1 u1 u2
+NAND    4  20311 20137 20173 20207 20240 20276                          # c2: g2 b2 u3 f2 u4
+NAND    8  16184 16010 16045 16080 16115 16150                          # c3: g3 f3 u5 s3ul ld1
+NAND    7  16188 15977 16013 16048 16082 16117 16153                    # o0: la0 s0lr la1 s0ll s0ur s0ul
+NAND    7  20753 20474 20509 20544 20578 20613 20649 20683 20718        # o1: lb1 p1 q1s lb0 s1ur s1lr s1ll s1ul
+NAND    9  19253 19008 19043 19078 19113 19147 19182 19217              # o2: lc1 lc0 gx2 s2ur s2lr s2ll s2ul
+NAND    9  18763 18798 18833 18868 18902 18938                          # o3: ld0 gx3 s3lr s3ll s3ur
+NOR     5  17620 17656 17691                                            # d0: o0 c0
+NOR     5  20799 20729 20764                                            # d1: c1 o1
+NOR     5  18561 18597 18632                                            # d2: o2 c2
+NOR     8  17789 17719 17753                                            # d3: c3 o3
+# --- the output register, on the dot clock's two phases
+CKB     6  14968 15177 15039                                            # ph1: ph2 dot
+RFF     6  15247 15317 15526 15594 15667 15736                          # n0: r0 rst ph1 ph2 d0
+RFF     6  19849 19919 20127 20197 20267 20337                          # n1: r1 rst ph1 ph2 d1
+RFF     6  18978 18908 18698 18629 18559 18490                          # n2: r2 rst ph1 ph2 d2
+RFF     6  19814 19743 19535 19466 19396 19326                          # n3: r3 rst ph1 ph2 d3
+# --- one signal on several traced wires: joints by eye or by the routes in NOTES.md
+join V18235 H21311 H20442 H20158 H20125 H19637 H18591 H21346 H20472 H20160                           # nG
+join V17062 V14762 H20667 H20801 H21223 H20540 H21381 H20979 H20669 H20807 H20194 H21276_2 H15841 H20196_2 H20507 H19987_2 # P
+join V18262 H12616                                                                                   # U
+join V16000 V18146 H20702 V19830 H20909 H16223_3 H20647 H20768 H20871 H16464 H19846_2 H19392 H16462 H19913_3 H20650 H20337_2 H20404_2 # R7
+join V20395 H16293 H17621                                                                            # nC
+join V16327 H20960 H20018 V16570                                                                     # up
+join V16181 V17350 H21241_2 H20996 H9202_2                                                           # low
+join V15655 V17708 H20470 H18275 H19466_2 H21210 H20575 H17507                                       # right
+join V18357 H16535 H19983 H19115 H16496 H20262 H19987_3                                              # left
+join V19369 H20581_2 H21590 H20927_3                                                                 # two
+join V18571 H20372                                                                                   # four
+join V21698 V20483 H15873_2 V22691 H20943 H20103_2 H20837 H20940 H19862                              # S
+join V20422 H20661_2                                                                                 # fg
+join H20769_3 H20766                                                                                 # inv
+join V21634 V22606 H21220 H20696 H18359 H21045 H20070_2                                              # nS
+join H20545_2 H7514                                                                                  # Q
+join V9589 H7305_2                                                                                   # nQ
+join H8887 H9166 H9228 H9168                                                                         # c15
+join V6665 H8921                                                                                     # l0
+join H8958 H9158                                                                                     # l2
+join H8980 H9266                                                                                     # l3
+join H9132 H8994                                                                                     # six
+join V21398 H18250                                                                                   # b0
+join V22551 V20512 V15393 H20769_2 H20770 V21368 H19614 H19789 H21011 H18287 H21363                  # C
+join V20371 V21875 V15971 V13208 V14694 H21185 H17612 H21192_2 H16291 H19672_2 H16640                # J
+join H17729_2 H17729 H17659                                                                          # plain
+join V21551 V16414 V20643 H21116 H18987 H19335 H18554 H16744                                         # G
+join V22759 H20146_2                                                                                 # b1
+join H21192 H20739                                                                                   # a1
+join V23285 H20912                                                                                   # a4
+join H20176 H19688                                                                                   # b2
+join H19510 H20941                                                                                   # a2
+join H20246 H20106 H20241 H20103                                                                     # f2
+join V21905 H20278_2                                                                                 # a5
+join H16048_2 H15940                                                                                 # f3
+join V14286 V23501 V20543 H18957_2 H20407 H16777 H20891                                              # gfx
+join V22729 H20070                                                                                   # g1a
+join V18324 V22313 H20475                                                                            # q1
+join V23562 H20109 H19373                                                                            # g1b
+join V23376 V16359 V17567 H16813                                                                     # CR1
+join V20299 H18698 H18590_2 H20140                                                                   # g2
+join V16210 H16010                                                                                   # g3
+join V16512 H16848                                                                                   # q3
+join H15979 H16048                                                                                   # la1
+join H20404 H20473 H20474                                                                            # lb1
+join V14666 V13389                                                                                   # lc0
+join V14533 V13421                                                                                   # ld0
+join H16218 H16151                                                                                   # ld1
+join V17500 H16429                                                                                   # R3
+join V17386 H18310_2                                                                                 # R4
+join V17213 V15709 H21484 H16467                                                                     # R1
+join V16058 V17002                                                                                   # R0
+join H19216 H19810                                                                                   # s2ul
+join V17008 H15767                                                                                   # s3ul
+join H18137 H18136                                                                                   # nR2
+join V14856_2 H20091_2                                                                               # nR1
+join V22339 H20734 H20730                                                                            # c1
+join V20634 H18634 H20313                                                                            # c2
+join V16544 H16186 H17718                                                                            # c3
+join V19417_2 H16188                                                                                 # o0
+join V17622 H20687_2                                                                                 # s1ll
+join V19624 H17620                                                                                   # d0
+join H20337 H20339_2                                                                                 # d1
+join H18563 H18489                                                                                   # d2
+join V18854 H17789_2 H17789                                                                          # d3
+join V19380 H18630 H19466 H20196 H15593                                                              # ph1
+join V19259 H19396_2 H20269 H15667                                                                   # ph2
+join V18616 H15040                                                                                   # dot
+join V18674 H19537_2 H18701                                                                          # rst
+join H18907 H18907_3                                                                                 # r2
+# --- pins where the tracer has several wires as one. Vias at the row ends tell them apart (x of the wire: NOTES.md)
+pin 7 15560 V21551             # G
+pin 6 15806 V22551             # C
+pin 7 19115 V18357             # left
+pin 11 9122 H8554_2            # l1
+pin 8 8853 H8855               # hs
+pin 2 20802 Wu1                # u1
+pin 2 20836 Wu2                # u2
+pin 4 20905 V16000             # R7
+pin 3 20660 Wu4                # u4
+pin 3 20695 V16000             # R7
+pin 8 15905 V21551             # G
+pin 7 15943 H16080_2           # u5
+pin 7 15804 V22551             # C
+pin 7 15908 V18235             # nG
+pin 9 18624 H19080             # gx2
+pin 9 18483 V18571             # four
+pin 9 18519 H20545_2           # Q
+pin 9 18588 V18235             # nG
+pin 8 20820 Wgx3               # gx3
+pin 8 20855 V18235             # nG
+pin 7 16256 V18267             # la0
+pin 7 16327 V20371             # J
+pin 6 16050 V20371             # J
+pin 7 20091 V20371             # J
+pin 7 20336 V20371             # J
+pin 11 12299 V18235            # nG
+pin 9 19636 V18235             # nG
+pin 11 12123 V18235            # nG
+pin 8 16254 V18235             # nG
+pin 8 16393 Ws0ul              # s0ul
+pin 8 16498 V18357             # left
+pin 8 16533 V17386             # R4
+pin 8 16673 V18235             # nG
+pin 9 18169 Ws0ur              # s0ur
+pin 9 18205 H18207             # R2
+pin 9 18310 V17386             # R4
+pin 9 18449 V18235             # nG
+pin 7 16430 Ws0ll              # s0ll
+pin 7 16570 V17386             # R4
+pin 8 17404 V17630             # s0lr
+pin 8 17544 V17386             # R4
+pin 8 17683 V18235             # nG
+pin 8 20438 H20438             # s1ul
+pin 8 20228 V16327             # up
+pin 8 20262 V18357             # left
+pin 8 20298 V17500             # R3
+pin 8 20368 H21558             # R5
+pin 8 20751 Ws1ur              # s1ur
+pin 8 20471 V18235             # nG
+pin 8 20541 V16327             # up
+pin 8 20611 H18207             # R2
+pin 8 20681 H21558             # R5
+pin 7 21625 V17622             # s1ll
+pin 7 21485 V17213             # R1
+pin 7 21555 H21558             # R5
+pin 7 21032 H20652             # s1lr
+pin 7 21102 H21558             # R5
+pin 7 21171 V16058             # R0
+pin 8 19810 H19216             # s2ul
+pin 8 19879 H19149             # R6
+pin 8 19950 V17500             # R3
+pin 8 20090 V18235             # nG
+pin 9 20299 Ws2ur              # s2ur
+pin 9 20369 H19149             # R6
+pin 9 20440 H18207             # R2
+pin 9 20508 V16327             # up
+pin 9 20579 V18235             # nG
+pin 9 19741 Ws2ll              # s2ll
+pin 9 19811 H19149             # R6
+pin 9 19880 V17213             # R1
+pin 9 19915 V18357             # left
+pin 9 20020 V18235             # nG
+pin 9 19286 H19150             # s2lr
+pin 9 19357 H19149             # R6
+pin 9 19427 V16058             # R0
+pin 9 19567 V18235             # nG
+pin 8 15557 V18235             # nG
+pin 8 15661 V18357             # left
+pin 8 18312 V18235             # nG
+pin 9 20160 V18357             # left
+pin 9 20265 V18235             # nG
+pin 8 16916 V18235             # nG
+pin 2 20209 Wu1                # u1
+pin 2 20243 Wu2                # u2
+pin 4 20276 Wu4                # u4
+pin 8 16080 H16080_2           # u5
+pin 7 16082 Ws0ll              # s0ll
+pin 7 16117 Ws0ur              # s0ur
+pin 7 16153 Ws0ul              # s0ul
+pin 7 20753 Wo1                # o1
+pin 7 20544 H20685             # q1s
+pin 7 20613 Ws1ur              # s1ur
+pin 7 20649 H20652             # s1lr
+pin 7 20718 H20438             # s1ul
+pin 9 19253 H18839_2           # o2
+pin 9 19078 H19080             # gx2
+pin 9 19113 Ws2ur              # s2ur
+pin 9 19147 H19150             # s2lr
+pin 9 19182 Ws2ll              # s2ll
+pin 9 18833 Wgx3               # gx3
+pin 5 20764 Wo1                # o1
