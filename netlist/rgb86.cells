@@ -1,0 +1,132 @@
+# Palette, border colour and the R, G, B outputs of the 1986: the palette's address switches and its write gate, the six output flip-flops, the border colour with its CoCo 1/2 gates, blanking, the picture / border switches and the pad drivers. The palette's 16 x 6 bits are not library cells.
+# Rows from the transistor photo; wires from chip86_wires (the whole chip). See hcount86.cells for the format.
+# --- palette address: out, select, colour number (inverse outputs of the colour flip-flops), processor. Select 1 = processor
+MUX     8 15243 15417 15278 15382       # A0
+MUX     8 17160 17335 17195 17300       # A1
+MUX     7 18627 18801 18662 18766       # A2 (row 18592 only passes)
+MUX     7 19011 18836 18976 18870       # A3
+# --- write: E and page FFB0, then NOT R/W
+NAND   12 11424 11388 11458
+NOR    11  8599  8633  8669
+# --- clock: both phases of the dot clock for the six flip-flops
+CKB    10  7624  7415  7554
+# --- output flip-flops: inverse, Q, clear, first half open, second half open, D. The usual flip-flop without its clock inverter
+RFF     9  6616  6684  6892  6963  7034  7103   # D0 blue low
+RFF     9  5812  5881  6091  6160  6232  6301   # D1 green low
+RFF     9  7174  7243  7452  7522  7593  7662   # D2 red low
+RFF     9  8536  8604  8813  8883  8954  9023   # D3 blue high
+RFF     9  7978  8046  8255  8325  8397  8465   # D4 green high
+RFF    11  6646  6716  6924  6994  7069  7133   # D5 red high
+# --- CoCo 1/2 border colour
+INV    13  7336  7302                   # CSS
+INV    15  7437  7472                   # GM2
+NOR    14  4434  4471  4506
+INV    13  4718  4753                   # blue, both bits
+NAND   14  5693  5728  5762  5798
+NAND   14  5622  5588  5659
+INV    13  5695  5731                   # green low
+NAND   14  4644  4679  4714  4749  4784
+NAND   14  4576  4540  4610
+INV    12  5107  5071                   # green high
+NAND    7 19846 19812 19881
+NAND    8 19636 19496 19531 19566 19601
+NAND    8 19741 19706 19776
+INV     8 19427 19462                   # red, both bits
+# --- border colour: out, select, CoCo 1/2, FF9A. Select 1 = FF9A
+MUX    12  3291  3116  3256  3152       # D0
+MUX    12  5038  4861  5001  4897       # D1
+MUX    12 13693 13868 13728 13834       # D2
+MUX    12  4654  4478  4618  4513       # D3
+MUX    11  5702  5878  5737  5843       # D4
+MUX    12 13449 13623 13483 13589       # D5
+# --- black in blanking: out, colour (low = on), horizontal and vertical blanking
+NOR    11  4970  4865  4899  4935       # D0
+NOR    10  6228  6125  6159  6193       # D1
+NOR    11  7937  7971  8007  8041       # D2
+NOR    11  5144  5039  5073  5109       # D3
+NOR    11  5667  5632  5563  5597       # D4
+NOR    12  8945  8911  8840  8874       # D5
+OR     11  7412  7447  7482             # either blanking, to the composite logic
+# --- inside the picture = neither border
+NOR    12  9224  9258  9294
+# --- picture or border: out, select, border, palette. Select 1 = palette
+MUX    10  6508  6682  6543  6648       # D0
+MUX    10  6298  6473  6333  6438       # D1
+MUX    10  7380  7206  7345  7241       # D2
+MUX    10  6961  7136  6995  7101       # D3
+MUX    10  6751  6927  6786  6892       # D4
+MUX    12  9015  9190  9050  9155       # D5
+# --- drivers in front of the pads
+INV     3 12251 12146                   # B low
+INV     5 15631 15527                   # G low
+INV     5 14270 14166                   # R low
+INV     5 15387 15283                   # B high
+INV    10  8043  7938                   # G high
+INV     4 14553 14448                   # R high
+# --- joints by eye (NOTES.md, "FIFTEENTH BLOCK")
+join H11461 V15452                      # palette page: 11462 over 11 -> x 13179 -> 11671 -> x 14614 -> 11709 -> x 15460
+pin 9 7978 W7978
+pin 9 6892 V15637                       # clears: vias on x 15637, the chip reset. Row 6892 left of the cell is green high
+pin 9 6091 V15637
+pin 9 7452 V15637
+pin 9 8255 V15637
+pin 9 8813 V15637
+join H6685 H6648                        # bend x 14245
+# CoCo 1/2
+pin 13 7336 W7336                       # CSS: 7514 -> 7520 over 10 -> ... (NOTES.md). The tracer has FF99's strobe on x 14507
+pin 8 19496 W7336
+pin 7 19881 W7336
+pin 14 4714 V9589                       # via (9588,4715)
+pin 8 19566 V8421                       # GM2, the long way in NOTES.md
+pin 8 19531 V9081                       # NOT GM1
+pin 8 19601 V9767                       # NOT A/G
+pin 7 19812 V8634                       # A/G
+join H5692 H5661                        # U-turn x 9795
+join H4644 H4611                        # U-turn x 9210
+join H4577 H4579                        # over 13
+pin 12 13728 V16300                     # x 13228 -> 13976 over 10 -> x 14316 -> 14083 over 9
+pin 12 13483 V16300
+# border
+join V11514 V13156                      # NOT COCO
+pin 12 3291 V12028
+pin 12 5038 H5178                       # x 12176
+pin 10 6125 H5178                       # x 13475
+join V12514 V12521                      # over y 8640
+join H5703 H5635_2                      # U-turn x 12775
+join V11310 H16755                      # horizontal blanking
+join H16755 H16889_2
+join H16889_2 V6186
+# switches
+join H9052 V13706                       # 9053 -> x 13434 -> 8844
+join V13272 H7347_2                     # 7378 -> bend x 13335
+join H5146 V13809
+join H8944 H9049_2                      # x 11640
+# to the pads
+join V14590 V15892                      # B low: 6546 over 9 -> x 15820 -> steps at y 8770-8870 -> x 15892
+join V15892 H11194
+join H11194 H11193
+join H11193 H11196_2
+join H11196_2 H11512_2
+join H11512_2 H11512
+join H11512 H11864
+join V14784 V15763                      # G low: 7767 over 9 -> x 15735 -> step y 8883
+join V15763 H11476
+join H11476 V19234
+join V14331 V15671                      # R low: 7804 over 9 -> x 15685
+join V15671 H13046
+join H13046 H13047
+join H13047 V19751
+join V13844 H7836                       # B high: 7868 over 10 -> step x 14310
+join H7836 H13746                       # 7837 over 9 -> x 15537 -> 13497 over 8
+join H13746 H13747
+join H13747 H13748
+join H13748 V19417
+join V10229 V15572                      # R high: 7935 over 9 -> x 15572
+join V15572 H13292_2
+join H13292_2 H13292
+join H13292 H13293
+join H13293 V20311_2
+pin 11 4935 V12695                      # vertical blanking, via (12695,4935)
+pin 12 5107 W12053                      # green high: x 12053 goes on under row 5593 (IL0's row, no via there) to 11 5737
+pin 11 5737 W12053
+pin 14 4540 V9767                       # the row left of this cell is another wire (timer, via at x 9205)

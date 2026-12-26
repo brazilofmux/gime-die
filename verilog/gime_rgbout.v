@@ -4,13 +4,13 @@
 // Each of the six palette bits has its own flip-flop, inverter, two-way selector and strong driver.
 // All six follow the documented order: D5..D0 = R1 G1 B1 R0 G0 B0.
 //
-// NOT read, so not claimed here:
-//  - the number of inversions on the way (written here as none), and the sense of the selectors.
+// Cell by cell since 2026-12-25: netlist/rgb86.v ("FIFTEENTH BLOCK" in NOTES.md). The selectors pass the palette bit when `inside` is high;
+// the last gate before each pad is one inverter, and the pad's own transistors are not in the netlist (written here as no inversion).
 // The other input is the border colour, black during blanking, and the select says "inside the picture":
 // both come from gime_border.v.
 module gime_rgbout(
-  input        clk,        // V 13180 / V 13341, driven from column 10 7434
-  input        rst,        // column 9 rows 6091, 6892, 7452
+  input        clk,        // the dot clock V 13804: buffer column 10 7554 makes two phases of it, V 13180 (row 7625, first half open while the clock is low) and V 14882 (second half)
+  input        rst,        // chip reset V 15637: column 9 rows 6091, 6892, 7452, 8255, 8813, column 11 row 6924
   input        inside,     // V 13434, shared by the selectors: gime_border.v
   input  [5:0] pal,        // palette memory outputs, D5..D0
   input  [5:0] border,     // the selectors' left inputs: gime_border.v
