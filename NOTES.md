@@ -5314,12 +5314,15 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **Agrees with real chips (Luc Dion, Discord, 2026-12-25; the interrupt section of the gime-measurements README):** on real 6809s in a 1986 and a 1987 CoCo 3, SYNC wakes 4 cycles after the edge, and a normal instruction takes the interrupt if it ends at least 2 cycles after it. The same at both speeds.
 
 ## THE 1987 NETLIST, CELL BY CELL: BEGUN (2026-12-25)
-- **Another way than for the 1986:** a script reads the whole chip at once. `netlist/chip87.csv` lists 1230 cells with their pins and the wire on each. WORK IN PROGRESS: about 5 of 6 wires in use have exactly one source; the others have a false or missing joint, or a cell not yet known. Not every entry is right.
+- **Another way than for the 1986:** a script reads the whole chip at once. `netlist/chip87.csv` lists 1235 cells with their pins and the wire on each. WORK IN PROGRESS: about 5 of 6 wires in use have exactly one source; the others have a false or missing joint, or a cell not yet known. Not every entry is right.
 - **What is proved is what the checks prove.** `netlist/blk87.py` walks back from the pins of a block to its named inputs, writes the gates it meets as Verilog and compares them with the hand-read module (yosys; copies with one gate broken must fail).
 - **Timer** (`netlist/check_timer87.py`, 15 cells): twelve counter cells in the order read by hand, one clear, one clock driver, load, clock switch.
 - **FF9F counter** (`netlist/check_xcount87.py`, 6 cells beside the seven counter cells).
 - **Start address A3-A18** (`netlist/check_start87.py`, 41 cells beside the sixteen counter cells): the row step logic of columns 35-37 with the 40-byte fix (OAI21 36 18156) comes out as read by hand. All sixteen stages hang on one load select (36 15578) and one step clock (34 16078, through the buffers 31 15440 and 34 18686). So the gates behind the 32-byte fault are now read twice, by eye and by script.
+- **Row length selects** (`netlist/check_vsel87.py`, 17 cells): from the sources of the mode wires (latch 36 13554 = FF99 D4, NAND3 27 13546 = HRES1, buffer 22 13650 = graphics, buffer 24 14242 = attributes on) to m16, m32, m64, m128. The four long wires come out where they were read by hand.
 - **Carry A16 -> A17:** 28 15099 -> V 13836 -> 15344 -> V 12864, step right at y 15490 -> V 12891 -> step left under row 15660 -> V 12865 -> 26 16183.
 - **Inverted step clock of A10, A11, A12:** 31 15447 -> via (17478,15447) -> V 17481, which passes under a strip -> 15238.
 - **The usual mistake:** a row that turns a corner runs on as a vertical strip in the upper metal, right over a lower wire that has nothing to do with it. Taken as one wire it joins two signals. A4 and A6 were joined that way at x 20188.
 - Two cell types added: the flip-flop of 36 15578, and the same with an inverting switch in front, 34 16078.
+- **Corner strips are found by script now:** a strip is bright from one corner to the other, since no row crosses it; a lower wire is cut by dark lines wherever a row crosses. The strips it found were looked at one by one on contact sheets, and about 240 are used (rows joined, the wire beneath left alone).
+- 12 8068 is an OR4 with output 8272; row 8098 (NOT attributes on, from inverter 6 9862) only passes over it.
