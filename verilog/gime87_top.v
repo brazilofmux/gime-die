@@ -33,8 +33,8 @@ module gime87_top (
     reg hq;                                                            // the end-of-line flip-flop, 9 4696
     wire div_n; gime_reset_div rdv (.rst_n(~rst), .test_pin(test_pin), .div_n(div_n));     // OR2 9 11258 -> V 16538 -> V 17509 -> V 18363 -> V 19185 -> V 20397: TEST is high on the board, so RESET never stops the clocks
     reg [4:0] dlow; always @(negedge ck) if (~div_n) dlow <= 0; else dlow <= dlow + 5'd1;
-    wire line_end = rst | hq;                                          // AND2s 11 5218 (h1, h2) and 10 5396 (h3-h6)
-    reg [1:0] dhigh; always @(negedge ck or posedge line_end) if (line_end) dhigh <= 0; else if (&dlow) dhigh <= dhigh + 2'd1;
+    wire line_end = rst | hq;                                          // AND2 10 5396: h3-h6. h1 and h2 have their own, AND2 11 5218 (`hend`), with the divider's reset, which TEST high holds off
+    wire hend = ~div_n | hq; reg [1:0] dhigh; always @(negedge ck or posedge hend) if (hend) dhigh <= 0; else if (&dlow) dhigh <= dhigh + 2'd1;
     wire [6:0] div = {dhigh, dlow};
     wire f2 = div[0], f1 = div[1], t = div[2], n1 = div[3], h0 = div[4], h1 = div[5], h2 = div[6];
     wire t1, l1, l2, t2, t3, t4, pulse_n;
