@@ -2883,7 +2883,7 @@ N + 2 is also the commonly documented 1986 figure, so 2 alone is not a surprise.
 - **Event** = its output 14439 = V 15470 = V 14251 = V 13242 = V 12175, crossing columns 9, 10, 11 on the way to the two interrupt gates and to the load gate.
 - **Load gate:** column 12 11820 (type 255, OR2): 11844 = V 10878 = V 10284 = FF94's write pulse, 11878 = event, out 11914. The load wire: up V 12392 to the top; down V 12381 -> 12963 over column 11 -> x 13524 -> 13175 over 10 -> x 14835 -> 13003 over 9 -> 12904 over 8 -> V 17752.
 - **Count clock (one net):** V 8512 -> 9851 over column 14 -> 9887 over 13, 12 -> V 12461 -> 9925 over 11 -> 13210 over 10 -> V 14569 -> 12900 over 9 -> x 15425 -> column 8 12692 (carry) and 13989 (event flip-flop). Its driver: see the section on the timer's clock.
-- **By sense or by pattern:** the event flip-flop's output polarity; "same edge as bit 0" (clock inverter and first stage laid out alike, types 290 / 292).
+- **By sense or by pattern:** the event flip-flop's output polarity (READ since, see "THIRTEENTH BLOCK"); "same edge as bit 0" (clock inverter and first stage laid out alike, types 290 / 292).
 - **Pin rules:** type 255 / 254 (mirror) = OR2: out at +93 / -13, inputs at +24 and +58. Rows at the other end only pass over.
 - **Traps:** V 17606, V 12381, V 13674, V 15419, V 8364 and V 10694 are each several wires on one track. V 10749 / V 11002 is FF94's clock (scratch label said FF98). A guess during the work that FF95 D4-D7 were the eight latches at the top of columns 9-11 was wrong: those are the pixel pipeline.
 
@@ -5170,3 +5170,16 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **Two wires in one track:** x 12106 (NOT R/W above, data bit D7 below 9330); x 12555 (A15 above, mapped A16 below 16873); x 14633 (break at 16597-16612); mapped A13 (9 15935) and data bit D0.
 - **By eye:** 20 joints and the pins in the cells file, and 10 wires to the other blocks.
 - **Outside now:** only the crystal, RESET, TEST and the processor. A few inverted address branches to the register decoders are still given from outside.
+
+## THIRTEENTH BLOCK OF THE NETLIST, 1986: THE TIMER (2026-12-25)
+`netlist/timer86.*`, 61 cells: the twelve stages, their set and clear gates, "reached zero", the carries, the event flip-flop, the load, and the clock choice (FF91 D5).
+- **`check_timer86.py`:** the chain of the stages, and all gates equal to `gime_timer.v` for all inputs; 9 broken copies fail.
+- **`check_joined86.py`: thirteen blocks, 860 cells.** The program writes a random N into FF94 / FF95. All 21578 periods in the run are N + 2 clocks: 35 cases on crystal/8, 27 on the line clock. The 2 cases with N = 0 give one interrupt and stop. Same as Luc Dion measured on 1986 chips. Three new broken copies fail (33 in all).
+- **NEW: the chip reset clears the timer's event.** The event flip-flop 8 14043 has a clear, row 14233: over column 9 -> via (15628,14225) -> x 15631 = the chip reset. `gime_timer.v` has it now.
+- **NEW: the event's polarity is read, not by sense.** The cell is the usual flip-flop with clear, same pin distances as in the horizontal counter: inverse 14510, true 14441, clear 14233, data 14023, clock 13988.
+- **NEW: one inverter resets all twelve stages:** 8 13848 (in 13884 = chip reset) -> x 17281 and x 16100 (bits 4-7) -> bend 8760 -> x 15915 -> 5776 over 9 -> x 14306 -> 5670 over 10 -> x 13745 -> 5528 over 11 -> x 12143 -> 4723 over 12 -> x 11333 -> 5173 (bit 9) -> x 10292 -> bends -> 3772 over 14 -> bend x 9215 -> 3838 over 15 -> x 7892 (bits 0-3, 8, 10, 11).
+- **Carry into bit 4:** output of OR 8 12664 is row 12658 -> x 17262 -> 12136 -> bend x 17325 -> 12100 -> x 17745 -> 12172 over 7. Row 12764 at the other end only passes.
+- **OR2 types 254 / 255:** the type number does not give the direction. Output on the first row at 8 12664 and 7 12142, on the last row at 12 11813. Look at the transistors each time.
+- **Two wires in one track or row, run together by the tracer:** x 8420 / 8437 (address carry A4 -> A5 above 3980, inverse of D3 from 4013 on); row 4367 (D2 up to x 10325, set of bit 9 from 10339 on); row 12904 (load up to x 17752, inverse of bit 4 from 17782 on); 8 13114 (set of bit 4) and the reset x 17281; 7 13150 (set of bit 5) and the load x 17752.
+- **By eye:** 27 joints and the pins in the cells file; to the other blocks only crystal/8 (dot86 V 20319, way in the section on C and E).
+- **Outside still:** the event wire is only watched; the interrupt gates come next.

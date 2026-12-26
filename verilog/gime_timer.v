@@ -17,7 +17,8 @@
 // Measured on real 1986 chips by Luc Dion (github.com/Frozenbeefpie/gime-measurements); timer_cases.py runs those cases.
 //
 // `tck` comes from gime_timer_clk below.
-// Polarity of the event flip-flop is by sense, and "same clock edge as bit 0" is from the matching cell layout.
+// The event flip-flop is the usual cell with a clear (as in the horizontal counter): true output 14441, so its polarity is read.
+// "Same clock edge as bit 0" is from the matching cell layout.
 
 module gime_timer (
     input  tck, reset, wr94,            // V 10284 = V 10878: high while FF94 is written
@@ -28,7 +29,7 @@ module gime_timer (
     gime_timer_gates g (.tck(tck), .reset(reset), .wr94(wr94), .event_q(event_q), .n(n), .q(q),
                         .load(load), .zero(zero), .set_n(set_n), .clr_n(clr_n), .ck(ck));
     initial event_q = 0;
-    always @(posedge tck) event_q <= zero;
+    always @(posedge tck or posedge reset) if (reset) event_q <= 1'b0; else event_q <= zero;   // the chip reset clears it: column 8 row 14233 (2026-12-25)
     genvar i;
     generate for (i = 0; i < 12; i = i + 1) begin : st
         gime_tstage s (.ck(ck[i]), .set_n(set_n[i]), .clr_n(clr_n[i]), .q(q[i]));

@@ -1,0 +1,119 @@
+# The 12-bit interval timer of the 1986 (FF94, FF95): twelve toggling stages with set and clear, load gates, "reached zero", the event flip-flop, and the clock choice FF91 D5.
+# Rows from the transistor photo; wires from chip86_wires (the whole chip). See hcount86.cells for the format. A stage holds the inverse of its timer bit and counts up.
+# --- stages, bit 0 first: inverse, Q, set, clear, clock
+SFF    16 3975 3905 3626 3591 3382
+SFF    16 5233 5163 4884 4849 4640
+SFF    15 4187 4257 4538 4572 4781
+SFF    15 3138 3209 3488 3524 3733
+SFF     6 12769 12699 12419 12384 12175
+SFF     7 13500 13432 13150 13113 12906
+SFF     7 13991 14061 14339 14374 14583
+SFF     6 13257 13330 13607 13643 13852
+SFF    12 3779 3849 4128 4164 4377
+SFF    13 4019 4088 4367 4403 4612
+SFF    13 3145 3214 3493 3529 3737
+SFF    11 3745 3678 3399 3364 3155
+# --- clear, bit 0 first: out, reset, load, data
+AOI21  16 4394 4428 4464 4501
+AOI21  15 4850 4886 4920 4956
+AOI21  13 6463 6499 6533 6568
+AOI21  15 3803 3838 3872 3909
+AOI21   8 12833 12868 12903 12939
+AOI21   7 12626 12591 12557 12521
+AOI21   7 14966 15001 15035 15072
+AOI21   7 15106 15140 15175 15210
+AOI21  12 4687 4723 4757 4792
+AOI21  13 5136 5171 5205 5242
+AOI21  14 3735 3771 3806 3841
+AOI21  13 3843 3878 3913 3950
+# --- set, bit 0 first: out, load, inverse of the data
+NAND   16 4115 4080 4150
+NAND   16 4220 4185 4254
+NAND   14 4261 4226 4297
+NAND   15 3978 3943 4013
+NAND    8 13114 13148 13078
+NAND    7 12346 12312 12382
+NAND    7 14688 14653 14723
+NAND    7 15315 15281 15350
+NAND   13 4823 4787 4858
+NAND   13 5032 4997 5067
+NAND   14 3562 3527 3598
+NAND   12 3676 3710 3640
+# --- inverse of the data, bits 0-10 where the latch's own inverse is not used
+INV    16 4534 4570
+INV    16 4289 4324
+INV    14 4331 4366
+INV    15 4082 4118
+INV     8 13008 12973
+INV     7 12416 12452
+INV     7 14792 14828
+INV     7 14897 14862
+INV    13 4927 4963
+INV    13 5276 5311
+INV    14 3666 3702
+INV    12 3535 3570
+# --- reached zero, carries, event
+NAND   14 5552 5413 5447 5483 5516
+NAND    7 12661 12696 12731 12767 12801
+NAND   12 3500 3361 3395 3432 3464
+NOR     8 12625 12520 12554 12589
+OR      8 12658 12692 12728                # row 12764 only passes
+OR      7 12137 12171 12206
+FF      8 14510 14441 14233 14023 13988
+OR     12 11912 11841 11877
+INV     8 13848 13884
+# --- count clock: FF91 D5 = 1 crystal / 8, 0 the line clock
+NAND   15 10721 10686 10756
+NAND   15 10406 10370 10440
+NAND   14 9850 9815 9884
+INV    15 10162 10127
+# --- joints by eye, stages
+pin 16 3975 W3975                       # x 7300 -> 4615/4640: clock of bit 1
+pin 16 4640 W3975
+pin 16 5233 H4779                       # x 7317 lower piece -> 4779 over 15: clock of bit 2
+pin 15 4187 V7988
+join H3526 V7931                        # via (7925,3524)
+join V18522 H13010
+pin 8 13114 H13226                      # 13114 -> x 16986 -> 13221 over 7 -> x 18840 -> 12419: set of bit 4. The tracer has it on the reset x 17281
+pin 7 13150 W13150                      # x 18208: set of bit 5; the tracer has it on the load wire
+pin 7 12346 W13150
+pin 7 13500 V18240                      # x 18230, 13500 -> 14583
+join H3495 H3564                        # x 10320
+join H3181 H3155                        # bend at x 12785: clock of bit 11
+join H3605 H3361                        # x 12760
+join V17262 H12175_2                    # 12136 -> bend x 17325 -> 12100 -> x 17745 -> 12172 over 7: carry, clock of bit 4
+join V17540 H4377                       # x 17540 -> x 16214 -> x 16033 -> 4590 -> x 14372 -> x 13779: carry, clock of bit 8 (NOTES.md)
+# --- load
+join H4190_3 V7346
+join V12392 V11551 V9834 V7346          # one wire over 13, 14 (x 8364)
+join H11914_2 V12392 V17752 H15177      # 12963 over 11 -> x 13524 -> 13175 over 10 -> x 14835 -> 13003 over 9 -> 12904 over 8
+pin 14 3806 V9834
+# --- reset
+pin 14 3841 V10206                      # data; the tracer has the reset wire on it
+join H3772 H4431_2                      # bend at x 9215
+join H3772 V10292                       # bend at x 10290
+join V10292 V17281                      # 4723 -> x 12143 -> 5528 over 11 -> x 13745 -> 5670 over 10 -> x 14306 -> 5776 over 9 -> x 15915 -> 8760 -> x 16100
+# --- data
+join H12941_2 H13187
+join H15210 V17323                      # x 17539
+pin 15 4013 W8437                       # x 8437, 4013-4082: inverse of D3. The carry of the address adder ends at 3980 on the same track
+pin 15 4082 W8437
+pin 13 5067 H5275
+pin 7 12382 H12417                      # U at x 18160
+join H3640 H3535_2
+join H14829 V18271
+# --- reached zero, event, clock
+pin 14 5552 V16164                      # x 9672 -> 5520 ... 6754 over 9 (NOTES.md)
+join H3502 V16250                       # x 13192 -> 3610 -> x 16067 (NOTES.md)
+join H4090 H3395                        # x 11625
+join H3465 H3679                        # x 12785
+join V8512 H3382
+join V8512 V15427 H12692                # 9925 over 11 -> x 13263 -> 13210 over 10 -> x 14572 -> 12900 over 9 -> x 15425 (NOTES.md)
+join V15470 V12175                      # 17507 over 9 -> ... (NOTES.md)
+join H10130 V8981
+join H10164 V7825
+pin 8 12903 V12392                      # ends at x 17752; the piece from x 17782 on is bit 4's inverse, clock of bit 5
+pin 13 4367 W10694                      # x 10694 -> 5032: set of bit 9. Ends at x 10339; the tracer has it on D2 (x 10319), 14 px further
+pin 13 5032 W10694
+join H4965 V11622
+join H14234_2 V15637                    # via (15628,14225): the chip reset clears the event
