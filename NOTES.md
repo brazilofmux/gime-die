@@ -5223,6 +5223,7 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - The cells get only what the chip's pins get: crystal, RESET, TEST, interrupt inputs, address, R/W, data, RAM data. E, Q, RAS, CAS, write enables, S0-S2, IRQ, FIRQ, the colours and what the processor reads come out of the cells.
 - **Result at 0.83 s of machine time:** BASIC's start message with OK and the cursor. The 6809's trace, 161,487 lines, is **the same line for line** as on the hand-read Verilog chip, and the picture is equal in every dot.
 - A broken copy (one mapper gate) goes wrong at the second line of the trace. A copy with FF90 D0 taken for D1 in one ROM select gate runs its first 14,891 lines unharmed: a boot does not test everything, the checks per block do.
+- **In later screens the outer edge of the border can lie one dot apart from the hand-read chip's picture.** That is the sampling, not the chip: the divider comes out of power-on one crystal clock apart, and the pictures are sampled at half the crystal rate. Measured from line sync in half crystal clocks, all edges of border and letters are the same on both (border 562 to 3538; 570 to 3546 in 80 columns), in five modes.
 - Not cells: the font ROM and the 16 x 6 bits each of the mapper and the palette (models). By eye, not by a wire followed to its end: E's way from its flip-flop to the registers.
 
 ## TWENTY-FIRST BLOCK OF THE NETLIST, 1986: ROM SELECT AND DEVICE SELECT, PINS S0-S2 (2026-12-25)
