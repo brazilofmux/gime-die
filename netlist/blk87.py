@@ -28,9 +28,9 @@ def expr(k,a,o):                               # value of output o of a cell wit
     if k=='MUX': return f'{a[1]} ? {a[-1]} : {a[-2]}'
     if k=='MUX4': return '{2} ? ({1} ? {3} : {4}) : ({1} ? {5} : {6})'.format(*a)
     if k=='AOI21': return f'~({a[1]} | ({a[2]} & {a[3]}))'
-    if k=='AOI211': return f'~({a[1]} | {a[2]} | ({a[3]} & {a[4]}))'
+    if k=='AOI211': return f'~(({a[1]} & {a[2]}) | {a[3]} | {a[4]})'
     if k=='OAI21': return f'~({a[1]} & ({a[2]} | {a[3]}))'
-    if k=='OAI211': return f'~({a[1]} & {a[2]} & ({a[3]} | {a[4]}))'
+    if k=='OAI211': return f'~(({a[1]} | {a[2]}) & {a[3]} & {a[4]})'
     if k=='N87_CNT' and o==3: return f'{a[4]} & {a[1]}'
     raise KeyError(k)
 def cone(goals,given):                         # -> cells in use, wires without a source
