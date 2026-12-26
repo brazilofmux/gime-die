@@ -37,10 +37,12 @@ def expr(k,a,o):                               # value of output o of a cell wit
     if k=='N87_ADD2':                          # two bits: sums, carry, a0, b0, carry in, a1, b1
         a_,b_,c_,d_,e_=a[3:8]; m=f'(({a_} & {b_}) | ({c_} & ({a_} | {b_})))'; return f'{a_} ^ {b_} ^ {c_}' if o==0 else f'{d_} ^ {e_} ^ {m}' if o==1 else f'({d_} & {e_}) | ({m} & ({d_} | {e_}))'
     if k=='N87_DEC': n='013457'[o]; return f'~({{{a[6]}, {a[8]}, {a[7]}}} == 3\'d{n})'        # lines-per-field decoder 20 15676: 50 Hz, FF99 D5, D6; which setting is which output is taken from the hand-read model
+    if k=='N87_GRP': return '~('+('~' if o<2 else '')+a[5]+' & '+('~' if o%2==0 else '')+a[4]+')'              # A2, A3 -> group of four numbers: gime87_group
+    if k=='N87_NUM': return f'~(~{a[4]} & '+('~' if o<2 else '')+a[5]+' & '+('~' if o%2==0 else '')+a[6]+')'      # A0, A1, enable -> number: gime87_numdec
     raise KeyError(k)
 def INP(i):                                    # the input wires of a gate
     k=CL[i]['kind']; a=CL[i]['net']
-    return [a[1],a[4]] if k in('N87_CNT','N87_DIV') else a[2:3] if k in('CKB','N87_CLK') else a[2:] if k=='N87_ADD1' else a[3:] if k=='N87_ADD2' else a[6:] if k=='N87_DEC' else a[1:]
+    return [a[1],a[4]] if k in('N87_CNT','N87_DIV') else a[2:3] if k in('CKB','N87_CLK') else a[2:] if k=='N87_ADD1' else a[3:] if k=='N87_ADD2' else a[6:] if k=='N87_DEC' else a[4:] if k in('N87_GRP','N87_NUM') else a[1:]
 def cone(goals,given):                         # -> cells in use, wires without a source
     G={N_(k):v for k,v in given.items()}; todo=[N_(g) if isinstance(g,str) else g for g in goals]; use=[]; miss={}; done=set()
     while todo:
