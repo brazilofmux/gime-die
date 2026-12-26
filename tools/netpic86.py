@@ -1,4 +1,4 @@
-# The three screens of demo86.py once more, but drawn by the traced cells themselves: the joined netlist of netlist/check_joined86.py (eighteen blocks), started from power-on and programmed over the data bus.
+# The three screens of demo86.py once more, but drawn by the traced cells themselves: the joined netlist of netlist/check_joined86.py (eighteen blocks; the composite video block draws nothing here), started from power-on and programmed over the data bus.
 # Not cells: the crystal, the RAM on the board, the font ROM, and the mapper and palette memories. usage: netpic86.py out.png        needs clang (cc) and the die photo in "1986 GIME/"
 import os, subprocess, sys, tempfile
 import numpy as np
@@ -34,7 +34,7 @@ c = J['code'](J['cells'])
 def s(a, b, n=1):
     global c
     assert c.count(a) == n, (c.count(a), a[:80]); c = c.replace(a, b)
-s('if(t>=2000000&&t<3998720)', 'if(0)', c.count('if(t>=2000000&&t<3998720)')); s('if(!(t&65535)&&(', 'if(0&&('); s('long T=4800000', 'long T=3860000')
+s('if(t>=2000000&&t<3998720)', 'if(0)', c.count('if(t>=2000000&&t<3998720)')); s('if(!(t&8191)&&(', 'if(0&&('); s('long T=4800000', 'long T=3860000')
 i = c.index('rb[0]=ad'); j = c.index('u64 fa[10]=', i); k = c.index('fp[0]=', j)
 while c[i - 1] not in ';}': i -= 1
 e = c.index('}', c.index('fp[4]=', k))
@@ -55,7 +55,7 @@ def screen(l, height):                                                 # the vis
     return Image.fromarray(p).resize((740 * 4, 240 * 8), 0).resize((round(740 * .857 * height / 480), height), Image.LANCZOS)
 big, a, b = screen(0, 1100), screen(1, 540), screen(2, 540); W = big.width + a.width + 100
 Z = Image.new('RGB', (W, 1370), (18, 20, 24)); g = ImageDraw.Draw(Z); font = lambda n: ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', n); text = lambda y, t, n, c: g.text((40, y), t, font=font(n), fill=c)
-text(28, f"Drawn by {len(J['cells']):,} cells traced from the die", 58, (240, 240, 235)); Z.paste(big, (40, 116)); Z.paste(a, (big.width + 60, 116)); Z.paste(b, (big.width + 60, 676))
+text(28, f"Drawn by {sum(x[1] != 'video86' for x in J['cells']):,} cells traced from the die", 58, (240, 240, 235)); Z.paste(big, (40, 116)); Z.paste(a, (big.width + 60, 116)); Z.paste(b, (big.width + 60, 676))
 text(1236, '1986 Tandy Color Computer 3 GIME (TCC1014). Every gate and flip-flop between crystal and RGB pins is one cell on the chip, joined by the wires seen in the photos.', 26, (225, 225, 220))
 text(1274, 'Not cells: the RAM on the board, the font ROM, the mapper and palette memories.  Die photos: Sean Riddle, Erik Gavriluk, Roger Taylor.', 26, (170, 174, 178))
 text(1312, 'github.com/brazilofmux/gime-die', 26, (120, 190, 140)); Z.save(out); print(Z.size)
