@@ -23,7 +23,7 @@ def inst(k):
         c.append(f'.{i}({v})')
     return f'  wire {", ".join(f"s{k}_{o[2:]}" for o in O)};\n  vcount86 u{k}({", ".join(c)}, {", ".join(f".{o}(s{k}_{o[2:]})" for o in O)});\n'
 N = 4
-top = f'''module dec8(input h, a, b, output s0, n1, n2, n3, n4, n5, n6, n7); assign s0 = ~h & ~a & ~b;
+top = f'''module dec8(input h, a, b, output n0, n1, n2, n3, n4, n5, n6, n7); assign n0 = ~(~h & ~a & ~b);
   assign n1 = ~(~h & ~a & b), n2 = ~(~h & a & ~b), n3 = ~(~h & a & b), n4 = ~(h & ~a & ~b), n5 = ~(h & ~a & b), n6 = ~(h & a & ~b), n7 = ~(h & a & b); endmodule
 module t(input [8:0] line, input h50, input [1:0] lpf, input rst, g, wide_p, border_p, vsync_p, output ok);
 {"".join(inst(k) for k in range(N))}  wire last_n, first, fin, b, v, w; wire [7:0] sel_n;

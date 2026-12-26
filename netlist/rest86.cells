@@ -1,0 +1,77 @@
+# 1986 GIME (TCC1014 / VC2645QC): the cells no other block has: input buffers of the crystal, TEST, R/W, RESET and RAM data pins, the two gated clocks of the test mode, three inverters, and a flip-flop that nothing reads.
+# Rows are the rows of the metal photo. Every wire has its own name here (W...); check_joined86.py ties them to the other blocks, by the routes given at the right.
+# Read: NOTES.md, "TWENTY-SECOND BLOCK".
+
+# --- pins: out, in. Each is a chain of four inverters with a strong last stage, so nothing is inverted
+BUF     0  10858 10684                              # crystal (EXTAL): pad -> 10686, out x 24531
+BUF    17  10645 10822                              # TEST: V 5243, out V 6496
+BUF     0  9040 8878                                # R/W: x 25060, out V 24166
+BUF     1  9113 8940                                # RESET: V 25200, out V 23487
+BUF     0  18329 18504                              # RAM data 0
+BUF     0  20426 20602                              # RAM data 1
+BUF     0  20986 21161                              # RAM data 2
+BUF     0  17909 18084                              # RAM data 3
+BUF     0  21510 21685                              # RAM data 4
+BUF     0  21266 21440                              # RAM data 5
+BUF     2  21534 21709                              # RAM data 6
+BUF     3  21532 21707                              # RAM data 7
+
+# --- test mode: crystal/8 goes to one of two clocks, data bit 3 picks which
+INV    16  10823 10858                              # NOT crystal/8: 10861 -> x 7856 -> 10756 over column 15 (the timer's clock gate) -> x 8979 -> 10726
+INV    16  10403 10439                              # NOT D3: x 7529 -> via (7517,12903) on row 12904, the D3 wire of the FF9E latch
+NOR    16  10299 10335 10370                        # crystal/8 AND D3: 10299 -> x 6772 -> 10230, the switch of the picture start strobe
+NOR    16  10718 10754 10789                        # crystal/8 AND NOT D3: x 6718 -> 10650, the switch of the line clock
+
+# --- inverters
+INV    16  12429 12395                              # NOT A7 for the two FF20-FF2F gates
+INV    17  12252 12287                              # NOT A5: x 6460 -> 13323, 11134, 11030
+INV     3  16680 16716                              # NOT bit 7 of the attribute byte, 17414 -> x 21850 -> 16716, out x 22343 -> 16330, 16785
+
+# --- a whole flip-flop whose outputs (21678, 21605) end beside the cell on both sides, without a via: nothing reads it. It would keep "inverse letters" (column 5 21391) at each load
+FF      4  21678 21605 21394 21185 21150
+
+pin 0 10858 Wck
+pin 0 10684 Pck
+pin 17 10645 Wtest
+pin 17 10822 Ptest
+pin 0 9040 Wrw
+pin 0 8878 Prw
+pin 1 9113 Wrst
+pin 1 8940 Prst
+pin 0 18329 Wr0
+pin 0 18504 Pr0
+pin 0 20426 Wr1
+pin 0 20602 Pr1
+pin 0 20986 Wr2
+pin 0 21161 Pr2
+pin 0 17909 Wr3
+pin 0 18084 Pr3
+pin 0 21510 Wr4
+pin 0 21685 Pr4
+pin 0 21266 Wr5
+pin 0 21440 Pr5
+pin 2 21534 Wr6
+pin 2 21709 Pr6
+pin 3 21532 Wr7
+pin 3 21707 Pr7
+pin 16 10823 Wnt
+pin 16 10858 Wt
+pin 16 10403 Wnd3
+pin 16 10439 Wd3
+pin 16 10299 Wtestp
+pin 16 10335 Wnt
+pin 16 10370 Wnd3
+pin 16 10718 Wtestl
+pin 16 10754 Wd3
+pin 16 10789 Wnt
+pin 16 12429 Wna7
+pin 16 12395 Wa7
+pin 17 12252 Wna5
+pin 17 12287 Wa5
+pin 3 16680 Wnb7
+pin 3 16716 Wb7
+pin 4 21678 Wdead
+pin 4 21605 Wdeadn
+pin 4 21394 Wclr
+pin 4 21185 Winv
+pin 4 21150 Wload

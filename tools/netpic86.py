@@ -42,7 +42,7 @@ at, IN, I = J['at'], J['IN'], None
 c = c[:i] + 'for(int b=0;b<8;b++)rb[b]=0; for(int l=0;l<3;l++){int A=0; for(int i=0;i<19;i++)A|=(ad[i]>>l&1)<<i; for(int b=0;b<8;b++)rb[b]|=(u64)(RAM[A]>>b&1)<<l;} ' + c[j:k] + 'for(int b=0;b<5;b++)fp[b]=0; for(int l=0;l<3;l++){int A=0; for(int i=0;i<10;i++)A|=(fa[i]>>l&1)<<i; for(int b=0;b<5;b++)fp[b]|=(u64)(ROM[A]>>b&1)<<l;} ' + c[e:]
 i = c.index('pd[6]={'); pins = c[i + 7:c.index('}', i)].split(',')
 hs, vs = (c[c.index('u64 now[]={') + 11:c.index('};', c.index('u64 now[]={'))].split(',')[list(J['OUT']).index(x)] for x in ('hsync', 'vsync'))
-s('now0=ox^vx[0];', 'if(t%4==1&&t>=2100000){ for(int l=0;l<3;l++){ int x=(' + hs + '>>l&1)<<6|(' + vs + '>>l&1)<<7; ' + ''.join(f'x|=({p}>>l&1)<<{b};' for b, p in enumerate(pins)) + ' putc(x,PIC); } } now0=ox^vx[0];')
+s('now0=ox^vx[0];', 'if(t%4==3&&t>=2100000){ for(int l=0;l<3;l++){ int x=(' + hs + '>>l&1)<<6|(' + vs + '>>l&1)<<7; ' + ''.join(f'x|=({p}>>l&1)<<{b};' for b, p in enumerate(pins)) + ' putc(x,PIC); } } now0=ox^vx[0];')
 s('int main(void){', 'static unsigned char RAM[1<<19],ROM[1024]; int main(void){ FILE*PIC=fopen("ram.bin","rb"); fread(RAM,1,sizeof RAM,PIC); fclose(PIC); PIC=fopen("rom.bin","rb"); fread(ROM,1,sizeof ROM,PIC); fclose(PIC); PIC=fopen("pic.bin","wb");')
 with tempfile.TemporaryDirectory() as tmp:
     ram.tofile(tmp + '/ram.bin'); rom.tofile(tmp + '/rom.bin'); open(tmp + '/a.c', 'w').write(c); subprocess.run(['cc', '-O2', '-w', '-o', tmp + '/a', tmp + '/a.c'], check=True)
@@ -55,7 +55,7 @@ def screen(l, height):                                                 # the vis
     return Image.fromarray(p).resize((740 * 4, 240 * 8), 0).resize((round(740 * .857 * height / 480), height), Image.LANCZOS)
 big, a, b = screen(0, 1100), screen(1, 540), screen(2, 540); W = big.width + a.width + 100
 Z = Image.new('RGB', (W, 1370), (18, 20, 24)); g = ImageDraw.Draw(Z); font = lambda n: ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', n); text = lambda y, t, n, c: g.text((40, y), t, font=font(n), fill=c)
-text(28, f"Drawn by {sum(x[1] not in ('video86', 'bus86', 'select86') for x in J['cells']):,} cells traced from the die", 58, (240, 240, 235)); Z.paste(big, (40, 116)); Z.paste(a, (big.width + 60, 116)); Z.paste(b, (big.width + 60, 676))
+text(28, f"Drawn by {sum(x[1] not in ('video86', 'bus86', 'select86', 'rest86') for x in J['cells']):,} cells traced from the die", 58, (240, 240, 235)); Z.paste(big, (40, 116)); Z.paste(a, (big.width + 60, 116)); Z.paste(b, (big.width + 60, 676))
 text(1236, '1986 Tandy Color Computer 3 GIME (TCC1014). Every gate and flip-flop between crystal and RGB pins is one cell on the chip, joined by the wires seen in the photos.', 26, (225, 225, 220))
 text(1274, 'Not cells: the RAM on the board, the font ROM, the mapper and palette memories.  Die photos: Sean Riddle, Erik Gavriluk, Roger Taylor.', 26, (170, 174, 178))
 text(1312, 'github.com/brazilofmux/gime-die', 26, (120, 190, 140)); Z.save(out); print(Z.size)

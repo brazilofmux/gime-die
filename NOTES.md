@@ -3402,7 +3402,7 @@ The pad wires are read on the photo (the tracer has nothing left of x 3700). Wea
 - **Another register completed:** 47, 42, 35, 48 = D4, D5, D6, D7 (35 has latch 22's data wire). Not named.
 - **Trap:** the tracer's FF99 clock net also holds V 14331, a flip-flop output (column 10 row 8740). False join near V 13492, where two wires share the track (12713-12941 and 12987-13399).
 - **Where D5 and D6 go:** only to the column 4 cell at 12986-14044 (type 0, one of a kind: best match elsewhere 0.33). D6 true output 14410 -> V 20404 -> row 13505. D5 true output 14759 -> V 20875 -> row 13994. Their inverse outputs are capped, so nothing else on the chip sees these bits.
-- **The cell's other wires, not named:** 12984 = V 20948 (four gates in column 4, 11340-11828), 13052 = V 21884 (column 3 10957) and V 20554, 13087 -> 13192 west, 13156 -> inverter 14135, 13398 (V 21671), 13436 <- inverter 12880/12917, 13612 <- inverter 12564/12601, 13680 = V 20281, 13712 (V 21851), 13890 <- inverter 12318/12357.
+- **The cell's other wires, not named:** 12984 = V 20948 (four gates in column 4, 11340-11828), 13052 = V 21884 (column 3 10957) and V 20554, 13087 -> 13192 west (READ since: 13087 is output 000, low when picked; 13052 only passes, see the twenty-second block), 13156 -> inverter 14135, 13398 (V 21671), 13436 <- inverter 12880/12917, 13612 <- inverter 12564/12601, 13680 = V 20281, 13712 (V 21851), 13890 <- inverter 12318/12357.
 - **Guess, not a finding:** it picks a line count, fed by the wide gates in column 4 rows 11000-12300. Next: name those gates' shared wires (vertical counter bits?), then read inside the cell.
 
 ## The fetch slots are read: which screen-memory register is filled when (2026-12-22)
@@ -4953,7 +4953,7 @@ Closes two inferred items of the model.
 | 8 10218, 7 11060 | text shifter stages, clocks V 17135 / V 17328 side as their neighbours |
 | 11 18851 | a FIRQ flag (11 18670), clear row 19036 = V 13621 = V 13611 |
 | 16 18784, 16 19553 | latches D0 and D1 of the 8-bit register in column 16 (18810, 19580) |
-| 0 10691, 1 10907 | not storage: the strong driver of the Q pin (input 10648, 11102) and a RAM strobe driver (input 11169) |
+| 0 10691, 1 10907 | not storage: (CORRECTED: 0 10691 is the input buffer of the crystal, see the twenty-second block) the strong driver of the Q pin (input 10648, 11102) and a RAM strobe driver (input 11169) |
 | 16 6116 | FF90 D5, the IRQ enable (16 6108) |
 | 14 9493, 17 13266, 5 14865 | latches 102, 121 (HVEN), 23 |
 | 6 19021, 7 19507 | latches 41 and 46, bits 5 and 1 of the character byte |
@@ -5217,6 +5217,35 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **New cell kind in `tools/extract86.py`:** XOR (column 4 20836; XOR rather than XNOR by use, see `gime_textcolor.v`).
 - **Two wires taken as one by the tracer** (each looked at, or told apart by the vias at the row ends): row 19114 at column 7 (A3 ends at a via left of the cell, "left half" comes from the right); row 9022 at column 9 (row counter bit 1 ends at x 15022, palette data begins at 15055); x 14507 (CSS, no via on row 12443; the FF99 strobe is at x 14607); x 16605 row 8853; x 17749 row 15906 / 15942; x 15877 and x 15621, each several wires. All are `pin` lines in the cells file.
 - **Outside still:** the fetch registers, font, text and graphics shifters, half of the character: the next block.
+
+## TWENTY-SECOND BLOCK OF THE NETLIST, 1986: THE LEFTOVER CELLS; EVERY MAPPED CELL IS ACCOUNTED FOR (2026-12-25)
+137 of the 1,674 mapped cells were in no block. Each was looked at.
+
+| How many | What |
+|---|---|
+| 68 | no transistors: supply taps, column ends, the power bus above and below the columns |
+| 30 | clock inverters beside flip-flops (types 340, 337, 290, 341, 342, 330, 353, 300): the input row IS the clock pin of a flip-flop that is in the netlist |
+| the rest | input buffers of the pins, the clocks of the test mode, three inverters, one flip-flop that nothing reads, one inverter of the lines decoder; a few turned out to be parts of cells already in a block |
+
+`netlist/rest86.*`, 20 cells, and one more inverter in `vcount86`. `check_rest86.py`: proved, 4 broken copies fail.
+- **`check_joined86.py`: twenty-two blocks, 1422 cells, 89 broken copies.** Crystal, RESET, TEST, R/W and the RAM data now enter at their pins. `boot86.py`: same 161,487-line 6809 trace and same picture as before.
+- **0 10691 is the input buffer of the crystal** (EXTAL -> V 22383), not a driver of the Q pin as the table below said.
+- **TEST MODE CLOCKS, READ, new:** column 16 10301, 10407, 10722, 10827. With TEST low the two clock switches take crystal/8 in place of the picture-start strobe (16 10264) and of the line clock (16 10683): the first gets it while data bus D3 is high, the second while D3 is low. So a tester picks with D3 which counter to run fast. Not tried on a chip.
+- **CORRECTED, the lines decoder column 4 12986:** output 000 is row **13087**, low when picked like the other seven. Row 13052 only passes over: it is V 21892, the output of the inverter column 5 13155, which turns 000 over.
+- **A FLIP-FLOP THAT NOTHING READS: column 4 21107-21684.** Data 21185 = the "inverse letters" gate 5 21391, clock 21150 = the graphics load strobe V 19498, clear 21394 = chip reset. Both outputs (21678, 21605) end beside the cell without a via.
+- **Inverters:** NOT A7 (16 12397) for the FF2x gates, NOT A5 (17 12243), NOT attribute bit 7 (3 16688). The inverse output of attribute latch bit 7 (17484) has no wire.
+- `tools/netpic86.py` looks two half clocks later in each group of four now: the divider comes out of reset on the other phase of that grid. The picture is then the published one again in every dot; only the cell count in its title changes (1,228).
+- **ADDRESS WIRES OF THE REGISTER DECODERS, followed to their drivers.** Before, the joined run was given these levels from outside; now no register address comes from outside except at the pins:
+
+| Wire | Way | Driver |
+|---|---|---|
+| NOT A0 | V 8363 -> 14480 over 14 -> V 10113 -> 15008 -> V 11164 -> 15823 -> V 12024 -> 16072 over 11 and 10 -> V 14444 -> 16844 over 9 -> V 16030 | inverter 8 19008 |
+| NOT A1 | V 7320 -> 15734 -> bend x 7350 -> 15769 -> V 7610; also 14869 -> bend x 10076 -> V 10078 | inverter 15 15701 |
+| NOT A2 | V 8585 -> 12083 over 15 -> V 7943 | inverter 16 12324 |
+| NOT A3 | V 8785 -> 14761 over 14 -> V 10144 -> 15218 over 13 -> V 10861 -> 15264 over 12 -> x 11990 -> 15475 over 11 -> bend x 13150 -> 15548 over 10 -> V 14314 -> 17262 over 9 -> V 15559 | inverter 8 19147 |
+| A0 at 16 10962 | x 7557 -> 11347 -> V 6495 | V 5381, buffer of the pin |
+| A0 at 13 15951 | x 9873 -> metal hidden under row 15915 -> x 9838 -> 15883 -> V 9746 | the same |
+| A2 for the palette | V 16235 -> 15621 over 9 -> x 14379 -> 15479 over 10 -> V 13289 -> 15130 over 11 -> x 11995 -> 14985 over 12 = V 11407 | the mapper's A2 |
 
 ## THE NETLIST BOOTS COLOR BASIC (2026-12-25)
 `netlist/boot86.py coco3.rom out.png seconds [keys]` puts the joined cells in the place of the GIME on the board of `verilog/sim86_coco.cc` (6809, 512K, two PIAs, keyboard; your own ROM file).

@@ -1,7 +1,7 @@
 # Vertical timing of the 1986: the line counter (nine stages), its decodes, first and last picture line for the six settings, end of frame, the three frame latches.
 # Kinds and pin rows from the transistor photo; wires from netlist86.py (command in vcount86_wires.cmd). See hcount86.cells for the format.
 # AOI21: output, the input alone, the pair.  AOI211: output, the pair, the two alone.
-# DEC8 = the 3-to-8 decoder column 4 12986, taken as ONE cell: its inside is not followed wire by wire. Pins: h50 lpf1 lpf0, then the outputs 000 (high) 001 010 011 100 101 110 111 (low).
+# DEC8 = the 3-to-8 decoder column 4 12986, taken as ONE cell: its inside is not followed wire by wire. Pins: h50 lpf1 lpf0, then the outputs 000 to 111, all low when picked. (Output 000 is row 13087; row 13052 is a wire that passes over: the output of the inverter 5 13155.)
 FF      6  11860 11791 11581 11371 11336   # b0
 FF      5  12282 12211 12002 11791 11758   # b1
 FF      5  8968 9035 9245 9455 9489        # b2
@@ -56,7 +56,8 @@ NAND    4  12215 12180 12250               # end 50/192
 NAND    4  12460 12424 12495               # end 50/201
 NAND    4  10885 10920 10955 10991 11026 11060 11094   # first line of the picture
 NAND    3  11832 11621 11657 11692 11727 11762 11797   # line after the picture
-DEC8    4  12984 13506 13995 13052 13156 13297 13437 13611 13681 13856 13890
+DEC8    4  12984 13506 13995 13087 13156 13297 13437 13611 13681 13856 13890
+INV     5  13155 13191                     # 000 turned over: V 21892
 INV     4  12564 12599                     # 50/192
 INV     4  12879 12914                     # 60/225
 INV     4  14099 14134                     # 60/199
@@ -148,3 +149,6 @@ join H9346 V18177       # upper metal bend (18410,9346)-(18410,9382)
 join H9384 H9556        # vias (18874,9382) and (18874,9556)
 pin 3 9836 W9836         # V 22415, vias (22415,9845) and (22415,9634). West of the cell another wire ends: via (21917,9843) = reset of the clock divider
 pin 3 9629 W9836
+pin 4 13087 W13193                         # -> x 20911 -> 13193
+pin 5 13191 W13193
+pin 5 13155 V21892
