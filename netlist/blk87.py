@@ -28,6 +28,7 @@ def expr(k,a,o):                               # value of output o of a cell wit
     if k=='MUX': return f'{a[1]} ? {a[-1]} : {a[-2]}'
     if k=='MUX4': return '{2} ? ({1} ? {3} : {4}) : ({1} ? {5} : {6})'.format(*a)
     if k=='AOI21': return f'~({a[1]} | ({a[2]} & {a[3]}))'
+    if k=='AOI22': return f'~(({a[1]} & {a[2]}) | ({a[3]} & {a[4]}))'
     if k=='AOI211': return f'~(({a[1]} & {a[2]}) | {a[3]} | {a[4]})'
     if k=='OAI21': return f'~({a[1]} & ({a[2]} | {a[3]}))'
     if k=='OAI211': return f'~(({a[1]} | {a[2]}) & {a[3]} & {a[4]})'
@@ -37,6 +38,9 @@ def expr(k,a,o):                               # value of output o of a cell wit
         a_,b_,c_,d_,e_=a[3:8]; m=f'(({a_} & {b_}) | ({c_} & ({a_} | {b_})))'; return f'{a_} ^ {b_} ^ {c_}' if o==0 else f'{d_} ^ {e_} ^ {m}' if o==1 else f'({d_} & {e_}) | ({m} & ({d_} | {e_}))'
     if k=='N87_DEC': n='013457'[o]; return f'~({{{a[6]}, {a[8]}, {a[7]}}} == 3\'d{n})'        # lines-per-field decoder 20 15676: 50 Hz, FF99 D5, D6; which setting is which output is taken from the hand-read model
     raise KeyError(k)
+def INP(i):                                    # the input wires of a gate
+    k=CL[i]['kind']; a=CL[i]['net']
+    return [a[1],a[4]] if k in('N87_CNT','N87_DIV') else a[2:3] if k in('CKB','N87_CLK') else a[2:] if k=='N87_ADD1' else a[3:] if k=='N87_ADD2' else a[6:] if k=='N87_DEC' else a[1:]
 def cone(goals,given):                         # -> cells in use, wires without a source
     G={N_(k):v for k,v in given.items()}; todo=[N_(g) if isinstance(g,str) else g for g in goals]; use=[]; miss={}; done=set()
     while todo:
@@ -46,8 +50,7 @@ def cone(goals,given):                         # -> cells in use, wires without 
         if d is None: miss[n]='no driver'; continue
         i,j=d; k=CL[i]['kind']
         if k in('FF','TFF','DFF','RFF','LAT','SFF','DLA') or k in('N87_CNT','N87_DIV') and j!=3: miss[n]=f"{k} {CL[i]['col']} {CL[i]['rows'][0]} pin {j}"; continue
-        use.append((n,i,j)); a=CL[i]['net']
-        todo+=[a[1],a[4]] if k in('N87_CNT','N87_DIV') else a[2:3] if k in('CKB','N87_CLK') else a[2:] if k=='N87_ADD1' else a[3:] if k=='N87_ADD2' else a[6:] if k=='N87_DEC' else a[1:]
+        use.append((n,i,j)); todo+=INP(i)
     return G,use,miss
 def run(name,ports,body,goals,given,files,extra='',mut=6,cnt=(),lat=()):
     """ports: free inputs of the test (Verilog text); body: hand-read side; goals: {pin or tuple: expected expression}; cnt: {CNT pin1 : expected next state}; lat: {output of a gate in a loop, whose wire is also in given : expected value of the gate}"""
@@ -55,6 +58,14 @@ def run(name,ports,body,goals,given,files,extra='',mut=6,cnt=(),lat=()):
     LT=[(DRV[N_(g)],v) for g,v in (lat.items() if lat else ())]; gs+=[n for (i,j),v in LT for n in CL[i]['net'][1:]]
     G,use,miss=cone(gs,given)
     if miss: print(name,'OPEN:',miss); return False
+    at={n:i for n,i,j in use}; seen={}                                     # a loop of gates would let the solver "prove" anything: refuse it
+    def loop(n,path):
+        if n not in at or seen.get(n)==2: return None
+        if seen.get(n)==1: return path[path.index(n):]+[n]
+        seen[n]=1; r=next((x for x in (loop(m,path+[n]) for m in INP(at[n])) if x),None); seen[n]=2; return r
+    for n in list(at):
+        r=loop(n,[])
+        if r: print(name,'LOOP, nothing proved:',r); return False
     def text(bad=None):
         o=[f'module t({ports}, output ok);',body]; ws=sorted({n for n,_,_ in use}|set(G)); o.append('  wire '+', '.join('w_'+w for w in ws)+';')
         o+=[f'  assign w_{n} = {v};' for n,v in G.items()]
