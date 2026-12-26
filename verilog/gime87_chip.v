@@ -59,7 +59,7 @@ module gime87_chip (
 
     // ---- where the address goes
     wire [18:13] m; gime87_mmu mm (.mmuen(ff90[6]), .mc3(mc3), .fexx(a[15:8] == 8'hfe), .d(mout), .cpu(a[15:13]), .a(m));
-    wire ram, drive; gime87_cpurd cr (.a(a), .m(m[18:15]), .rw(rw), .ty(ty), .mc3(mc3), .rst_n(n_rst), .e1(e1), .e2(e2), .ram(ram), .drive(drive));
+    wire ram, drive; gime87_cpurd cr (.a(a), .m(m[18:15]), .rw(rw), .ty(ty), .mc3(mc3), .e1(e1), .e2(e2), .ram(ram), .drive(drive));
     wire rom_int, rom_ext; gime87_romsel ro (.a(a), .m(m[18:14]), .rw(rw), .ty(ty), .mc3(mc3), .mc1(ff90[1]), .mc0(ff90[0]), .rom_int(rom_int), .rom_ext(rom_ext));
     wire [2:0] code, level; gime87_devsel ds (.a(a), .d2(ff90[2]), .rom_en(e), .rom_int(rom_int), .rom_ext(rom_ext), .s(code));
     gime_spins sp (.test_pin(test_pin), .code(code), .a(level[1]), .b(level[0]), .c(level[2]), .s(s));

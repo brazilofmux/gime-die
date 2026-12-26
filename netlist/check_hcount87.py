@@ -6,7 +6,7 @@ def cell(p): return CL[pinof(p)[0]]['net']
 D=[cell(p+',N87_DIV') for p in ('13,5061','12,7120','13,6703','13,6005','12,5655','12,4956','12,3700')]                   # crystal/2, /4, /8, /16, h0, h1, h2
 F=[cell(p+',FF') for p in ('10,7299','8,5934','7,5098','10,6139')]; HQ=cell('9,5273,FF')                                 # h3 to h6; the end-of-line flip-flop
 ck={tuple(d[5:7]) for d in D}; K=cell('13,3352,CKB'); assert ck=={(K[1],K[0])}; print('seven stages on one pair of clock wires, from the crystal')
-rst=N_('9,11271'); rs=N_('8,10860'); assert {d[2] for d in D[:5]}=={rst} and D[5][2]==D[6][2]==N_('11,5336') and set(cell('11,5336,AND')[1:])=={rst,HQ[0]}
+rst=N_('9,11271'); rs=N_('5,5524,FF'); assert {d[2] for d in D[:5]}=={rst} and D[5][2]==D[6][2]==N_('11,5336') and set(cell('11,5336,AND')[1:])=={rst,HQ[0]}
 assert {f[2] for f in F}=={N_('10,5513')} and set(cell('10,5513,AND')[1:])=={rs,HQ[0]} and HQ[2]==rs; print('clear: reset for the divider and h0; reset or end of line for h1 to h6')
 assert all(f[3]==f[0] for f in F) and all(F[i][4]==F[i-1][0] for i in (1,2,3)) and F[0][4]==N_('11,3175') and cell('11,3175,BUF')[1]==N_('11,3105') ==D[6][0]; print('h3 to h6: each turns itself over when the bit below falls')
 given={N_('13,4534'):"1'b1"}
