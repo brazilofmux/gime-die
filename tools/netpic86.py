@@ -1,4 +1,4 @@
-# The three screens of demo86.py once more, but drawn by the traced cells themselves: the joined netlist of netlist/check_joined86.py (eighteen blocks; the composite video block draws nothing here), started from power-on and programmed over the data bus.
+# The three screens of demo86.py once more, but drawn by the traced cells themselves: the joined netlist of netlist/check_joined86.py (the blocks composite video, bus and device select draw nothing here and are not counted in the title), started from power-on and programmed over the data bus.
 # Not cells: the crystal, the RAM on the board, the font ROM, and the mapper and palette memories. usage: netpic86.py out.png        needs clang (cc) and the die photo in "1986 GIME/"
 import os, subprocess, sys, tempfile
 import numpy as np
@@ -20,16 +20,16 @@ val = lambda r, b: f'{VAL[r, b]}ull'
 PX = [[sum((WANTP[l if l < 3 else 0][i] >> b & 1) << l for l in range(64)) for b in range(8)] for i in range(16)]
 VS = {'sr1': 0, 'sty': 0}
 mode = lambda lane:""")
-r("def bus():", "def bus(): return BUS()\ndef bus_():")
+r("def bus():", "def bus(): return PROGRAM()\ndef bus_():")
 J['WANT'] = [R[n] for n, _ in jobs]; J['WANTP'] = [[r_.get('p%x' % i, 0) for i in range(16)] for _, r_ in jobs]
 exec(src[:src.index('def code(cells):')], J)
-def BUS():                                                              # the program: old bus(), with the SAM bits of the screens (V = 0, F as asked)
+def PROGRAM():                                                              # the program: old bus(), with the SAM bits of the screens (V = 0, F as asked)
     t = J['bus_']()
     for i, k in enumerate(J['SAMB']):
         if k is None: continue
         v = [(jobs[l][1].get('v', 0) >> int(k[1]) & 1) if k[0] == 'v' else (jobs[l][1].get('f', 0) >> int(k[3:]) & 1) if k.startswith('sam') else 0 for l in range(3)]; t = t.replace(f'ab[0]={k};', f'ab[0]={sum(x << l for l, x in enumerate(v))}ull;')
     return t
-J['BUS'] = BUS; exec(src[src.index('def code(cells):'):src.index('def run(cells')], J)
+J["PROGRAM"] = PROGRAM; exec(src[src.index('def code(cells):'):src.index('def run(cells')], J)
 c = J['code'](J['cells'])
 def s(a, b, n=1):
     global c
@@ -55,7 +55,7 @@ def screen(l, height):                                                 # the vis
     return Image.fromarray(p).resize((740 * 4, 240 * 8), 0).resize((round(740 * .857 * height / 480), height), Image.LANCZOS)
 big, a, b = screen(0, 1100), screen(1, 540), screen(2, 540); W = big.width + a.width + 100
 Z = Image.new('RGB', (W, 1370), (18, 20, 24)); g = ImageDraw.Draw(Z); font = lambda n: ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', n); text = lambda y, t, n, c: g.text((40, y), t, font=font(n), fill=c)
-text(28, f"Drawn by {sum(x[1] != 'video86' for x in J['cells']):,} cells traced from the die", 58, (240, 240, 235)); Z.paste(big, (40, 116)); Z.paste(a, (big.width + 60, 116)); Z.paste(b, (big.width + 60, 676))
+text(28, f"Drawn by {sum(x[1] not in ('video86', 'bus86', 'select86') for x in J['cells']):,} cells traced from the die", 58, (240, 240, 235)); Z.paste(big, (40, 116)); Z.paste(a, (big.width + 60, 116)); Z.paste(b, (big.width + 60, 676))
 text(1236, '1986 Tandy Color Computer 3 GIME (TCC1014). Every gate and flip-flop between crystal and RGB pins is one cell on the chip, joined by the wires seen in the photos.', 26, (225, 225, 220))
 text(1274, 'Not cells: the RAM on the board, the font ROM, the mapper and palette memories.  Die photos: Sean Riddle, Erik Gavriluk, Roger Taylor.', 26, (170, 174, 178))
 text(1312, 'github.com/brazilofmux/gime-die', 26, (120, 190, 140)); Z.save(out); print(Z.size)

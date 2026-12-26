@@ -4196,7 +4196,7 @@ Closes the "not read" of `verilog/gime_vsum.v`; the equations were right. Each b
 | n: NAND6 column 17 21086 + inverter column 18 20525 | 21077 -> V 5622; V 4771 | R/W, A14 to A18 |
 | i0: NAND4 column 16 20005 | 20137 -> V 7308 | 19998 NOT mc0, 20033 mc1, 20067 NOT mc3, 20102 e |
 | i1: NAND5 column 16 20145 | 20346 -> V 7250 | 20173 NOT mc0, 20207 mc1, 20242 mc3, 20278 NOT FExx, 20312 e |
-| i2: NAND5 column 16 20740 | 20906 -> V 7217 | 20733 NOT mc3, 20766 NOT A14, 20802 and 20836 (NOT mc1 and FExx, order open), 20870 e |
+| i2: NAND5 column 16 20740 | 20906 -> V 7217 | 20733 NOT mc3, 20766 NOT A14, 20802 and 20836 (**READ since: 20802 = FExx, 20836 = NOT mc1**), 20870 e |
 | i3: NAND4 column 17 20899 | 20902 -> V 6810 | 20938 e, 20973 NOT A14, 21008 NOT FExx, 21043 NOT mc1 |
 | i4: NAND5 column 18 21432 | 21424 -> V 5655 -> 19297 -> V 6090 | 21462 FFxx, 21496 NOT FExx, 21533, 21565, 21600 = A5 to A7 |
 | internal: NAND5 column 16 20378 | 20381 -> 20313 -> V 9144 -> 20246 -> V 10100 | 20415 to 20555 |
@@ -5217,6 +5217,27 @@ Followed on the metal photo from the event and the enable latch to the clock pin
 - **New cell kind in `tools/extract86.py`:** XOR (column 4 20836; XOR rather than XNOR by use, see `gime_textcolor.v`).
 - **Two wires taken as one by the tracer** (each looked at, or told apart by the vias at the row ends): row 19114 at column 7 (A3 ends at a via left of the cell, "left half" comes from the right); row 9022 at column 9 (row counter bit 1 ends at x 15022, palette data begins at 15055); x 14507 (CSS, no via on row 12443; the FF99 strobe is at x 14607); x 16605 row 8853; x 17749 row 15906 / 15942; x 15877 and x 15621, each several wires. All are `pin` lines in the cells file.
 - **Outside still:** the fetch registers, font, text and graphics shifters, half of the character: the next block.
+
+## THE NETLIST BOOTS COLOR BASIC (2026-12-25)
+`netlist/boot86.py coco3.rom out.png seconds [keys]` puts the joined cells in the place of the GIME on the board of `verilog/sim86_coco.cc` (6809, 512K, two PIAs, keyboard; your own ROM file).
+- The cells get only what the chip's pins get: crystal, RESET, TEST, interrupt inputs, address, R/W, data, RAM data. E, Q, RAS, CAS, write enables, S0-S2, IRQ, FIRQ, the colours and what the processor reads come out of the cells.
+- **Result at 0.83 s of machine time:** BASIC's start message with OK and the cursor. The 6809's trace, 161,487 lines, is **the same line for line** as on the hand-read Verilog chip, and the picture is equal in every dot.
+- A broken copy (one mapper gate) goes wrong at the second line of the trace. A copy with FF90 D0 taken for D1 in one ROM select gate runs its first 14,891 lines unharmed: a boot does not test everything, the checks per block do.
+- Not cells: the font ROM and the 16 x 6 bits each of the mapper and the palette (models). By eye, not by a wire followed to its end: E's way from its flip-flop to the registers.
+
+## TWENTY-FIRST BLOCK OF THE NETLIST, 1986: ROM SELECT AND DEVICE SELECT, PINS S0-S2 (2026-12-25)
+`netlist/select86.*`, 43 cells. `check_select86.py`: equal to `gime_romsel.v`, `gime_devsel.v` and `gime_spins` for all inputs, 29 broken copies fail.
+- **`check_joined86.py`: twenty-one blocks, 1401 cells, 87 broken copies.** S0-S2 name the documented chip at every look: internal ROM, cartridge ROM, PIAs, nothing, FF40-47, FF48-4F, SCS, none.
+- **SOLVED, gate i2 (column 16 20740), whose order was open:** row **20802 = page FE** (V 6117), row **20836 = NOT mc1**, by a side branch of x 6440 at y 20800 -> x 6605 -> via (6605, 20835).
+- **mc0, mc1, mc3 are followed to their latches** FF90 D0 (16 19055), D1 (16 19825), D3 (16 19510). They were set by use before.
+- **NOT D2 is not the wire of NOT A1.** Both lie end to end near (7610, 15683). Taking them as one made FF5E read as empty space; the joined run caught it.
+
+## TWENTIETH BLOCK OF THE NETLIST, 1986: THE PROCESSOR'S SIDE: E, Q, READING (2026-12-25)
+`netlist/bus86.*`, 65 cells: E, Q and the speed flip-flops, when the chip answers a read, the latches that hold the RAM byte for the processor, and 23 switchable drivers on the inner data bus. `check_bus86.py`: proved, 19 broken copies fail.
+- **New cell kind `TRI`** in `tools/extract86.py`: a switchable driver, one of several on its wire. Every bus bit reaches exactly the drivers it should, on the same metal as the registers' data wires. That supports the bit labels of the latches independently.
+- **Joined run:** when E falls the processor has the RAM byte, the flags of FF92/FF93, or the mapper and palette registers; empty registers keep the byte before. E and Q have the documented shape at both speeds. In this run the registers' E still comes from the test; `boot86.py` uses the chip's own.
+- **READ, was open:** the clear of the RAM-byte latches is the chip's reset V 20591. E, Q and the speed flip-flop are cleared by the divider's reset V 21919 = V 24445 instead.
+- **Tracks with two wires, told apart:** V 23576 / V 24250 at 14037; V 8927 / H 11148 at column 13 11145 (TEST); V 4700 / W 5720 at row 4639.
 
 ## NINETEENTH BLOCK OF THE NETLIST, 1986: COMPOSITE VIDEO AND THE SYNC PINS; WHICH BURST PHASE FF98 D5 GIVES IS READ (2026-12-25)
 `netlist/video86.*`, 66 cells: the colour clock's delay line with its clock buffer, one gate per hue, the "no colour" gates, burst, composite sync, the three level wires a b c, the strong drivers of CVIDEO, HSYNC and VSYNC.

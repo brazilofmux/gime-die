@@ -1,0 +1,128 @@
+# 1986 GIME (TCC1014 / VC2645QC): which ROM and which device the processor's address means, cell by cell: internal ROM, cartridge ROM, the encoder, the switches of the TEST pin and the drivers of S0-S2.
+# Rows are the rows of the metal photo. Signals at the right: n in front = inverse. a3-a7 = address; m14-m18 = address after the mapper; ff = page FF, fe = page FE; ty = all-RAM bit (FFDF); mc0 mc1 mc3 d2 = FF90 D0 D1 D3 D2;
+# romi romx = ROM inside / on the cartridge; pia, scs, f4lo f4hi f5x, un1 un2 = groups of addresses in FF00-FF7F; s0-s2 = code of the 74LS138 on the board, inverse; a b c = level wires of the composite video (video86.cells).
+# Read: NOTES.md, "TWENTY-FIRST BLOCK"; routes in "1986: ROM SELECT AND DEVICE SELECT READ TO THE PINS S0-S2".
+
+# --- ROM select: address and mode terms
+NAND   16  21430 21150 21184 21219 21255 21291 21325 21360 21395        # en: rw m18 m17 m16 nff m15 nty nff
+INV    16  21116 21081                                                  # e1: en
+NAND   17  21321 21357 21393 21427 21462 21496                          # hn: rw m15 m16 m17 m18
+INV    17  20728 20763                                                  # h: hn
+NAND   17  21077 21112 21148 21182 21218 21252 21287                    # nn: m18 m17 m16 m14 m15 rw
+INV    18  20517 20553                                                  # n: nn
+INV    16  20697 20628                                                  # nm14: m14
+# --- internal ROM: five terms
+NAND   16  20137 19998 20033 20067 20102                                # i0: nmc0 mc1 nmc3 e1
+NAND   16  20346 20173 20207 20242 20278 20312                          # i1: nmc0 mc1 mc3 nfe e1
+NAND   16  20906 20733 20766 20802 20836 20870                          # i2: nmc3 nm14 fe nmc1 e1
+NAND   17  20902 20938 20973 21008 21043                                # i3: e1 nm14 nfe nmc1
+NAND   18  21424 21462 21496 21533 21565 21600                          # i4: ff nfe a7 a6 a5
+NAND   16  20381 20415 20451 20486 20521 20555                          # romi: i3 i1 i0 i4 i2
+# --- cartridge ROM: four terms
+NAND   17  20065 20100 20135 20169 20206 20240 20276                    # x0: nff nty nmc3 mc0 mc1 h
+NAND   17  20589 20309 20344 20380 20414 20448 20484 20519 20554        # x1: mc0 mc1 mc3 nty h nfe nff h
+NAND   18  20307 20344 20380 20414 20446 20484                          # x2: n nmc1 nmc3 nty nff
+NAND   18  20063 20098 20134 20170 20204 20238 20274                    # x3: n nff nfe mc3 nty nmc1
+NAND   17  19750 19785 19821 19857 19891                                # romx: x3 x2 x1 x0
+NAND   13  17175 17140 17209                                            # rom: e romi
+NAND   15  17379 17344 17414                                            # cts: e romx
+# --- the devices at FF00-FF7F
+INV    15  14863 14933                                                  # na3: a3
+INV    15  16469 16540                                                  # na4: a4
+INV    16  13926 13855                                                  # na7: a7
+NAND   15  14619 14338 14373 14408 14444 14479 14513 14548 14583        # f4lo: nd2 nfe ff na3 a6 na4 na5 na7
+NAND   15  15387 15422 15456 15492 15527 15562 15596 15630 15666        # f4hi: na7 na5 na4 a6 a3 ff nfe nd2
+NAND   16  14511 14308 14344 14373 14406 14444 14478                    # scs: d2 ff nfe na5 a6 na7
+NAND   16  15036 14757 14790 14828 14862 14896 14932 14968 15000        # f5x: nd2 nfe ff a4 na7 na5 a6 na7
+NAND   16  15140 15106 15175                                            # sor: scs f5x
+INV    15  15282 15317                                                  # scsn: sor
+NAND   15  15910 15946 15981 16016 16051 16086                          # pia: ff nfe na4 na6 na7
+NAND   15  16119 16155 16191 16228 16258 16296                          # un1: nfe ff na7 na6 a4
+NAND   16  14130 13959 13990 14026 14060 14096                          # un2: a5 a6 na7 ff nfe
+NAND   15  15807 15771 15842                                            # unn: un2 un1
+INV    14  15775 15809                                                  # un: unn
+# --- encoder, the switches of the TEST pin, the drivers of S0-S2
+NAND   15  14652 14688 14723 14758 14793                                # s0: rom pia f4lo scsn
+NAND   14  14794 14830 14865 14902 14934                                # s1: rom cts f4lo f4hi
+NAND   14  15249 15286 15319 15355 15389                                # s2: cts pia un rom
+MUX    16  11102 11278 11137 11243                                      # p0: test b s0
+MUX    12  11004 11178 11039 11145                                      # p1: test a s1
+MUX    14  10095 10270 10129 10235                                      # p2: test c s2
+BUF    19  9627 9734                                                    # S0: p0
+BUF    14  6355 6462                                                    # S1: p1
+BUF    14  4083 4192                                                    # S2: p2
+# --- one signal on several traced wires: joints by eye or by the routes in NOTES.md
+join V6242 V7308_2                                                                                   # rw
+join H21113 H21186 H21184                                                                            # m18
+join H21218 H21223_2 H21220_2 H21462_3 H21148                                                        # m17
+join H21567_2 H21256_2 H21429_2                                                                      # m16
+join V9087 V5260_2 H21533_3 V7214                                                                    # nff
+join V8740 V6209 H21253 H21394_2                                                                     # m15
+join V6637 V7950_2 H21360_4                                                                          # nty
+join V6696 H20870 H20104 H20938_2                                                                    # e1
+join V6057 H20765_2                                                                                  # hn
+join H20276 H20554 H20728 H20729 H20554_2 H20450                                                     # h
+join H20555 H20553                                                                                   # nn
+join H20628 H20625 H21223_4                                                                          # m14
+join V4771 H20344_3 H20099                                                                           # n
+join V7308 H20137 H20489_2                                                                           # i0
+join H20344_2 H20241_3 H20210 H20241_2 H20347                                                        # mc1
+join H20069_3 H20414                                                                                 # nmc3
+join H20454_3 H20350_3 H20350_4                                                                      # i1
+join V6754 V5352                                                                                     # mc3
+join V7225 V5413 H21497 H14798                                                                       # nfe
+join V7217 H20558 H20906                                                                             # i2
+join V6117 H20804_2                                                                                  # fe
+join V6440 H20836_2 H20380_2                                                                         # nmc1
+join H20904_3 H20416_2 H20903                                                                        # i3
+join V5655 V6090_2                                                                                   # i4
+join V7680 V5508 H15459 H14833 H21462_4 H14344_3 H14832_2 H14413                                     # ff
+join V6360 H21533_4 H21531                                                                           # a7
+join V7925 V5388 H14975 H14450                                                                       # a6
+join V10106 H20381 H20383                                                                            # romi
+join V6477 H20309_2                                                                                  # mc0
+join V6145 H19857                                                                                    # x1
+join V7604 H19750_2 H19751 H17415_2                                                                  # romx
+join V9964 H14831_3 H14689 H17175_2                                                                  # rom
+join V8580 H17379                                                                                    # cts
+join V6874 H14933_2                                                                                  # a3
+join H16296 H14868 H16540_2                                                                          # a4
+join V7712 H14023_2 H16086 H16226_2 H14029_3                                                         # na7
+join H14515_2 H16016 H15492 H16019_2                                                                 # na4
+join V7546 H14551_2 H15458 H14938                                                                    # na5
+join H15317 H15149_2 H15320_3                                                                        # sor
+join H15281 H14795                                                                                   # scsn
+join H16261 H16260_2                                                                                 # na6
+join V8332 H15842 H15844_2                                                                           # un1
+join V7746 H15772                                                                                    # un2
+join V11598 H14796 H14794 H11144                                                                     # s1
+join V9656 H15249 H15250                                                                             # s2
+join V6808 H9735 H11102                                                                              # p0
+join V6496 H11180                                                                                    # test
+join V7445 H11246                                                                                    # s0
+join H6355 H6359                                                                                     # S1
+# --- pins where the tracer has several wires as one. Vias at the row ends tell them apart (x of the wire: NOTES.md)
+pin 16 21430 H21080            # en
+pin 16 21081 H21080            # en
+pin 17 20448 H20276            # h
+pin 17 20519 V9087             # nff
+pin 13 17140 V11225            # e
+pin 15 17344 V11225            # e
+pin 15 16469 H14515_2          # na4
+pin 15 14619 H14759_2          # f4lo
+pin 15 14338 Wnd2              # nd2
+pin 15 15387 Wf4hi             # f4hi
+pin 15 15492 H14515_2          # na4
+pin 15 15666 Wnd2              # nd2
+pin 16 15036 Wf5x              # f5x
+pin 16 14757 Wnd2              # nd2
+pin 16 14896 V7712             # na7
+pin 16 15175 Wf5x              # f5x
+pin 15 15910 V8426             # pia
+pin 15 14652 V7445             # s0
+pin 15 14758 H14759_2          # f4lo
+pin 14 14902 H14759_2          # f4lo
+pin 14 14934 Wf4hi             # f4hi
+pin 14 10270 V6496             # test
+pin 14 10129 Wc                # c
+pin 14 6462 V10687             # p1

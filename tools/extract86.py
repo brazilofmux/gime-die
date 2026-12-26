@@ -1,5 +1,6 @@
 # From a list of cells (kind, column, pin rows: read from the transistor photo) and the wires of netlist86.py to a gate netlist.
 # usage: extract86.py block.cells wires.csv [out.v module [open]]      Prints each cell with the wire on every pin; '?' = no wire found there.
+# TRI bus enable data: switchable driver, one of several on its wire, so it is not counted as THE driver of it.
 # MUX4 out select1 select2 and the data for select1,select2 = 11 01 10 00.
 # CKB inverse-output true-output input: two-phase clock buffer.
 # Needs wires.json beside wires.csv.
@@ -55,8 +56,8 @@ for k, c, *rows in cells:
         pins.append((n[0], max(q.values())) if n else (None, 0))
     P.append((k, int(c), rows, pins))
 root = collections.defaultdict(set); [root[fd(n)].add(n) for n in list(par)]
-SEQ = ('FF', 'TFF', 'DFF', 'RFF', 'LAT', 'SFF', 'DLA')            # TFF inverse Q clear clock (toggles) / DFF inverse Q D clock / RFF inverse Q clear CK NOT-CK D / LAT Q inverse clear two phases D / SFF inverse Q set clear clock (toggles) / DLA Q D clock (latch)
-NO = lambda k: range(1) if k == 'DLA' else range(2) if k in SEQ + ('CKB',) else range(3, 11) if k == 'DEC8' else range(1)      # which pins drive
+SEQ = ('FF', 'TFF', 'DFF', 'RFF', 'LAT', 'SFF', 'DLA', 'TRI')            # TFF inverse Q clear clock (toggles) / DFF inverse Q D clock / RFF inverse Q clear CK NOT-CK D / LAT Q inverse clear two phases D / SFF inverse Q set clear clock (toggles) / DLA Q D clock (latch)
+NO = lambda k: range(1) if k == 'DLA' else range(0) if k == 'TRI' else range(2) if k in SEQ + ('CKB',) else range(3, 11) if k == 'DEC8' else range(1)      # which pins drive
 name = {k: max(v, key=lambda n: LEN[n]) for k, v in root.items()}; nm = lambda n: name[fd(n)] if n else '?'
 if __name__ == '__main__':
     print('joined by a pin:', *(f'{c}:{y} {a}={b}' for c, y, a, b in J))

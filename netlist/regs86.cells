@@ -170,3 +170,4 @@ pin 15 11490 W12556
 pin 11 16804 V10844                      # D3 comes over x 13587; the tracer joins its row to a D4 wire that ends at x 12755
 # --- reset, one wire (NOTES.md "WHAT RESET CLEARS")
 join V9021 V13649 V13668 V15637 V20591 V18674 V4417 H5021 H5406 H6224 H13888_2 H16701_2 H17746 H17606 H17854 H19337 H13640
+pin 14 13224 H13572_2                    # FF90 D2, true output: on to the device select (select86.cells)

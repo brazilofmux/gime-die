@@ -1,0 +1,185 @@
+# 1986 GIME (TCC1014 / VC2645QC): the processor's side, cell by cell. E and Q; when the chip answers a read; the byte from RAM for the processor; every switchable driver on the inner data bus.
+# Rows are the rows of the metal photo. Signals at the right: n in front = inverse. nf1 nf2 nt n1 h0 = clock divider (NOT ck/4, NOT ck/2, NOT ck/8, ck/16, ck/32); r1 = SAM R1; a0 a5 a6 a7 = address; ff = page FF; nfe = NOT page FE;
+# nram = NOT RAM; d1 d2 = FF91 D1, D2; rw = R/W pin (high = read); D0-D7 = inner data bus; r0-r7 = RAM data pins; I0-I5, K0-K5 = flags of FF92 and FF93; rd2 rd3 = their read selects; s0 s1 s5 = font dots.
+# TRI bus enable data = a switchable driver: the bus row lies 35 beyond the enable, the enable 35 beyond the true output of the latch (105 beyond that of a flag).
+# Read: NOTES.md, "TWENTIETH BLOCK"; routes in "E AND Q ON THE 1986", "THE 1986'S DATA PINS", "THE BOARD HOLDS THE BYTE".
+
+# --- E and Q: flip-flops, the clock of each, and the way to the pad drivers
+MUX     2  12358 12533 12392 12499                                      # qd: fast h0 n1
+NOR     1  12079 12114 12150                                            # qg: nfast t
+NOR     2  12602 12638 12675                                            # qck: qg nf1
+FF      2  11728 11799 12005 12220 12252                                # nq: q nrst2 qd qck
+NOR     2  14731 14765 14802                                            # eg: fast nt
+NOR     0  12641 12676 12714                                            # eck: eg nf1
+FF      0  12012 12082 12292 12502 12537                                # ne0: e nrst2 q eck
+FF      3  13125 13196 13401 13614 13651                                # nfast: fast nrst2 r1 h0
+BUF     0  11138 11279                                                  # ew: e
+BUF     0  10961 11102                                                  # qw: q
+INV     0  10299 10403                                                  # epad: ew
+INV     0  10577 10648                                                  # qpad: qw
+NOR     0  12817 12747 12782                                            # neq: q e
+# --- when the chip answers a read
+INV    15  16330 16400                                                  # na6: a6
+INV    16  13786 13715                                                  # na5: a5
+NAND   14  15425 15459 15493 15531 15564                                # i0: ff nfe a7 na6
+NAND   16  15393 15216 15252 15285 15320 15358                          # i1: na5 a6 a7 nfe ff
+NAND   13  17488 17383 17421 17454                                      # own: i1 i0 nram
+AND    13  9712 9607 9678                                               # e1: rw d1
+AND    13  10377 10271 10342                                            # e2: d2 rw
+NOR    13  10413 10447 10482 10517                                      # nown: e1 own e2
+INV    11  8739 8774                                                    # rwn: rw
+NOR    11  7726 7762 7796                                               # drive: rwn nown
+BUF    10  3852 3996                                                    # s: drive
+INV    13  11110 11145                                                  # ntest: test
+# --- read control of the palette
+NOR    11  9334 9262 9297                                               # pr: paln rwn2
+OR     11  9576 9610 9646                                               # palrd: pr e2
+# --- the moment to take the processor's byte from RAM
+NOR     1  13935 13969 14004 14037 14074                                # slot: nf2 n1 nt n1
+MUX     3  13856 14031 13891 13997                                      # half: a0 nf1 f1
+NAND    1  13828 13793 13863                                            # g: slot half
+INV     2  14347 14243                                                  # op: g
+BUF     4  15563 15427                                                  # op2: op
+CKB     5  16292 16326 16257                                            # pb: pa op2
+INV     4  16050 16085                                                  # ramen: nram
+# --- the byte: eight latches, each with its switchable driver onto the bus (bus, enable, data)
+LAT     5  19680 19610 19506 19471 19435 19401                          # q0: q0n nrst pa pb r0
+LAT     5  19926 19996 20100 20136 20169 20205                          # q1: q1n nrst pa pb r1b
+LAT     5  17864 17934 18039 18074 18108 18143                          # q2: q2n nrst pa pb r2
+LAT     4  16574 16645 16750 16785 16818 16854                          # q3: q3n nrst pa pb r3
+LAT     6  18176 18246 18351 18387 18420 18455                          # q4: q4n nrst pa pb r4
+LAT     4  18949 19019 19124 19160 19193 19229                          # q5: q5n nrst pa pb r5
+LAT     4  18530 18600 18704 18740 18773 18809                          # q6: q6n nrst pa pb r6
+LAT     5  15871 15942 16047 16083 16116 16152                          # q7: q7n nrst pa pb r7
+TRI     5  19749 19716 19680                                            # D0: ramen q0
+TRI     5  19857 19891 19926                                            # D1: ramen q1
+TRI     5  17794 17829 17864                                            # D2: ramen q2
+TRI     4  16504 16539 16574                                            # D3: ramen q3
+TRI     6  18106 18140 18176                                            # D4: ramen q4
+TRI     4  18878 18913 18949                                            # D5: ramen q5
+TRI     4  18459 18494 18530                                            # D6: ramen q6
+TRI     5  15808 15841 15871                                            # D7: ramen q7
+# --- the interrupt flags' drivers (the flags are in irq86.cells)
+TRI    18  4848 4917 5022                                               # D0: rd2 I0
+TRI    17  4639 4570 4465                                               # D1: rd2 I1
+TRI    18  4813 4744 4639                                               # D2: rd2 I2
+TRI    13  16302 16371 16476                                            # D3: rd2 I3
+TRI    15  16576 16645 16750                                            # D4: rd2 I4
+TRI    13  17664 17733 17838                                            # D5: rd2 I5
+TRI    10  16595 16526 16421                                            # D0: rd3 K0
+TRI     9  17784 17715 17610                                            # D1: rd3 K1
+TRI    10  14048 14117 14222                                            # D2: rd3 K2
+TRI    10  18725 18656 18551                                            # D3: rd3 K3
+TRI    11  19388 19457 19562                                            # D4: rd3 K4
+TRI    11  18655 18724 18829                                            # D5: rd3 K5
+# --- three dots of the font ROM onto the bus, in the test mode of FF91 D1 only (the shift register is in font86.cells)
+TRI     8  9866 9795 9725                                               # D0: e1 s0
+TRI     8  10773 10703 10634                                            # D1: e1 s1
+TRI     8  11434 11367 11298                                            # D5: e1 s5
+# --- one signal on several traced wires: joints by eye or by the routes in NOTES.md
+join H12359 H12220                                                                                   # qd
+join V22502 H13199                                                                                   # fast
+join H12394 H13651 V21995 H13647                                                                     # h0
+join V22673 V23665                                                                                   # n1
+join H12638 H12638_2                                                                                 # qg
+join V23392 H13125                                                                                   # nfast
+join V23210_2 H12252                                                                                 # qck
+join V21590 V22778 V24349                                                                            # nf1
+join H11732 H11730                                                                                   # nq
+join V21919 V24445 H12289                                                                            # nrst2
+join V24379 H14736 H12678                                                                            # eg
+join H14941 V24250 V23606                                                                            # nt
+join V24590 H12504                                                                                   # q
+join H14384_2 H13617                                                                                 # r1
+join H10750 H11136                                                                                   # ew
+join V24588 H12819                                                                                   # neq
+join H16261 H16330_3                                                                                 # na6
+join V7925 H16403_2                                                                                  # a6
+join V7546 H15210_2                                                                                  # na5
+join V9807 H15423 H17420                                                                             # i0
+join V7680 H15459                                                                                    # ff
+join V6360 V8617 H15036                                                                              # a7
+join V7288 V10074                                                                                    # i1
+join H17455 H16087                                                                                   # nram
+join V16043 H10448_2 V10742                                                                          # e1
+join V9621 V11065 H9334 H9609                                                                        # rw
+join H9783_2 H9678_3                                                                                 # d1
+join H10519_3 V12603                                                                                 # e2
+join V12633 H10413                                                                                   # nown
+join H9334_2 H9612                                                                                   # pr
+join V12720 H9263                                                                                    # paln
+join H14978 H13969                                                                                   # nf2
+join V23692 H13999                                                                                   # f1
+join H13828 H14247                                                                                   # g
+join H15434 H14346 H15432                                                                            # op
+join V20452 H16293_2 H18420 H18775 H16819 H19194 H18111                                              # pb
+join V19688 V20741 V21047 H18912 H17828 H18494_2 H18914 H16538 H18494 H16053_2                       # ramen
+join V20591 V18674 H19507 H18352                                                                     # nrst
+join H19400 H19402                                                                                   # r0
+join H20699 H20209                                                                                   # r1b
+join H17934 H17935                                                                                   # q2n
+join V20331 H18144                                                                                   # r2
+join H18246_2 H18246                                                                                 # q4n
+join H18456 H18456_2                                                                                 # r4
+join H19020 H19021                                                                                   # q5n
+join V20866 H19231_2                                                                                 # r5
+join V21370 H18810                                                                                   # r6
+join H15954 H15945                                                                                   # q7n
+join V16278 V19315 V5556 H9866                                                                       # D0
+join V4700 V16449 V18256 H19860                                                                      # D1
+join V19473 V13851 H4814 H17796                                                                      # D2
+join V10844 V20620 V13588 H16506                                                                     # D3
+join V8570 V18297 V13163 H19388 H16575_2 H18108                                                      # D4
+join V20876 V17397 V12115 V13189 H18883                                                              # D5
+join V20806 H18464_3                                                                                 # D6
+join V19843 H15808                                                                                   # D7
+join V5201 V10048 H16372 H17734 H4572                                                                # rd2
+join H4780_3 H4453                                                                                   # I1
+join V8614 H16753                                                                                    # I4
+join V10143 H17840                                                                                   # I5
+join V13519 V14829 H18724 H14117 H16528 H17717 H19458                                                # rd3
+join V14726 H17612_2                                                                                 # K1
+join V14315 H14225_2                                                                                 # K2
+join H18166 H18552                                                                                   # K3
+join V12667 H19564_2                                                                                 # K4
+join V12640 H18831                                                                                   # K5
+# --- pins where the tracer has several wires as one. Vias at the row ends tell them apart (x of the wire: NOTES.md)
+pin 2 11799 V24590             # q
+pin 0 12537 H12641             # eck
+pin 0 11279 V25095             # e
+pin 0 10577 Wqpad              # qpad
+pin 11 7726 Wdrive             # drive
+pin 10 3996 Wdrive             # drive
+pin 13 11145 H11148            # test
+pin 11 9297 Wrwn2              # rwn2
+pin 11 9576 Wpalrd             # palrd
+pin 1 14037 H14941             # nt
+pin 5 16292 V20452             # pb
+pin 4 16085 H17455             # nram
+pin 5 19680 Wq0                # q0
+pin 5 19435 V20452             # pb
+pin 5 19926 Wq1                # q1
+pin 5 20169 V20452             # pb
+pin 5 17864 Wq2                # q2
+pin 5 18108 V20452             # pb
+pin 4 16574 Wq3                # q3
+pin 4 16645 H16647             # q3n
+pin 4 16854 H17306             # r3
+pin 6 18176 Wq4                # q4
+pin 6 18420 V20452             # pb
+pin 4 18530 Wq6                # q6
+pin 5 15871 Wq7                # q7
+pin 5 16116 V20452             # pb
+pin 5 19680 Wq0                # q0
+pin 5 19857 V4700              # D1
+pin 5 19926 Wq1                # q1
+pin 5 17864 Wq2                # q2
+pin 4 16574 Wq3                # q3
+pin 6 18176 Wq4                # q4
+pin 4 18530 Wq6                # q6
+pin 5 15871 Wq7                # q7
+pin 18 4639 WI2                # I2
+pin 13 16476 H16477_2          # I3
+pin 13 17664 V20876            # D5
+pin 10 16421 H16422            # K0
+pin 8 11434 V20876             # D5
