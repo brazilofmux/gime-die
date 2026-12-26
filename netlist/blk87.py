@@ -52,7 +52,7 @@ def cone(goals,given):                         # -> cells in use, wires without 
         done.add(n); d=DRV.get(n)
         if d is None: miss[n]='no driver'; continue
         i,j=d; k=CL[i]['kind']
-        if k in('FF','TFF','DFF','RFF','LAT','SFF','DLA') or k in('N87_CNT','N87_DIV') and j!=3: miss[n]=f"{k} {CL[i]['col']} {CL[i]['rows'][0]} pin {j}"; continue
+        if k in('FF','TFF','DFF','RFF','LAT','SFF','DLA','N87_FONT','N87_PAL','N87_MAP') or k in('N87_CNT','N87_DIV') and j!=3: miss[n]=f"{k} {CL[i]['col']} {CL[i]['rows'][0]} pin {j}"; continue
         use.append((n,i,j)); todo+=INP(i)
     return G,use,miss
 def run(name,ports,body,goals,given,files,extra='',mut=6,cnt=(),lat=()):

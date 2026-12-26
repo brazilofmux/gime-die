@@ -50,7 +50,7 @@ def judge(C):
     return E
 ok = True; bad = judge(CL); print('wiring', 'DIFFERS' if bad else 'ok', '24 latches, 8 drivers, 7 dots', *bad[:6], sep='  '); ok &= not bad
 used = [(i, j) for i in {x for q in LT.values() for x in q} | set(TX) | {OR_[0]} for j in range(len(CL[i]['net'])) if (i, j) not in NOW and not (CL[i]['kind'] == 'LAT' and j == 1) and not (CL[i]['kind'] == 'TRI' and j == 2) and i != OR_[0] or i == OR_[0] and j]
-used = [(i, j) for i, j in used if (j or i not in {LT[b][n] for b in LT for n in (1, 3, 4)} | {TX[6]}) and not (j == 2 and i in TX[1:6])]      # not judged here: wires that leave this block (check_colour87.py names them by the same latches) and the five wires from the font ROM, which is no cell of the list
+used = [(i, j) for i, j in used if (j or i not in {LT[b][n] for b in LT for n in (1, 3, 4)} | {TX[6]}) and not (j == 2 and i in TX[1:6])]      # not judged here: wires that leave this block (check_colour87.py names them by the same latches) and the five wires from the font ROM (check_mem87.py)
 rng = random.Random(1); nets = sorted({n for d in CL for n in d['net']}); caught = 0; miss = []
 for i, j in used:
     C = list(CL); C[i] = copy.deepcopy(CL[i]); C[i]['net'][j] = rng.choice([n for n in nets if n != CL[i]['net'][j]]); r = bool(judge(C)); caught += r; miss += [] if r else [(CL[i]['col'], CL[i]['kind'], CL[i]['rows'][0], j)]
