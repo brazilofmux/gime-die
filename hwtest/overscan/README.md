@@ -2,7 +2,7 @@
 
 John Kowalski (Sock Master) found that switching FF99 from 320 to 256 wide and back on every line opens the picture into both side borders, but the addresses then wander.
 The logic read from the dies says that the wandering is regular: 28 bytes back on every line. This program stores the rows turned the other way, so the picture should come out straight.
-**So far this has only been seen in our simulation.** That is what the test is for.
+**Confirmed on 26 December 2026:** Luc Dion ran a program of their own on a real CoCo 3, and the picture came out straight. This disk itself has not been run on hardware yet.
 
 ## Running it
 1. Needs a CoCo 3 with a 1987 GIME, a disk drive or a CoCo SDC, 128K or more. An RGB monitor is best for the colours. Emulators do not show the effect.

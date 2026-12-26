@@ -1,7 +1,7 @@
 # Horizontal overscan on the joined 1986 and 1987 chips, John Kowalski's (Sock Master's) trick: on every line, FF99 goes from 320 to 256 wide after count 93
 # (the narrow picture's end) and before count 101 (the wide one's), then back. Neither end gate fires, so the picture stays open into the next line.
 # usage: overscan.py outdir     Writes ov87.png (rows stored rotated by 28 bytes a line), ov87_plain.png (not rotated), ov86.png; checks the first dot by dot.
-# Simulation only: not tried on a real machine. Needs what check_frame86.py needs.
+# Confirmed on a real machine by Luc Dion, 2026-12-26. Needs what check_frame86.py needs.
 import os, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
