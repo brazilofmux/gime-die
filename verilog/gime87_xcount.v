@@ -25,7 +25,8 @@ endmodule
 // (data pin 5238 - 421, as in the line counter), so high = start.
 // h = position in the line, wide = 320 / 640 pixels, idle = no picture open.
 module gime87_xstart (input [6:0] h, input wide, idle, output start);
-    assign start = idle & ~h[6] & ~h[5] & h[4] & h[1] & h[0] & ~h[2] & (wide ? ~h[3] : h[3]);   // 19 or 27
+    // NAND8 9 6546 and 9 6856. No input for h5, as on the 1986 (until 2026-12-26 NOT h5 stood here): 51 and 59 would fit too, but the picture is open by then.
+    assign start = idle & ~h[6] & h[4] & h[1] & h[0] & ~h[2] & (wide ? ~h[3] : h[3]);           // 19 or 27
 endmodule
 
 // The step clock: selector 11 11118 and inverter 11 11536. n1 = crystal / 16; h[0], h[1], h[2] = crystal / 32, / 64, / 128. vis = visible part of the line.

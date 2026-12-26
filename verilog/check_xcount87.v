@@ -9,7 +9,7 @@ module check_xcount87 (input [8:0] t, input wide, p, q, input [6:0] ff9f, cnt, i
     gime87_xclk c0 (visb, p, q, b[1], b[4:2], before);
     // what the flip-flop holds just before the step edge: the start gate at its last own edge
     wire [6:0] seen = b[1:0] >= edge_at ? b[8:2] : b[8:2] - 7'd1;
-    gime87_xstart s (seen, wide, 1'b1, st);                         // idle: the picture opens only after the start
+    gime87_xstart s (seen, wide, seen < 7'd32, st);                 // idle: the picture opens only after the start, and is open from 32 on
     wire [6:0] nx;
     gime87_xcount_next n (st, ff9f, cnt, nx);
     wire step = now & ~before & (vis == visb);
