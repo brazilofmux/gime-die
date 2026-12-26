@@ -22,9 +22,9 @@ def memory(a, turn):                                                            
     for m in range(192):
         for x in range(0, W, 2): r[BASE + m * 256 + ((250 - 28 * m if turn and m else -12) + x // 2) % 256] = a[m, x] << 4 | a[m, x + 1]     # line 0 opens the normal way
     return r
-def run(d, tag, phase, wide, ram):                                              # phase and wide in processor cycles at the fast speed: one cycle = one count, 114 a line
+def run(d, tag, phase, wide, ram, n=191):                                              # phase and wide in processor cycles at the fast speed: one cycle = one count, 114 a line
     s = ['W ffd9 0', 'W ffa0 0'] + ['W ffb%x %x' % (i, c) for i, c in enumerate(PAL)] + ['W ff98 80', 'W ff99 1e', 'W ff9a 0', 'W ff9c 0', 'W ff9d c0', 'W ff9e 0', 'W ff9f 80', 'W ff90 40']
-    s += ['N %x' % (phase + 1), 'CAP pic', 'N %x' % (114 * (263 + 41))] + ['W ff99 1a', 'N %x' % (wide - 1), 'W ff99 1e', 'N %x' % (113 - wide)] * 191 + ['WAIT']
+    s += ['N %x' % (phase + 1), 'CAP pic', 'N %x' % (114 * (263 + 41))] + ['W ff99 1a', 'N %x' % (wide - 1), 'W ff99 1e', 'N %x' % (113 - wide)] * n + ['WAIT']
     _, o = C.sim(d, tag, s, ram); r = np.fromfile(o + '/pic.bin', np.uint8); return r[:len(r) // 912 * 912].reshape(-1, 912) & 63
 def png(r, name): r = r[30:245]; Image.fromarray(np.repeat(np.stack([(r >> 5 - k & 1) * 2 + (r >> 2 - k & 1) for k in range(3)], -1).astype(np.uint8) * 85, 2, 0)).save(name)
 if __name__ == '__main__':
@@ -34,6 +34,9 @@ if __name__ == '__main__':
         d86 = pool.submit(F.build, tmp, 'c86', '', None, 'gime86_chip', C.FILES, 'sim86_chip.cc'); d87 = pool.submit(K.make, tmp, 'c87'); d86, d87 = d86.result(), d87.result()
         q = [pool.submit(run, *j) for j in ((d87, 'turned', 64, 4, memory(a, True)), (d87, 'plain', 64, 4, memory(a, False)), (d86, 'old', 70, 8, memory(a, True)))]
         r = [x.result() for x in q]
+        # Luc Dion on a real 1986: a narrow pulse 39 cycles after the overscan window makes the frame shorter, by 1 line a line if 4 cycles long, by 2 if 8. Not on a 1987.
+        short = [((k, p, w), pool.submit(run, d, 's%d_%d_%d' % (k, p, w), p, w, memory(a, False), 30)) for k, d, p in ((86, d86, 104), (86, d86, 105), (86, d86, 106), (87, d87, 99)) for w in (4, 8)]
+        short = {k: len(x.result()) for k, x in short}; print('lines in the frame with 30 pulses (chip, phase, cycles):', short)
     for x, n in zip(r, ('ov87', 'ov87_plain', 'ov86')): png(x, out + '/' + n + '.png'); print('%-12s %d lines in the frame' % (n, len(x)))
     bad = int((r[0][43:233, 153:153 + 2 * W:2] != np.array(PAL)[a][1:191]).sum()); print('1987, lines 1 to 190 of the picture, %d dots each: %s' % (W, '%d wrong' % bad if bad else 'every dot right'))
-    sys.exit(bool(bad) or [len(x) for x in r[:2]] != [263, 263])
+    sys.exit(bool(bad) or [len(x) for x in r] != [263, 263, 454] or any(v != {(86, 105, 4): 233, (86, 105, 8): 203}.get(k, 263) for k, v in short.items()))
