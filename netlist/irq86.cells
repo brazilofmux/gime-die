@@ -1,0 +1,129 @@
+# The interrupts of the 1986 (FF92 = IRQ, FF93 = FIRQ): input pins IL0-IL2, twelve event gates with their flags, the two sums with the drivers of the pins, and the clear after a read. The enable latches are in regs86.
+# Rows from the transistor photo; wires from chip86_wires (the whole chip). See hcount86.cells for the format.
+# --- input pins, each THREE inverters in a row: out, in
+INV    15 5235 5096                     # IL0 cartridge
+INV    16 3241 3101                     # IL1 keyboard
+INV    19 3240 3098                     # IL2 serial
+# --- event AND enable: out, event, enable. IRQ bits 0-5, FIRQ bits 0-5
+AND    18 5581 5617 5687
+AND    16 5338 5373 5444
+AND    19 3833 3867 3938
+AND    11 16490 16455 16385
+AND    13 17350 17314 17244
+AND    12 15474 15510 15579
+AND    11 15826 15861 15931
+AND    12 12471 12507 12576
+AND    10 14781 14816 14886
+AND    10 17609 17644 17714
+AND    11 18376 18340 18269
+AND    11 18061 18025 17955
+# --- flags, same order: inverse (not brought out: the driver to the data bus sits there), Q, clear, D (tied high), clock
+FF     18 4953 5022 5231 5441 5477
+FF     17 4534 4465 4257 4047 4013
+FF     18 4708 4639 4430 4221 4185
+FF     13 16407 16476 16684 16895 16929
+FF     15 16681 16750 16958 17168 17204
+FF     13 17769 17838 18047 18257 18292
+FF     10 16490 16421 16213 16003 15968
+FF      9 17679 17610 17402 17192 17158
+FF     10 14153 14222 14431 14641 14676
+FF     10 18620 18551 18343 18133 18098
+FF     11 19493 19562 19771 19981 20016
+FF     11 18760 18829 19039 19248 19283
+# --- horizontal border: the picture latch's idle output, two dot clocks late. A type 80 flip-flop with its output inverter (type 343) each: inverse, Q, D, clock
+DFF    12  9643  9680 10026 10061
+DFF    12 10586 10551 10202 10167
+# --- sums and drivers; each pad inverts again
+NOR    17  4850  4746  4780  4815       # IRQ 0-2
+NOR    14 15637 15669 15705 15739       # IRQ 3-5
+NAND   15  8241  8205  8275
+NAND   14  3911  3876  3946             # FF90 D5
+INV    14  3177  3283
+NOR    10 15270 15304 15340 15375       # FIRQ
+NOR    11 18131 18166 18202 18236
+NAND   11 14708 14673 14744
+NAND   14  7615  7579  7650             # FF90 D4
+INV    14  3387  3492
+# --- read selects of FF92 and FF93
+NAND   17 11274 11100 11134 11169 11204 11239
+NAND   17 10890 10926 10962 10996 11030 11066
+NAND   17 11798 11834 11869 11904 11938 11974
+NAND   17 12042 12078 12113 12148 12182 12218
+NOR    17 11484 11518 11554 11589
+NOR    17 11344 11378 11416 11450
+# --- the clear: a short pulse after the read
+FF      9 13946 14015 14224 14434 14469
+FF      9 14853 14922 15131 15342 15377
+NOR     9 14608 14538 14573
+NOR     9 14713 14643 14678
+NOR    10 13455 13384 13420
+NOR    10 13559 13488 13524
+INV     9 14748 14785
+# --- joints by eye: pins and events
+join H5413 V12427 H5478_2               # IL0: 5413 -> bend x 6090 -> 5478 over 17; 5377 over 14 -> x 9800 -> 5485 -> x 11332 -> 5593 over 12 (NOTES.md)
+pin 19 3240 W4221                       # IL2 (x 4221, joined by the tracer with the gate 17 3909): 4473 over 13 -> bend x 10770 -> 4548 over 12 -> x 12056 -> 5004 -> x 13773
+pin 19 3867 W4221                       # ... one wire on x 13757 at y 14010 (seam of two pictures)
+pin 10 14816 W4221
+join V12408 V13681                      # vertical border: 16456 over 11
+join V11469 V12587
+pin 12 10026 H10026
+join H10026 V10994                      # bend (11040,10030)-(11040,10060) -> via (10988,10060)
+pin 12 10202 V12104
+# --- enables and clocks of the flags
+join V12317 V10790
+join H17662_2 H17660
+join H15827 H15968_2                    # x 13556
+join V12235 V13383 V14632               # 16908 crosses the inverter 11 16877 on a lower layer
+join V12730 H19283_2
+# --- flags: the row of the inverse output is not used here, wires of others pass
+pin 18 4953 W18_0
+pin 17 4534 W17_1
+pin 18 4708 W18_2
+pin 13 16407 W13_3
+pin 15 16681 W15_4
+pin 13 17769 W13_5
+pin 10 16490 W10_0
+pin 9 17679 W9_1
+pin 10 14153 W10_2
+pin 10 18620 W10_3
+pin 11 19493 W11_4
+pin 11 18760 W11_5
+join H19249 V13131                      # bend x 13130 -> 19354, supply tap
+# --- sums. x 13681 is three wires end to end: 14673-15271, 15304-16421, 16443 on (the vertical border)
+pin 10 15270 V13674
+pin 11 14673 V13674
+pin 10 15304 V13684
+pin 10 16421 V13684
+pin 18 4639 W5720                       # x 5720, 4639-4746; not data bit D2 on row 4639's other side
+pin 17 4746 W5720
+join V8832 H8276                        # x 8817 -> x 8836
+join V9623 H3492
+# --- read selects and clears
+join H11416_3 H11555                    # bend x 6525: NOT E
+join V6130 V13519                       # 13575 over 16 -> x 7258 -> 18077 ... 18726 over 11 (NOTES.md)
+join V13519 V14829
+join H14610 H14644                      # bend x 14955
+join H13455 H13489                      # bend x 13630
+join H14748 V14835
+join H14234_2 V15637                    # via (15628,14225): the chip reset
+join H13559 V13621                      # x 13629
+pin 18 5231 V14863
+pin 17 4257 V14863
+pin 18 4430 V14863                      # clear of the IRQ flags, the whole way in NOTES.md
+pin 13 16684 V14863                     # the tracer has data bit D3 on this wire (vias (10850,16694) and (10850,16730))
+pin 15 16958 V14863
+pin 13 18047 V14863
+# --- tracks that hold a second wire with a driver of its own (other blocks)
+pin 13 16476 W10110                     # flag IRQ 3; the page gate 13 15671 has the other piece of x 10110
+pin 14 15669 W10110
+pin 12 15474 W10979                     # clock of flag IRQ 5; buffer 13 15464 has the other
+pin 13 18292 W10979
+pin 13 16895 W10205                     # supply tap 13 17628
+pin 13 18257 W10205
+pin 19 3098 W3098                       # pad IL2
+pin 11 18269 W12759                     # FF93 D4: 17607 -> x 12759 (upper piece) -> 18270 (NOTES.md)
+pin 17 11484 W15017                     # read select of FF92. At (15025,16108) it ends face to face with the mapper memory's D3 (photo)
+pin 9 14434 W15017
+pin 9 14538 W15017
+pin 17 11030 V7807                      # NOT A5: 16 13323 -> x 6460 -> 11134 and 11030. The tracer ran it into "count 16" (x 4653), which ends at (5706,11028), a gap before the cell
+pin 17 11134 V7807
