@@ -5,7 +5,7 @@ import numpy as np
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out = os.path.abspath(sys.argv[1])
 demo = open(root + '/tools/demo86.py').read();
 demo = demo.replace("by the chip\\'s own logic, in Verilog:", 'by 1,227 cells traced from the die:').replace('63 video settings tested, every dot right.', '7 million dots checked, all of them right.')
- a = demo.index('with tempfile.TemporaryDirectory() as tmp:'); b = demo.index('def screen(n, h):'); D = {'__file__': root + '/tools/demo86.py'}; exec(demo[:a], D); jobs, ram, rom = D['jobs'], D['ram'], D['rom']
+a = demo.index('with tempfile.TemporaryDirectory() as tmp:'); b = demo.index('def screen(n, h):'); D = {'__file__': root + '/tools/demo86.py'}; exec(demo[:a], D); jobs, ram, rom = D['jobs'], D['ram'], D['rom']
 src = open(root + '/netlist/check_joined86.py').read(); sys.path.insert(0, root + '/netlist'); J = {'__file__': root + '/netlist/check_joined86.py', '__name__': 'x'}
 
 # the settings of each screen, as register values
