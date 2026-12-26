@@ -39,6 +39,7 @@ def expr(k,a,o):                               # value of output o of a cell wit
     if k=='N87_DEC': n='013457'[o]; return f'~({{{a[6]}, {a[8]}, {a[7]}}} == 3\'d{n})'        # lines-per-field decoder 20 15676: 50 Hz, FF99 D5, D6; which setting is which output is taken from the hand-read model
     if k=='N87_GRP': return '~('+('~' if o<2 else '')+a[5]+' & '+('~' if o%2==0 else '')+a[4]+')'              # A2, A3 -> group of four numbers: gime87_group
     if k=='N87_NUM': return f'~(~{a[4]} & '+('~' if o<2 else '')+a[5]+' & '+('~' if o%2==0 else '')+a[6]+')'      # A0, A1, enable -> number: gime87_numdec
+    if k=='N87_SEL': return f'~{a[7]} & ({a[2]} ? ({a[1]} ? {a[3]} : {a[4]}) : ({a[1]} ? {a[5]} : {a[6]}))'      # four-way selector with a wire that forces 0: 1 8001, see gime87_color.v
     raise KeyError(k)
 def INP(i):                                    # the input wires of a gate
     k=CL[i]['kind']; a=CL[i]['net']
@@ -77,7 +78,7 @@ def run(name,ports,body,goals,given,files,extra='',mut=6,cnt=(),lat=()):
         for c,v in (cnt.items() if cnt else ()):
             a=['w_'+x for x in CL[pinof(c)[0]]['net']]; t.append(f'(({a[5]} ? {a[6]} : ({a[4]} ^ {a[1]})) == ({v}))')
         o.append('  assign ok = '+' & '.join(t)+';\nendmodule'); return '\n'.join(o)
-    for f in files: shutil.copy(os.path.join(VER,f),SC)
+    for f in files: t_=f'{SC}/{f}.{os.getpid()}_{name}'; shutil.copy(os.path.join(VER,f),t_); os.replace(t_,f'{SC}/{f}')   # whole or not at all: checks run side by side
     def go(bad):
         p=f'{SC}/t_{name}_{os.getpid()}_{bad}.v'; open(p,'w').write(text(bad)); r=subprocess.run([YS,'-q','-p',f"read_verilog {os.path.basename(p)} {' '.join(os.path.basename(f) for f in files)}; hierarchy -check -top t; proc; flatten; opt; sat -verify -prove ok 1 -show-inputs t"],cwd=SC,capture_output=True,text=True)
         if bad is not None or r.returncode==0: os.remove(p)
